@@ -136,6 +136,7 @@ documente o que ele protege.
 | `test_freedesktop_notification_backend.py` | avisos nas saídas antecipadas da inicialização D-Bus, falhas de `Notify`/`CloseNotification`, aviso único na transição para indisponível e fachada sem backend |
 | `test_global_mute.py` | estado persistente de mute global, sincronização dos controles, fan-out para todas as contas e roteamento do atalho de colagem para a conta ativa |
 | `test_gpu_environment.py` | detecção multi-GPU, conectores e seleção de render node |
+| `test_hidden_chats.py` | Ocultar conversa no fim do menu nativo (ações diretas e botões aninhados), ocultação apenas na lista principal, nova linha de mensagem entrante já oculta, persistência/restauração em `localStorage` e recarga, rejeição de identificadores inválidos, aliases LID/telefone como uma mesma conversa, abrir pela área da conversa sem revelar/desarquivar (telefone, LID, grupos e aliases), falha/ausência de modelo preservando estado e painel, Reexibir independente, clique/toque fora sem alterar ocultação nem bloquear o clique, interação interna, toggle e reabertura, controles acessíveis e bloqueio de cliques duplicados, contadores de não lidas de conversas arquivadas sem linha montada, acesso na coluna nativa antes de Mídia com badge e clique sem disparar ações nativas, montagem tardia/substituição da barra sem duplicar o botão nem alterar a persistência e overlay de hover sem capturar cliques com timing/easing nativos |
 | `test_browser_grid_view_ui.py` | cartões nativos da grade, avatar/nome, badge de não lidas, atualização por sinal e seleção por ID |
 | `test_http_cache_size.py` | cache em MiB, tipos de cache, política de cookies, memória JavaScript, autocura persistida e fallbacks de perfil sem WebEngine real |
 | `test_initial_setup_ui.py` | onboarding, som, fechamento, permissões, dicionários e persistência |
@@ -206,6 +207,7 @@ documente o que ele protege.
 - `test_freedesktop_notification_backend.py`
 - `test_global_mute.py`
 - `test_gpu_environment.py`
+- `test_hidden_chats.py`
 - `test_http_cache_size.py`
 - `test_initial_setup_ui.py`
 - `test_macos_notification_backend.py`

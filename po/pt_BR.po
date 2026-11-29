@@ -209,6 +209,57 @@ msgstr ""
 msgid "Remove"
 msgstr "Remover"
 
+#: zapzap/features/browser/web/web_view.py:559
+msgid "Hide chat"
+msgstr "Ocultar conversa"
+
+#: zapzap/features/browser/web/web_view.py:560
+msgid "Hidden chats"
+msgstr "Conversas ocultas"
+
+#: zapzap/features/browser/web/web_view.py:561
+msgid "No hidden chats."
+msgstr "Nenhuma conversa oculta."
+
+#: zapzap/features/browser/web/web_view.py:562
+msgid "Reveal"
+msgstr "Reexibir"
+
+#: zapzap/features/browser/web/web_view.py:564
+msgid "Could not open chat. It is still hidden."
+msgstr "Não foi possível abrir a conversa. Ela continua oculta."
+
+#: zapzap/features/browser/web/web_view.py:568
+msgid "Select chats"
+msgstr "Selecionar conversas"
+
+#: zapzap/features/browser/web/web_view.py:569
+msgid "1 conversation selected"
+msgstr "1 conversa selecionada"
+
+#: zapzap/features/browser/web/web_view.py:571
+msgid "%1 conversations selected"
+msgstr "%1 conversas selecionadas"
+
+#: zapzap/features/browser/web/web_view.py:572
+msgid "Archive"
+msgstr "Arquivar"
+
+#: zapzap/features/browser/web/web_view.py:574
+#, python-brace-format
+msgid "Archiving {done}/{total}…"
+msgstr "Arquivando {done}/{total}…"
+
+#: zapzap/features/browser/web/web_view.py:575
+msgid "Stop"
+msgstr "Parar"
+
+#: zapzap/features/browser/web/web_view.py:577
+#, python-brace-format
+msgid "Archived {count} conversations."
+msgstr "{count} conversas arquivadas."
+
+#: zapzap/features/browser/web/web_view.py:573
 #: zapzap/features/accounts/card_user_controller.py:243
 #: zapzap/features/reporting/dialogs.py:213
 #: zapzap/features/settings/pages/advanced_customizations/controller.py:642
@@ -254,6 +305,7 @@ msgstr "Você pode copiar o endereço e abri-lo manualmente."
 msgid "Copy address"
 msgstr "Copiar endereço"
 
+#: zapzap/features/browser/web/web_view.py:567
 #: zapzap/features/alerts/external_url.py:45
 #: zapzap/features/reporting/dialogs.py:360
 #: zapzap/features/browser/shell/browser_controller.py:330
@@ -2425,6 +2477,7 @@ msgstr "Mostrar ícone na bandeja"
 msgid "Display ZapZap in the system notification area."
 msgstr "Exibir o ZapZap na área de notificação do sistema."
 
+#: zapzap/features/browser/web/web_view.py:565
 #: zapzap/features/settings/pages/appearance/view.py:201
 msgid "Unread counter"
 msgstr "Contador de não lidas"
@@ -2730,6 +2783,7 @@ msgstr ""
 msgid "Diagnostics folder"
 msgstr "Pasta de diagnóstico"
 
+#: zapzap/features/browser/web/web_view.py:566
 #: zapzap/features/settings/pages/debugging/view.py:274
 #: zapzap/features/downloads/ui/download_dialog.py:90
 #: zapzap/features/downloads/ui/downloads_menu.py:616

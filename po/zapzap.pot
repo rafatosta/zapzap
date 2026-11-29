@@ -201,6 +201,57 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
+#: zapzap/features/browser/web/web_view.py:559
+msgid "Hide chat"
+msgstr ""
+
+#: zapzap/features/browser/web/web_view.py:560
+msgid "Hidden chats"
+msgstr ""
+
+#: zapzap/features/browser/web/web_view.py:561
+msgid "No hidden chats."
+msgstr ""
+
+#: zapzap/features/browser/web/web_view.py:562
+msgid "Reveal"
+msgstr ""
+
+#: zapzap/features/browser/web/web_view.py:564
+msgid "Could not open chat. It is still hidden."
+msgstr ""
+
+#: zapzap/features/browser/web/web_view.py:568
+msgid "Select chats"
+msgstr ""
+
+#: zapzap/features/browser/web/web_view.py:569
+msgid "1 conversation selected"
+msgstr ""
+
+#: zapzap/features/browser/web/web_view.py:571
+msgid "%1 conversations selected"
+msgstr ""
+
+#: zapzap/features/browser/web/web_view.py:572
+msgid "Archive"
+msgstr ""
+
+#: zapzap/features/browser/web/web_view.py:574
+#, python-brace-format
+msgid "Archiving {done}/{total}…"
+msgstr ""
+
+#: zapzap/features/browser/web/web_view.py:575
+msgid "Stop"
+msgstr ""
+
+#: zapzap/features/browser/web/web_view.py:577
+#, python-brace-format
+msgid "Archived {count} conversations."
+msgstr ""
+
+#: zapzap/features/browser/web/web_view.py:573
 #: zapzap/features/accounts/card_user_controller.py:243
 #: zapzap/features/reporting/dialogs.py:213
 #: zapzap/features/settings/pages/advanced_customizations/controller.py:642
@@ -244,6 +295,7 @@ msgstr ""
 msgid "Copy address"
 msgstr ""
 
+#: zapzap/features/browser/web/web_view.py:567
 #: zapzap/features/alerts/external_url.py:45
 #: zapzap/features/reporting/dialogs.py:360
 #: zapzap/features/browser/shell/browser_controller.py:330
@@ -2304,6 +2356,7 @@ msgstr ""
 msgid "Display ZapZap in the system notification area."
 msgstr ""
 
+#: zapzap/features/browser/web/web_view.py:565
 #: zapzap/features/settings/pages/appearance/view.py:201
 msgid "Unread counter"
 msgstr ""
@@ -2584,6 +2637,7 @@ msgstr ""
 msgid "Diagnostics folder"
 msgstr ""
 
+#: zapzap/features/browser/web/web_view.py:566
 #: zapzap/features/settings/pages/debugging/view.py:274
 #: zapzap/features/downloads/ui/download_dialog.py:90
 #: zapzap/features/downloads/ui/downloads_menu.py:616

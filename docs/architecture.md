@@ -359,6 +359,48 @@ da página. A largura aplicada continua persistida em `zapzap.chatListWidth`;
 Enter/duplo clique continuam restaurando o padrão. Uma recarga preserva a largura
 aplicada, mas reinicia a memória da largura anterior.
 
+O script `hidden_chats.js` implementa as **conversas sempre ocultas**. Ele é
+registrado por `WebView._install_hidden_chats` no perfil de cada conta como
+`zapzap_hidden_chats` (MainWorld, DocumentReady), sempre ativo. O menu de
+contexto nativo da linha de conversa recebe **Hide chat** como último item,
+sem reordenar as ações nativas; botões aninhados são clonados com sua linha. Ao
+acionado, os JIDs da conversa são extraídos das props do React da própria linha
+(`props.data[.data]`, campos `id._serialized`, `__x_historyChatId` e
+`contact.__x_phoneNumber._serialized` — o WhatsApp pode endereçar o mesmo
+contato por LID `@lid` e por telefone `@c.us`, e ambos são gravados como
+aliases do mesmo grupo em `zapzap.hiddenChats`, formato v2) — nunca do nome
+exibido. Linhas cujos aliases estão ocultos recebem
+`data-zapzap-hidden-chat` e ficam `display:none` por CSS adotado; a varredura
+roda em microtask+timer sobre mutações de `#side` e do corpo (menus em portal),
+então linhas novas (mensagem recebida que reposiciona a conversa no topo) já
+nascem ocultas. Enquanto o campo de busca tem texto, a ocultação é suspensa e
+as linhas reexibidas; limpar a busca reoculta automaticamente. A ocultação é
+escopada a `[data-testid="chat-list"]`: painéis e a conversa aberta nunca são
+afetados, e linhas reutilizadas fora da lista perdem o atributo. As conversas
+ocultas continuam arquivadas em todos os dispositivos via a ação nativa
+`setArchive`, e a seleção múltipla do menu aplica **Archive** em ritmo
+controlado, com barra de progresso própria.
+O botão **Hidden chats** integra a coluna nativa inferior da barra lateral,
+antes de Mídia/Configurações/Perfil, com ícone e badge de quantidade. A
+montagem usa `data-navbar-item`, sem classes geradas, rótulos traduzidos por
+coordenada fixa ou posições absolutas. Mutações da barra recolocam o mesmo
+botão sem recriar ações nativas nem alterar aliases persistidos; enquanto a
+coluna não existe, o acesso aguarda oculto, sem sobrepor o rodapé.
+Ele abre o painel **Hidden chats**. Clicar na área da conversa (nome, avatar ou
+contador) chama `WAWebCmd.Cmd.openChatBottom({chat})` no modelo já carregado em
+`ChatCollection`, identificado por JID/aliases, inclusive LID e grupos. A abertura
+é assíncrona, não recarrega a página, não remove ocultação nem desarquiva. Fecha
+o painel somente após o retorno nativo `true`; em falha mantém a conversa oculta
+e mostra um aviso. Botões nativos permitem teclado e ficam desabilitados durante
+a abertura, evitando ações duplicadas. **Reveal** (**Reexibir**) é um botão
+separado, único caminho do painel que desarquiva e remove a ocultação persistida.
+O painel fecha com clique/toque fora sem consumir a ação externa. Interações
+internas não o fecham; o botão de acesso mantém seu toggle. Os listeners capture
+de `pointerdown`/`click` só existem enquanto o painel está aberto e são removidos
+em todo fechamento, junto ao timer de não lidas. O controlador
+público `window._zapZapHiddenChats` expõe `hide/hideIds/show/open/list/
+isHidden/openPanel` para os testes de regressão.
+
 O botão **Nova conversa** aparece no início da barra do WhatsApp somente com
 a lista redimensionável abaixo de 200 CSS px. Um botão espelho encaminha o clique ao
 original, oculto sem sair da árvore React; ao ampliar, restaurar ou desativar,

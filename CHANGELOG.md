@@ -27,6 +27,19 @@ releases and the AppStream metadata.
   monitor, the tone guard against a real WebEngine and the settings UI with
   regression tests, translate the two new strings for Italian and Brazilian
   Portuguese and document the manual validation.
+- Add always-hidden chats. A `Hide chat` action, placed last in the native
+  conversation context menu, records every alias of the conversation (phone,
+  LID, group) in `zapzap.hiddenChats` and removes the row from the chat list
+  only: search results, panels and the open conversation are untouched, new
+  incoming messages keep the row hidden and clearing the search re-hides it.
+  A `Hidden chats` entry joins the native bottom rail with an unread badge and
+  opens a panel that lists the hidden conversations, opens them in place
+  without revealing or unarchiving, and keeps `Reveal` as the only action that
+  restores them. Hidden conversations stay archived on every device through
+  the native `setArchive` action, and the context menu selection mode archives
+  several conversations in a paced batch with its own progress bar. Cover
+  hiding, aliases, reveal, opening, panel dismissal, unread counters and rail
+  mounting with `test_hidden_chats.py`.
 
 ### Fixed
 

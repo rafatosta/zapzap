@@ -538,6 +538,66 @@ class WebView(QWebEngineView):
             raise RuntimeError(file.errorString())
         return QTextStream(file).readAll()
 
+    HIDDEN_CHATS_SCRIPT_NAME = "zapzap_hidden_chats"
+
+    @staticmethod
+    def _hidden_chats_source() -> str:
+        """Return the hidden chats script ready to run on an open page."""
+        try:
+            with open(
+                os.path.join(
+                    os.path.dirname(__file__), "scripts", "hidden_chats.js"
+                ),
+                "r",
+                encoding="utf-8",
+            ) as js_file:
+                js_code = js_file.read()
+        except OSError:
+            logger.exception("Failed to read the hidden chats script")
+            return ""
+        placeholders = {
+            "{hide_menu_label}": json.dumps(_("Hide chat")),
+            "{panel_title}": json.dumps(_("Hidden chats")),
+            "{panel_empty_label}": json.dumps(_("No hidden chats.")),
+            "{panel_show_label}": json.dumps(_("Reveal")),
+            "{panel_open_error_label}": json.dumps(
+                _("Could not open chat. It is still hidden.")),
+            "{panel_unread_label}": json.dumps(_("Unread counter")),
+            "{panel_open_label}": json.dumps(_("Open")),
+            "{panel_close_label}": json.dumps(_("Close")),
+            "{select_menu_label}": json.dumps(_("Select chats")),
+            "{selected_one_label}": json.dumps(_("1 conversation selected")),
+            "{selected_many_label}": json.dumps(
+                _("%1 conversations selected")),
+            "{archive_button_label}": json.dumps(_("Archive")),
+            "{cancel_button_label}": json.dumps(_("Cancel")),
+            "{archiving_label}": json.dumps(_("Archiving {done}/{total}…")),
+            "{stop_button_label}": json.dumps(_("Stop")),
+            "{archive_done_label}": json.dumps(
+                _("Archived {count} conversations.")),
+        }
+        for placeholder, value in placeholders.items():
+            js_code = js_code.replace(placeholder, value)
+        return js_code
+
+    def _install_hidden_chats(self) -> None:
+        """Register the always-hidden chats controller for this account."""
+        if self.profile is None:
+            return
+        scripts = self.profile.scripts()
+        for script in scripts.find(self.HIDDEN_CHATS_SCRIPT_NAME):
+            scripts.remove(script)
+        js_code = self._hidden_chats_source()
+        if not js_code:
+            return
+        script = QWebEngineScript()
+        script.setName(self.HIDDEN_CHATS_SCRIPT_NAME)
+        script.setInjectionPoint(QWebEngineScript.InjectionPoint.DocumentReady)
+        script.setRunsOnSubFrames(False)
+        script.setSourceCode(js_code)
+        script.setWorldId(QWebEngineScript.ScriptWorldId.MainWorld)
+        scripts.insert(script)
+
     def configure_spellcheck(self):
         """Configura o corretor ortográfico."""
         if self.user.enable:
@@ -575,6 +635,7 @@ class WebView(QWebEngineView):
             self._on_render_crash)
         self._inject_web_theme_controller()
         self._install_pdf_click_controller()
+        self._install_hidden_chats()
         self._install_resizable_chat_list(
             AppearanceSettings().resizable_chat_list_enabled
         )
