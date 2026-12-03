@@ -359,6 +359,10 @@ Valide clique, teclado, recarga, montagem tardia, temas e zoom em sessão real.
 
 ### Mudança visual compartilhada
 
+- Na integração de tema do WhatsApp, mantenha a prontidão independente da ordem
+  entre contexto React e WebChannel. Nunca trate injeção pendente como aplicação
+  bem-sucedida. Libere `ForceDarkMode` e o estado de fallback somente após a
+  confirmação do tema nativo, sem recarregar novamente nem afetar outros perfis.
 - Corrija primeiro o componente central e audite consumidores.
 - Coloque controles Qt básicos em `ui.primitives` e composições visuais
   reutilizáveis em `ui.components`; não esconda widgets compartilhados dentro

@@ -752,3 +752,176 @@ class ThemeContextDiscoveryWebTests(QtTestCase):
         self.assertEqual(self.javascript(page, """[
             window._zapZapWAWebThemeController.is_ready(),
             window._zapZapWAWebThemeController.has_failed()]"""), [True, False])
+
+
+class ThemeFallbackRecoveryWebTests(QtTestCase):
+    """Exercise native fallback recovery through the real page and WebChannel."""
+
+    javascript = IntegratedSelectorWebTests.javascript
+
+    def setUp(self):
+        for target, options in (
+            ("zapzap.features.browser.web.page_controller."
+             "AddonsManager.inject_addons", {}),
+            ("zapzap.features.browser.web.page_controller."
+             "PageController.apply_customizations", {}),
+            ("zapzap.core.theme.theme_manager.ThemeManager."
+             "get_current_color_scheme", {"return_value": Qt.ColorScheme.Dark}),
+        ):
+            mocked = patch(target, **options)
+            mocked.start()
+            self.addCleanup(mocked.stop)
+
+    def _wait_until(self, condition):
+        from time import monotonic
+        from PyQt6.QtTest import QTest
+        deadline = monotonic() + 5
+        while not condition() and monotonic() < deadline:
+            QTest.qWait(25)
+        self.assertTrue(condition(), "Theme recovery did not finish")
+
+    def _page(self):
+        from unittest.mock import Mock
+        from PyQt6.QtCore import QUrl
+        from PyQt6.QtWebEngineCore import QWebEngineProfile, QWebEngineSettings
+        from PyQt6.QtWebEngineWidgets import QWebEngineView
+        from zapzap.features.browser.web.page_controller import PageController
+
+        view = QWebEngineView()
+        profile = QWebEngineProfile(view)
+        page = PageController(profile, parent=view)
+        view.whatsapp_page = page
+        view.page_index = "theme-test"
+        view.apply_theme = Mock(side_effect=page.apply_theme)
+        view.load_page = Mock()
+        view._sync_integrated_selector = Mock()
+        view.setPage(page)
+        WebView._setup_web_channel(view)
+
+        def close():
+            view.setPage(None)
+            sip.delete(page)
+            sip.delete(profile)
+            sip.delete(view)
+
+        self.addCleanup(close)
+        loaded = []
+        loop = QEventLoop()
+        page.loadFinished.connect(lambda ok: (loaded.append(ok), loop.quit()))
+        page.setHtml("<div id='app'></div>", QUrl("https://web.whatsapp.com/"))
+        QTimer.singleShot(15000, loop.quit)
+        loop.exec()
+        self.assertEqual(loaded, [True])
+        self.dark_mode = QWebEngineSettings.WebAttribute.ForceDarkMode
+        profile.settings().setAttribute(self.dark_mode, True)
+        page._force_dark_mode_fallback_active = True
+        self.javascript(page, """
+            window.testTheme = 'light';
+            window.testPrefs = {
+                getTheme: () => window.testTheme,
+                setTheme: value => { window.testTheme = value; },
+                getSystemThemeMode: () => false,
+                setSystemThemeMode() {},
+            };
+            window.require = name => name === 'WAWebSettingsFBT'
+                ? {themeTitle: () => 'Theme'} : window.testPrefs;
+            true
+        """)
+        return view, page, profile
+
+    def _inject(self, page):
+        import json
+        from pathlib import Path
+        script = (Path(__file__).parents[1] /
+                  "zapzap/features/browser/web/scripts/theme_controller.js").read_text()
+        for key, value in {
+            "{qwebchannel_js_code}": WebView._get_web_channel_js_code(),
+            "{quick_accounts_visible}": "false",
+            "{quick_accounts_icon}": "<svg></svg>",
+            "{selector_label}": json.dumps("Account selector"),
+            "{selector_activity_label}": json.dumps("Notifications"),
+            "{current_color_scheme}": "dark",
+        }.items():
+            script = script.replace(key, value)
+        self.javascript(page, script + ";true")
+
+    def _mount_context(self, page):
+        self.javascript(page, """
+            document.getElementById('app')['__reactFiber$themeTest'] = {
+                memoizedProps: {value: {
+                    setTheme: value => {
+                        window.testPrefs.setTheme(value);
+                        document.body.classList.toggle('dark', value === 'dark');
+                    },
+                    setSystemThemeMode() {},
+                }},
+            };
+            document.getElementById('app').appendChild(document.createElement('div'));
+            true
+        """)
+
+    def test_recovery_waits_for_context_after_webchannel_connects(self):
+        view, page, profile = self._page()
+        self._inject(page)
+        self._wait_until(lambda: self.javascript(
+            page, "Boolean(window._zapZapWAWebThemeController.bridge)"))
+        self.assertFalse(self.javascript(
+            page, "window._zapZapWAWebThemeController.is_ready()"))
+        self.assertTrue(profile.settings().testAttribute(self.dark_mode))
+        view.apply_theme.assert_not_called()
+
+        with patch.object(
+            page, "on_apply_theme_result", wraps=page.on_apply_theme_result
+        ) as applied:
+            page.apply_theme(None, Qt.ColorScheme.Dark)
+            self._wait_until(lambda: applied.called)
+            applied.assert_called_once_with(None)
+        self.assertTrue(profile.settings().testAttribute(self.dark_mode))
+        self.assertTrue(page._force_dark_mode_fallback_active)
+
+        self._mount_context(page)
+        self._wait_until(
+            lambda: not profile.settings().testAttribute(self.dark_mode))
+        self.assertFalse(page._force_dark_mode_fallback_active)
+        self.assertEqual(self.javascript(page, "window.testTheme"), "dark")
+        view.load_page.assert_not_called()
+
+    def test_recovery_when_context_is_ready_before_webchannel_connects(self):
+        view, page, profile = self._page()
+        from PyQt6.QtWebEngineCore import QWebEngineProfile
+        other_profile = QWebEngineProfile()
+        self.addCleanup(lambda: sip.delete(other_profile))
+        other_profile.settings().setAttribute(self.dark_mode, True)
+        self._mount_context(page)
+        self._inject(page)
+        self._wait_until(
+            lambda: not profile.settings().testAttribute(self.dark_mode))
+        self.assertFalse(page._force_dark_mode_fallback_active)
+        self.assertEqual(self.javascript(
+            page, "[window.testTheme, document.body.classList.contains('dark')]"),
+            ["dark", True])
+        self.assertTrue(other_profile.settings().testAttribute(self.dark_mode))
+        view.load_page.assert_not_called()
+
+    def test_native_theme_failure_can_reenter_fallback_after_recovery(self):
+        view, page, profile = self._page()
+        self._mount_context(page)
+        self._inject(page)
+        self._wait_until(
+            lambda: not profile.settings().testAttribute(self.dark_mode))
+        self.javascript(page, """
+            window._zapZapWAWebThemeController.ctx.setTheme = () => {
+                throw new Error('synthetic unavailable theme API');
+            };
+            window.testTheme = 'light';
+            true
+        """)
+        page.apply_theme(None, Qt.ColorScheme.Dark)
+        self._wait_until(lambda: view.load_page.called)
+        self.assertTrue(profile.settings().testAttribute(self.dark_mode))
+        self.assertTrue(page._force_dark_mode_fallback_active)
+        self.assertTrue(self.javascript(
+            page, "window._zapZapWAWebThemeController.has_failed()"))
+        page.apply_theme(None, Qt.ColorScheme.Dark)
+        self.javascript(page, "true")
+        view.load_page.assert_called_once_with()
