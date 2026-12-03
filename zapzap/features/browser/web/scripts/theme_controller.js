@@ -532,6 +532,7 @@
             }
 
             this._is_ready = true;
+            this._notifyInjectionSuccess();
             console.log(LOG_PREFIX, "WhatsApp Web theme controller initialized.");
             return true;
         },
@@ -797,6 +798,7 @@
         _notifyInjectionSuccess() {
             if (
                 this._failed ||
+                !this._is_ready ||
                 !this.bridge ||
                 typeof this.bridge.on_theme_controller_injection_success !== "function"
             ) {

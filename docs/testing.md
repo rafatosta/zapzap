@@ -359,6 +359,20 @@ fechar a janela para a bandeja e desativar/reativar uma conta. Reabrir um contex
 encerrado não deve restaurar a sugestão. O portal pode controlar a pasta
 efetivamente apresentada; mocks não comprovam esse comportamento.
 
+## Validação manual da recuperação de tema do WhatsApp
+
+`ThemeFallbackRecoveryWebTests`, em `test_quick_access_integration.py`, usa
+páginas, perfis e WebChannel reais com preferências/contexto sintéticos.
+Cobre as duas ordens de prontidão, a preservação do fallback pendente,
+a liberação de `ForceDarkMode` depois do sucesso, o isolamento entre contas
+e uma nova falha nativa depois da recuperação sem repetir a recarga.
+
+Em sessão gráfica, valide a recuperação de um fallback já ativo para o tema
+nativo. Compare caudas das mensagens, fundo da conversa e imagens antes/depois;
+cores calculadas pelo DOM não comprovam o resultado da inversão do Chromium.
+Confirme que não ocorre outra recarga ao liberar o fallback e que a outra
+conta mantém sua aparência.
+
 ## Validação manual da barra de título nativa
 
 Use uma sessão gráfica real, pois o modo `offscreen` não desenha a decoração

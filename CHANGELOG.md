@@ -30,6 +30,9 @@ releases and the AppStream metadata.
 
 ### Fixed
 
+- Restore native WhatsApp colors when the theme controller recovers after
+  ZapZap has enabled Chromium's forced dark mode. Wait for the page to
+  apply the native theme before releasing the fallback for that account.
 - Prevent QtWebEngine `SIGABRT` (`Single mode supports only single profile.`)
   when Single Process mode (`performance/single_process` or `--single-process`)
   is active. Cap the effective account limit to 1 in Single Process mode,
