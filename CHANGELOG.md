@@ -30,6 +30,17 @@ releases and the AppStream metadata.
 
 ### Fixed
 
+- Stop the resizable chat list from flickering in WhatsApp Web's Calls view
+  (#1042). The widest allowed width was measured against the column's parent,
+  which in that view shrinks to the column itself, so each applied width
+  changed the limit and the column toggled between the custom and the native
+  width on every frame. Measure the limit against the viewport instead and
+  cover a shrink-wrapped parent with a regression test.
+- Keep the resizable chat list at full height in WhatsApp Web's Calls view.
+  There the column is a flex item of a vertical container, so the custom
+  `flex-basis` set its height to the chosen width. Detect vertical parents
+  and keep the native flex there, since the enclosing slot already sets the
+  width, with a regression test.
 - Prevent QtWebEngine `SIGABRT` (`Single mode supports only single profile.`)
   when Single Process mode (`performance/single_process` or `--single-process`)
   is active. Cap the effective account limit to 1 in Single Process mode,
