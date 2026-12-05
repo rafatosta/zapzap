@@ -1,0 +1,4846 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: ZapZap 7.5.1\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-09 12:06-0300\n"
+"PO-Revision-Date: 2026-12-05 21:00+0100\n"
+"Last-Translator: Czech translation contributors\n"
+"Language-Team: Czech\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+#: zapzap/app/window_lifecycle.py:89
+msgid "Close ZapZap"
+msgstr "Zavřít ZapZap"
+
+#: zapzap/app/window_lifecycle.py:90
+msgid "Are you sure you want to close?"
+msgstr "Opravdu chcete aplikaci zavřít?"
+
+#: zapzap/app/window_lifecycle.py:91
+msgid "Don't ask again"
+msgstr "Příště se neptat"
+
+#: zapzap/app/main_window_controller.py:282
+#: zapzap/features/tray/sys_tray_manager.py:68
+#: zapzap/features/tray/sys_tray_manager.py:250
+#: zapzap/ui/components/floating_monitoring_panel.py:335
+msgid "Unmute"
+msgstr "Zapnout zvuk"
+
+#: zapzap/app/main_window_controller.py:282
+#: zapzap/features/shortcuts/model.py:29
+#: zapzap/features/tray/sys_tray_manager.py:68
+#: zapzap/features/tray/sys_tray_manager.py:250
+#: zapzap/ui/components/browser_sidebar.py:217
+#: zapzap/ui/components/browser_sidebar.py:218
+#: zapzap/ui/components/floating_monitoring_panel.py:335
+msgid "Mute"
+msgstr "Ztlumit"
+
+#: zapzap/app/main_window_controller.py:534
+#: zapzap/features/browser/shell/browser_controller.py:574
+#: zapzap/features/browser/shell/browser_controller.py:648
+#: zapzap/features/browser/shell/browser_controller.py:910
+#, python-brace-format
+msgid "Account {}"
+msgstr "Účet {}"
+
+#: zapzap/core/diagnostics/dialog_dump_handler.py:27
+msgid "Unexpected Error"
+msgstr "Neočekávaná chyba"
+
+#: zapzap/core/diagnostics/dialog_dump_handler.py:28
+msgid "The application encountered an unexpected error."
+msgstr "V aplikaci došlo k neočekávané chybě."
+
+#: zapzap/core/diagnostics/dialog_dump_handler.py:30
+#, python-brace-format
+msgid ""
+"A diagnostic report was generated automatically at:\n"
+"\n"
+"{path}\n"
+"\n"
+"Please send this file to support so we can investigate the issue.\n"
+"\n"
+"Report channels:\n"
+" - Issue tracker: {issue_url}\n"
+" - Email: {email}"
+msgstr "Diagnostická zpráva byla automaticky vytvořena zde:\n\n{path}\n\nZašlete prosím tento soubor podpoře, abychom mohli problém prošetřit.\n\nKanály pro hlášení:\n - Sledování chyb: {issue_url}\n - E-mail: {email}"
+
+#: zapzap/core/diagnostics/dialog_dump_handler.py:41
+#: zapzap/features/settings/pages/advanced_customizations/view.py:101
+#: zapzap/features/settings/pages/debugging/view.py:241
+#: zapzap/features/downloads/ui/download_dialog.py:107
+msgid "Open folder"
+msgstr "Otevřít složku"
+
+#: zapzap/core/environment/environment_detector.py:5
+msgid "Official"
+msgstr "Oficiální"
+
+#: zapzap/core/environment/environment_detector.py:6
+msgid "Community"
+msgstr "Komunitní"
+
+#: zapzap/core/environment/environment_detector.py:7
+#: zapzap/core/environment/environment_detector.py:19
+#: zapzap/core/environment/environment_detector.py:20
+#: zapzap/core/environment/environment_detector.py:21
+#: zapzap/features/settings/pages/about/model.py:58
+msgid "Unknown"
+msgstr "Neznámé"
+
+#: zapzap/core/environment/proxy_manager.py:32
+msgid "No proxying is used."
+msgstr "Proxy se nepoužívá."
+
+#: zapzap/core/environment/proxy_manager.py:36
+msgid "Proxy is determined based on the system proxy."
+msgstr "Proxy se určuje podle systémového nastavení."
+
+#: zapzap/core/environment/proxy_manager.py:40
+msgid "Socks5 proxying is used."
+msgstr "Používá se proxy SOCKS5."
+
+#: zapzap/core/environment/proxy_manager.py:44
+msgid "HTTP transparent proxying is used."
+msgstr "Používá se transparentní proxy HTTP."
+
+#: zapzap/core/environment/proxy_manager.py:48
+msgid "Proxying for HTTP requests only."
+msgstr "Proxy se používá pouze pro požadavky HTTP."
+
+#: zapzap/core/environment/proxy_manager.py:52
+msgid "Proxying for FTP requests only."
+msgstr "Proxy se používá pouze pro požadavky FTP."
+
+#: zapzap/features/accounts/card_user_controller.py:60
+#: zapzap/features/accounts/card_user_controller.py:297
+#: zapzap/features/accounts/card_user_controller.py:309
+msgid "Could not update account"
+msgstr "Účet se nepodařilo aktualizovat"
+
+#: zapzap/features/accounts/card_user_controller.py:61
+#: zapzap/features/accounts/card_user_controller.py:310
+msgid "The account state could not be changed."
+msgstr "Stav účtu se nepodařilo změnit."
+
+#: zapzap/features/accounts/card_user_controller.py:80
+#: zapzap/features/accounts/card_user_controller.py:256
+msgid "Could not remove account"
+msgstr "Účet se nepodařilo odebrat"
+
+#: zapzap/features/accounts/card_user_controller.py:81
+#: zapzap/features/accounts/card_user_controller.py:257
+msgid "The account could not be removed. Please try again."
+msgstr "Účet se nepodařilo odebrat. Zkuste to znovu."
+
+#: zapzap/features/accounts/card_user_controller.py:112
+#: zapzap/features/accounts/card_user_controller.py:121
+#: zapzap/features/accounts/card_user_controller.py:128
+#: zapzap/ui/components/edit_account_dialog.py:683
+#: zapzap/ui/components/edit_account_dialog.py:698
+msgid "Could not sync profile photo"
+msgstr "Profilovou fotografii se nepodařilo synchronizovat"
+
+#: zapzap/features/accounts/card_user_controller.py:113
+#: zapzap/ui/components/edit_account_dialog.py:684
+msgid "This account does not have an active WhatsApp session."
+msgstr "Tento účet nemá aktivní relaci WhatsApp."
+
+#: zapzap/features/accounts/card_user_controller.py:129
+#: zapzap/features/accounts/domain/profile_sync.py:70
+msgid "No profile photo is available."
+msgstr "Profilová fotografie není k dispozici."
+
+#: zapzap/features/accounts/card_user_controller.py:135
+#: zapzap/ui/components/edit_account_dialog.py:705
+msgid "WhatsApp profile photo found"
+msgstr "Byla nalezena profilová fotografie WhatsApp"
+
+#: zapzap/features/accounts/card_user_controller.py:136
+#: zapzap/ui/components/edit_account_dialog.py:706
+msgid "Update this account photo?"
+msgstr "Aktualizovat fotografii tohoto účtu?"
+
+#: zapzap/features/accounts/card_user_controller.py:220
+msgid "Remove account?"
+msgstr "Odebrat účet?"
+
+#: zapzap/features/accounts/card_user_controller.py:222
+#, python-brace-format
+msgid "The account \"{name}\" will be removed from ZapZap."
+msgstr "Účet „{name}“ bude ze ZapZapu odebrán."
+
+#: zapzap/features/accounts/card_user_controller.py:223
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:191
+#: zapzap/ui/components/card_user.py:234 zapzap/ui/components/card_user.py:299
+#: zapzap/ui/components/card_user.py:470 zapzap/ui/components/card_user.py:697
+msgid "Unnamed account"
+msgstr "Nepojmenovaný účet"
+
+#: zapzap/features/accounts/card_user_controller.py:225
+msgid ""
+"Its session will be closed and related local data may be permanently "
+"removed. This action cannot be undone."
+msgstr "Jeho relace bude ukončena a související místní data mohou být trvale odstraněna. Tuto akci nelze vrátit zpět."
+
+#: zapzap/features/accounts/card_user_controller.py:232
+#: zapzap/ui/components/card_user.py:153
+#: zapzap/ui/components/dictionary_manager_dialog.py:191
+msgid "Remove"
+msgstr "Odebrat"
+
+#: zapzap/features/accounts/card_user_controller.py:238
+#: zapzap/features/reporting/dialogs.py:213
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:642
+#: zapzap/features/settings/pages/network_privacy/controller.py:282
+#: zapzap/features/downloads/ui/download_dialog.py:109
+#: zapzap/features/downloads/ui/downloads_menu.py:269
+#: zapzap/features/downloads/ui/downloads_menu.py:649
+#: zapzap/ui/components/edit_account_dialog.py:467
+#: zapzap/ui/components/send_message_to_number_dialog.py:262
+#: zapzap/ui/components/send_message_to_number_dialog.py:268
+#: zapzap/ui/components/spellcheck_language_picker_dialog.py:275
+msgid "Cancel"
+msgstr "Zrušit"
+
+#: zapzap/features/accounts/card_user_controller.py:267
+msgid "User-Agent Changed"
+msgstr "Identifikace prohlížeče změněna"
+
+#: zapzap/features/accounts/card_user_controller.py:269
+msgid ""
+"Please restart this session (or the application) to apply the new User-Agent."
+msgstr "Aby se nový identifikátor prohlížeče (User-Agent) použil, restartujte tuto relaci nebo aplikaci."
+
+#: zapzap/features/accounts/card_user_controller.py:298
+msgid "The notification state could not be changed."
+msgstr "Stav oznámení se nepodařilo změnit."
+
+#: zapzap/features/alerts/alert_manager.py:72
+#: zapzap/features/alerts/alert_manager.py:91
+#: zapzap/features/alerts/alert_manager.py:110
+#: zapzap/features/alerts/alert_manager.py:173
+msgid "OK"
+msgstr "OK"
+
+#: zapzap/features/alerts/alert_manager.py:214
+msgid "Yes"
+msgstr "Ano"
+
+#: zapzap/features/alerts/alert_manager.py:222
+msgid "No"
+msgstr "Ne"
+
+#: zapzap/features/alerts/alert_manager.py:244
+#: zapzap/features/settings/pages/about/view.py:291
+msgid "Information"
+msgstr "Informace"
+
+#: zapzap/features/alerts/alert_manager.py:246
+#, python-brace-format
+msgid ""
+"Limit of {} users reached.\n"
+"It is not possible to create more users!"
+msgstr "Bylo dosaženo limitu {} uživatelů.\nDalší uživatele již nelze vytvořit!"
+
+#: zapzap/features/alerts/alert_manager.py:253
+msgid "Attention"
+msgstr "Upozornění"
+
+#: zapzap/features/alerts/alert_manager.py:253
+msgid "No active account!"
+msgstr "Žádný aktivní účet!"
+
+#: zapzap/features/alerts/external_url.py:39
+msgid "Could not open link"
+msgstr "Odkaz se nepodařilo otevřít"
+
+#: zapzap/features/alerts/external_url.py:40
+msgid "The address could not be opened in your default browser."
+msgstr "Adresu se nepodařilo otevřít ve výchozím prohlížeči."
+
+#: zapzap/features/alerts/external_url.py:41
+msgid "You can copy the address and open it manually."
+msgstr "Adresu můžete zkopírovat a otevřít ručně."
+
+#: zapzap/features/alerts/external_url.py:44
+msgid "Copy address"
+msgstr "Kopírovat adresu"
+
+#: zapzap/features/alerts/external_url.py:45
+#: zapzap/features/reporting/dialogs.py:360
+#: zapzap/features/browser/shell/browser_controller.py:329
+#: zapzap/ui/components/dictionary_manager_dialog.py:91
+#: zapzap/ui/components/dictionary_manager_dialog.py:193
+#: zapzap/ui/components/edit_account_dialog.py:74
+#: zapzap/ui/components/send_message_to_number_dialog.py:135
+#: zapzap/ui/components/spellcheck_language_picker_dialog.py:170
+#: zapzap/ui/primitives/close_button.py:66
+msgid "Close"
+msgstr "Zavřít"
+
+#: zapzap/features/dictionaries/dictionary_manager.py:113
+msgid "Remove dictionary"
+msgstr "Odebrat slovník"
+
+#: zapzap/features/dictionaries/dictionary_manager.py:114
+#, python-brace-format
+msgid "Remove the dictionary {code}?"
+msgstr "Odebrat slovník {code}?"
+
+#: zapzap/features/dictionaries/dictionary_manager.py:124
+msgid "Disable spell checker and remove"
+msgstr "Vypnout kontrolu pravopisu a odebrat"
+
+#: zapzap/features/dictionaries/dictionary_manager.py:126
+#, python-brace-format
+msgid ""
+"This is the last active dictionary. Disable the spell checker and remove "
+"{code}?"
+msgstr "Toto je poslední aktivní slovník. Vypnout kontrolu pravopisu a odebrat {code}?"
+
+#: zapzap/features/dictionaries/dictionary_manager.py:145
+#: zapzap/features/dictionaries/dictionary_manager.py:174
+msgid "Replace dictionary"
+msgstr "Nahradit slovník"
+
+#: zapzap/features/dictionaries/dictionary_manager.py:147
+#: zapzap/features/dictionaries/dictionary_manager.py:176
+#, python-brace-format
+msgid "A different dictionary named {code} is installed. Replace it?"
+msgstr "Je nainstalován jiný slovník s názvem {code}. Nahradit jej?"
+
+#: zapzap/features/donation/model.py:40
+msgid "GitHub Sponsors"
+msgstr "Sponzoři na GitHubu"
+
+#: zapzap/features/donation/model.py:42
+msgid "Support ZapZap through GitHub and help fund its long-term development."
+msgstr "Podpořte ZapZap prostřednictvím GitHubu a pomozte financovat jeho další vývoj."
+
+#: zapzap/features/donation/model.py:50
+msgid "Pix"
+msgstr "Pix"
+
+#: zapzap/features/donation/model.py:52
+msgid ""
+"Continue securely in your browser and complete the contribution with your "
+"banking app."
+msgstr "Bezpečně pokračujte v prohlížeči a dokončete příspěvek pomocí bankovní aplikace."
+
+#: zapzap/features/donation/model.py:60
+msgid "PayPal"
+msgstr "PayPal"
+
+#: zapzap/features/donation/model.py:61
+msgid "A simple and secure way to support ZapZap from anywhere."
+msgstr "Jednoduchý a bezpečný způsob, jak odkudkoli podpořit ZapZap."
+
+#: zapzap/features/donation/model.py:67
+msgid "Wise"
+msgstr "Wise"
+
+#: zapzap/features/donation/model.py:69
+msgid ""
+"International contributions with reduced fees and competitive exchange rates."
+msgstr "Mezinárodní příspěvky s nižšími poplatky a výhodnými směnnými kurzy."
+
+#: zapzap/features/donation/model.py:77
+msgid "Ko-fi"
+msgstr "Ko-fi"
+
+#: zapzap/features/donation/model.py:79
+msgid ""
+"Make a one-time or recurring contribution and help keep the project active."
+msgstr "Přispějte jednorázově nebo pravidelně a pomozte udržet projekt aktivní."
+
+#: zapzap/features/donation/page.py:62 zapzap/features/donation/page.py:106
+msgid "Opens in your browser"
+msgstr "Otevře se ve vašem prohlížeči"
+
+#: zapzap/features/donation/page.py:67 zapzap/features/donation/page.py:108
+msgid "External link. Opens in your default browser."
+msgstr "Externí odkaz. Otevře se ve výchozím prohlížeči."
+
+#: zapzap/features/donation/page.py:71 zapzap/features/donation/page.py:110
+msgid "Donate"
+msgstr "Přispět"
+
+#: zapzap/features/donation/page.py:73 zapzap/features/donation/page.py:112
+#, python-brace-format
+msgid "Open {method} in your browser"
+msgstr "Otevřít {method} v prohlížeči"
+
+#: zapzap/features/donation/page.py:76 zapzap/features/donation/page.py:115
+msgid "Opens the official external contribution page."
+msgstr "Otevře oficiální externí stránku pro podporu projektu."
+
+#: zapzap/features/donation/page.py:79 zapzap/features/donation/page.py:118
+#, python-brace-format
+msgid "Open the official {method} page in your browser"
+msgstr "Otevřít oficiální stránku {method} v prohlížeči"
+
+#: zapzap/features/donation/page.py:163 zapzap/features/donation/page.py:272
+msgid "Help keep ZapZap alive"
+msgstr "Pomozte udržet ZapZap při životě"
+
+#: zapzap/features/donation/page.py:165 zapzap/features/donation/page.py:275
+msgid ""
+"ZapZap is free and open source. Your contributions help keep the project "
+"active, improve the application, and develop new features."
+msgstr "ZapZap je svobodný software s otevřeným zdrojovým kódem. Vaše příspěvky pomáhají udržovat projekt aktivní, vylepšovat aplikaci a vyvíjet nové funkce."
+
+#: zapzap/features/donation/page.py:195 zapzap/features/donation/page.py:280
+msgid "Close donations page"
+msgstr "Zavřít stránku s příspěvky"
+
+#: zapzap/features/donation/page.py:198 zapzap/features/donation/page.py:283
+msgid "Return to the previous browser page."
+msgstr "Vrátit se na předchozí stránku."
+
+#: zapzap/features/donation/page.py:216 zapzap/features/donation/page.py:285
+msgid "Choose how to support"
+msgstr "Vyberte způsob podpory"
+
+#: zapzap/features/donation/page.py:218 zapzap/features/donation/page.py:288
+msgid ""
+"Every option opens its official page in your default browser. ZapZap never "
+"processes payment information."
+msgstr "Každá možnost otevře oficiální stránku ve vašem výchozím prohlížeči. ZapZap nikdy nezpracovává platební údaje."
+
+#: zapzap/features/donation/page.py:245 zapzap/features/donation/page.py:292
+msgid "Your support makes a difference"
+msgstr "Vaše podpora má smysl"
+
+#: zapzap/features/donation/page.py:252 zapzap/features/donation/page.py:295
+msgid ""
+"Every contribution helps cover infrastructure costs, fix problems, and keep "
+"ZapZap free for everyone."
+msgstr "Každý příspěvek pomáhá hradit náklady na infrastrukturu, opravovat chyby a zachovat ZapZap zdarma pro všechny."
+
+#: zapzap/features/donation/view.py:213 zapzap/features/shortcuts/view.py:60
+#: zapzap/features/settings/pages/debugging/view.py:425
+#: zapzap/ui/components/main_window.py:139
+msgid "ZapZap"
+msgstr "ZapZap"
+
+#: zapzap/features/donation/view.py:216
+msgid ""
+"Your donation helps keep the project running, improve resources and "
+"guarantee your privacy and freedom."
+msgstr "Váš příspěvek pomáhá udržovat projekt v chodu, zlepšovat jeho zázemí a chránit vaše soukromí a svobodu."
+
+#: zapzap/features/donation/view.py:220
+#: zapzap/features/tray/sys_tray_manager.py:71
+#: zapzap/features/settings/shell/settings_view.py:32
+#: zapzap/features/settings/shell/settings_view.py:34
+#: zapzap/features/settings/pages/about/view.py:274
+#: zapzap/ui/components/browser_sidebar.py:212
+msgid "Support ZapZap"
+msgstr "Podpořit ZapZap"
+
+#: zapzap/features/donation/view.py:221
+msgid "Don't show again"
+msgstr "Příště nezobrazovat"
+
+#: zapzap/features/donation/view.py:222
+msgid "Learn more about ZapZap ↗"
+msgstr "Více informací o ZapZapu ↗"
+
+#: zapzap/features/downloads/download_manager.py:517
+#: zapzap/features/downloads/download_manager.py:1084
+#: zapzap/features/downloads/download_manager.py:1087
+#: zapzap/features/downloads/ui/download_dialog.py:36
+#: zapzap/features/downloads/ui/downloads_menu.py:447
+#: zapzap/ui/components/update_available_popover.py:109
+msgid "Download"
+msgstr "Stáhnout"
+
+#: zapzap/features/downloads/download_manager.py:1195
+msgid "Save file"
+msgstr "Uložit soubor"
+
+#: zapzap/features/downloads/download_manager.py:1227
+msgid "Select folder"
+msgstr "Vybrat složku"
+
+#: zapzap/features/initial_setup/controller.py:126
+#: zapzap/features/settings/pages/language_downloads/controller.py:127
+msgid "System default"
+msgstr "Výchozí nastavení systému"
+
+#: zapzap/features/initial_setup/controller.py:158
+msgid "English"
+msgstr "Angličtina"
+
+#: zapzap/features/initial_setup/view.py:42
+msgid "Setup ZapZap"
+msgstr "Nastavení ZapZapu"
+
+#: zapzap/features/initial_setup/view.py:87
+msgid "Welcome to ZapZap"
+msgstr "Vítejte v ZapZapu"
+
+#: zapzap/features/initial_setup/view.py:90
+msgid "Choose the essentials now. You can change everything later in Settings."
+msgstr "Nastavte základní možnosti. Vše můžete později změnit v Nastavení."
+
+#: zapzap/features/initial_setup/view.py:105
+msgid "Basics"
+msgstr "Základy"
+
+#: zapzap/features/initial_setup/view.py:106
+#: zapzap/features/settings/shell/settings_controller.py:134
+#: zapzap/features/settings/pages/notifications/view.py:19
+#: zapzap/features/settings/pages/notifications/view.py:33
+#: zapzap/features/browser/web/web_view.py:310
+msgid "Notifications"
+msgstr "Oznámení"
+
+#: zapzap/features/initial_setup/view.py:107
+msgid "Background"
+msgstr "Pozadí"
+
+#: zapzap/features/initial_setup/view.py:108
+#: zapzap/features/settings/pages/advanced_customizations/view.py:73
+msgid "Files"
+msgstr "Soubory"
+
+#: zapzap/features/initial_setup/view.py:109
+#: zapzap/features/initial_setup/view.py:378
+#: zapzap/features/settings/shell/settings_controller.py:140
+#: zapzap/features/settings/pages/permissions/view.py:22
+msgid "Permissions"
+msgstr "Oprávnění"
+
+#: zapzap/features/initial_setup/view.py:110
+#: zapzap/features/initial_setup/view.py:120
+msgid "Finish"
+msgstr "Dokončit"
+
+#: zapzap/features/initial_setup/view.py:117
+msgid "Skip setup"
+msgstr "Přeskočit nastavení"
+
+#: zapzap/features/initial_setup/view.py:118
+msgid "Back"
+msgstr "Zpět"
+
+#: zapzap/features/initial_setup/view.py:119
+msgid "Next"
+msgstr "Další"
+
+#: zapzap/features/initial_setup/view.py:137
+msgid "Language and appearance"
+msgstr "Jazyk a vzhled"
+
+#: zapzap/features/initial_setup/view.py:138
+msgid "Start with the interface language and a comfortable visual theme."
+msgstr "Nejprve vyberte jazyk rozhraní a vzhled, který vám vyhovuje."
+
+#: zapzap/features/initial_setup/view.py:143
+#: zapzap/features/settings/pages/language_downloads/view.py:35
+#: zapzap/ui/components/dictionary_manager_dialog.py:143
+msgid "Language"
+msgstr "Jazyk"
+
+#: zapzap/features/initial_setup/view.py:144
+#: zapzap/features/settings/pages/language_downloads/view.py:36
+msgid "Choose the interface language used by ZapZap."
+msgstr "Vyberte jazyk rozhraní ZapZapu."
+
+#: zapzap/features/initial_setup/view.py:149
+#: zapzap/features/settings/pages/language_downloads/view.py:40
+msgid "Interface language"
+msgstr "Jazyk rozhraní"
+
+#: zapzap/features/initial_setup/view.py:150
+msgid "The interface language is applied when you finish setup."
+msgstr "Jazyk rozhraní se použije po dokončení nastavení."
+
+#: zapzap/features/initial_setup/view.py:159
+#: zapzap/features/settings/pages/appearance/view.py:175
+msgid "Theme"
+msgstr "Motiv"
+
+#: zapzap/features/initial_setup/view.py:160
+#: zapzap/features/settings/pages/appearance/view.py:175
+msgid "Choose the visual theme."
+msgstr "Vyberte vzhled aplikace."
+
+#: zapzap/features/initial_setup/view.py:164
+#: zapzap/features/settings/pages/appearance/view.py:177
+#: zapzap/features/settings/pages/system_startup/view.py:140
+msgid "Automatic"
+msgstr "Automaticky"
+
+#: zapzap/features/initial_setup/view.py:165
+#: zapzap/features/settings/pages/appearance/view.py:178
+msgid "Light"
+msgstr "Světlý"
+
+#: zapzap/features/initial_setup/view.py:166
+#: zapzap/features/settings/pages/appearance/view.py:179
+msgid "Dark"
+msgstr "Tmavý"
+
+#: zapzap/features/initial_setup/view.py:183
+msgid "Notifications and privacy"
+msgstr "Oznámení a soukromí"
+
+#: zapzap/features/initial_setup/view.py:184
+msgid ""
+"Decide how much message information appears in native notification banners."
+msgstr "Určete, kolik informací o zprávě se zobrazí v nativních oznámeních."
+
+#: zapzap/features/initial_setup/view.py:188
+#: zapzap/features/settings/pages/notifications/view.py:39
+msgid "Desktop notifications"
+msgstr "Oznámení na ploše"
+
+#: zapzap/features/initial_setup/view.py:189
+msgid "Choose whether ZapZap may show desktop notifications."
+msgstr "Určete, zda může ZapZap zobrazovat oznámení na ploše."
+
+#: zapzap/features/initial_setup/view.py:194
+msgid "Enable notifications"
+msgstr "Povolit oznámení"
+
+#: zapzap/features/initial_setup/view.py:195
+msgid ""
+"Allow ZapZap to publish native desktop notifications for WhatsApp activity."
+msgstr "Povolit ZapZapu zobrazovat systémová oznámení o aktivitě WhatsAppu."
+
+#: zapzap/features/initial_setup/view.py:203
+msgid "Notification privacy"
+msgstr "Soukromí oznámení"
+
+#: zapzap/features/initial_setup/view.py:204
+msgid "Limit what is visible in notification banners."
+msgstr "Omezte informace zobrazované v oznámeních."
+
+#: zapzap/features/initial_setup/view.py:209
+msgid "Show contact photo"
+msgstr "Zobrazovat fotografii kontaktu"
+
+#: zapzap/features/initial_setup/view.py:210
+msgid "Display the sender avatar when it is available."
+msgstr "Zobrazit avatar odesílatele, pokud je k dispozici."
+
+#: zapzap/features/initial_setup/view.py:213
+msgid "Show contact name"
+msgstr "Zobrazovat jméno kontaktu"
+
+#: zapzap/features/initial_setup/view.py:214
+msgid "Display the sender or group name."
+msgstr "Zobrazit jméno odesílatele nebo skupiny."
+
+#: zapzap/features/initial_setup/view.py:217
+msgid "Show message preview"
+msgstr "Zobrazovat náhled zprávy"
+
+#: zapzap/features/initial_setup/view.py:218
+msgid "Display the message text in the notification."
+msgstr "Zobrazit text zprávy v oznámení."
+
+#: zapzap/features/initial_setup/view.py:221
+#: zapzap/features/settings/pages/notifications/view.py:59
+msgid "Notification sound"
+msgstr "Zvuk oznámení"
+
+#: zapzap/features/initial_setup/view.py:222
+#: zapzap/features/settings/pages/notifications/view.py:60
+msgid "Let the desktop play its alert sound for new messages."
+msgstr "Přehrávat při přijetí nové zprávy systémový zvuk upozornění."
+
+#: zapzap/features/initial_setup/view.py:242
+msgid "Background behavior"
+msgstr "Chování na pozadí"
+
+#: zapzap/features/initial_setup/view.py:243
+msgid ""
+"Choose whether ZapZap should stay available from the tray and start with "
+"your session."
+msgstr "Určete, zda má ZapZap zůstat dostupný v oznamovací oblasti a spouštět se při přihlášení."
+
+#: zapzap/features/initial_setup/view.py:247
+#: zapzap/features/settings/pages/appearance/view.py:192
+msgid "Tray icon"
+msgstr "Ikona v oznamovací oblasti"
+
+#: zapzap/features/initial_setup/view.py:248
+msgid "Control tray icon visibility and unread counter."
+msgstr "Nastavte zobrazování ikony a počitadla nepřečtených zpráv."
+
+#: zapzap/features/initial_setup/view.py:253
+msgid "Enable tray icon"
+msgstr "Zobrazovat ikonu v oznamovací oblasti"
+
+#: zapzap/features/initial_setup/view.py:254
+msgid "Show ZapZap in the system tray."
+msgstr "Zobrazovat ZapZap v oznamovací oblasti systému."
+
+#: zapzap/features/initial_setup/view.py:257
+msgid "Notification counter"
+msgstr "Počitadlo oznámení"
+
+#: zapzap/features/initial_setup/view.py:258
+msgid "Show unread notifications on the tray icon."
+msgstr "Zobrazovat počet nepřečtených zpráv na ikoně."
+
+#: zapzap/features/initial_setup/view.py:268
+msgid "Window behavior"
+msgstr "Chování okna"
+
+#: zapzap/features/initial_setup/view.py:269
+msgid "Configure close behavior."
+msgstr "Nastavte chování při zavření okna."
+
+#: zapzap/features/initial_setup/view.py:274
+#: zapzap/features/settings/pages/system_startup/view.py:68
+msgid "Close behavior"
+msgstr "Chování při zavření"
+
+#: zapzap/features/initial_setup/view.py:275
+#: zapzap/features/settings/pages/system_startup/view.py:70
+msgid "Choose whether ZapZap continues in the background or quits."
+msgstr "Určete, zda ZapZap zůstane běžet na pozadí, nebo se ukončí."
+
+#: zapzap/features/initial_setup/view.py:281
+#: zapzap/features/settings/pages/system_startup/view.py:77
+msgid "Continue in the background"
+msgstr "Pokračovat na pozadí"
+
+#: zapzap/features/initial_setup/view.py:285
+#: zapzap/features/settings/pages/system_startup/view.py:81
+msgid "Quit ZapZap"
+msgstr "Ukončit ZapZap"
+
+#: zapzap/features/initial_setup/view.py:289
+#: zapzap/features/settings/pages/system_startup/view.py:88
+msgid "Confirm before quitting"
+msgstr "Potvrdit ukončení"
+
+#: zapzap/features/initial_setup/view.py:290
+#: zapzap/features/settings/pages/system_startup/view.py:89
+msgid "Ask for confirmation before completely closing ZapZap."
+msgstr "Před úplným ukončením ZapZapu zobrazit potvrzovací dotaz."
+
+#: zapzap/features/initial_setup/view.py:301
+#: zapzap/features/settings/pages/system_startup/view.py:40
+msgid "Startup"
+msgstr "Spuštění"
+
+#: zapzap/features/initial_setup/view.py:302
+msgid "Control how ZapZap behaves when your desktop session starts."
+msgstr "Nastavte chování ZapZapu při spuštění pracovní relace."
+
+#: zapzap/features/initial_setup/view.py:307
+#: zapzap/features/settings/pages/system_startup/view.py:45
+msgid "Start with the system"
+msgstr "Spouštět při přihlášení"
+
+#: zapzap/features/initial_setup/view.py:308
+msgid "Create or remove the desktop autostart entry."
+msgstr "Vytvořit nebo odebrat položku automatického spuštění."
+
+#: zapzap/features/initial_setup/view.py:311
+msgid "Start minimized"
+msgstr "Spouštět minimalizovaně"
+
+#: zapzap/features/initial_setup/view.py:312
+msgid "Open ZapZap in the background instead of showing the main window."
+msgstr "Spustit ZapZap na pozadí bez zobrazení hlavního okna."
+
+#: zapzap/features/initial_setup/view.py:325
+msgid "Downloads and typing"
+msgstr "Stahování a psaní"
+
+#: zapzap/features/initial_setup/view.py:326
+msgid ""
+"Choose where files are saved and enable spell checking when dictionaries are "
+"available."
+msgstr "Vyberte místo ukládání souborů a povolte kontrolu pravopisu, pokud jsou dostupné slovníky."
+
+#: zapzap/features/initial_setup/view.py:330
+#: zapzap/features/settings/pages/language_downloads/view.py:54
+#: zapzap/features/downloads/ui/downloads_menu.py:775
+#: zapzap/features/downloads/ui/downloads_menu.py:1001
+#: zapzap/features/downloads/ui/downloads_menu.py:1025
+#: zapzap/ui/components/browser_sidebar.py:219
+#: zapzap/ui/components/browser_sidebar.py:220
+#: zapzap/ui/components/main_window.py:164
+#: zapzap/ui/components/floating_monitoring_panel.py:293
+#: zapzap/ui/components/floating_monitoring_panel.py:294
+msgid "Downloads"
+msgstr "Stažené soubory"
+
+#: zapzap/features/initial_setup/view.py:331
+#: zapzap/features/settings/pages/language_downloads/view.py:55
+msgid "Choose where downloaded files are saved."
+msgstr "Vyberte, kam se mají ukládat stažené soubory."
+
+#: zapzap/features/initial_setup/view.py:336
+#: zapzap/features/settings/pages/language_downloads/view.py:79
+msgid "Download directory"
+msgstr "Složka pro stahování"
+
+#: zapzap/features/initial_setup/view.py:337
+msgid "Set a custom folder or keep the current download location."
+msgstr "Nastavte vlastní složku, nebo ponechte aktuální umístění stažených souborů."
+
+#: zapzap/features/initial_setup/view.py:338
+msgid "Choose folder"
+msgstr "Vybrat složku"
+
+#: zapzap/features/initial_setup/view.py:348
+#: zapzap/features/settings/pages/language_downloads/view.py:136
+msgid "Spell checker"
+msgstr "Kontrola pravopisu"
+
+#: zapzap/features/initial_setup/view.py:349
+#: zapzap/features/settings/pages/language_downloads/view.py:137
+msgid "Select compiled dictionaries and where ZapZap should look for them."
+msgstr "Vyberte zkompilované slovníky a určete, kde je má ZapZap hledat."
+
+#: zapzap/features/initial_setup/view.py:354
+#: zapzap/features/settings/pages/language_downloads/view.py:141
+msgid "Enable spell checker"
+msgstr "Povolit kontrolu pravopisu"
+
+#: zapzap/features/initial_setup/view.py:355
+#: zapzap/features/settings/pages/language_downloads/view.py:142
+msgid "Use Qt WebEngine spell checking with the selected dictionary."
+msgstr "Používat kontrolu pravopisu Qt WebEngine s vybraným slovníkem."
+
+#: zapzap/features/initial_setup/view.py:358
+msgid "Dictionary language"
+msgstr "Jazyk slovníku"
+
+#: zapzap/features/initial_setup/view.py:359
+msgid "Recognizes only compiled dictionaries (.bdic)."
+msgstr "Rozpoznávají se pouze zkompilované slovníky (.bdic)."
+
+#: zapzap/features/initial_setup/view.py:373
+msgid "Essential permissions"
+msgstr "Základní oprávnění"
+
+#: zapzap/features/initial_setup/view.py:374
+msgid ""
+"Allow only the WhatsApp Web permissions you want to grant automatically."
+msgstr "Povolte pouze ta oprávnění WhatsApp Web, která chcete udělovat automaticky."
+
+#: zapzap/features/initial_setup/view.py:379
+msgid "When an option is unchecked, ZapZap will ask again in each session."
+msgstr "Pokud možnost nezaškrtnete, ZapZap se bude v každé relaci znovu ptát."
+
+#: zapzap/features/initial_setup/view.py:385
+msgid ""
+"Enable only the permissions you want to grant automatically when the page "
+"requests them."
+msgstr "Povolte pouze oprávnění, která chcete automaticky udělit při jejich vyžádání stránkou."
+
+#: zapzap/features/initial_setup/view.py:389
+#: zapzap/features/settings/pages/permissions/view.py:64
+msgid "Microphone"
+msgstr "Mikrofon"
+
+#: zapzap/features/initial_setup/view.py:390
+#: zapzap/features/settings/pages/permissions/view.py:65
+msgid "Automatically allow access to your microphone."
+msgstr "Automaticky povolit přístup k mikrofonu."
+
+#: zapzap/features/initial_setup/view.py:393
+#: zapzap/features/settings/pages/permissions/view.py:69
+msgid "Camera"
+msgstr "Kamera"
+
+#: zapzap/features/initial_setup/view.py:394
+#: zapzap/features/settings/pages/permissions/view.py:70
+msgid "Automatically allow access to your camera."
+msgstr "Automaticky povolit přístup ke kameře."
+
+#: zapzap/features/initial_setup/view.py:397
+#: zapzap/features/settings/pages/permissions/view.py:74
+msgid "Camera and microphone"
+msgstr "Kamera a mikrofon"
+
+#: zapzap/features/initial_setup/view.py:398
+#: zapzap/features/settings/pages/permissions/view.py:76
+msgid "Automatically allow simultaneous access to the camera and microphone."
+msgstr "Automaticky povolit současný přístup ke kameře a mikrofonu."
+
+#: zapzap/features/initial_setup/view.py:401
+#: zapzap/features/settings/pages/permissions/view.py:93
+msgid "Screen sharing"
+msgstr "Sdílení obrazovky"
+
+#: zapzap/features/initial_setup/view.py:402
+#: zapzap/features/settings/pages/permissions/view.py:94
+msgid "Automatically allow sharing of screen contents."
+msgstr "Automaticky povolit sdílení obrazovky."
+
+#: zapzap/features/initial_setup/view.py:405
+#: zapzap/features/settings/pages/permissions/view.py:98
+msgid "Screen with audio"
+msgstr "Obrazovka se zvukem"
+
+#: zapzap/features/initial_setup/view.py:406
+#: zapzap/features/settings/pages/permissions/view.py:99
+msgid "Automatically allow screen sharing with audio."
+msgstr "Automaticky povolit sdílení obrazovky se zvukem."
+
+#: zapzap/features/initial_setup/view.py:427
+#: zapzap/features/settings/pages/permissions/view.py:130
+msgid "Flatpak permissions"
+msgstr "Oprávnění Flatpaku"
+
+#: zapzap/features/initial_setup/view.py:428
+#: zapzap/features/settings/pages/permissions/view.py:131
+msgid ""
+"Grant filesystem access if downloads, imports, or dictionaries cannot reach "
+"folders outside the sandbox."
+msgstr "Povolte přístup k souborovému systému, pokud stahování, import nebo slovníky nemají přístup ke složkám mimo sandbox."
+
+#: zapzap/features/initial_setup/view.py:434
+#: zapzap/features/settings/pages/permissions/view.py:135
+msgid ""
+"Flatpak sandbox: if file access fails, grant folder permissions using "
+"Flatseal or flatpak override."
+msgstr "Sandbox Flatpaku: pokud přístup k souborům nefunguje, povolte přístup ke složkám pomocí Flatsealu nebo příkazu flatpak override."
+
+#: zapzap/features/initial_setup/view.py:444
+#: zapzap/features/settings/pages/permissions/view.py:143
+msgid "Select and copy this command in your terminal"
+msgstr "Vyberte a zkopírujte tento příkaz do terminálu"
+
+#: zapzap/features/initial_setup/view.py:446
+#: zapzap/features/settings/pages/debugging/controller.py:131
+#: zapzap/features/settings/pages/debugging/view.py:275
+#: zapzap/features/settings/pages/permissions/view.py:145
+#: zapzap/features/browser/web/web_view.py:553
+msgid "Copy"
+msgstr "Kopírovat"
+
+#: zapzap/features/initial_setup/view.py:450
+#: zapzap/features/settings/pages/permissions/view.py:149
+msgid "Flatseal"
+msgstr "Flatseal"
+
+#: zapzap/features/initial_setup/view.py:451
+#: zapzap/features/settings/pages/permissions/view.py:150
+msgid ""
+"Flatseal is a graphical utility to review and modify permissions from your "
+"Flatpak applications."
+msgstr "Flatseal je grafický nástroj pro kontrolu a úpravu oprávnění aplikací Flatpak."
+
+#: zapzap/features/initial_setup/view.py:452
+#: zapzap/features/settings/pages/permissions/view.py:151
+msgid "Install Flatseal on Linux | Flathub"
+msgstr "Nainstalovat Flatseal na Linuxu | Flathub"
+
+#: zapzap/features/initial_setup/view.py:467
+msgid "You're ready"
+msgstr "Vše je připraveno"
+
+#: zapzap/features/initial_setup/view.py:468
+msgid ""
+"ZapZap will save these preferences now. Advanced options remain available in "
+"Settings."
+msgstr "ZapZap nyní uloží tato nastavení. Pokročilé možnosti zůstávají dostupné v Nastavení."
+
+#: zapzap/features/initial_setup/view.py:472
+msgid "Finish setup"
+msgstr "Dokončit nastavení"
+
+#: zapzap/features/initial_setup/view.py:473
+msgid "Review advanced options later whenever you need them."
+msgstr "K pokročilým možnostem se můžete kdykoli později vrátit."
+
+#: zapzap/features/initial_setup/view.py:479
+msgid ""
+"You can revisit all choices from Settings at any time. Proxy, custom CSS/"
+"JavaScript, Flatpak permissions, and performance tweaks are still available "
+"there."
+msgstr "Všechna nastavení můžete kdykoli znovu upravit v Nastavení. Najdete tam také proxy, vlastní CSS/JavaScript, oprávnění Flatpaku a úpravy výkonu."
+
+#: zapzap/features/notifications/notification_service.py:122
+msgid "New message..."
+msgstr "Nová zpráva…"
+
+#: zapzap/features/reporting/coordinator.py:32
+msgid "ZapZap found a problem"
+msgstr "ZapZap narazil na problém"
+
+#: zapzap/features/reporting/coordinator.py:33
+msgid "ZapZap closed unexpectedly during the last run."
+msgstr "ZapZap se při posledním spuštění neočekávaně ukončil."
+
+#: zapzap/features/reporting/coordinator.py:35
+msgid ""
+"A sanitized report was prepared on this device. ZapZap will not send it; "
+"after reviewing, you can copy it and open GitHub."
+msgstr "V tomto zařízení byla připravena anonymizovaná zpráva. ZapZap ji nikam neodešle; po kontrole ji můžete zkopírovat a otevřít GitHub."
+
+#: zapzap/features/reporting/coordinator.py:40
+msgid "Keep locally"
+msgstr "Ponechat místně"
+
+#: zapzap/features/reporting/coordinator.py:41
+msgid "Discard report"
+msgstr "Zahodit zprávu"
+
+#: zapzap/features/reporting/coordinator.py:42
+#: zapzap/features/reporting/dialogs.py:214
+msgid "Review report"
+msgstr "Zkontrolovat zprávu"
+
+#: zapzap/features/reporting/dialogs.py:29
+msgid "ZapZap closed unexpectedly"
+msgstr "ZapZap se neočekávaně ukončil"
+
+#: zapzap/features/reporting/dialogs.py:30
+msgid "Something is not working"
+msgstr "Něco nefunguje"
+
+#: zapzap/features/reporting/dialogs.py:31
+msgid "Notification problem"
+msgstr "Problém s oznámeními"
+
+#: zapzap/features/reporting/dialogs.py:32
+msgid "Audio or video problem"
+msgstr "Problém se zvukem nebo obrazem"
+
+#: zapzap/features/reporting/dialogs.py:33
+msgid "File problem"
+msgstr "Problém se soubory"
+
+#: zapzap/features/reporting/dialogs.py:34
+msgid "Visual problem"
+msgstr "Problém se zobrazením"
+
+#: zapzap/features/reporting/dialogs.py:35
+msgid "Other"
+msgstr "Jiné"
+
+#: zapzap/features/reporting/dialogs.py:38
+#: zapzap/features/settings/pages/appearance/view.py:124
+msgid "Always"
+msgstr "Vždy"
+
+#: zapzap/features/reporting/dialogs.py:39
+msgid "Sometimes"
+msgstr "Někdy"
+
+#: zapzap/features/reporting/dialogs.py:40
+msgid "It happened once"
+msgstr "Stalo se to jednou"
+
+#: zapzap/features/reporting/dialogs.py:41
+msgid "I don't know"
+msgstr "Nevím"
+
+#: zapzap/features/reporting/dialogs.py:58
+msgid "Check all the information below before continuing to GitHub."
+msgstr "Než přejdete na GitHub, zkontrolujte všechny níže uvedené informace."
+
+#: zapzap/features/reporting/dialogs.py:60
+msgid "Your report"
+msgstr "Vaše hlášení"
+
+#: zapzap/features/reporting/dialogs.py:61
+#, python-brace-format
+msgid "Problem type: {value}"
+msgstr "Typ problému: {value}"
+
+#: zapzap/features/reporting/dialogs.py:64
+#: zapzap/features/reporting/dialogs.py:369
+msgid "Unexpected closing"
+msgstr "Neočekávané ukončení"
+
+#: zapzap/features/reporting/dialogs.py:69
+msgid "Description:"
+msgstr "Popis:"
+
+#: zapzap/features/reporting/dialogs.py:71
+msgid "Expected result:"
+msgstr "Očekávaný výsledek:"
+
+#: zapzap/features/reporting/dialogs.py:74
+#, python-brace-format
+msgid "Frequency: {value}"
+msgstr "Četnost: {value}"
+
+#: zapzap/features/reporting/dialogs.py:82
+msgid "Application information"
+msgstr "Informace o aplikaci"
+
+#: zapzap/features/reporting/dialogs.py:92
+msgid "Error information"
+msgstr "Informace o chybě"
+
+#: zapzap/features/reporting/dialogs.py:94
+#, python-brace-format
+msgid "Error type: {value}"
+msgstr "Typ chyby: {value}"
+
+#: zapzap/features/reporting/dialogs.py:96
+#, python-brace-format
+msgid "Error details: {value}"
+msgstr "Podrobnosti o chybě: {value}"
+
+#: zapzap/features/reporting/dialogs.py:98
+msgid "Sanitized logs are included in the technical information."
+msgstr "Anonymizované záznamy jsou součástí technických informací."
+
+#: zapzap/features/reporting/dialogs.py:101
+msgid "Report destination"
+msgstr "Cíl hlášení"
+
+#: zapzap/features/reporting/dialogs.py:102
+msgid "Official ZapZap repository on GitHub: rafatosta/zapzap"
+msgstr "Oficiální repozitář ZapZapu na GitHubu: rafatosta/zapzap"
+
+#: zapzap/features/reporting/dialogs.py:104
+msgid ""
+"ZapZap will copy the report to the clipboard and open GitHub. Paste it into "
+"the issue description before publishing. A GitHub account is required."
+msgstr "ZapZap zkopíruje hlášení do schránky a otevře GitHub. Před odesláním jej vložte do popisu problému. Je vyžadován účet GitHub."
+
+#: zapzap/features/reporting/dialogs.py:109
+#: zapzap/features/settings/pages/network_privacy/view.py:249
+#: zapzap/features/settings/pages/notifications/view.py:113
+msgid "Privacy"
+msgstr "Soukromí"
+
+#: zapzap/features/reporting/dialogs.py:110
+msgid ""
+"Never sent: messages, contacts, phone numbers, cookies, WhatsApp session "
+"data, conversation content, passwords, or authentication tokens."
+msgstr "Nikdy se neodesílají: zprávy, kontakty, telefonní čísla, cookies, data relace WhatsApp, obsah konverzací, hesla ani ověřovací tokeny."
+
+#: zapzap/features/reporting/dialogs.py:136
+#: zapzap/features/reporting/dialogs.py:159
+#: zapzap/features/reporting/dialogs.py:292
+#: zapzap/features/settings/shell/settings_controller.py:176
+#: zapzap/features/settings/pages/about/view.py:269
+#: zapzap/features/settings/pages/debugging/view.py:160
+#: zapzap/features/settings/pages/debugging/view.py:177
+msgid "Report a problem"
+msgstr "Nahlásit problém"
+
+#: zapzap/features/reporting/dialogs.py:162
+msgid ""
+"Describe what happened. You will review everything before anything is copied "
+"or GitHub is opened."
+msgstr "Popište, co se stalo. Před zkopírováním údajů nebo otevřením GitHubu si vše budete moci zkontrolovat."
+
+#: zapzap/features/reporting/dialogs.py:170
+msgid ""
+"Avoid phone numbers, messages, contact names, or other personal information."
+msgstr "Neuvádějte telefonní čísla, zprávy, jména kontaktů ani jiné osobní údaje."
+
+#: zapzap/features/reporting/dialogs.py:186
+msgid "What is the problem?"
+msgstr "V čem je problém?"
+
+#: zapzap/features/reporting/dialogs.py:187
+msgid "Describe what happened"
+msgstr "Popište, co se stalo"
+
+#: zapzap/features/reporting/dialogs.py:188
+msgid "What did you expect to happen?"
+msgstr "Co se mělo stát?"
+
+#: zapzap/features/reporting/dialogs.py:189
+msgid "Can you repeat the problem?"
+msgstr "Lze problém zopakovat?"
+
+#: zapzap/features/reporting/dialogs.py:193
+msgid "Include system technical information"
+msgstr "Zahrnout technické informace o systému"
+
+#: zapzap/features/reporting/dialogs.py:198
+msgid "Include error technical information, when available"
+msgstr "Zahrnout technické informace o chybě, pokud jsou dostupné"
+
+#: zapzap/features/reporting/dialogs.py:203
+msgid "Include sanitized logs, when available"
+msgstr "Zahrnout anonymizované záznamy, pokud jsou dostupné"
+
+#: zapzap/features/reporting/dialogs.py:223
+msgid "Review your report"
+msgstr "Zkontrolujte své hlášení"
+
+#: zapzap/features/reporting/dialogs.py:226
+msgid ""
+"The complete report will be copied to the clipboard. After GitHub opens, "
+"paste it into the issue description."
+msgstr "Celé hlášení bude zkopírováno do schránky. Po otevření GitHubu jej vložte do popisu problému."
+
+#: zapzap/features/reporting/dialogs.py:237
+msgid "Complete report preview"
+msgstr "Náhled úplného hlášení"
+
+#: zapzap/features/reporting/dialogs.py:240
+#: zapzap/features/reporting/dialogs.py:311
+msgid "Show technical information"
+msgstr "Zobrazit technické informace"
+
+#: zapzap/features/reporting/dialogs.py:252
+msgid "Complete report to copy to GitHub"
+msgstr "Úplné hlášení ke zkopírování na GitHub"
+
+#: zapzap/features/reporting/dialogs.py:257
+msgid "Back and edit"
+msgstr "Zpět a upravit"
+
+#: zapzap/features/reporting/dialogs.py:259
+msgid "Copy and open GitHub"
+msgstr "Zkopírovat a otevřít GitHub"
+
+#: zapzap/features/reporting/dialogs.py:264
+msgid "Copy report to the clipboard and open GitHub"
+msgstr "Zkopírovat hlášení do schránky a otevřít GitHub"
+
+#: zapzap/features/reporting/dialogs.py:268
+msgid "After GitHub opens, paste the copied report into the issue description."
+msgstr "Po otevření GitHubu vložte zkopírované hlášení do popisu problému."
+
+#: zapzap/features/reporting/dialogs.py:292
+msgid "Describe what happened before continuing."
+msgstr "Než budete pokračovat, popište, co se stalo."
+
+#: zapzap/features/reporting/dialogs.py:309
+msgid "Hide technical information"
+msgstr "Skrýt technické informace"
+
+#: zapzap/features/reporting/dialogs.py:330
+msgid "Could not open GitHub"
+msgstr "GitHub se nepodařilo otevřít"
+
+#: zapzap/features/reporting/dialogs.py:332
+msgid ""
+"The report is still copied to the clipboard. Open the official ZapZap "
+"repository and paste it into a new issue."
+msgstr "Hlášení je stále zkopírováno ve schránce. Otevřete oficiální repozitář ZapZapu a vložte jej do nového hlášení."
+
+#: zapzap/features/reporting/dialogs.py:344
+msgid "Local reports"
+msgstr "Místní hlášení"
+
+#: zapzap/features/reporting/dialogs.py:354
+msgid "Review and open selected report"
+msgstr "Zkontrolovat a otevřít vybrané hlášení"
+
+#: zapzap/features/reporting/dialogs.py:369
+msgid "Problem report"
+msgstr "Hlášení problému"
+
+#: zapzap/features/reporting/dialogs.py:371
+#: zapzap/features/reporting/dialogs.py:375
+msgid "Saved locally"
+msgstr "Uloženo místně"
+
+#: zapzap/features/reporting/dialogs.py:372
+msgid "Waiting for review"
+msgstr "Čeká na kontrolu"
+
+#: zapzap/features/reporting/dialogs.py:373
+msgid "Copied"
+msgstr "Zkopírováno"
+
+#: zapzap/features/reporting/dialogs.py:374
+msgid "Opened on GitHub"
+msgstr "Otevřeno na GitHubu"
+
+#: zapzap/features/reporting/dialogs.py:389
+msgid "Complete report to copy"
+msgstr "Úplné hlášení ke zkopírování"
+
+#: zapzap/features/shortcuts/model.py:12
+#: zapzap/ui/components/browser_sidebar.py:204
+msgid "New conversation"
+msgstr "Nová konverzace"
+
+#: zapzap/features/shortcuts/model.py:13
+msgid "Mark as unread"
+msgstr "Označit jako nepřečtené"
+
+#: zapzap/features/shortcuts/model.py:14
+msgid "Archive conversation"
+msgstr "Archivovat konverzaci"
+
+#: zapzap/features/shortcuts/model.py:15
+msgid "Pin conversation"
+msgstr "Připnout konverzaci"
+
+#: zapzap/features/shortcuts/model.py:16
+msgid "Next conversation"
+msgstr "Další konverzace"
+
+#: zapzap/features/shortcuts/model.py:17
+msgid "Close conversation"
+msgstr "Zavřít konverzaci"
+
+#: zapzap/features/shortcuts/model.py:18
+msgid "Search in conversation"
+msgstr "Hledat v konverzaci"
+
+#: zapzap/features/shortcuts/model.py:19
+msgid "Previous conversation"
+msgstr "Předchozí konverzace"
+
+#: zapzap/features/shortcuts/model.py:20
+msgid "Delete conversation"
+msgstr "Smazat konverzaci"
+
+#: zapzap/features/shortcuts/model.py:21
+msgid "Profile and status"
+msgstr "Profil a stav"
+
+#: zapzap/features/shortcuts/model.py:22 zapzap/features/shortcuts/model.py:38
+#: zapzap/features/tray/sys_tray_manager.py:70
+#: zapzap/features/settings/shell/settings_controller.py:234
+#: zapzap/features/settings/shell/settings_sidebar.py:61
+#: zapzap/features/downloads/ui/downloads_menu.py:1081
+#: zapzap/ui/components/main_window.py:149
+#: zapzap/ui/components/floating_monitoring_panel.py:295
+#: zapzap/ui/components/floating_monitoring_panel.py:296
+msgid "Settings"
+msgstr "Nastavení"
+
+#: zapzap/features/shortcuts/model.py:23
+msgid "Decrease speed of selected voice message"
+msgstr "Zpomalit vybranou hlasovou zprávu"
+
+#: zapzap/features/shortcuts/model.py:24
+msgid "Increase speed of selected voice message"
+msgstr "Zrychlit vybranou hlasovou zprávu"
+
+#: zapzap/features/shortcuts/model.py:25
+msgid "Emoji panel"
+msgstr "Panel emoji"
+
+#: zapzap/features/shortcuts/model.py:26
+msgid "Sticker panel"
+msgstr "Panel samolepek"
+
+#: zapzap/features/shortcuts/model.py:27
+msgid "GIF panel"
+msgstr "Panel GIF"
+
+#: zapzap/features/shortcuts/model.py:28
+msgid "Lock the app"
+msgstr "Uzamknout aplikaci"
+
+#: zapzap/features/shortcuts/model.py:30
+msgid "Search"
+msgstr "Hledat"
+
+#: zapzap/features/shortcuts/model.py:31
+msgid "New group"
+msgstr "Nová skupina"
+
+#: zapzap/features/shortcuts/model.py:32
+msgid "Extended search"
+msgstr "Rozšířené hledání"
+
+#: zapzap/features/shortcuts/model.py:39
+#: zapzap/ui/components/main_window.py:147
+msgid "Hide"
+msgstr "Skrýt"
+
+#: zapzap/features/shortcuts/model.py:40
+msgid "Exit"
+msgstr "Ukončit"
+
+#: zapzap/features/shortcuts/model.py:41
+msgid "Fullscreen"
+msgstr "Celá obrazovka"
+
+#: zapzap/features/shortcuts/model.py:42
+#: zapzap/ui/components/main_window.py:167
+msgid "Automatic theme"
+msgstr "Automatický motiv"
+
+#: zapzap/features/shortcuts/model.py:43
+#: zapzap/ui/components/main_window.py:169
+msgid "Light theme"
+msgstr "Světlý motiv"
+
+#: zapzap/features/shortcuts/model.py:44
+#: zapzap/ui/components/main_window.py:171
+msgid "Dark theme"
+msgstr "Tmavý motiv"
+
+#: zapzap/features/shortcuts/model.py:45
+#: zapzap/ui/components/main_window.py:151
+msgid "Reset zoom"
+msgstr "Obnovit přiblížení"
+
+#: zapzap/features/shortcuts/model.py:46
+#: zapzap/ui/components/main_window.py:153
+msgid "Zoom in"
+msgstr "Zvětšit"
+
+#: zapzap/features/shortcuts/model.py:47
+#: zapzap/ui/components/main_window.py:155
+msgid "Zoom out"
+msgstr "Zmenšit"
+
+#: zapzap/features/shortcuts/model.py:48
+msgid "Reload pages"
+msgstr "Znovu načíst stránky"
+
+#: zapzap/features/shortcuts/model.py:49
+msgid "New conversation by phone number"
+msgstr "Nová konverzace podle telefonního čísla"
+
+#: zapzap/features/shortcuts/model.py:50
+#: zapzap/features/browser/shell/browser_controller.py:557
+#: zapzap/ui/components/browser_sidebar.py:200
+#: zapzap/ui/components/floating_monitoring_panel.py:289
+#: zapzap/ui/components/floating_monitoring_panel.py:290
+msgid "New account"
+msgstr "Nový účet"
+
+#: zapzap/features/shortcuts/view.py:34 zapzap/features/shortcuts/view.py:42
+#: zapzap/ui/components/main_window.py:179
+msgid "Keyboard shortcuts"
+msgstr "Klávesové zkratky"
+
+#: zapzap/features/shortcuts/view.py:49
+msgid "WhatsApp Web"
+msgstr "WhatsApp Web"
+
+#: zapzap/features/tray/sys_tray_manager.py:64
+#: zapzap/features/settings/pages/appearance/view.py:149
+msgid "Show"
+msgstr "Zobrazit"
+
+#: zapzap/features/tray/sys_tray_manager.py:65
+#: zapzap/features/settings/shell/settings_controller.py:122
+#: zapzap/features/settings/pages/accounts/view.py:17
+msgid "Accounts"
+msgstr "Účty"
+
+#: zapzap/features/tray/sys_tray_manager.py:66
+#: zapzap/features/settings/pages/appearance/view.py:147
+#: zapzap/ui/components/main_window.py:163
+msgid "Show monitoring panel"
+msgstr "Zobrazit monitorovací panel"
+
+#: zapzap/features/tray/sys_tray_manager.py:72
+#: zapzap/features/settings/shell/settings_view.py:38
+#: zapzap/ui/components/main_window.py:145
+msgid "Quit"
+msgstr "Ukončit"
+
+#: zapzap/features/settings/shell/settings_controller.py:128
+#: zapzap/features/settings/pages/appearance/view.py:23
+msgid "Appearance"
+msgstr "Vzhled"
+
+#: zapzap/features/settings/shell/settings_controller.py:146
+#: zapzap/features/settings/pages/system_startup/view.py:22
+msgid "System and startup"
+msgstr "Systém a spuštění"
+
+#: zapzap/features/settings/shell/settings_controller.py:152
+#: zapzap/features/settings/pages/language_downloads/view.py:21
+msgid "Language and Download"
+msgstr "Jazyk a stahování"
+
+#: zapzap/features/settings/shell/settings_controller.py:158
+#: zapzap/features/settings/pages/network_privacy/view.py:149
+msgid "Privacy and Network"
+msgstr "Soukromí a síť"
+
+#: zapzap/features/settings/shell/settings_controller.py:164
+msgid "Advanced Customizations"
+msgstr "Pokročilé úpravy"
+
+#: zapzap/features/settings/shell/settings_controller.py:170
+#: zapzap/features/settings/pages/performance_experimental/view.py:21
+msgid "Performance experimental"
+msgstr "Experimentální nastavení výkonu"
+
+#: zapzap/features/settings/shell/settings_controller.py:182
+#: zapzap/features/settings/pages/about/view.py:238
+#: zapzap/ui/components/main_window.py:181
+msgid "About"
+msgstr "O aplikaci"
+
+#: zapzap/features/settings/shell/settings_sidebar.py:64
+msgid "Adjust accounts, appearance, notifications and advanced options."
+msgstr "Upravte účty, vzhled, oznámení a pokročilé možnosti."
+
+#: zapzap/features/settings/shell/settings_sidebar.py:69
+msgid "Close settings"
+msgstr "Zavřít nastavení"
+
+#: zapzap/features/settings/shell/settings_view.py:36
+#: zapzap/features/settings/pages/about/view.py:275
+msgid "Learn how to contribute to the project's development."
+msgstr "Zjistěte, jak přispět k vývoji projektu."
+
+#: zapzap/features/settings/pages/about/controller.py:57
+#: zapzap/features/settings/pages/about/view.py:323
+#: zapzap/features/settings/pages/about/view.py:327
+msgid "Copy system information"
+msgstr "Kopírovat informace o systému"
+
+#: zapzap/features/settings/pages/about/controller.py:62
+#: zapzap/features/settings/pages/about/view.py:296
+msgid "License"
+msgstr "Licence"
+
+#: zapzap/features/settings/pages/about/controller.py:64
+#, python-brace-format
+msgid "ZapZap is free software licensed under {license_id} (GPL-3.0-or-later)."
+msgstr "ZapZap je svobodný software licencovaný pod {license_id} (GPL-3.0-or-later)."
+
+#: zapzap/features/settings/pages/about/controller.py:72
+#: zapzap/features/settings/pages/about/view.py:301
+msgid "Credits and contributors"
+msgstr "Poděkování a přispěvatelé"
+
+#: zapzap/features/settings/pages/about/controller.py:74
+#, python-brace-format
+msgid ""
+"Created and maintained by {author}. Thanks to everyone who contributes "
+"translations, code, testing, and feedback."
+msgstr "Vytvořil a spravuje {author}. Děkujeme všem, kdo přispívají překlady, kódem, testováním a zpětnou vazbou."
+
+#: zapzap/features/settings/pages/about/model.py:64
+msgid "Version"
+msgstr "Verze"
+
+#: zapzap/features/settings/pages/about/model.py:69
+#: zapzap/features/settings/pages/about/model.py:93
+#: zapzap/features/settings/pages/debugging/view.py:427
+msgid "Channel"
+msgstr "Kanál"
+
+#: zapzap/features/settings/pages/about/model.py:70
+#: zapzap/features/settings/pages/about/model.py:92
+#: zapzap/features/settings/pages/debugging/view.py:426
+msgid "Packaging"
+msgstr "Způsob distribuce"
+
+#: zapzap/features/settings/pages/about/model.py:71
+msgid "Provider"
+msgstr "Poskytovatel"
+
+#: zapzap/features/settings/pages/about/model.py:72
+msgid "Repository"
+msgstr "Repozitář"
+
+#: zapzap/features/settings/pages/about/model.py:90
+#: zapzap/features/settings/pages/debugging/view.py:431
+msgid "System"
+msgstr "Systém"
+
+#: zapzap/features/settings/pages/about/model.py:91
+msgid "Session"
+msgstr "Relace"
+
+#: zapzap/features/settings/pages/about/view.py:37
+#: zapzap/ui/components/update_available_popover.py:82
+msgid "ZapZap application icon"
+msgstr "Ikona aplikace ZapZap"
+
+#: zapzap/features/settings/pages/about/view.py:49
+msgid "WhatsApp Web for Linux"
+msgstr "WhatsApp Web pro Linux"
+
+#: zapzap/features/settings/pages/about/view.py:61
+#, python-brace-format
+msgid "Version {version}"
+msgstr "Verze {version}"
+
+#: zapzap/features/settings/pages/about/view.py:148
+#: zapzap/features/settings/pages/debugging/view.py:226
+msgid "Technical details"
+msgstr "Technické podrobnosti"
+
+#: zapzap/features/settings/pages/about/view.py:239
+msgid "Information about ZapZap, the project, and support."
+msgstr "Informace o ZapZapu, projektu a možnostech podpory."
+
+#: zapzap/features/settings/pages/about/view.py:253
+msgid "Project and support"
+msgstr "Projekt a podpora"
+
+#: zapzap/features/settings/pages/about/view.py:257
+#: zapzap/ui/components/update_available_popover.py:70
+#: zapzap/ui/components/update_available_popover.py:173
+msgid "Update available"
+msgstr "Je dostupná aktualizace"
+
+#: zapzap/features/settings/pages/about/view.py:258
+msgid "Visit the official website"
+msgstr "Navštívit oficiální web"
+
+#: zapzap/features/settings/pages/about/view.py:264
+msgid "Project page"
+msgstr "Stránka projektu"
+
+#: zapzap/features/settings/pages/about/view.py:265
+msgid "Official website, downloads, and documentation."
+msgstr "Oficiální web, soubory ke stažení a dokumentace."
+
+#: zapzap/features/settings/pages/about/view.py:270
+msgid "Report bugs or suggest improvements on GitHub."
+msgstr "Nahlašujte chyby nebo navrhujte vylepšení na GitHubu."
+
+#: zapzap/features/settings/pages/about/view.py:337
+msgid ""
+"ZapZap is an independent project and is not affiliated with WhatsApp or Meta."
+msgstr "ZapZap je nezávislý projekt a není spojen se společnostmi WhatsApp ani Meta."
+
+#: zapzap/features/settings/pages/about/view.py:357
+#: zapzap/ui/components/browser_sidebar.py:226
+#, python-brace-format
+msgid "ZapZap {version} is available"
+msgstr "Je dostupný ZapZap {version}"
+
+#: zapzap/features/settings/pages/about/view.py:363
+#: zapzap/ui/components/browser_sidebar.py:231
+msgid "Open the official ZapZap website to download it."
+msgstr "Otevřete oficiální web ZapZapu a stáhněte si jej."
+
+#: zapzap/features/settings/pages/about/view.py:368
+msgid "Information copied"
+msgstr "Informace zkopírovány"
+
+#: zapzap/features/settings/pages/accounts/view.py:18
+msgid "Manage your accounts and individual preferences."
+msgstr "Spravujte své účty a jejich individuální nastavení."
+
+#: zapzap/features/settings/pages/accounts/view.py:38
+msgid "Account list"
+msgstr "Seznam účtů"
+
+#: zapzap/features/settings/pages/accounts/view.py:40
+#: zapzap/features/settings/pages/accounts/view.py:41
+msgid "Add account"
+msgstr "Přidat účet"
+
+#: zapzap/features/settings/pages/accounts/view.py:51
+msgid "Each account can have independent settings."
+msgstr "Každý účet může mít vlastní nastavení."
+
+#: zapzap/features/settings/pages/accounts/view.py:81
+#, python-brace-format
+msgid "Account limit of {limit} reached."
+msgstr "Bylo dosaženo limitu {limit} účtů."
+
+#: zapzap/features/settings/pages/accounts/view.py:85
+#, python-brace-format
+msgid "{count} of {limit} accounts configured."
+msgstr "Nastaveno účtů: {count} z {limit}."
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:52
+msgid "All accounts"
+msgstr "Všechny účty"
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:53
+msgid "This account"
+msgstr "Tento účet"
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:152
+msgid "Unsaved changes discarded."
+msgstr "Neuložené změny byly zahozeny."
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:193
+#, python-brace-format
+msgid "Current account: {} ({})"
+msgstr "Aktuální účet: {} ({})"
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:197
+msgid "Current account: unavailable"
+msgstr "Aktuální účet: není k dispozici"
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:203
+msgid "Changes to the previous scope were saved."
+msgstr "Změny předchozího rozsahu byly uloženy."
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:290
+#, python-brace-format
+msgid "CSS file enabled: {}"
+msgstr "Soubor CSS povolen: {}"
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:290
+#, python-brace-format
+msgid "CSS file disabled: {}"
+msgstr "Soubor CSS zakázán: {}"
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:293
+#, python-brace-format
+msgid "JavaScript file enabled: {}"
+msgstr "Soubor JavaScriptu povolen: {}"
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:295
+#, python-brace-format
+msgid "JavaScript file disabled: {}"
+msgstr "Soubor JavaScriptu zakázán: {}"
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:301
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:317
+msgid "This userstyle does not target WhatsApp Web."
+msgstr "Tento uživatelský styl není určen pro WhatsApp Web."
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:308
+msgid "Only HTTPS URLs are allowed."
+msgstr "Jsou povoleny pouze adresy HTTPS."
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:312
+msgid "Download is too large."
+msgstr "Soubor ke stažení je příliš velký."
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:321
+msgid "Could not download CSS from URL."
+msgstr "Z adresy URL se nepodařilo stáhnout soubor CSS."
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:323
+msgid "Could not download JavaScript from URL."
+msgstr "Z adresy URL se nepodařilo stáhnout soubor JavaScriptu."
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:335
+msgid "Select a file first."
+msgstr "Nejprve vyberte soubor."
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:367
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:406
+msgid "Select a CSS file to preview."
+msgstr "Vyberte soubor CSS, jehož náhled chcete zobrazit."
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:416
+msgid "No preview available."
+msgstr "Náhled není k dispozici."
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:423
+#: zapzap/ui/components/edit_account_dialog.py:672
+msgid "Could not load preview image."
+msgstr "Obrázek náhledu se nepodařilo načíst."
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:453
+msgid "Enter a CSS HTTPS URL."
+msgstr "Zadejte adresu HTTPS souboru CSS."
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:455
+msgid "Enter a JavaScript HTTPS URL."
+msgstr "Zadejte adresu HTTPS souboru JavaScriptu."
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:475
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:485
+#, python-brace-format
+msgid "File imported: {}"
+msgstr "Soubor importován: {}"
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:489
+#, python-brace-format
+msgid "File imported: {}. No preview found, upload one manually."
+msgstr "Soubor importován: {}. Náhled nebyl nalezen, nahrajte jej ručně."
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:500
+msgid "Select preview image"
+msgstr "Vybrat obrázek náhledu"
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:516
+msgid "Could not set preview image."
+msgstr "Obrázek náhledu se nepodařilo nastavit."
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:520
+#: zapzap/ui/components/edit_account_dialog.py:729
+msgid "Preview image updated."
+msgstr "Obrázek náhledu byl aktualizován."
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:526
+msgid "Import from URL"
+msgstr "Importovat z adresy URL"
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:537
+msgid "https://example.com/theme.user.css"
+msgstr "https://example.com/theme.user.css"
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:539
+msgid "https://example.com/script.js"
+msgstr "https://example.com/script.js"
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:543
+#, python-brace-format
+msgid "Optional file name (e.g. 10-custom.{})"
+msgstr "Volitelný název souboru (např. 10-vlastni.{})"
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:546
+msgid "URL"
+msgstr "Adresa URL"
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:547
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:611
+msgid "File name"
+msgstr "Název souboru"
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:602
+msgid "Edit the stylesheet content and choose the file name."
+msgstr "Upravte obsah stylopisu a zvolte název souboru."
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:604
+msgid "Edit the script content and choose the file name."
+msgstr "Upravte obsah skriptu a zvolte název souboru."
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:614
+#, python-brace-format
+msgid "custom.{}"
+msgstr "vlastní.{}"
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:619
+msgid "CSS code"
+msgstr "Kód CSS"
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:621
+msgid "JavaScript code"
+msgstr "Kód JavaScriptu"
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:641
+msgid "Ctrl+S to save"
+msgstr "Uložíte klávesami Ctrl+S"
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:643
+#: zapzap/features/settings/pages/advanced_customizations/view.py:418
+#: zapzap/features/downloads/ui/download_dialog.py:92
+#: zapzap/ui/components/edit_account_dialog.py:469
+msgid "Save"
+msgstr "Uložit"
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:670
+msgid "Select file"
+msgstr "Vybrat soubor"
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:688
+msgid "Could not import file."
+msgstr "Soubor se nepodařilo importovat."
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:692
+msgid "File imported successfully."
+msgstr "Soubor byl úspěšně importován."
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:724
+msgid "Create file"
+msgstr "Vytvořit soubor"
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:732
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:783
+msgid "File name cannot be empty."
+msgstr "Název souboru nesmí být prázdný."
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:745
+msgid "Could not create file."
+msgstr "Soubor se nepodařilo vytvořit."
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:749
+#, python-brace-format
+msgid "File created: {}"
+msgstr "Soubor vytvořen: {}"
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:768
+msgid "Could not open file for editing."
+msgstr "Soubor se nepodařilo otevřít k úpravám."
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:771
+#, python-brace-format
+msgid "Edit CSS: {}"
+msgstr "Upravit CSS: {}"
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:772
+#, python-brace-format
+msgid "Edit JavaScript: {}"
+msgstr "Upravit JavaScript: {}"
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:806
+msgid "Could not save file."
+msgstr "Soubor se nepodařilo uložit."
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:810
+#, python-brace-format
+msgid "File saved: {}"
+msgstr "Soubor uložen: {}"
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:885
+msgid "Reload complete."
+msgstr "Opětovné načtení dokončeno."
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:914
+#, python-brace-format
+msgid "{}. Save and reload to apply changes."
+msgstr "{}. Pro použití změn soubor uložte a znovu načtěte."
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:927
+#: zapzap/features/settings/pages/advanced_customizations/view.py:253
+msgid "CSS"
+msgstr "CSS"
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:927
+msgid "JS"
+msgstr "JS"
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:930
+msgid "Confirm deletion"
+msgstr "Potvrdit odstranění"
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:931
+#, python-brace-format
+msgid "Delete selected {} file: {}?"
+msgstr "Opravdu odstranit vybraný soubor {}: {}?"
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:935
+msgid "Deletion cancelled."
+msgstr "Odstranění bylo zrušeno."
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:946
+msgid "File deleted."
+msgstr "Soubor byl odstraněn."
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:948
+msgid "Could not delete file."
+msgstr "Soubor se nepodařilo odstranit."
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:974
+msgid "Could not duplicate file."
+msgstr "Soubor se nepodařilo duplikovat."
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:979
+#, python-brace-format
+msgid "File duplicated: {}"
+msgstr "Soubor duplikován: {}"
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:1009
+msgid "Customizations saved. Reload pages to apply changes."
+msgstr "Vlastní úpravy byly uloženy. Pro použití změn znovu načtěte stránky."
+
+#: zapzap/features/settings/pages/advanced_customizations/controller.py:1021
+msgid "All pages reloaded."
+msgstr "Všechny stránky byly znovu načteny."
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:75
+msgid "+ Create"
+msgstr "+ Vytvořit"
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:99
+msgid "Import file"
+msgstr "Importovat soubor"
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:100
+msgid "Import URL"
+msgstr "Importovat adresu URL"
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:158
+msgid "File actions"
+msgstr "Akce se souborem"
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:161
+#: zapzap/ui/components/card_user.py:148
+msgid "Edit"
+msgstr "Upravit"
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:162
+msgid "Duplicate"
+msgstr "Duplikovat"
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:163
+msgid "Open location"
+msgstr "Otevřít umístění"
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:165
+#: zapzap/features/downloads/ui/downloads_menu.py:248
+msgid "Delete"
+msgstr "Odstranit"
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:188
+msgid "Advanced customizations"
+msgstr "Pokročilé úpravy"
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:189
+msgid "Add custom CSS and JavaScript to WhatsApp Web."
+msgstr "Přidat do WhatsApp Web vlastní CSS a JavaScript."
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:203
+msgid "Scope"
+msgstr "Rozsah"
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:204
+msgid ""
+"Choose whether customizations apply to all accounts or only to the current "
+"account."
+msgstr "Určete, zda se vlastní úpravy použijí pro všechny účty, nebo pouze pro aktuální účet."
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:208
+msgid "Apply to"
+msgstr "Použít pro"
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:209
+msgid "Account customizations can inherit or extend the global configuration."
+msgstr "Úpravy účtu mohou přebírat nebo rozšiřovat globální nastavení."
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:217
+msgid "Inherit global settings"
+msgstr "Přebírat globální nastavení"
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:218
+msgid "Use only the global customizations for this account."
+msgstr "Pro tento účet používat pouze globální úpravy."
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:237
+msgid "Customizations"
+msgstr "Vlastní úpravy"
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:238
+msgid "Manage custom files for the selected scope."
+msgstr "Spravujte vlastní soubory pro vybraný rozsah."
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:255
+msgid "JavaScript"
+msgstr "JavaScript"
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:326
+msgid "Custom CSS"
+msgstr "Vlastní CSS"
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:327
+msgid "Enables or disables all CSS files in this scope."
+msgstr "Zapne nebo vypne všechny soubory CSS v tomto rozsahu."
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:331
+msgid "No CSS files"
+msgstr "Žádné soubory CSS"
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:332
+msgid "Create or import a style to get started."
+msgstr "Začněte vytvořením nebo importem stylu."
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:343
+msgid "Preview"
+msgstr "Náhled"
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:353
+msgid ""
+"No preview available. Select a CSS file to view an associated screenshot."
+msgstr "Náhled není k dispozici. Vyberte soubor CSS, abyste zobrazili přidružený snímek obrazovky."
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:358
+msgid "Upload preview image"
+msgstr "Nahrát obrázek náhledu"
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:371
+msgid "Replace preview image"
+msgstr "Nahradit obrázek náhledu"
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:389
+msgid "Custom JavaScript"
+msgstr "Vlastní JavaScript"
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:390
+msgid "Enables or disables all JavaScript files in this scope."
+msgstr "Zapne nebo vypne všechny soubory JavaScriptu v tomto rozsahu."
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:394
+msgid ""
+"⚠ Custom scripts have full access to page content. Use code only from "
+"trusted sources."
+msgstr "⚠ Vlastní skripty mají plný přístup k obsahu stránky. Používejte pouze kód z důvěryhodných zdrojů."
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:398
+msgid "No JavaScript files"
+msgstr "Žádné soubory JavaScriptu"
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:399
+msgid "Create or import a script to get started."
+msgstr "Začněte vytvořením nebo importem skriptu."
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:416
+msgid "● There are unsaved changes."
+msgstr "● Existují neuložené změny."
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:417
+#: zapzap/features/settings/pages/network_privacy/view.py:110
+#: zapzap/ui/components/edit_account_dialog.py:820
+msgid "Discard"
+msgstr "Zahodit"
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:419
+msgid "Save and reload"
+msgstr "Uložit a znovu načíst"
+
+#: zapzap/features/settings/pages/advanced_customizations/view.py:420
+msgid "Reload page"
+msgstr "Znovu načíst stránku"
+
+#: zapzap/features/settings/pages/appearance/controller.py:88
+#: zapzap/features/settings/pages/appearance/view.py:206
+#: zapzap/features/settings/pages/performance_experimental/view.py:65
+#: zapzap/ui/components/edit_account_dialog.py:280
+#: zapzap/ui/components/edit_account_dialog.py:429
+#: zapzap/ui/components/edit_account_dialog.py:435
+msgid "Default"
+msgstr "Výchozí"
+
+#: zapzap/features/settings/pages/appearance/controller.py:89
+msgid "Adwaita"
+msgstr "Adwaita"
+
+#: zapzap/features/settings/pages/appearance/controller.py:90
+msgid "Plasma"
+msgstr "Plasma"
+
+#: zapzap/features/settings/pages/appearance/controller.py:91
+msgid "iOS"
+msgstr "iOS"
+
+#: zapzap/features/settings/pages/appearance/controller.py:92
+msgid "Windows"
+msgstr "Windows"
+
+#: zapzap/features/settings/pages/appearance/view.py:25
+msgid ""
+"Adjust interface chrome, quick access, theme, tray icon, grid view, and "
+"window decorations."
+msgstr "Upravte prvky rozhraní, rychlý přístup, motiv, ikonu v oznamovací oblasti, mřížkové zobrazení a dekorace okna."
+
+#: zapzap/features/settings/pages/appearance/view.py:43
+msgid "Interface"
+msgstr "Rozhraní"
+
+#: zapzap/features/settings/pages/appearance/view.py:44
+msgid "Show or hide primary application chrome."
+msgstr "Zobrazit nebo skrýt hlavní prvky aplikace."
+
+#: zapzap/features/settings/pages/appearance/view.py:49
+msgid "Browser sidebar"
+msgstr "Postranní panel prohlížeče"
+
+#: zapzap/features/settings/pages/appearance/view.py:50
+msgid "Show account navigation in the browser shell."
+msgstr "Zobrazit navigaci mezi účty v rozhraní prohlížeče."
+
+#: zapzap/features/settings/pages/appearance/view.py:53
+msgid "Menu bar"
+msgstr "Lišta nabídky"
+
+#: zapzap/features/settings/pages/appearance/view.py:54
+msgid "Show the main window menu bar."
+msgstr "Zobrazit lištu nabídky hlavního okna."
+
+#: zapzap/features/settings/pages/appearance/view.py:57
+msgid "Resizable chat list"
+msgstr "Měnitelná šířka seznamu chatů"
+
+#: zapzap/features/settings/pages/appearance/view.py:59
+msgid ""
+"Drag the edge of the WhatsApp Web chat list to change its width. Double-"
+"click the edge to restore the default width."
+msgstr "Tažením za okraj seznamu chatů WhatsApp Web změňte jeho šířku. Dvojitým kliknutím na okraj obnovíte výchozí šířku."
+
+#: zapzap/features/settings/pages/appearance/view.py:65
+msgid "Compact chat list"
+msgstr "Kompaktní seznam chatů"
+
+#: zapzap/features/settings/pages/appearance/view.py:66
+msgid "Set the chat list to 85 px. You can resize it again afterwards."
+msgstr "Nastaví šířku seznamu chatů na 85 px. Později ji můžete znovu změnit."
+
+#: zapzap/features/settings/pages/appearance/view.py:67
+#: zapzap/ui/components/spellcheck_language_picker_dialog.py:276
+msgid "Apply"
+msgstr "Použít"
+
+#: zapzap/features/settings/pages/appearance/view.py:70
+msgid "Interface scale"
+msgstr "Měřítko rozhraní"
+
+#: zapzap/features/settings/pages/appearance/view.py:71
+msgid "Scale the interface for high-DPI or accessibility needs."
+msgstr "Upravte měřítko rozhraní pro displeje s vysokým DPI nebo kvůli přístupnosti."
+
+#: zapzap/features/settings/pages/appearance/view.py:88
+msgid "Quick Access"
+msgstr "Rychlý přístup"
+
+#: zapzap/features/settings/pages/appearance/view.py:90
+msgid ""
+"Control the floating monitoring panel and the account selector integrated "
+"into WhatsApp Web. Both are independent and can be shown at the same time."
+msgstr "Ovládejte plovoucí monitorovací panel a přepínač účtů integrovaný do WhatsApp Web. Oba prvky jsou nezávislé a mohou být zobrazeny současně."
+
+#: zapzap/features/settings/pages/appearance/view.py:97
+msgid "Floating monitoring panel"
+msgstr "Plovoucí monitorovací panel"
+
+#: zapzap/features/settings/pages/appearance/view.py:98
+msgid ""
+"Monitor accounts in a separate window. Closing it only hides it temporarily."
+msgstr "Sledujte účty v samostatném okně. Zavřením se panel pouze dočasně skryje."
+
+#: zapzap/features/settings/pages/appearance/view.py:101
+msgid "Integrated account selector"
+msgstr "Integrovaný přepínač účtů"
+
+#: zapzap/features/settings/pages/appearance/view.py:103
+msgid "Show a compact account selector integrated into WhatsApp Web."
+msgstr "Zobrazit kompaktní přepínač účtů integrovaný do WhatsApp Web."
+
+#: zapzap/features/settings/pages/appearance/view.py:119
+msgid "Show panel"
+msgstr "Zobrazit panel"
+
+#: zapzap/features/settings/pages/appearance/view.py:120
+msgid "Choose when the panel appears automatically."
+msgstr "Vyberte, kdy se má panel zobrazovat automaticky."
+
+#: zapzap/features/settings/pages/appearance/view.py:125
+msgid "When the main window is hidden"
+msgstr "Když je hlavní okno skryté"
+
+#: zapzap/features/settings/pages/appearance/view.py:126
+msgid "On demand"
+msgstr "Na vyžádání"
+
+#: zapzap/features/settings/pages/appearance/view.py:130
+msgid "Keep above other windows"
+msgstr "Vždy navrchu"
+
+#: zapzap/features/settings/pages/appearance/view.py:131
+msgid "Keep the panel visible while working in other applications."
+msgstr "Panel zůstane viditelný i při práci v jiných aplikacích."
+
+#: zapzap/features/settings/pages/appearance/view.py:135
+msgid "Restore the panel position the next time ZapZap starts."
+msgstr "Při příštím spuštění ZapZapu obnovit polohu panelu."
+
+#: zapzap/features/settings/pages/appearance/view.py:136
+#: zapzap/features/settings/pages/appearance/view.py:144
+msgid "Your Wayland desktop controls window placement."
+msgstr "Umístění okna řídí vaše prostředí Wayland."
+
+#: zapzap/features/settings/pages/appearance/view.py:139
+msgid "Remember position"
+msgstr "Zapamatovat polohu"
+
+#: zapzap/features/settings/pages/appearance/view.py:142
+msgid "Lock position"
+msgstr "Uzamknout polohu"
+
+#: zapzap/features/settings/pages/appearance/view.py:143
+msgid "Prevent dragging. Unlock directly in the panel to move it again."
+msgstr "Zabránit přesouvání. Chcete-li panel znovu přesunout, odemkněte jej přímo v panelu."
+
+#: zapzap/features/settings/pages/appearance/view.py:148
+msgid "Reopen the panel without changing its display mode."
+msgstr "Znovu otevřít panel bez změny režimu zobrazení."
+
+#: zapzap/features/settings/pages/appearance/view.py:152
+msgid "Reset panel position"
+msgstr "Obnovit polohu panelu"
+
+#: zapzap/features/settings/pages/appearance/view.py:153
+msgid "Bring the panel back into the available screen area."
+msgstr "Přesunout panel zpět do viditelné oblasti obrazovky."
+
+#: zapzap/features/settings/pages/appearance/view.py:154
+#: zapzap/features/settings/pages/language_downloads/view.py:124
+msgid "Reset"
+msgstr "Obnovit"
+
+#: zapzap/features/settings/pages/appearance/view.py:193
+msgid "Control tray icon visibility, style, and unread counter."
+msgstr "Nastavte viditelnost a styl ikony v oznamovací oblasti a počitadlo nepřečtených zpráv."
+
+#: zapzap/features/settings/pages/appearance/view.py:197
+msgid "Show tray icon"
+msgstr "Zobrazit ikonu v oznamovací oblasti"
+
+#: zapzap/features/settings/pages/appearance/view.py:198
+msgid "Display ZapZap in the system notification area."
+msgstr "Zobrazovat ZapZap v systémové oznamovací oblasti."
+
+#: zapzap/features/settings/pages/appearance/view.py:201
+msgid "Unread counter"
+msgstr "Počitadlo nepřečtených zpráv"
+
+#: zapzap/features/settings/pages/appearance/view.py:202
+msgid "Show the number of unread messages."
+msgstr "Zobrazit počet nepřečtených zpráv."
+
+#: zapzap/features/settings/pages/appearance/view.py:205
+msgid "Icon style"
+msgstr "Styl ikony"
+
+#: zapzap/features/settings/pages/appearance/view.py:207
+msgid "Symbolic light"
+msgstr "Světlá symbolická"
+
+#: zapzap/features/settings/pages/appearance/view.py:208
+msgid "Symbolic dark"
+msgstr "Tmavá symbolická"
+
+#: zapzap/features/settings/pages/appearance/view.py:229
+#: zapzap/features/browser/shell/browser_controller.py:182
+msgid "Grid view"
+msgstr "Mřížkové zobrazení"
+
+#: zapzap/features/settings/pages/appearance/view.py:230
+msgid "Choose how many columns are used by grid view."
+msgstr "Vyberte počet sloupců v mřížkovém zobrazení."
+
+#: zapzap/features/settings/pages/appearance/view.py:234
+msgid "Grid columns"
+msgstr "Počet sloupců"
+
+#: zapzap/features/settings/pages/appearance/view.py:235
+msgid "Number of account columns in grid view."
+msgstr "Počet sloupců účtů v mřížkovém zobrazení."
+
+#: zapzap/features/settings/pages/appearance/view.py:245
+msgid "Window decoration"
+msgstr "Dekorace okna"
+
+#: zapzap/features/settings/pages/appearance/view.py:246
+msgid "Customize the window controls drawn by ZapZap."
+msgstr "Upravit ovládací prvky okna vykreslované ZapZapem."
+
+#: zapzap/features/settings/pages/appearance/view.py:250
+msgid "Use custom decoration"
+msgstr "Použít vlastní dekorace"
+
+#: zapzap/features/settings/pages/appearance/view.py:251
+msgid "Use window controls drawn by ZapZap."
+msgstr "Použít ovládací prvky okna vykreslované ZapZapem."
+
+#: zapzap/features/settings/pages/appearance/view.py:254
+msgid "Button style"
+msgstr "Styl tlačítek"
+
+#: zapzap/features/settings/pages/appearance/view.py:255
+msgid "Visual style used by custom window buttons."
+msgstr "Vzhled vlastních tlačítek okna."
+
+#: zapzap/features/settings/pages/appearance/view.py:259
+msgid "Minimize"
+msgstr "Minimalizovat"
+
+#: zapzap/features/settings/pages/appearance/view.py:260
+msgid "Maximize"
+msgstr "Maximalizovat"
+
+#: zapzap/features/settings/pages/appearance/view.py:264
+msgid "Visible buttons"
+msgstr "Viditelná tlačítka"
+
+#: zapzap/features/settings/pages/appearance/view.py:269
+msgid "Button position"
+msgstr "Umístění tlačítek"
+
+#: zapzap/features/settings/pages/appearance/view.py:270
+msgid "Place window buttons on the right or left."
+msgstr "Umístit tlačítka okna vpravo nebo vlevo."
+
+#: zapzap/features/settings/pages/appearance/view.py:275
+msgid "Right"
+msgstr "Vpravo"
+
+#: zapzap/features/settings/pages/appearance/view.py:276
+msgid "Left"
+msgstr "Vlevo"
+
+#: zapzap/features/settings/pages/debugging/controller.py:62
+#: zapzap/features/settings/pages/debugging/view.py:202
+msgid "Information and privacy"
+msgstr "Informace a soukromí"
+
+#: zapzap/features/settings/pages/debugging/controller.py:64
+msgid ""
+"Reports may include the ZapZap version, operating system, installation type, "
+"architecture, Python/Qt versions, error details, and sanitized logs.\n"
+"\n"
+"Never sent: messages, contacts, phone numbers, cookies, WhatsApp session "
+"data, conversation content, passwords, or authentication tokens.\n"
+"\n"
+"ZapZap does not send reports. After review, it copies the report and opens "
+"the official GitHub repository rafatosta/zapzap. You need a GitHub account "
+"to publish the public issue."
+msgstr "Hlášení může obsahovat verzi ZapZapu, operační systém, způsob instalace, architekturu, verze Pythonu a Qt, podrobnosti o chybě a anonymizované záznamy.\n\nNikdy se neodesílají: zprávy, kontakty, telefonní čísla, cookies, data relace WhatsApp, obsah konverzací, hesla ani ověřovací tokeny.\n\nZapZap hlášení neodesílá. Po kontrole jej zkopíruje a otevře oficiální repozitář na GitHubu rafatosta/zapzap. K zveřejnění veřejného hlášení potřebujete účet GitHub."
+
+#: zapzap/features/settings/pages/debugging/controller.py:74
+msgid "Notify me when a failure occurs?"
+msgstr "Upozornit mě, když dojde k chybě?"
+
+#: zapzap/features/settings/pages/debugging/controller.py:76
+msgid ""
+"ZapZap can prepare a sanitized technical report locally after a serious "
+"failure. You will review it on the next startup.\n"
+"\n"
+"ZapZap never transmits or publishes the report automatically."
+msgstr "Po závažné chybě může ZapZap místně připravit anonymizovanou technickou zprávu. Zkontrolujete ji při příštím spuštění.\n\nZapZap zprávu nikdy automaticky neodesílá ani nezveřejňuje."
+
+#: zapzap/features/settings/pages/debugging/controller.py:111
+#: zapzap/features/settings/pages/debugging/view.py:377
+#, python-brace-format
+msgid "{count} crash report"
+msgid_plural "{count} crash reports"
+msgstr[0] "{count} hlášení o pádu"
+msgstr[1] "{count} hlášení o pádu"
+msgstr[2] "{count} hlášení o pádu"
+
+#: zapzap/features/settings/pages/debugging/controller.py:116
+msgid "available"
+msgstr "dostupné"
+
+#: zapzap/features/settings/pages/debugging/controller.py:116
+msgid "not available"
+msgstr "nedostupné"
+
+#: zapzap/features/settings/pages/debugging/controller.py:119
+#, python-brace-format
+msgid ""
+"Diagnostic files: {reports}; debug log: {log_status}.\n"
+"\n"
+"Runtime information:\n"
+"{runtime}"
+msgstr "Diagnostické soubory: {reports}; ladicí záznam: {log_status}.\n\nInformace o běhovém prostředí:\n{runtime}"
+
+#: zapzap/features/settings/pages/debugging/controller.py:132
+#: zapzap/features/settings/pages/debugging/view.py:245
+msgid "Copy diagnostics"
+msgstr "Kopírovat diagnostiku"
+
+#: zapzap/features/settings/pages/debugging/controller.py:133
+#: zapzap/features/settings/pages/debugging/view.py:330
+msgid "Copy details"
+msgstr "Kopírovat podrobnosti"
+
+#: zapzap/features/settings/pages/debugging/controller.py:143
+#: zapzap/features/settings/pages/debugging/controller.py:153
+#: zapzap/features/settings/pages/debugging/controller.py:163
+msgid "Debug logs"
+msgstr "Ladicí záznamy"
+
+#: zapzap/features/settings/pages/debugging/controller.py:144
+#, python-brace-format
+msgid "Deleted {count} old crash report(s) (older than 30 days)."
+msgstr "Odstraněno starých hlášení o pádu: {count} (starších než 30 dní)."
+
+#: zapzap/features/settings/pages/debugging/controller.py:154
+msgid "Delete all crash reports and debug logs?"
+msgstr "Odstranit všechna hlášení o pádu a ladicí záznamy?"
+
+#: zapzap/features/settings/pages/debugging/controller.py:164
+#, python-brace-format
+msgid "Deleted {count} file(s)."
+msgstr "Odstraněno souborů: {count}."
+
+#: zapzap/features/settings/pages/debugging/controller.py:171
+msgid "Reset settings?"
+msgstr "Obnovit nastavení?"
+
+#: zapzap/features/settings/pages/debugging/controller.py:173
+msgid ""
+"All custom ZapZap settings will be restored to their default values.\n"
+"\n"
+"The application will need to be restarted to complete the operation."
+msgstr "Všechna vlastní nastavení ZapZapu budou obnovena na výchozí hodnoty.\n\nDokončení operace vyžaduje restart aplikace."
+
+#: zapzap/features/settings/pages/debugging/controller.py:186
+#: zapzap/features/settings/pages/debugging/controller.py:193
+#: zapzap/features/settings/pages/debugging/view.py:346
+msgid "Reset settings"
+msgstr "Obnovit nastavení"
+
+#: zapzap/features/settings/pages/debugging/controller.py:187
+#, python-brace-format
+msgid ""
+"Could not remove settings file:\n"
+"{error}"
+msgstr "Soubor s nastavením se nepodařilo odstranit:\n{error}"
+
+#: zapzap/features/settings/pages/debugging/controller.py:194
+msgid "Settings were reset successfully. Restart ZapZap now?"
+msgstr "Nastavení bylo úspěšně obnoveno. Restartovat ZapZap nyní?"
+
+#: zapzap/features/settings/pages/debugging/view.py:97
+msgid "Full details"
+msgstr "Úplné podrobnosti"
+
+#: zapzap/features/settings/pages/debugging/view.py:161
+msgid "Prepare a sanitized report to publish with your GitHub account."
+msgstr "Připravit anonymizované hlášení, které zveřejníte pomocí svého účtu GitHub."
+
+#: zapzap/features/settings/pages/debugging/view.py:179
+msgid ""
+"You will always review the complete report before copying it and opening "
+"GitHub."
+msgstr "Před zkopírováním hlášení a otevřením GitHubu si vždy budete moci prohlédnout jeho úplný obsah."
+
+#: zapzap/features/settings/pages/debugging/view.py:185
+msgid "Something is not working?"
+msgstr "Něco nefunguje?"
+
+#: zapzap/features/settings/pages/debugging/view.py:186
+msgid "Describe the problem in simple steps. Avoid personal information."
+msgstr "Popište problém v několika jednoduchých krocích. Neuvádějte osobní údaje."
+
+#: zapzap/features/settings/pages/debugging/view.py:187
+msgid "Report a problem…"
+msgstr "Nahlásit problém…"
+
+#: zapzap/features/settings/pages/debugging/view.py:193
+msgid "Notify me when a failure occurs"
+msgstr "Upozornit při výskytu chyby"
+
+#: zapzap/features/settings/pages/debugging/view.py:195
+msgid ""
+"ZapZap will prepare a sanitized local report after a serious failure. It "
+"will never publish or transmit it automatically."
+msgstr "Po závažné chybě ZapZap připraví místní anonymizované hlášení. Nikdy je automaticky nezveřejní ani neodešle."
+
+#: zapzap/features/settings/pages/debugging/view.py:203
+msgid "See what reports may include and how publication on GitHub works."
+msgstr "Zjistěte, co může hlášení obsahovat a jak funguje jeho zveřejnění na GitHubu."
+
+#: zapzap/features/settings/pages/debugging/view.py:204
+msgid "View information"
+msgstr "Zobrazit informace"
+
+#: zapzap/features/settings/pages/debugging/view.py:209
+msgid "Recent local reports"
+msgstr "Nedávná místní hlášení"
+
+#: zapzap/features/settings/pages/debugging/view.py:211
+msgid "Review reports kept on this device and their GitHub handoff status."
+msgstr "Zkontrolujte hlášení uložená v tomto zařízení a jejich stav předání na GitHub."
+
+#: zapzap/features/settings/pages/debugging/view.py:214
+msgid "View local reports"
+msgstr "Zobrazit místní hlášení"
+
+#: zapzap/features/settings/pages/debugging/view.py:230
+msgid "Local crash files"
+msgstr "Místní soubory o pádech"
+
+#: zapzap/features/settings/pages/debugging/view.py:233
+msgid "Debug log"
+msgstr "Ladicí záznam"
+
+#: zapzap/features/settings/pages/debugging/view.py:258
+msgid "Technical files"
+msgstr "Technické soubory"
+
+#: zapzap/features/settings/pages/debugging/view.py:259
+msgid ""
+"Manage local files used to diagnose errors. These files are not sent "
+"automatically."
+msgstr "Spravujte místní soubory používané k diagnostice chyb. Tyto soubory se automaticky neodesílají."
+
+#: zapzap/features/settings/pages/debugging/view.py:267
+msgid "Diagnostics folder"
+msgstr "Složka diagnostiky"
+
+#: zapzap/features/settings/pages/debugging/view.py:274
+#: zapzap/features/downloads/ui/download_dialog.py:90
+#: zapzap/features/downloads/ui/downloads_menu.py:616
+msgid "Open"
+msgstr "Otevřít"
+
+#: zapzap/features/settings/pages/debugging/view.py:286
+msgid "Clean up files…"
+msgstr "Vyčistit soubory…"
+
+#: zapzap/features/settings/pages/debugging/view.py:291
+msgid "Delete old files"
+msgstr "Odstranit staré soubory"
+
+#: zapzap/features/settings/pages/debugging/view.py:294
+msgid "Remove only crash reports older than 30 days."
+msgstr "Odstranit pouze hlášení o pádu starší než 30 dní."
+
+#: zapzap/features/settings/pages/debugging/view.py:298
+msgid "Delete all logs and reports"
+msgstr "Odstranit všechny záznamy a hlášení"
+
+#: zapzap/features/settings/pages/debugging/view.py:302
+msgid "Remove every diagnostic file."
+msgstr "Odstranit všechny diagnostické soubory."
+
+#: zapzap/features/settings/pages/debugging/view.py:314
+msgid "Runtime information"
+msgstr "Informace o běhovém prostředí"
+
+#: zapzap/features/settings/pages/debugging/view.py:315
+msgid "Useful data for support and bug reports."
+msgstr "Užitečné údaje pro podporu a hlášení chyb."
+
+#: zapzap/features/settings/pages/debugging/view.py:329
+msgid "Refresh"
+msgstr "Obnovit"
+
+#: zapzap/features/settings/pages/debugging/view.py:343
+msgid "Maintenance"
+msgstr "Údržba"
+
+#: zapzap/features/settings/pages/debugging/view.py:348
+msgid ""
+"Restore ZapZap's default settings. The application will need to be restarted."
+msgstr "Obnovit výchozí nastavení ZapZapu. Aplikaci bude nutné restartovat."
+
+#: zapzap/features/settings/pages/debugging/view.py:351
+msgid "Reset…"
+msgstr "Obnovit…"
+
+#: zapzap/features/settings/pages/debugging/view.py:364
+#, python-brace-format
+msgid "{count} available"
+msgid_plural "{count} available"
+msgstr[0] "{count} dostupná"
+msgstr[1] "{count} dostupné"
+msgstr[2] "{count} dostupných"
+
+#: zapzap/features/settings/pages/debugging/view.py:369
+msgid "faulthandler.log available"
+msgstr "Soubor faulthandler.log je dostupný"
+
+#: zapzap/features/settings/pages/debugging/view.py:371
+msgid "Not available"
+msgstr "Není k dispozici"
+
+#: zapzap/features/settings/pages/debugging/view.py:382
+#, python-brace-format
+msgid "{reports} and 1 log file"
+msgstr "{reports} a 1 soubor se záznamem"
+
+#: zapzap/features/settings/pages/debugging/view.py:428
+msgid "Qt"
+msgstr "Qt"
+
+#: zapzap/features/settings/pages/debugging/view.py:429
+msgid "PyQt"
+msgstr "PyQt"
+
+#: zapzap/features/settings/pages/debugging/view.py:430
+msgid "Python"
+msgstr "Python"
+
+#: zapzap/features/settings/pages/debugging/view.py:433
+msgid "System graphics session"
+msgstr "Grafická relace systému"
+
+#: zapzap/features/settings/pages/debugging/view.py:436
+msgid "ZapZap graphics backend"
+msgstr "Grafický backend ZapZapu"
+
+#: zapzap/features/settings/pages/debugging/view.py:466
+msgid "Path copied"
+msgstr "Cesta zkopírována"
+
+#: zapzap/features/settings/pages/debugging/view.py:469
+msgid "Diagnostics copied"
+msgstr "Diagnostické údaje zkopírovány"
+
+#: zapzap/features/settings/pages/debugging/view.py:472
+msgid "Details copied"
+msgstr "Podrobnosti zkopírovány"
+
+#: zapzap/features/settings/pages/language_downloads/controller.py:99
+msgid "Show download window"
+msgstr "Zobrazit okno stahování"
+
+#: zapzap/features/settings/pages/language_downloads/controller.py:103
+msgid "Save automatically to selected folder"
+msgstr "Automaticky ukládat do vybrané složky"
+
+#: zapzap/features/settings/pages/language_downloads/controller.py:107
+msgid "Ask where to save every time"
+msgstr "Pokaždé se zeptat, kam soubor uložit"
+
+#: zapzap/features/settings/pages/language_downloads/controller.py:118
+msgid "Preview in WhatsApp"
+msgstr "Náhled ve WhatsAppu"
+
+#: zapzap/features/settings/pages/language_downloads/controller.py:119
+msgid "Download directly (where supported)"
+msgstr "Stáhnout přímo (pokud je tato možnost podporována)"
+
+#: zapzap/features/settings/pages/language_downloads/controller.py:204
+#: zapzap/features/settings/pages/language_downloads/view.py:146
+#: zapzap/ui/components/spellcheck_language_picker_dialog.py:255
+msgid "No dictionary available"
+msgstr "Není k dispozici žádný slovník"
+
+#: zapzap/features/settings/pages/language_downloads/controller.py:208
+#, python-brace-format
+msgid "{language} and {count} more"
+msgstr "{language} a dalších {count}"
+
+#: zapzap/features/settings/pages/language_downloads/view.py:22
+msgid "Manage interface language, downloads folder and spell checker."
+msgstr "Spravujte jazyk rozhraní, složku pro stahování a kontrolu pravopisu."
+
+#: zapzap/features/settings/pages/language_downloads/view.py:41
+msgid "The interface language is applied immediately."
+msgstr "Jazyk rozhraní se použije okamžitě."
+
+#: zapzap/features/settings/pages/language_downloads/view.py:60
+msgid "Download behavior"
+msgstr "Chování při stahování"
+
+#: zapzap/features/settings/pages/language_downloads/view.py:61
+msgid "Choose what happens when a download starts."
+msgstr "Vyberte, co se má stát při zahájení stahování."
+
+#: zapzap/features/settings/pages/language_downloads/view.py:69
+msgid "PDF file clicks"
+msgstr "Kliknutí na soubory PDF"
+
+#: zapzap/features/settings/pages/language_downloads/view.py:70
+msgid ""
+"Preview PDF files in WhatsApp or download them when the browser handles the "
+"PDF. WhatsApp's own preview may still open."
+msgstr "Zobrazovat náhled souborů PDF ve WhatsAppu, nebo je stahovat, pokud PDF zpracovává prohlížeč. Vlastní náhled WhatsAppu se přesto může otevřít."
+
+#: zapzap/features/settings/pages/language_downloads/view.py:80
+msgid "Set a custom folder or restore the default download location."
+msgstr "Nastavte vlastní složku nebo obnovte výchozí umístění stažených souborů."
+
+#: zapzap/features/settings/pages/language_downloads/view.py:81
+msgid "Define"
+msgstr "Nastavit"
+
+#: zapzap/features/settings/pages/language_downloads/view.py:87
+#: zapzap/features/settings/pages/network_privacy/controller.py:276
+#: zapzap/features/settings/pages/performance_experimental/view.py:310
+msgid "Restore"
+msgstr "Obnovit"
+
+#: zapzap/features/settings/pages/language_downloads/view.py:92
+#: zapzap/features/settings/pages/language_downloads/view.py:96
+msgid "Remember last folder when using \"Save as\""
+msgstr "Při použití funkce „Uložit jako“ zapamatovat poslední složku"
+
+#: zapzap/features/settings/pages/language_downloads/view.py:93
+msgid "Only for the current account session."
+msgstr "Pouze pro aktuální relaci účtu."
+
+#: zapzap/features/settings/pages/language_downloads/view.py:101
+msgid "Automatically open PDFs"
+msgstr "Automaticky otevírat soubory PDF"
+
+#: zapzap/features/settings/pages/language_downloads/view.py:103
+msgid "Open completed PDF downloads with the system default application."
+msgstr "Po dokončení stahování otevírat soubory PDF ve výchozí systémové aplikaci."
+
+#: zapzap/features/settings/pages/language_downloads/view.py:110
+msgid "Automatically open images"
+msgstr "Automaticky otevírat obrázky"
+
+#: zapzap/features/settings/pages/language_downloads/view.py:112
+msgid "Open completed image downloads with the system default application."
+msgstr "Po dokončení stahování otevírat obrázky ve výchozí systémové aplikaci."
+
+#: zapzap/features/settings/pages/language_downloads/view.py:119
+msgid "WhatsApp multiple-download permission"
+msgstr "Oprávnění WhatsAppu pro vícenásobné stahování"
+
+#: zapzap/features/settings/pages/language_downloads/view.py:121
+msgid ""
+"Clear the remembered allow or block decision for repeated WhatsApp downloads."
+msgstr "Vymazat zapamatované rozhodnutí o povolení či blokování opakovaného stahování ve WhatsAppu."
+
+#: zapzap/features/settings/pages/language_downloads/view.py:145
+msgid "Spell checker languages"
+msgstr "Jazyky kontroly pravopisu"
+
+#: zapzap/features/settings/pages/language_downloads/view.py:147
+msgid "Select…"
+msgstr "Vybrat…"
+
+#: zapzap/features/settings/pages/language_downloads/view.py:151
+msgid "Select spell checker languages"
+msgstr "Vybrat jazyky kontroly pravopisu"
+
+#: zapzap/features/settings/pages/language_downloads/view.py:153
+msgid "Dictionary files"
+msgstr "Soubory slovníků"
+
+#: zapzap/features/settings/pages/language_downloads/view.py:154
+msgid "Install, remove, or import dictionaries in ZapZap storage."
+msgstr "Instalujte, odebírejte nebo importujte slovníky do úložiště ZapZapu."
+
+#: zapzap/features/settings/pages/language_downloads/view.py:155
+msgid "Manage…"
+msgstr "Spravovat…"
+
+#: zapzap/features/settings/pages/language_downloads/view.py:158
+#: zapzap/ui/components/dictionary_manager_dialog.py:50
+#: zapzap/ui/components/dictionary_manager_dialog.py:89
+#: zapzap/ui/components/spellcheck_language_picker_dialog.py:274
+msgid "Manage dictionaries"
+msgstr "Spravovat slovníky"
+
+#: zapzap/features/settings/pages/language_downloads/view.py:160
+msgid "Open the Qt WebEngine dictionary manager."
+msgstr "Otevřít správce slovníků Qt WebEngine."
+
+#: zapzap/features/settings/pages/network_privacy/controller.py:29
+msgid "No proxy"
+msgstr "Bez proxy"
+
+#: zapzap/features/settings/pages/network_privacy/controller.py:30
+#: zapzap/features/settings/pages/network_privacy/controller.py:167
+msgid "System proxy"
+msgstr "Systémová proxy"
+
+#: zapzap/features/settings/pages/network_privacy/controller.py:31
+msgid "SOCKS5"
+msgstr "SOCKS5"
+
+#: zapzap/features/settings/pages/network_privacy/controller.py:32
+msgid "HTTP"
+msgstr "HTTP"
+
+#: zapzap/features/settings/pages/network_privacy/controller.py:33
+msgid "HTTP caching"
+msgstr "Mezipaměť HTTP"
+
+#: zapzap/features/settings/pages/network_privacy/controller.py:34
+msgid "FTP caching"
+msgstr "Mezipaměť FTP"
+
+#: zapzap/features/settings/pages/network_privacy/controller.py:150
+msgid "Uses Chromium's native WebRTC policy after restarting ZapZap."
+msgstr "Po restartování ZapZapu používá nativní zásady WebRTC prohlížeče Chromium."
+
+#: zapzap/features/settings/pages/network_privacy/controller.py:155
+msgid "Available only while an HTTP or SOCKS5 proxy is enabled."
+msgstr "Dostupné pouze při zapnuté proxy HTTP nebo SOCKS5."
+
+#: zapzap/features/settings/pages/network_privacy/controller.py:165
+msgid "No proxy configured"
+msgstr "Není nastavena žádná proxy"
+
+#: zapzap/features/settings/pages/network_privacy/controller.py:177
+#, python-brace-format
+msgid "{proxy_type} · {endpoint}"
+msgstr "{proxy_type} · {endpoint}"
+
+#: zapzap/features/settings/pages/network_privacy/controller.py:183
+#, python-brace-format
+msgid "{status} · disabled"
+msgstr "{status} · zakázáno"
+
+#: zapzap/features/settings/pages/network_privacy/controller.py:201
+msgid "Unable to apply the proxy settings. The previous proxy remains active."
+msgstr "Nastavení proxy se nepodařilo použít. Předchozí proxy zůstává aktivní."
+
+#: zapzap/features/settings/pages/network_privacy/controller.py:217
+msgid "Enter a proxy server."
+msgstr "Zadejte proxy server."
+
+#: zapzap/features/settings/pages/network_privacy/controller.py:225
+msgid "Enter a port between 1 and 65535."
+msgstr "Zadejte port v rozsahu 1 až 65535."
+
+#: zapzap/features/settings/pages/network_privacy/controller.py:264
+msgid "Restore proxy settings?"
+msgstr "Obnovit nastavení proxy?"
+
+#: zapzap/features/settings/pages/network_privacy/controller.py:266
+msgid ""
+"The global proxy settings will be removed and the default values will be "
+"restored."
+msgstr "Globální nastavení proxy bude odstraněno a budou obnoveny výchozí hodnoty."
+
+#: zapzap/features/settings/pages/network_privacy/controller.py:270
+msgid "Strict proxy isolation and WebRTC protection will not be changed."
+msgstr "Přísná izolace proxy a ochrana WebRTC se nezmění."
+
+#: zapzap/features/settings/pages/network_privacy/view.py:36
+#: zapzap/features/settings/pages/network_privacy/view.py:42
+msgid "Authentication"
+msgstr "Ověření totožnosti"
+
+#: zapzap/features/settings/pages/network_privacy/view.py:44
+msgid "Show or hide optional proxy credentials."
+msgstr "Zobrazit nebo skrýt nepovinné přihlašovací údaje k proxy."
+
+#: zapzap/features/settings/pages/network_privacy/view.py:54
+msgid "User"
+msgstr "Uživatel"
+
+#: zapzap/features/settings/pages/network_privacy/view.py:55
+msgid "Optional proxy user."
+msgstr "Nepovinné uživatelské jméno pro proxy."
+
+#: zapzap/features/settings/pages/network_privacy/view.py:58
+msgid "Password"
+msgstr "Heslo"
+
+#: zapzap/features/settings/pages/network_privacy/view.py:59
+msgid "Optional proxy password."
+msgstr "Nepovinné heslo pro proxy."
+
+#: zapzap/features/settings/pages/network_privacy/view.py:106
+msgid "There are unapplied network changes."
+msgstr "Existují nepoužité změny nastavení sítě."
+
+#: zapzap/features/settings/pages/network_privacy/view.py:111
+msgid "Apply changes"
+msgstr "Použít změny"
+
+#: zapzap/features/settings/pages/network_privacy/view.py:150
+msgid "Configure proxy, privacy protection, and network options."
+msgstr "Nastavte proxy, ochranu soukromí a možnosti sítě."
+
+#: zapzap/features/settings/pages/network_privacy/view.py:166
+msgid "Proxy"
+msgstr "Proxy"
+
+#: zapzap/features/settings/pages/network_privacy/view.py:168
+msgid ""
+"Route WhatsApp Web traffic through a proxy server. Existing connections may "
+"require reloading."
+msgstr "Směrovat provoz WhatsApp Web přes proxy server. Stávající spojení může být nutné znovu načíst."
+
+#: zapzap/features/settings/pages/network_privacy/view.py:174
+msgid "Use proxy"
+msgstr "Používat proxy"
+
+#: zapzap/features/settings/pages/network_privacy/view.py:175
+msgid "Route traffic through the proxy configured below."
+msgstr "Směrovat provoz přes níže nastavenou proxy."
+
+#: zapzap/features/settings/pages/network_privacy/view.py:178
+msgid "Type"
+msgstr "Typ"
+
+#: zapzap/features/settings/pages/network_privacy/view.py:179
+msgid "Select the proxy mode."
+msgstr "Vyberte režim proxy."
+
+#: zapzap/features/settings/pages/network_privacy/view.py:183
+msgid "Server"
+msgstr "Server"
+
+#: zapzap/features/settings/pages/network_privacy/view.py:184
+msgid "Proxy host name or IP address."
+msgstr "Název hostitele nebo IP adresa proxy serveru."
+
+#: zapzap/features/settings/pages/network_privacy/view.py:186
+msgid "Port"
+msgstr "Port"
+
+#: zapzap/features/settings/pages/network_privacy/view.py:186
+msgid "Proxy port."
+msgstr "Port proxy serveru."
+
+#: zapzap/features/settings/pages/network_privacy/view.py:191
+msgid "Strict proxy isolation"
+msgstr "Přísná izolace proxy"
+
+#: zapzap/features/settings/pages/network_privacy/view.py:193
+msgid ""
+"Prevent direct network connections when an explicit proxy is configured."
+msgstr "Zabránit přímým síťovým spojením, pokud je nastavena konkrétní proxy."
+
+#: zapzap/features/settings/pages/network_privacy/view.py:213
+msgid "Restore proxy…"
+msgstr "Obnovit proxy…"
+
+#: zapzap/features/settings/pages/network_privacy/view.py:214
+msgid "Remove the global proxy settings and restore defaults."
+msgstr "Odstranit globální nastavení proxy a obnovit výchozí hodnoty."
+
+#: zapzap/features/settings/pages/network_privacy/view.py:215
+msgid "Restore…"
+msgstr "Obnovit…"
+
+#: zapzap/features/settings/pages/network_privacy/view.py:236
+msgid "proxy.example.com"
+msgstr "proxy.example.com"
+
+#: zapzap/features/settings/pages/network_privacy/view.py:238
+msgid "8080"
+msgstr "8080"
+
+#: zapzap/features/settings/pages/network_privacy/view.py:250
+msgid "Reduce the exposure of network information."
+msgstr "Omezit zpřístupňování informací o síti."
+
+#: zapzap/features/settings/pages/network_privacy/view.py:254
+msgid "WebRTC protection"
+msgstr "Ochrana WebRTC"
+
+#: zapzap/features/settings/pages/network_privacy/view.py:256
+msgid ""
+"Blocks WebRTC APIs in page scripts. This is independent from strict proxy "
+"isolation."
+msgstr "Blokuje rozhraní WebRTC ve skriptech stránek. Tato funkce je nezávislá na přísné izolaci proxy."
+
+#: zapzap/features/settings/pages/network_privacy/view.py:261
+msgid "Legacy script-based protection"
+msgstr "Starší ochrana založená na skriptech"
+
+#: zapzap/features/settings/pages/notifications/view.py:20
+msgid "Configure notifications, privacy, and ZapZap messages."
+msgstr "Nastavte oznámení, soukromí a zprávy ZapZapu."
+
+#: zapzap/features/settings/pages/notifications/view.py:34
+msgid "Choose which information may appear in notifications."
+msgstr "Vyberte, jaké informace se mohou zobrazovat v oznámeních."
+
+#: zapzap/features/settings/pages/notifications/view.py:41
+msgid "Show WhatsApp notifications using the desktop notification system."
+msgstr "Zobrazovat oznámení WhatsAppu prostřednictvím systému oznámení pracovní plochy."
+
+#: zapzap/features/settings/pages/notifications/view.py:47
+msgid "Contact photo"
+msgstr "Fotografie kontaktu"
+
+#: zapzap/features/settings/pages/notifications/view.py:48
+msgid "Show the sender's photo when available."
+msgstr "Zobrazit fotografii odesílatele, pokud je k dispozici."
+
+#: zapzap/features/settings/pages/notifications/view.py:51
+msgid "Contact name"
+msgstr "Jméno kontaktu"
+
+#: zapzap/features/settings/pages/notifications/view.py:52
+msgid "Show the sender or group name."
+msgstr "Zobrazit jméno odesílatele nebo skupiny."
+
+#: zapzap/features/settings/pages/notifications/view.py:55
+msgid "Message preview"
+msgstr "Náhled zprávy"
+
+#: zapzap/features/settings/pages/notifications/view.py:56
+msgid "Show the content of the received message."
+msgstr "Zobrazit obsah přijaté zprávy."
+
+#: zapzap/features/settings/pages/notifications/view.py:80
+msgid "ZapZap messages"
+msgstr "Zprávy ZapZapu"
+
+#: zapzap/features/settings/pages/notifications/view.py:81
+msgid "Control occasional messages shown by the application itself."
+msgstr "Nastavte občasná sdělení zobrazovaná samotnou aplikací."
+
+#: zapzap/features/settings/pages/notifications/view.py:85
+msgid "Support reminders"
+msgstr "Připomenutí podpory"
+
+#: zapzap/features/settings/pages/notifications/view.py:87
+msgid "Occasionally show messages supporting ZapZap's development."
+msgstr "Občas zobrazit zprávy podporující vývoj ZapZapu."
+
+#: zapzap/features/settings/pages/notifications/view.py:115
+msgid "Privacy presets"
+msgstr "Předvolby soukromí"
+
+#: zapzap/features/settings/pages/notifications/view.py:118
+msgid "Quickly choose which notification details are visible."
+msgstr "Rychle vyberte, které podrobnosti se zobrazí v oznámeních."
+
+#: zapzap/features/settings/pages/notifications/view.py:122
+msgid "Show everything"
+msgstr "Zobrazit vše"
+
+#: zapzap/features/settings/pages/notifications/view.py:125
+msgid "Hide content"
+msgstr "Skrýt obsah"
+
+#: zapzap/features/settings/pages/notifications/view.py:128
+msgid "Maximum privacy"
+msgstr "Maximální soukromí"
+
+#: zapzap/features/settings/pages/performance_experimental/controller.py:205
+msgid ""
+"Defines where the HTTP cache will be stored.\n"
+"Disk: faster after restart.\n"
+"Memory: faster, but lost on exit.\n"
+"No cache: lower disk usage, slower."
+msgstr "Určuje, kam se bude ukládat mezipaměť HTTP.\nDisk: rychlejší po restartování.\nPaměť: rychlejší, ale při ukončení se vymaže.\nBez mezipaměti: menší využití disku, pomalejší."
+
+#: zapzap/features/settings/pages/performance_experimental/controller.py:213
+#, python-brace-format
+msgid ""
+"Maximum HTTP cache size: {maximum} MiB.\n"
+"0 MiB uses Chromium's automatic cache management."
+msgstr "Maximální velikost mezipaměti HTTP: {maximum} MiB.\nPři hodnotě 0 MiB se použije automatická správa mezipaměti Chromia."
+
+#: zapzap/features/settings/pages/performance_experimental/controller.py:218
+msgid ""
+"Keeps cookies between restarts.\n"
+"Disabling may cause frequent logouts."
+msgstr "Zachovává cookies mezi spuštěními.\nVypnutí může způsobovat časté odhlašování."
+
+#: zapzap/features/settings/pages/performance_experimental/controller.py:222
+msgid ""
+"Runs GPU and rendering in the same process.\n"
+"May reduce memory usage, but can cause instability."
+msgstr "Spouští GPU a vykreslování ve stejném procesu.\nMůže snížit spotřebu paměti, ale způsobit nestabilitu."
+
+#: zapzap/features/settings/pages/performance_experimental/controller.py:228
+msgid ""
+"Disables GPU hardware acceleration.\n"
+"Recommended only for old GPUs or problematic drivers."
+msgstr "Vypne hardwarovou akceleraci GPU.\nDoporučeno pouze pro starší grafické karty nebo problematické ovladače."
+
+#: zapzap/features/settings/pages/performance_experimental/controller.py:234
+msgid ""
+"Automatically honors an unambiguous DRI_PRIME selector on systems with "
+"multiple Linux render GPUs. Otherwise, adds --disable-gpu-compositing when "
+"one GPU has no connected display.\n"
+"\n"
+"Disable this only if the automatic workaround causes problems. Restart "
+"required."
+msgstr "Na systémech s více vykreslovacími GPU automaticky respektuje jednoznačný výběr DRI_PRIME. Jinak přidá parametr --disable-gpu-compositing, pokud jedna GPU nemá připojený displej.\n\nVypínejte pouze tehdy, pokud automatické řešení způsobuje potíže. Vyžaduje restart."
+
+#: zapzap/features/settings/pages/performance_experimental/controller.py:243
+msgid ""
+"Disables GPU VSync.\n"
+"May reduce latency, but can increase power usage and tearing."
+msgstr "Vypne synchronizaci VSync na GPU.\nMůže snížit latenci, ale zvýšit spotřebu energie a trhání obrazu."
+
+#: zapzap/features/settings/pages/performance_experimental/controller.py:249
+msgid ""
+"Forces software rendering.\n"
+"Use only in case of graphical issues.\n"
+"May significantly reduce performance."
+msgstr "Vynutí softwarové vykreslování.\nPoužívejte pouze při grafických problémech.\nMůže výrazně snížit výkon."
+
+#: zapzap/features/settings/pages/performance_experimental/controller.py:256
+msgid ""
+"Avoids GPU-backed video frame buffers.\n"
+"May help with black screens, flickering, and GPU crashes.\n"
+"Restart required."
+msgstr "Nepoužívá obrazové buffery videa spravované GPU.\nMůže pomoci při černé obrazovce, blikání a pádech GPU.\nVyžaduje restart."
+
+#: zapzap/features/settings/pages/performance_experimental/controller.py:263
+msgid ""
+"Disables zero-copy GPU buffer transfers.\n"
+"May improve compatibility with some graphics drivers.\n"
+"Restart required."
+msgstr "Vypne přenosy bufferů GPU bez kopírování.\nMůže zlepšit kompatibilitu s některými grafickými ovladači.\nVyžaduje restart."
+
+#: zapzap/features/settings/pages/performance_experimental/controller.py:270
+msgid ""
+"Disables hardware video decoding without disabling all GPU acceleration.\n"
+"Use when videos play only audio, appear white or black, flicker, or cause "
+"crashes.\n"
+"May increase CPU and battery usage. Restart required."
+msgstr "Vypne hardwarové dekódování videa, aniž by vypnulo veškerou akceleraci GPU.\nPoužijte, pokud se u videí přehrává pouze zvuk, obraz je bílý či černý, bliká nebo způsobuje pády aplikace.\nMůže zvýšit zatížení procesoru a spotřebu baterie. Vyžaduje restart."
+
+#: zapzap/features/settings/pages/performance_experimental/controller.py:279
+msgid ""
+"Forces the GBM backend on Wayland.\n"
+"Known to fix severe typing lag on NVIDIA drivers."
+msgstr "Vynutí backend GBM ve Waylandu.\nJe známo, že řeší výrazné zpoždění psaní u ovladačů NVIDIA."
+
+#: zapzap/features/settings/pages/performance_experimental/controller.py:285
+msgid ""
+"Disables the accessibility bus.\n"
+"Known to fix typing lag or CPU spikes in QtWebEngine."
+msgstr "Vypne sběrnici přístupnosti.\nMůže vyřešit zpoždění psaní nebo nárazové vytížení procesoru v QtWebEngine."
+
+#: zapzap/features/settings/pages/performance_experimental/controller.py:291
+msgid ""
+"Runs the entire Chromium engine in a single process.\n"
+"Reduces memory usage, but may cause crashes.\n"
+"Experimental usage."
+msgstr "Spustí celý engine Chromium v jediném procesu.\nSnižuje spotřebu paměti, ale může způsobovat pády.\nExperimentální funkce."
+
+#: zapzap/features/settings/pages/performance_experimental/controller.py:298
+msgid ""
+"Uses a separate process per site.\n"
+"Safer and more stable.\n"
+"May increase memory usage."
+msgstr "Pro každý web používá samostatný proces.\nBezpečnější a stabilnější řešení.\nMůže zvýšit spotřebu paměti."
+
+#: zapzap/features/settings/pages/performance_experimental/controller.py:305
+msgid ""
+"JavaScript (V8) memory limit.\n"
+"Automatic is the safest option.\n"
+"Higher values allow heavier pages.\n"
+"\n"
+"Restart required."
+msgstr "Limit paměti JavaScriptu (V8).\nAutomatická hodnota je nejbezpečnější.\nVyšší hodnoty umožňují provoz náročnějších stránek.\n\nVyžaduje restart."
+
+#: zapzap/features/settings/pages/performance_experimental/controller.py:313
+msgid ""
+"Enables V8 predictable garbage collection schedule.\n"
+"This adds --js-flags=--predictable-gc-schedule and --disable-gpu to "
+"QTWEBENGINE_CHROMIUM_FLAGS.\n"
+"\n"
+"Experimental option. Restart required."
+msgstr "Zapne předvídatelné plánování uvolňování paměti V8.\nPřidá parametry --js-flags=--predictable-gc-schedule a --disable-gpu do QTWEBENGINE_CHROMIUM_FLAGS.\n\nExperimentální možnost. Vyžaduje restart."
+
+#: zapzap/features/settings/pages/performance_experimental/controller.py:320
+msgid ""
+"Enables smooth scrolling animations.\n"
+"Disabling may reduce CPU usage."
+msgstr "Zapne plynulé animace posouvání.\nVypnutí může snížit vytížení procesoru."
+
+#: zapzap/features/settings/pages/performance_experimental/controller.py:324
+msgid ""
+"Allows background tabs to reduce resource usage.\n"
+"Disabling keeps timers active, but uses more resources."
+msgstr "Umožní kartám na pozadí omezit spotřebu prostředků.\nPo vypnutí zůstanou časovače aktivní, ale zvýší se spotřeba prostředků."
+
+#: zapzap/features/settings/pages/performance_experimental/controller.py:330
+msgid ""
+"Disables CSS and JavaScript animations.\n"
+"May improve performance on slower machines."
+msgstr "Vypne animace CSS a JavaScriptu.\nMůže zlepšit výkon pomalejších počítačů."
+
+#: zapzap/features/settings/pages/performance_experimental/controller.py:336
+msgid ""
+"Disables pinch-to-zoom gesture on touchpads.\n"
+"Useful if accidental zooming occurs during scrolling."
+msgstr "Vypne gesto přiblížení dvěma prsty na touchpadech.\nUžitečné, pokud při posouvání dochází k nechtěnému přiblížení."
+
+#: zapzap/features/settings/pages/performance_experimental/controller.py:342
+msgid ""
+"Uses Selection.modify() with visual directions for Ctrl+Arrow word "
+"navigation.\n"
+"This fixes reversed cursor movement in RTL text inside WhatsApp Web message "
+"fields.\n"
+"\n"
+"Restart or reload WhatsApp Web after changing this option."
+msgstr "Pro pohyb mezi slovy pomocí Ctrl+šipka používá Selection.modify() s vizuálními směry.\nOpravuje obrácený pohyb kurzoru v textu zpráv WhatsApp Web psaném zprava doleva.\n\nPo změně této možnosti restartujte aplikaci nebo znovu načtěte WhatsApp Web."
+
+#: zapzap/features/settings/pages/performance_experimental/controller.py:348
+msgid ""
+"Restores all performance settings\n"
+"to safe default values."
+msgstr "Obnoví všechna nastavení výkonu\nna bezpečné výchozí hodnoty."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:22
+msgid "Tune cache, GPU, processes, and advanced behavior."
+msgstr "Upravte mezipaměť, GPU, procesy a pokročilé chování."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:40
+msgid "Advanced warning"
+msgstr "Upozornění – pokročilá nastavení"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:41
+msgid "These options may require restart and can affect stability."
+msgstr "Tyto možnosti mohou vyžadovat restart a ovlivnit stabilitu."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:47
+msgid ""
+"Change these settings only if you understand the trade-offs. Restart ZapZap "
+"after changing rendering, process, or JavaScript memory options."
+msgstr "Tato nastavení měňte pouze tehdy, pokud rozumíte jejich důsledkům. Po změně vykreslování, procesů nebo limitu paměti JavaScriptu restartujte ZapZap."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:58
+msgid "Rendering profile"
+msgstr "Profil vykreslování"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:60
+msgid ""
+"Choose a predefined rendering configuration or customize individual options."
+msgstr "Vyberte přednastavenou konfiguraci vykreslování nebo upravte jednotlivé možnosti."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:66
+msgid "Compatibility"
+msgstr "Kompatibilita"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:67
+msgid "Manual"
+msgstr "Ručně"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:69
+msgid "Recommended settings with hardware acceleration enabled."
+msgstr "Doporučená nastavení se zapnutou hardwarovou akcelerací."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:71
+msgid ""
+"Improves stability on systems with video, flickering or GPU rendering issues."
+msgstr "Zlepšuje stabilitu systémů s problémy s videem, blikáním nebo vykreslováním pomocí GPU."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:74
+msgid "Use custom GPU and rendering options."
+msgstr "Použít vlastní nastavení GPU a vykreslování."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:97
+msgid "Cache"
+msgstr "Mezipaměť"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:98
+msgid "Control HTTP cache and persistent cookies."
+msgstr "Nastavte mezipaměť HTTP a trvalé ukládání cookies."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:102
+msgid "Cache type"
+msgstr "Typ mezipaměti"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:103
+msgid "Defines where the HTTP cache is stored."
+msgstr "Určuje, kam se ukládá mezipaměť HTTP."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:107
+msgid "Maximum cache size"
+msgstr "Maximální velikost mezipaměti"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:108
+msgid "0 MiB uses Chromium's automatic cache management."
+msgstr "Při hodnotě 0 MiB se použije automatická správa mezipaměti Chromia."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:112
+msgid "Persistent cookies"
+msgstr "Trvalé cookies"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:113
+msgid "Keeps cookies between restarts."
+msgstr "Zachovává cookies mezi spuštěními."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:128
+msgid "GPU and rendering"
+msgstr "GPU a vykreslování"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:129
+msgid "Rendering options for problematic drivers or hardware."
+msgstr "Možnosti vykreslování pro problematické ovladače nebo hardware."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:133
+msgid "In-process GPU"
+msgstr "GPU ve stejném procesu"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:134
+msgid "May reduce memory usage, but can cause instability."
+msgstr "Může snížit spotřebu paměti, ale způsobit nestabilitu."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:137
+msgid "Disable GPU"
+msgstr "Vypnout GPU"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:138
+msgid "Recommended only for old GPUs or problematic drivers."
+msgstr "Doporučeno pouze pro starší GPU nebo problematické ovladače."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:141
+msgid "Automatic multi-GPU workaround"
+msgstr "Automatické řešení pro více GPU"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:143
+msgid ""
+"Honors DRI_PRIME or adjusts GPU compositing for a headless secondary GPU."
+msgstr "Respektuje DRI_PRIME nebo upraví kompozici GPU pro sekundární GPU bez připojeného displeje."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:147
+msgid "Disable GPU VSync"
+msgstr "Vypnout VSync GPU"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:148
+msgid "May reduce latency, but can increase tearing."
+msgstr "Může snížit latenci, ale zvýšit trhání obrazu."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:151
+msgid "Force software rendering"
+msgstr "Vynutit softwarové vykreslování"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:152
+msgid "Use only for graphical issues."
+msgstr "Používejte pouze při grafických problémech."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:155
+msgid "Disable GPU memory buffer for video"
+msgstr "Vypnout obrazové buffery GPU pro video"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:157
+msgid ""
+"Avoid GPU-backed video frame buffers. May help with black screens, "
+"flickering and GPU crashes."
+msgstr "Nepoužívat obrazové buffery videa spravované GPU. Může pomoci při černé obrazovce, blikání a pádech GPU."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:162
+msgid "Disable zero-copy"
+msgstr "Vypnout zero-copy"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:164
+msgid ""
+"Disable zero-copy GPU buffer transfers. May improve compatibility with some "
+"graphics drivers."
+msgstr "Vypne přenosy bufferů GPU bez kopírování. Může zlepšit kompatibilitu s některými grafickými ovladači."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:169
+msgid "Use software video decoding"
+msgstr "Použít softwarové dekódování videa"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:171
+msgid ""
+"Disables hardware video decoding to fix videos that appear white, black, "
+"flicker, or cause crashes. This may increase CPU and battery usage."
+msgstr "Vypne hardwarové dekódování videa a může vyřešit bílý či černý obraz, blikání nebo pády. Může zvýšit zatížení procesoru a spotřebu baterie."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:177
+msgid "Force GBM"
+msgstr "Vynutit GBM"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:178
+msgid "Known NVIDIA typing lag fix."
+msgstr "Známá oprava zpoždění psaní u NVIDIA."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:181
+msgid "Disable accessibility bus"
+msgstr "Vypnout sběrnici přístupnosti"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:182
+msgid "Known typing lag or CPU spike fix in QtWebEngine."
+msgstr "Známá oprava zpoždění psaní nebo nárazového vytížení procesoru v QtWebEngine."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:214
+msgid "Processes"
+msgstr "Procesy"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:215
+msgid "Chromium process model options."
+msgstr "Možnosti modelu procesů Chromia."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:219
+msgid "Single process"
+msgstr "Jediný proces"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:220
+msgid "Experimental; reduces memory usage but may cause crashes."
+msgstr "Experimentální; snižuje spotřebu paměti, ale může způsobovat pády."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:223
+msgid "Process per site"
+msgstr "Samostatný proces pro každý web"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:224
+msgid "Safer and more stable, but may increase memory usage."
+msgstr "Bezpečnější a stabilnější, ale může zvýšit spotřebu paměti."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:235
+msgid "JavaScript memory"
+msgstr "Paměť JavaScriptu"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:236
+msgid "V8 memory limit. Restart required."
+msgstr "Limit paměti V8. Vyžaduje restart."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:240
+msgid "JavaScript memory limit"
+msgstr "Limit paměti JavaScriptu"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:241
+msgid "Automatic is the safest option."
+msgstr "Automatická hodnota je nejbezpečnější."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:245
+msgid "JavaScript GC predictable schedule (experimental)"
+msgstr "Předvídatelné plánování uvolňování paměti JavaScriptu (experimentální)"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:246
+msgid "Enables predictable V8 garbage collection and disables GPU."
+msgstr "Zapne předvídatelné uvolňování paměti V8 a vypne GPU."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:257
+msgid "Web behavior"
+msgstr "Chování webového obsahu"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:258
+msgid "Behavior options for rendered web content."
+msgstr "Možnosti chování vykreslovaného webového obsahu."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:262
+msgid "Smooth scrolling"
+msgstr "Plynulé posouvání"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:263
+msgid "Disabling may reduce CPU usage."
+msgstr "Vypnutí může snížit vytížení procesoru."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:266
+msgid "Background throttling"
+msgstr "Omezování karet na pozadí"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:267
+msgid "Allows background tabs to reduce resource usage."
+msgstr "Umožní kartám na pozadí omezit spotřebu prostředků."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:270
+msgid "Disable animations"
+msgstr "Vypnout animace"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:271
+msgid "May improve performance on slower machines."
+msgstr "Může zlepšit výkon pomalejších počítačů."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:274
+msgid "Disable pinch-to-zoom"
+msgstr "Vypnout přiblížení dvěma prsty"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:275
+msgid "Useful if accidental zooming occurs during scrolling."
+msgstr "Užitečné, pokud při posouvání dochází k nechtěnému přiblížení."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:278
+msgid "Fix Ctrl+Arrow cursor movement"
+msgstr "Opravit pohyb kurzoru pomocí Ctrl+šipka"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:280
+msgid ""
+"Use visual word navigation in editable fields to fix RTL text cursor "
+"movement."
+msgstr "Použít vizuální pohyb po slovech v editovatelných polích a opravit pohyb kurzoru v textu zprava doleva."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:303
+msgid "Restore defaults"
+msgstr "Obnovit výchozí nastavení"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:304
+msgid "Return performance settings to safe defaults."
+msgstr "Vrátit nastavení výkonu na bezpečné výchozí hodnoty."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:308
+msgid "Restore performance defaults"
+msgstr "Obnovit výchozí nastavení výkonu"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:309
+msgid "Restores all performance settings to safe default values."
+msgstr "Obnoví všechna nastavení výkonu na bezpečné výchozí hodnoty."
+
+#: zapzap/features/settings/pages/permissions/view.py:23
+msgid "Define which permissions can be granted automatically to WhatsApp Web."
+msgstr "Určete, která oprávnění lze WhatsApp Web udělit automaticky."
+
+#: zapzap/features/settings/pages/permissions/view.py:40
+msgid "Disabled permissions will continue to be requested when needed."
+msgstr "O vypnutá oprávnění bude aplikace podle potřeby nadále žádat."
+
+#: zapzap/features/settings/pages/permissions/view.py:51
+msgid "Allow all"
+msgstr "Povolit vše"
+
+#: zapzap/features/settings/pages/permissions/view.py:52
+msgid "Remove all"
+msgstr "Odebrat vše"
+
+#: zapzap/features/settings/pages/permissions/view.py:60
+msgid "Device access"
+msgstr "Přístup k zařízení"
+
+#: zapzap/features/settings/pages/permissions/view.py:82
+msgid "Location"
+msgstr "Poloha"
+
+#: zapzap/features/settings/pages/permissions/view.py:83
+msgid "Automatically allow access to your location."
+msgstr "Automaticky povolit přístup k vaší poloze."
+
+#: zapzap/features/settings/pages/permissions/view.py:89
+msgid "Sharing"
+msgstr "Sdílení"
+
+#: zapzap/features/settings/pages/permissions/view.py:105
+msgid "Advanced"
+msgstr "Pokročilé"
+
+#: zapzap/features/settings/pages/permissions/view.py:109
+msgid "Pointer lock"
+msgstr "Uzamčení ukazatele"
+
+#: zapzap/features/settings/pages/permissions/view.py:110
+msgid "Automatically allow the page to capture the mouse pointer."
+msgstr "Automaticky povolit stránce převzít ovládání ukazatele myši."
+
+#: zapzap/features/settings/pages/system_startup/view.py:24
+msgid ""
+"Configure how ZapZap starts, behaves in the system, and integrates with "
+"Linux."
+msgstr "Nastavte spouštění ZapZapu, jeho chování v systému a integraci s Linuxem."
+
+#: zapzap/features/settings/pages/system_startup/view.py:41
+msgid "Define how ZapZap behaves when your session starts."
+msgstr "Určete, jak se má ZapZap chovat při zahájení relace."
+
+#: zapzap/features/settings/pages/system_startup/view.py:46
+msgid "Open ZapZap automatically when the session starts."
+msgstr "Automaticky spustit ZapZap při zahájení relace."
+
+#: zapzap/features/settings/pages/system_startup/view.py:49
+msgid "Start in the background"
+msgstr "Spustit na pozadí"
+
+#: zapzap/features/settings/pages/system_startup/view.py:50
+msgid "Open without showing the main window."
+msgstr "Spustit bez zobrazení hlavního okna."
+
+#: zapzap/features/settings/pages/system_startup/view.py:63
+msgid "Window"
+msgstr "Okno"
+
+#: zapzap/features/settings/pages/system_startup/view.py:64
+msgid "Define what happens when the main window is closed."
+msgstr "Určete, co se stane při zavření hlavního okna."
+
+#: zapzap/features/settings/pages/system_startup/view.py:96
+msgid ""
+"Choose whether ZapZap continues in the background or quits when the window "
+"is closed."
+msgstr "Určete, zda ZapZap po zavření okna zůstane běžet na pozadí, nebo se ukončí."
+
+#: zapzap/features/settings/pages/system_startup/view.py:110
+msgid "Linux integration"
+msgstr "Integrace s Linuxem"
+
+#: zapzap/features/settings/pages/system_startup/view.py:111
+msgid "Settings related to the desktop environment and platform."
+msgstr "Nastavení související s pracovním prostředím a platformou."
+
+#: zapzap/features/settings/pages/system_startup/view.py:115
+msgid "System file dialogs"
+msgstr "Systémové dialogy pro výběr souborů"
+
+#: zapzap/features/settings/pages/system_startup/view.py:116
+msgid "Use the file picker provided by the desktop environment."
+msgstr "Používat dialog pro výběr souborů poskytovaný pracovním prostředím."
+
+#: zapzap/features/settings/pages/system_startup/view.py:128
+msgid "Display backend"
+msgstr "Grafický backend"
+
+#: zapzap/features/settings/pages/system_startup/view.py:130
+msgid ""
+"Automatic is recommended and uses the native backend for the current "
+"session. X11 is available as a compatibility fallback."
+msgstr "Doporučujeme automatickou volbu, která používá nativní backend aktuální relace. X11 je k dispozici jako záložní řešení kvůli kompatibilitě."
+
+#: zapzap/features/settings/pages/system_startup/view.py:143
+msgid "Recommended. Use Wayland in Wayland sessions and X11 in X11 sessions."
+msgstr "Doporučeno. V relacích Wayland použije Wayland a v relacích X11 použije X11."
+
+#: zapzap/features/settings/pages/system_startup/view.py:148
+msgid "Wayland"
+msgstr "Wayland"
+
+#: zapzap/features/settings/pages/system_startup/view.py:150
+msgid "Force the native Wayland backend."
+msgstr "Vynutit nativní backend Waylandu."
+
+#: zapzap/features/settings/pages/system_startup/view.py:153
+msgid "X11 / XWayland"
+msgstr "X11 / XWayland"
+
+#: zapzap/features/settings/pages/system_startup/view.py:156
+msgid "Use the X11 backend. In Wayland sessions, this runs through XWayland."
+msgstr "Použít backend X11. V relacích Wayland poběží prostřednictvím XWaylandu."
+
+#: zapzap/features/settings/pages/system_startup/view.py:172
+msgid "Choose the Qt display backend. Changes require restart."
+msgstr "Vyberte grafický backend Qt. Změny vyžadují restart."
+
+#: zapzap/features/downloads/ui/download_dialog.py:101
+msgid "More"
+msgstr "Další"
+
+#: zapzap/features/downloads/ui/download_dialog.py:105
+msgid "Save as"
+msgstr "Uložit jako"
+
+#: zapzap/features/downloads/ui/downloads_menu.py:238
+#: zapzap/features/downloads/ui/downloads_menu.py:619
+msgid "Show in folder"
+msgstr "Zobrazit ve složce"
+
+#: zapzap/features/downloads/ui/downloads_menu.py:255
+#: zapzap/features/downloads/ui/downloads_menu.py:628
+msgid "Pause"
+msgstr "Pozastavit"
+
+#: zapzap/features/downloads/ui/downloads_menu.py:262
+#: zapzap/features/downloads/ui/downloads_menu.py:639
+msgid "Resume"
+msgstr "Pokračovat"
+
+#: zapzap/features/downloads/ui/downloads_menu.py:430
+#: zapzap/features/downloads/ui/downloads_menu.py:431
+msgid "Queued"
+msgstr "Ve frontě"
+
+#: zapzap/features/downloads/ui/downloads_menu.py:432
+msgid "Paused"
+msgstr "Pozastaveno"
+
+#: zapzap/features/downloads/ui/downloads_menu.py:433
+msgid "Interrupted"
+msgstr "Přerušeno"
+
+#: zapzap/features/downloads/ui/downloads_menu.py:434
+msgid "Cancelled"
+msgstr "Zrušeno"
+
+#: zapzap/features/downloads/ui/downloads_menu.py:435
+msgid "Blocked"
+msgstr "Blokováno"
+
+#: zapzap/features/downloads/ui/downloads_menu.py:436
+msgid "Completed"
+msgstr "Dokončeno"
+
+#: zapzap/features/downloads/ui/downloads_menu.py:622
+msgid "Delete file"
+msgstr "Smazat soubor"
+
+#: zapzap/features/downloads/ui/downloads_menu.py:655
+msgid "Remove from download history"
+msgstr "Odebrat z historie stahování"
+
+#: zapzap/features/downloads/ui/downloads_menu.py:692
+msgid "No recent downloads"
+msgstr "Žádná nedávná stahování"
+
+#: zapzap/features/downloads/ui/downloads_menu.py:786
+#: zapzap/features/downloads/ui/downloads_menu.py:1070
+msgid "Open downloads folder"
+msgstr "Otevřít složku stažených souborů"
+
+#: zapzap/features/downloads/ui/downloads_menu.py:824
+msgid "All download history"
+msgstr "Celá historie stahování"
+
+#: zapzap/features/downloads/ui/downloads_menu.py:1061
+msgid "Clear download history"
+msgstr "Vymazat historii stahování"
+
+#: zapzap/features/downloads/ui/multiple_download_dialog.py:21
+msgid "Multiple downloads"
+msgstr "Vícenásobné stahování"
+
+#: zapzap/features/downloads/ui/multiple_download_dialog.py:22
+msgid "WhatsApp wants to download multiple files."
+msgstr "WhatsApp chce stáhnout více souborů."
+
+#: zapzap/features/downloads/ui/multiple_download_dialog.py:24
+msgid "Do you want to allow these additional downloads?"
+msgstr "Chcete povolit tato další stahování?"
+
+#: zapzap/features/downloads/ui/multiple_download_dialog.py:28
+msgid "Allow once"
+msgstr "Povolit jednou"
+
+#: zapzap/features/downloads/ui/multiple_download_dialog.py:32
+msgid "Always allow"
+msgstr "Vždy povolit"
+
+#: zapzap/features/downloads/ui/multiple_download_dialog.py:36
+msgid "Block"
+msgstr "Blokovat"
+
+#: zapzap/features/browser/shell/browser_controller.py:294
+msgid "Flatpak sandbox help"
+msgstr "Nápověda k sandboxu Flatpaku"
+
+#: zapzap/features/browser/shell/browser_controller.py:319
+msgid "Flatpak sandbox"
+msgstr "Sandbox Flatpaku"
+
+#: zapzap/features/browser/shell/browser_controller.py:320
+msgid "ZapZap is running in Flatpak sandbox."
+msgstr "ZapZap běží v sandboxu Flatpaku."
+
+#: zapzap/features/browser/shell/browser_controller.py:322
+msgid ""
+"Some features like opening files or drag-and-drop may require additional "
+"permissions."
+msgstr "Některé funkce, například otevírání souborů nebo přetahování, mohou vyžadovat další oprávnění."
+
+#: zapzap/features/browser/shell/browser_controller.py:327
+msgid "Instructions"
+msgstr "Pokyny"
+
+#: zapzap/features/browser/shell/browser_controller.py:328
+msgid "Copy command"
+msgstr "Kopírovat příkaz"
+
+#: zapzap/features/browser/shell/browser_controller.py:662
+msgid "Account disabled"
+msgstr "Účet je zakázán"
+
+#: zapzap/features/browser/shell/browser_controller.py:663
+msgid "This account is disabled."
+msgstr "Tento účet je zakázán."
+
+#: zapzap/features/browser/shell/browser_controller.py:665
+msgid ""
+"You can reactivate it now or use the right-click menu to manage this account."
+msgstr "Můžete jej znovu aktivovat nyní nebo účet spravovat pomocí nabídky po kliknutí pravým tlačítkem."
+
+#: zapzap/features/browser/shell/browser_controller.py:670
+msgid "Activate"
+msgstr "Aktivovat"
+
+#: zapzap/features/browser/shell/browser_controller.py:671
+msgid "Not now"
+msgstr "Teď ne"
+
+#: zapzap/features/browser/web/web_view.py:309
+#: zapzap/ui/components/integrated_account_selector.py:57
+msgid "Account selector"
+msgstr "Výběr účtu"
+
+#: zapzap/features/browser/web/web_view.py:469
+msgid "Chat list width"
+msgstr "Šířka seznamu chatů"
+
+#: zapzap/features/browser/web/web_view.py:471
+msgid ""
+"Drag or use the arrow keys to resize. Double-click or press Enter to restore "
+"the default width."
+msgstr "Šířku změňte přetažením nebo pomocí šipek. Dvojitým kliknutím nebo stisknutím Enter obnovíte výchozí šířku."
+
+#: zapzap/features/browser/web/web_view.py:552
+msgid "Undo"
+msgstr "Zpět"
+
+#: zapzap/features/browser/web/web_view.py:552
+msgid "Redo"
+msgstr "Znovu"
+
+#: zapzap/features/browser/web/web_view.py:552
+msgid "Cut"
+msgstr "Vyjmout"
+
+#: zapzap/features/browser/web/web_view.py:553
+msgid "Paste"
+msgstr "Vložit"
+
+#: zapzap/features/browser/web/web_view.py:553
+msgid "Select all"
+msgstr "Vybrat vše"
+
+#: zapzap/features/browser/web/web_view.py:554
+msgid "Save image"
+msgstr "Uložit obrázek"
+
+#: zapzap/features/browser/web/web_view.py:554
+msgid "Copy image"
+msgstr "Kopírovat obrázek"
+
+#: zapzap/features/browser/web/web_view.py:555
+#: zapzap/features/browser/web/web_view.py:585
+msgid "Copy link address"
+msgstr "Kopírovat adresu odkazu"
+
+#: zapzap/features/browser/web/web_view.py:603
+msgid "Check Spelling"
+msgstr "Kontrola pravopisu"
+
+#: zapzap/features/browser/web/web_view.py:609
+msgid "Languages…"
+msgstr "Jazyky…"
+
+#: zapzap/features/browser/web/web_view.py:612
+msgid "Choose the languages used by the spell checker."
+msgstr "Vyberte jazyky používané při kontrole pravopisu."
+
+#: zapzap/features/browser/web/web_view.py:1127
+#: zapzap/ui/components/card_user.py:304
+msgid "Account"
+msgstr "Účet"
+
+#: zapzap/features/browser/web/web_view.py:1129
+#, python-brace-format
+msgid "DevTools - {}"
+msgstr "Vývojářské nástroje – {}"
+
+#: zapzap/features/browser/web/page_controller.py:314
+msgid "your microphone"
+msgstr "váš mikrofon"
+
+#: zapzap/features/browser/web/page_controller.py:315
+msgid "your camera"
+msgstr "vaši kameru"
+
+#: zapzap/features/browser/web/page_controller.py:316
+msgid "your camera and microphone"
+msgstr "vaši kameru a mikrofon"
+
+#: zapzap/features/browser/web/page_controller.py:317
+msgid "your location"
+msgstr "vaši polohu"
+
+#: zapzap/features/browser/web/page_controller.py:318
+msgid "your screen contents"
+msgstr "obsah vaší obrazovky"
+
+#: zapzap/features/browser/web/page_controller.py:319
+msgid "your screen contents and audio"
+msgstr "obsah vaší obrazovky a zvuk"
+
+#: zapzap/features/browser/web/page_controller.py:320
+msgid "mouse lock"
+msgstr "uzamčení ukazatele myši"
+
+#: zapzap/features/browser/web/page_controller.py:322
+msgid "a system feature"
+msgstr "systémovou funkci"
+
+#: zapzap/features/browser/web/page_controller.py:326
+msgid "Permission request"
+msgstr "Žádost o oprávnění"
+
+#: zapzap/features/browser/web/page_controller.py:327
+#, python-brace-format
+msgid ""
+"WhatsApp Web is requesting access to {}.\n"
+"\n"
+"Allow?"
+msgstr "WhatsApp Web žádá o přístup k položce: {}.\n\nPovolit?"
+
+#: zapzap/features/browser/web/popup_window.py:65
+msgid "Manual close unavailable"
+msgstr "Ruční zavření není možné"
+
+#: zapzap/features/browser/web/popup_window.py:67
+msgid ""
+"To prevent the application from becoming unresponsive, this window cannot be "
+"closed manually. Use WhatsApp's End call button. The window will close when "
+"WhatsApp requests it."
+msgstr "Aby aplikace přestala reagovat, nelze toto okno zavřít ručně. Použijte tlačítko Ukončit hovor ve WhatsAppu. Okno se zavře, jakmile o to WhatsApp požádá."
+
+#: zapzap/features/accounts/domain/profile_sync.py:49
+msgid "WhatsApp Web is unavailable."
+msgstr "WhatsApp Web není dostupný."
+
+#: zapzap/features/accounts/domain/profile_sync.py:56
+#: zapzap/features/accounts/domain/profile_sync.py:113
+msgid "The WhatsApp page returned invalid avatar data."
+msgstr "Stránka WhatsAppu vrátila neplatná data avataru."
+
+#: zapzap/features/accounts/domain/profile_sync.py:81
+msgid "The profile photo URL is invalid."
+msgstr "Adresa URL profilové fotografie je neplatná."
+
+#: zapzap/features/accounts/domain/profile_sync.py:91
+msgid "The profile photo could not be downloaded."
+msgstr "Profilovou fotografii se nepodařilo stáhnout."
+
+#: zapzap/features/accounts/domain/profile_sync.py:95
+msgid "The profile photo is invalid."
+msgstr "Profilová fotografie je neplatná."
+
+#: zapzap/features/accounts/domain/profile_sync.py:120
+msgid "The profile photo is not readable."
+msgstr "Profilovou fotografii nelze přečíst."
+
+#: zapzap/features/accounts/domain/profile_sync.py:124
+msgid "The profile photo is not base64 encoded."
+msgstr "Profilová fotografie není zakódována ve formátu Base64."
+
+#: zapzap/features/accounts/domain/profile_sync.py:127
+msgid "The profile photo could not be decoded."
+msgstr "Profilovou fotografii se nepodařilo dekódovat."
+
+#: zapzap/features/accounts/domain/profile_sync.py:131
+msgid "The profile photo could not be read."
+msgstr "Profilovou fotografii se nepodařilo načíst."
+
+#: zapzap/ui/components/browser_grid_view.py:181
+msgid "Accounts overview"
+msgstr "Přehled účtů"
+
+#: zapzap/ui/components/browser_grid_view.py:185
+msgid "Select an account to return to its chat."
+msgstr "Vyberte účet a přejděte zpět do jeho chatu."
+
+#: zapzap/ui/components/browser_grid_view.py:198
+#: zapzap/ui/components/integrated_account_selector.py:33
+msgid "No active accounts to display."
+msgstr "Nejsou k dispozici žádné aktivní účty."
+
+#: zapzap/ui/components/browser_sidebar.py:202
+msgid "New conversation by the phone number"
+msgstr "Nová konverzace podle telefonního čísla"
+
+#: zapzap/ui/components/browser_sidebar.py:206
+#: zapzap/ui/components/browser_sidebar.py:210
+msgid "Lock or configure WhatsApp Web app lock"
+msgstr "Zamknout nebo nastavit zámek aplikace WhatsApp Web"
+
+#: zapzap/ui/components/browser_sidebar.py:208
+msgid "WhatsApp lock"
+msgstr "Zámek WhatsAppu"
+
+#: zapzap/ui/components/browser_sidebar.py:213
+msgid "Open donations page"
+msgstr "Otevřít stránku s příspěvky"
+
+#: zapzap/ui/components/browser_sidebar.py:215
+msgid "Show ways to support ZapZap development."
+msgstr "Zobrazit možnosti podpory vývoje ZapZapu."
+
+#: zapzap/ui/components/browser_sidebar.py:221
+msgid "ZapZap Settings"
+msgstr "Nastavení ZapZapu"
+
+#: zapzap/ui/components/card_user.py:149 zapzap/ui/components/card_user.py:150
+#: zapzap/ui/components/card_user.py:491 zapzap/ui/components/card_user.py:494
+#: zapzap/ui/components/edit_account_dialog.py:66
+#: zapzap/ui/components/edit_account_dialog.py:171
+msgid "Edit account"
+msgstr "Upravit účet"
+
+#: zapzap/ui/components/card_user.py:158 zapzap/ui/components/card_user.py:159
+#: zapzap/ui/components/card_user.py:282 zapzap/ui/components/card_user.py:514
+#: zapzap/ui/components/card_user.py:518
+msgid "Remove account"
+msgstr "Odebrat účet"
+
+#: zapzap/ui/components/card_user.py:173 zapzap/ui/components/card_user.py:306
+msgid "Account status"
+msgstr "Stav účtu"
+
+#: zapzap/ui/components/card_user.py:175
+msgid ""
+"Disabled accounts remain saved, but are not loaded and do not receive "
+"notifications."
+msgstr "Zakázané účty zůstávají uložené, ale nenačítají se a nepřijímají oznámení."
+
+#: zapzap/ui/components/card_user.py:179 zapzap/ui/components/card_user.py:300
+#: zapzap/ui/components/card_user.py:302
+msgid "Enabled"
+msgstr "Povoleno"
+
+#: zapzap/ui/components/card_user.py:180 zapzap/ui/components/card_user.py:300
+#: zapzap/ui/components/card_user.py:302
+msgid "Disabled"
+msgstr "Zakázáno"
+
+#: zapzap/ui/components/card_user.py:190 zapzap/ui/components/card_user.py:194
+#: zapzap/ui/components/card_user.py:307 zapzap/ui/components/card_user.py:498
+msgid "Do not disturb"
+msgstr "Nerušit"
+
+#: zapzap/ui/components/card_user.py:191
+msgid "Silences notifications for this account."
+msgstr "Vypne oznámení pro tento účet."
+
+#: zapzap/ui/components/card_user.py:249 zapzap/ui/components/card_user.py:690
+msgid "Unavailable while the account is disabled."
+msgstr "Není dostupné, pokud je účet zakázán."
+
+#: zapzap/ui/components/card_user.py:284 zapzap/ui/components/card_user.py:659
+msgid "The default account cannot be removed."
+msgstr "Výchozí účet nelze odebrat."
+
+#: zapzap/ui/components/card_user.py:484 zapzap/ui/components/card_user.py:487
+#: zapzap/ui/components/edit_account_dialog.py:358
+#: zapzap/ui/components/edit_account_dialog.py:361
+msgid "Sync profile photo"
+msgstr "Synchronizovat profilovou fotografii"
+
+#: zapzap/ui/components/card_user.py:505
+msgid "Disable account"
+msgstr "Zakázat účet"
+
+#: zapzap/ui/components/card_user.py:520 zapzap/ui/components/card_user.py:657
+msgid "Destructive action: removes this account."
+msgstr "Nevratná akce: odebere tento účet."
+
+#: zapzap/ui/components/card_user.py:670
+msgid "Active account"
+msgstr "Aktivní účet"
+
+#: zapzap/ui/components/card_user.py:672
+msgid "Disabled account"
+msgstr "Zakázaný účet"
+
+#: zapzap/ui/components/card_user.py:699
+#, python-brace-format
+msgid "Account {name}, active."
+msgstr "Účet {name}, aktivní."
+
+#: zapzap/ui/components/card_user.py:701
+#, python-brace-format
+msgid "Account {name}, disabled."
+msgstr "Účet {name}, zakázaný."
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:104
+msgid ""
+"Install dictionaries from the official ZapZap catalog for Qt WebEngine spell "
+"checking."
+msgstr "Instalujte slovníky z oficiálního katalogu ZapZapu pro kontrolu pravopisu v Qt WebEngine."
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:114
+msgid "Search language or code"
+msgstr "Hledat jazyk nebo kód"
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:116
+msgid "Search dictionaries"
+msgstr "Hledat slovníky"
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:118
+msgid "Filter dictionaries by readable language name or technical code."
+msgstr "Filtrovat slovníky podle názvu jazyka nebo technického kódu."
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:121
+msgid "All"
+msgstr "Vše"
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:122
+#: zapzap/ui/components/dictionary_manager_dialog.py:332
+msgid "Installed"
+msgstr "Nainstalované"
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:123
+#: zapzap/ui/components/dictionary_manager_dialog.py:334
+msgid "Available"
+msgstr "Dostupné"
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:124
+msgid "Dictionary filter"
+msgstr "Filtr slovníků"
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:125
+msgid "Refresh list"
+msgstr "Obnovit seznam"
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:127
+msgid "Download the latest dictionary catalog."
+msgstr "Stáhnout nejnovější katalog slovníků."
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:133
+#: zapzap/ui/components/dictionary_manager_dialog.py:290
+msgid "Loading dictionary catalog…"
+msgstr "Načítání katalogu slovníků…"
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:134
+msgid "Dictionary catalog status"
+msgstr "Stav katalogu slovníků"
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:136
+#: zapzap/ui/components/dictionary_manager_dialog.py:326
+msgid "No active dictionary"
+msgstr "Žádný aktivní slovník"
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:137
+msgid "Active spell checker languages"
+msgstr "Aktivní jazyky kontroly pravopisu"
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:143
+msgid "Code"
+msgstr "Kód"
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:143
+msgid "Status"
+msgstr "Stav"
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:149
+msgid "Dictionaries"
+msgstr "Slovníky"
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:151
+msgid "Select a dictionary to install, remove, or inspect its status."
+msgstr "Vyberte slovník, který chcete nainstalovat, odebrat nebo zkontrolovat jeho stav."
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:165
+msgid "No dictionary matches this view."
+msgstr "Tomuto zobrazení neodpovídá žádný slovník."
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:172
+msgid "Dictionary operation status"
+msgstr "Stav operace se slovníkem"
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:177
+msgid "Dictionary download progress"
+msgstr "Průběh stahování slovníku"
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:187
+msgid "Import files…"
+msgstr "Importovat soubory…"
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:188
+msgid "Import folder…"
+msgstr "Importovat složku…"
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:189
+msgid "Active languages…"
+msgstr "Aktivní jazyky…"
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:190
+msgid "Install"
+msgstr "Instalovat"
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:192
+msgid "Cancel download"
+msgstr "Zrušit stahování"
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:274
+#, python-brace-format
+msgid "Offline catalog from {date}"
+msgstr "Offline katalog ze dne {date}"
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:278
+#, python-brace-format
+msgid "Catalog {revision}: {count} dictionaries"
+msgstr "Katalog {revision}: {count} slovníků"
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:294
+msgid ""
+"The online catalog is unavailable. Installed dictionaries remain usable."
+msgstr "Online katalog není dostupný. Nainstalované slovníky lze nadále používat."
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:303
+#, python-brace-format
+msgid "Could not refresh the catalog; using the saved copy. {detail}"
+msgstr "Katalog se nepodařilo obnovit; používá se uložená kopie. {detail}"
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:309
+#, python-brace-format
+msgid "Could not load the dictionary catalog. {detail}"
+msgstr "Katalog slovníků se nepodařilo načíst. {detail}"
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:323
+#, python-brace-format
+msgid "Active: {languages}"
+msgstr "Aktivní: {languages}"
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:330
+msgid "Active"
+msgstr "Aktivní"
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:336
+msgid "Local"
+msgstr "Místní"
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:349
+#, python-brace-format
+msgid "{language}, {code}, {status}"
+msgstr "{language}, {code}, {status}"
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:379
+msgid "No dictionary matches the search."
+msgstr "Hledání neodpovídá žádnému slovníku."
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:381
+msgid "The dictionary catalog is loading."
+msgstr "Načítá se katalog slovníků."
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:383
+msgid "No dictionaries are installed."
+msgstr "Nejsou nainstalovány žádné slovníky."
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:385
+msgid "The available catalog could not be loaded."
+msgstr "Dostupný katalog se nepodařilo načíst."
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:387
+msgid "No dictionaries are available to install."
+msgstr "Nejsou k dispozici žádné slovníky k instalaci."
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:389
+msgid "No dictionaries are installed or available."
+msgstr "Nejsou nainstalovány ani dostupné žádné slovníky."
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:460
+msgid "Import dictionaries"
+msgstr "Importovat slovníky"
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:462
+msgid "Qt WebEngine dictionaries (*.bdic)"
+msgstr "Slovníky Qt WebEngine (*.bdic)"
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:468
+msgid "Import dictionary folder"
+msgstr "Importovat složku se slovníky"
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:478
+#, python-brace-format
+msgid "Downloading {code}…"
+msgstr "Stahování {code}…"
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:499
+#, python-brace-format
+msgid "Dictionary {code} is ready."
+msgstr "Slovník {code} je připraven."
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:503
+#, python-brace-format
+msgid "Dictionary operation failed: {detail}"
+msgstr "Operace se slovníkem selhala: {detail}"
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:512
+msgid "The file or filename is invalid."
+msgstr "Soubor nebo jeho název je neplatný."
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:513
+msgid "A different dictionary with this name already exists."
+msgstr "Slovník s tímto názvem již existuje."
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:514
+msgid "ZapZap could not write to the dictionary directory."
+msgstr "ZapZap nemohl zapisovat do složky se slovníky."
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:515
+msgid "There is not enough free disk space."
+msgstr "Na disku není dostatek volného místa."
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:516
+msgid "The last active dictionary is protected."
+msgstr "Poslední aktivní slovník nelze odebrat."
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:517
+msgid "The dictionary is not installed."
+msgstr "Slovník není nainstalován."
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:518
+msgid "The download was cancelled."
+msgstr "Stahování bylo zrušeno."
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:519
+msgid "Check the connection and try again."
+msgstr "Zkontrolujte připojení a zkuste to znovu."
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:520
+msgid "The download timed out. Try again."
+msgstr "Vypršel časový limit stahování. Zkuste to znovu."
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:521
+msgid "GitHub temporarily limited catalog requests."
+msgstr "GitHub dočasně omezil požadavky na katalog."
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:522
+msgid "The dictionary server returned an error."
+msgstr "Server se slovníky vrátil chybu."
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:523
+msgid "The server redirected to an untrusted address."
+msgstr "Server přesměroval požadavek na nedůvěryhodnou adresu."
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:524
+msgid "The downloaded size does not match the catalog."
+msgstr "Velikost staženého souboru neodpovídá údajům v katalogu."
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:525
+msgid "The downloaded file failed integrity verification."
+msgstr "Stažený soubor neprošel kontrolou integrity."
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:526
+msgid "This dictionary operation is already in progress."
+msgstr "Tato operace se slovníkem již probíhá."
+
+#: zapzap/ui/components/dictionary_manager_dialog.py:529
+msgid "Unknown dictionary error."
+msgstr "Neznámá chyba slovníku."
+
+#: zapzap/ui/components/edit_account_dialog.py:247
+msgid "Change the name and icon used to identify this account."
+msgstr "Změňte název a ikonu, podle kterých se tento účet rozpoznává."
+
+#: zapzap/ui/components/edit_account_dialog.py:255
+#: zapzap/ui/components/edit_account_dialog.py:257
+msgid "Account name"
+msgstr "Název účtu"
+
+#: zapzap/ui/components/edit_account_dialog.py:261
+msgid "Account name error"
+msgstr "Chyba názvu účtu"
+
+#: zapzap/ui/components/edit_account_dialog.py:269
+#: zapzap/ui/components/edit_account_dialog.py:289
+msgid "Account icon"
+msgstr "Ikona účtu"
+
+#: zapzap/ui/components/edit_account_dialog.py:281
+msgid "Photo"
+msgstr "Fotografie"
+
+#: zapzap/ui/components/edit_account_dialog.py:311
+#: zapzap/ui/components/edit_account_dialog.py:319
+msgid "Current icon"
+msgstr "Aktuální ikona"
+
+#: zapzap/ui/components/edit_account_dialog.py:330
+msgid "Change icon"
+msgstr "Změnit ikonu"
+
+#: zapzap/ui/components/edit_account_dialog.py:335
+msgid "Generate new colors for the icon"
+msgstr "Vygenerovat nové barvy ikony"
+
+#: zapzap/ui/components/edit_account_dialog.py:337
+msgid "Restore standard"
+msgstr "Obnovit standardní vzhled"
+
+#: zapzap/ui/components/edit_account_dialog.py:347
+#: zapzap/ui/components/edit_account_dialog.py:355
+#: zapzap/ui/components/edit_account_dialog.py:661
+msgid "Choose photo"
+msgstr "Vybrat fotografii"
+
+#: zapzap/ui/components/edit_account_dialog.py:368
+#: zapzap/ui/components/edit_account_dialog.py:382
+#: zapzap/ui/components/edit_account_dialog.py:751
+msgid "Keep current icon"
+msgstr "Ponechat aktuální ikonu"
+
+#: zapzap/ui/components/edit_account_dialog.py:395
+msgid "Advanced options"
+msgstr "Pokročilé možnosti"
+
+#: zapzap/ui/components/edit_account_dialog.py:407
+#: zapzap/ui/components/edit_account_dialog.py:426
+msgid "User-Agent"
+msgstr "User-Agent"
+
+#: zapzap/ui/components/edit_account_dialog.py:413
+msgid "Changes the identification used by this account when loading pages."
+msgstr "Změní identifikaci, kterou tento účet používá při načítání stránek."
+
+#: zapzap/ui/components/edit_account_dialog.py:417
+msgid "User-Agent information"
+msgstr "Informace o User-Agent"
+
+#: zapzap/ui/components/edit_account_dialog.py:623
+msgid "New icon colors selected."
+msgstr "Byly vybrány nové barvy ikony."
+
+#: zapzap/ui/components/edit_account_dialog.py:628
+#: zapzap/ui/components/edit_account_dialog.py:641
+msgid "Standard icon selected."
+msgstr "Byla vybrána standardní ikona."
+
+#: zapzap/ui/components/edit_account_dialog.py:778
+msgid "Account name is required."
+msgstr "Název účtu je povinný."
+
+#: zapzap/ui/components/edit_account_dialog.py:813
+msgid "Discard account changes?"
+msgstr "Zahodit změny účtu?"
+
+#: zapzap/ui/components/edit_account_dialog.py:814
+msgid "There are unsaved changes to this account."
+msgstr "U tohoto účtu jsou neuložené změny."
+
+#: zapzap/ui/components/edit_account_dialog.py:815
+msgid "Discarding them restores the values from before editing."
+msgstr "Jejich zahozením se obnoví hodnoty před úpravami."
+
+#: zapzap/ui/components/edit_account_dialog.py:826
+msgid "Keep editing"
+msgstr "Pokračovat v úpravách"
+
+#: zapzap/ui/components/main_window.py:140
+msgid "File"
+msgstr "Soubor"
+
+#: zapzap/ui/components/main_window.py:141
+msgid "View"
+msgstr "Zobrazit"
+
+#: zapzap/ui/components/main_window.py:142
+msgid "Chat"
+msgstr "Chat"
+
+#: zapzap/ui/components/main_window.py:143
+msgid "Users"
+msgstr "Uživatelé"
+
+#: zapzap/ui/components/main_window.py:144
+msgid "Help"
+msgstr "Nápověda"
+
+#: zapzap/ui/components/main_window.py:146
+msgid "Ctrl+Q"
+msgstr "Ctrl+Q"
+
+#: zapzap/ui/components/main_window.py:148
+msgid "Ctrl+W"
+msgstr "Ctrl+W"
+
+#: zapzap/ui/components/main_window.py:150
+msgid "Ctrl+P"
+msgstr "Ctrl+P"
+
+#: zapzap/ui/components/main_window.py:152
+msgid "Ctrl+0"
+msgstr "Ctrl+0"
+
+#: zapzap/ui/components/main_window.py:154
+msgid "Ctrl++"
+msgstr "Ctrl++"
+
+#: zapzap/ui/components/main_window.py:156
+msgid "Ctrl+-"
+msgstr "Ctrl+-"
+
+#: zapzap/ui/components/main_window.py:157
+msgid "Toggle full screen"
+msgstr "Přepnout režim celé obrazovky"
+
+#: zapzap/ui/components/main_window.py:158
+msgid "F11"
+msgstr "F11"
+
+#: zapzap/ui/components/main_window.py:159
+msgid "Open DevTools"
+msgstr "Otevřít vývojářské nástroje"
+
+#: zapzap/ui/components/main_window.py:160
+msgid "Ctrl+Shift+I"
+msgstr "Ctrl+Shift+I"
+
+#: zapzap/ui/components/main_window.py:161
+msgid "Grid View"
+msgstr "Mřížkové zobrazení"
+
+#: zapzap/ui/components/main_window.py:162
+msgid "Ctrl+G"
+msgstr "Ctrl+G"
+
+#: zapzap/ui/components/main_window.py:166
+msgid "Show sidebar"
+msgstr "Zobrazit postranní panel"
+
+#: zapzap/ui/components/main_window.py:168
+msgid "Ctrl+Alt+1"
+msgstr "Ctrl+Alt+1"
+
+#: zapzap/ui/components/main_window.py:170
+msgid "Ctrl+Alt+2"
+msgstr "Ctrl+Alt+2"
+
+#: zapzap/ui/components/main_window.py:172
+msgid "Ctrl+Alt+3"
+msgstr "Ctrl+Alt+3"
+
+#: zapzap/ui/components/main_window.py:173
+msgid "Reload"
+msgstr "Znovu načíst"
+
+#: zapzap/ui/components/main_window.py:174
+msgid "F5"
+msgstr "F5"
+
+#: zapzap/ui/components/main_window.py:175
+msgid "New chat"
+msgstr "Nový chat"
+
+#: zapzap/ui/components/main_window.py:176
+msgid "Ctrl+N"
+msgstr "Ctrl+N"
+
+#: zapzap/ui/components/main_window.py:177
+msgid "By number phone"
+msgstr "Podle telefonního čísla"
+
+#: zapzap/ui/components/main_window.py:178
+msgid "Ctrl+M"
+msgstr "Ctrl+M"
+
+#: zapzap/ui/components/main_window.py:180
+msgid "Ctrl+Shift+/, Ctrl+?"
+msgstr "Ctrl+Shift+/, Ctrl+?"
+
+#: zapzap/ui/components/send_message_to_number_dialog.py:71
+#: zapzap/ui/components/send_message_to_number_dialog.py:122
+msgid "Send message to number"
+msgstr "Odeslat zprávu na číslo"
+
+#: zapzap/ui/components/send_message_to_number_dialog.py:127
+msgid "Chat with someone who is not in your contact list."
+msgstr "Zahajte chat s někým, koho nemáte v seznamu kontaktů."
+
+#: zapzap/ui/components/send_message_to_number_dialog.py:157
+#: zapzap/ui/components/send_message_to_number_dialog.py:166
+msgid "Country code"
+msgstr "Mezinárodní předvolba"
+
+#: zapzap/ui/components/send_message_to_number_dialog.py:158
+#: zapzap/ui/components/send_message_to_number_dialog.py:181
+msgid "Phone number"
+msgstr "Telefonní číslo"
+
+#: zapzap/ui/components/send_message_to_number_dialog.py:168
+msgid "Search by country name, region code, or international prefix."
+msgstr "Hledejte podle názvu země, kódu oblasti nebo mezinárodní předvolby."
+
+#: zapzap/ui/components/send_message_to_number_dialog.py:173
+msgid "Example: 11 99999-9999"
+msgstr "Příklad: 11 99999-9999"
+
+#: zapzap/ui/components/send_message_to_number_dialog.py:183
+msgid "Enter the national number without repeating the country code."
+msgstr "Zadejte národní číslo bez opakování mezinárodní předvolby."
+
+#: zapzap/ui/components/send_message_to_number_dialog.py:194
+msgid "Enter the national number without the country code."
+msgstr "Zadejte národní číslo bez mezinárodní předvolby."
+
+#: zapzap/ui/components/send_message_to_number_dialog.py:202
+msgid "Phone number error"
+msgstr "Chyba telefonního čísla"
+
+#: zapzap/ui/components/send_message_to_number_dialog.py:208
+#: zapzap/ui/components/send_message_to_number_dialog.py:223
+msgid "Optional message"
+msgstr "Volitelná zpráva"
+
+#: zapzap/ui/components/send_message_to_number_dialog.py:213
+msgid "Message character count"
+msgstr "Počet znaků zprávy"
+
+#: zapzap/ui/components/send_message_to_number_dialog.py:220
+msgid "Hello! How are you?"
+msgstr "Ahoj! Jak se máš?"
+
+#: zapzap/ui/components/send_message_to_number_dialog.py:225
+msgid "Type an initial message. Press Control+Enter to continue."
+msgstr "Napište úvodní zprávu. Pokračujte stisknutím Ctrl+Enter."
+
+#: zapzap/ui/components/send_message_to_number_dialog.py:232
+msgid "Type a message to start the conversation."
+msgstr "Napište zprávu a zahajte konverzaci."
+
+#: zapzap/ui/components/send_message_to_number_dialog.py:244
+msgid "Your privacy is protected"
+msgstr "Vaše soukromí je chráněno"
+
+#: zapzap/ui/components/send_message_to_number_dialog.py:248
+msgid "The message will be sent directly to the number provided."
+msgstr "Zpráva bude odeslána přímo na zadané číslo."
+
+#: zapzap/ui/components/send_message_to_number_dialog.py:264
+#: zapzap/ui/components/send_message_to_number_dialog.py:269
+msgid "Send message"
+msgstr "Odeslat zprávu"
+
+#: zapzap/ui/components/send_message_to_number_dialog.py:413
+#, python-brace-format
+msgid "{count} of {maximum} characters used."
+msgstr "Použito {count} z {maximum} znaků."
+
+#: zapzap/ui/components/send_message_to_number_dialog.py:434
+msgid "Select a country code."
+msgstr "Vyberte mezinárodní předvolbu."
+
+#: zapzap/ui/components/send_message_to_number_dialog.py:435
+msgid "Enter a phone number."
+msgstr "Zadejte telefonní číslo."
+
+#: zapzap/ui/components/send_message_to_number_dialog.py:437
+msgid "The phone number appears to be incomplete."
+msgstr "Telefonní číslo je zřejmě neúplné."
+
+#: zapzap/ui/components/send_message_to_number_dialog.py:440
+msgid "The phone number exceeds the international limit."
+msgstr "Telefonní číslo překračuje mezinárodní limit."
+
+#: zapzap/ui/components/send_message_to_number_dialog.py:443
+msgid "Do not include the country code again in this field."
+msgstr "Do tohoto pole znovu nezadávejte mezinárodní předvolbu."
+
+#: zapzap/ui/components/send_message_to_number_dialog.py:446
+msgid "The message can contain up to 500 characters."
+msgstr "Zpráva může obsahovat maximálně 500 znaků."
+
+#: zapzap/ui/components/settings_restart_bar.py:54
+msgid "A restart is required to apply the changes."
+msgstr "Použití změn vyžaduje restart."
+
+#: zapzap/ui/components/settings_restart_bar.py:55
+msgid "Restart now"
+msgstr "Restartovat nyní"
+
+#: zapzap/ui/components/spellcheck_language_picker_dialog.py:126
+#: zapzap/ui/components/spellcheck_language_picker_dialog.py:169
+msgid "Languages"
+msgstr "Jazyky"
+
+#: zapzap/ui/components/spellcheck_language_picker_dialog.py:184
+#: zapzap/ui/components/spellcheck_language_picker_dialog.py:186
+msgid "Search language"
+msgstr "Hledat jazyk"
+
+#: zapzap/ui/components/spellcheck_language_picker_dialog.py:188
+msgid "Filter languages by name or dictionary code."
+msgstr "Filtrovat jazyky podle názvu nebo kódu slovníku."
+
+#: zapzap/ui/components/spellcheck_language_picker_dialog.py:195
+msgid "Selected languages"
+msgstr "Vybrané jazyky"
+
+#: zapzap/ui/components/spellcheck_language_picker_dialog.py:201
+msgid "They will be used for spell checking."
+msgstr "Budou použity při kontrole pravopisu."
+
+#: zapzap/ui/components/spellcheck_language_picker_dialog.py:217
+msgid "Language selection status"
+msgstr "Stav výběru jazyků"
+
+#: zapzap/ui/components/spellcheck_language_picker_dialog.py:225
+msgid "Recent"
+msgstr "Nedávné"
+
+#: zapzap/ui/components/spellcheck_language_picker_dialog.py:231
+#: zapzap/ui/components/spellcheck_language_picker_dialog.py:239
+msgid "All languages"
+msgstr "Všechny jazyky"
+
+#: zapzap/ui/components/spellcheck_language_picker_dialog.py:241
+msgid "Use Space to select or remove the focused language."
+msgstr "Stisknutím mezerníku vyberete nebo odeberete označený jazyk."
+
+#: zapzap/ui/components/spellcheck_language_picker_dialog.py:246
+msgid "No language found"
+msgstr "Nebyl nalezen žádný jazyk"
+
+#: zapzap/ui/components/spellcheck_language_picker_dialog.py:259
+msgid "Install or configure a dictionary to use the spell checker."
+msgstr "Chcete-li používat kontrolu pravopisu, nainstalujte nebo nastavte slovník."
+
+#: zapzap/ui/components/spellcheck_language_picker_dialog.py:279
+msgid "Open the spell checker dictionary settings."
+msgstr "Otevřít nastavení slovníků kontroly pravopisu."
+
+#: zapzap/ui/components/spellcheck_language_picker_dialog.py:411
+#: zapzap/ui/components/spellcheck_language_picker_dialog.py:477
+#: zapzap/ui/components/spellcheck_language_picker_dialog.py:512
+msgid "You can select up to 10 languages."
+msgstr "Můžete vybrat až 10 jazyků."
+
+#: zapzap/ui/components/spellcheck_language_picker_dialog.py:421
+msgid "At least one language must remain selected."
+msgstr "Musí zůstat vybrán alespoň jeden jazyk."
+
+#: zapzap/ui/components/spellcheck_language_picker_dialog.py:451
+#, python-brace-format
+msgid "Remove {language}"
+msgstr "Odebrat jazyk {language}"
+
+#: zapzap/ui/components/spellcheck_language_picker_dialog.py:453
+msgid "Remove this language from the temporary selection."
+msgstr "Odebrat tento jazyk z dočasného výběru."
+
+#: zapzap/ui/components/spellcheck_language_picker_dialog.py:462
+#, python-brace-format
+msgid "{count} of {maximum} languages selected"
+msgstr "Vybráno {count} z {maximum} jazyků"
+
+#: zapzap/ui/components/spellcheck_language_picker_dialog.py:485
+msgid "selected"
+msgstr "vybráno"
+
+#: zapzap/ui/components/spellcheck_language_picker_dialog.py:485
+msgid "not selected"
+msgstr "nevybráno"
+
+#: zapzap/ui/components/spellcheck_language_picker_dialog.py:506
+#, python-brace-format
+msgid "Add {language}"
+msgstr "Přidat jazyk {language}"
+
+#: zapzap/ui/components/spellcheck_language_picker_dialog.py:508
+msgid "Add this recent language to the temporary selection."
+msgstr "Přidat tento nedávno použitý jazyk do dočasného výběru."
+
+#: zapzap/ui/components/update_available_popover.py:106
+msgid "Release notes"
+msgstr "Poznámky k vydání"
+
+#: zapzap/ui/components/update_available_popover.py:107
+msgid "Open release notes"
+msgstr "Otevřít poznámky k vydání"
+
+#: zapzap/ui/components/update_available_popover.py:113
+msgid "Open downloads page"
+msgstr "Otevřít stránku stahování"
+
+#: zapzap/ui/components/update_available_popover.py:146
+#, python-brace-format
+msgid "Current version: {version}"
+msgstr "Aktuální verze: {version}"
+
+#: zapzap/ui/components/update_available_popover.py:149
+#, python-brace-format
+msgid "Latest version: {version}"
+msgstr "Nejnovější verze: {version}"
+
+#: zapzap/ui/components/update_available_popover.py:166
+#, python-brace-format
+msgid "Released on {date}"
+msgstr "Vydáno dne {date}"
+
+#: zapzap/ui/components/update_available_popover.py:171
+#, python-brace-format
+msgid "ZapZap {latest} is available. Current version: {current}."
+msgstr "Je dostupný ZapZap {latest}. Aktuální verze: {current}."
+
+#: zapzap/ui/components/floating_monitoring_panel.py:283
+#: zapzap/ui/components/floating_monitoring_panel.py:285
+msgid "Quick access"
+msgstr "Rychlý přístup"
+
+#: zapzap/ui/components/floating_monitoring_panel.py:284
+msgid "No account activity to show yet."
+msgstr "Zatím není k dispozici žádná aktivita účtu."
+
+#: zapzap/ui/components/floating_monitoring_panel.py:286
+msgid "Monitoring panel"
+msgstr "Monitorovací panel"
+
+#: zapzap/ui/components/floating_monitoring_panel.py:287
+#: zapzap/ui/components/floating_monitoring_panel.py:288
+msgid "Unlock position"
+msgstr "Odemknout polohu"
+
+#: zapzap/ui/components/floating_monitoring_panel.py:291
+#: zapzap/ui/components/floating_monitoring_panel.py:292
+msgid "Audio"
+msgstr "Zvuk"
+
+
+#: zapzap/features/alerts/alert_manager.py:260
+msgid "Single process mode active"
+msgstr "Režim jednoho procesu je aktivní"
+
+#: zapzap/features/settings/pages/notifications/view.py:76
+msgid "Respect Do Not Disturb"
+msgstr "Respektovat režim Nerušit"
+
+#: zapzap/features/alerts/alert_manager.py:262
+msgid "Single process mode supports only 1 account profile.\n"
+"Disable 'Single process' in Performance settings and restart ZapZap to use multiple accounts."
+msgstr "Režim jednoho procesu podporuje pouze jeden profil účtu. Chcete-li používat více účtů, vypněte v nastavení výkonu možnost „Jediný proces“ a restartujte ZapZap."
+
+#: zapzap/features/alerts/alert_manager.py:271
+msgid "Cannot enable single process mode"
+msgstr "Nelze zapnout režim jednoho procesu"
+
+#: zapzap/features/alerts/alert_manager.py:273
+msgid "Single process mode supports only 1 account profile.\n"
+"Remove extra accounts before enabling 'Single process'."
+msgstr "Režim jednoho procesu podporuje pouze jeden profil účtu. Před zapnutím možnosti „Jediný proces“ odeberte ostatní účty."
+
+#: zapzap/features/settings/pages/accounts/view.py:84
+msgid "Single process mode supports only 1 account. Disable 'Single process' in Performance settings to add more accounts."
+msgstr "Režim jednoho procesu podporuje pouze jeden účet. Chcete-li přidat další účty, vypněte v nastavení výkonu možnost „Jediný proces“."
+
+#: zapzap/features/settings/pages/notifications/view.py:78
+msgid "Silence WhatsApp's message tone while the desktop's Do Not Disturb mode is on."
+msgstr "Ztlumit zvuk upozornění na zprávy WhatsApp, když je na počítači zapnutý režim Nerušit."
