@@ -389,6 +389,38 @@ class ResizableChatListTests(QtTestCase):
         loop.exec()
         self.assertEqual(self._layout_state()["column"], MINIMUM_COLUMN_WIDTH)
 
+    def test_column_inside_shrink_wrapped_parent_keeps_a_stable_width(self):
+        # WhatsApp Web's Calls view wraps the column in a container that
+        # shrinks to the column itself (#1042).
+        self._javascript("""
+          (() => {
+            const column = document.querySelector('.column');
+            const wrapper = document.createElement('div');
+            wrapper.style.cssText = 'display: flex; flex: 0 0 auto;';
+            column.replaceWith(wrapper);
+            wrapper.appendChild(column);
+          })()
+        """)
+        self._save_width(500)
+        self.view.set_resizable_chat_list_enabled(True)
+
+        self._javascript("""
+          (() => {
+            const column = document.querySelector('.column');
+            window.sampledWidths = new Set();
+            const sample = () => {
+              window.sampledWidths.add(Math.round(column.getBoundingClientRect().width));
+              requestAnimationFrame(sample);
+            };
+            sample();
+          })()
+        """)
+        loop = QEventLoop()
+        QTimer.singleShot(400, loop.quit)
+        loop.exec()
+
+        self.assertEqual(self._javascript("[...window.sampledWidths]"), [500])
+
     def test_double_click_restores_the_whatsapp_default_width(self):
         self._save_width(500)
         self.view.set_resizable_chat_list_enabled(True)

@@ -300,8 +300,11 @@
       root.style.removeProperty(columnWidthProperty);
     };
 
+    // Measure against the viewport, not the column's parent: in some views
+    // (e.g. Calls) the parent shrinks to the column itself, so the limit would
+    // depend on the width being applied and the column would oscillate.
     const widestColumnWidth = () => Math.round(
-      column.parentElement.getBoundingClientRect().right
+      document.documentElement.clientWidth
         - column.getBoundingClientRect().left
         - minimumConversationWidth,
     );
