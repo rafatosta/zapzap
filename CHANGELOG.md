@@ -13,6 +13,18 @@ releases and the AppStream metadata.
 
 ## [7.5.4] - In development
 
+### Added
+
+- Add a **Hide Meta AI** option to Appearance, off by default, that hides the
+  Meta AI entry in WhatsApp Web's sidebar and its "Ask Meta AI" tile on the
+  start screen. It applies at once to every account and to later reloads. CSS
+  hides the sidebar entry from the first frame, and a MutationObserver marks
+  the tile as it is inserted, so the tile is not drawn even for a frame when a
+  chat is closed; no timer is involved. Translate the new strings for Italian,
+  Brazilian Portuguese and Turkish, add regression tests that read the tile in
+  the first animation frame after it appears, and document the option and its
+  manual validation.
+
 ### Fixed
 
 - Keep the update popover's hover test from failing in the full test suite.

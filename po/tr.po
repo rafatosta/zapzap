@@ -5243,3 +5243,14 @@ msgstr "WhatsApp profili"
 #, python-brace-format
 msgid "{label}: {count} unread"
 msgstr "{label}: {count} okunmamış"
+
+#: zapzap/features/settings/pages/appearance/view.py:70
+msgid "Hide Meta AI"
+msgstr "Meta AI düğmesini gizle"
+
+#: zapzap/features/settings/pages/appearance/view.py:72
+msgid ""
+"Hide the Meta AI button in the WhatsApp Web sidebar and on the start screen."
+msgstr ""
+"WhatsApp Web kenar çubuğundaki ve başlangıç ekranındaki Meta AI düğmesini "
+"gizle."

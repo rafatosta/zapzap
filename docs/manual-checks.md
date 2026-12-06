@@ -510,3 +510,17 @@ encerrá-lo: a falha que a proteção evita esgota a memória em segundos.
    das flags (a menos que **Desativar GPU** esteja ligado) e o passo 1 vale.
    **Permitir todas** volta a ligar as duas permissões de tela.
 6. Em X11, com a permissão ligada, `EGL_PLATFORM` não aparece e o passo 1 vale.
+
+## Ocultar Meta AI
+
+Use uma sessão gráfica real com uma conta que mostre Meta AI; `offscreen` não
+comprova o que se vê.
+
+1. Ligue **Ocultar Meta AI** em **Aparência**: a entrada de Meta AI e o
+   separador acima dela somem da barra lateral, e o bloco de Meta AI some da
+   tela inicial, sem reiniciar e sem buracos entre os outros botões.
+2. Abra uma conversa e saia com Esc pelo menos dez vezes seguidas, olhando a
+   área dos blocos: o bloco de Meta AI não deve aparecer nem por um instante.
+3. Reinicie o ZapZap com a opção ligada: Meta AI não aparece nem durante o
+   carregamento.
+4. Desligue a opção: a entrada e o bloco voltam na hora. Repita com duas contas.

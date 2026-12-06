@@ -4952,3 +4952,13 @@ msgstr "Profil WhatsAppu"
 #, python-brace-format
 msgid "{label}: {count} unread"
 msgstr "{label}: {count} nepřečtených"
+
+#: zapzap/features/settings/pages/appearance/view.py:70
+msgid "Hide Meta AI"
+msgstr "Skrýt Meta AI"
+
+#: zapzap/features/settings/pages/appearance/view.py:72
+msgid ""
+"Hide the Meta AI button in the WhatsApp Web sidebar and on the start screen."
+msgstr ""
+"Skrýt tlačítko Meta AI v postranním panelu WhatsApp Web a na úvodní obrazovce."

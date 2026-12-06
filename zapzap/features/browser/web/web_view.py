@@ -484,6 +484,15 @@ class WebView(QWebEngineView):
     def _install_resizable_chat_list(self, enabled: bool) -> None:
         self._whatsapp().set_resizable_chat_list(enabled)
 
+    def set_hide_meta_ai_enabled(self, enabled: bool) -> None:
+        """Hide or show Meta AI in the loaded page and on reloads."""
+        if self.profile is None or self.whatsapp_page is None or self._shutting_down:
+            return
+        enabled = bool(enabled)
+        session = self._whatsapp()
+        session.set_hide_meta_ai(enabled)
+        session.apply_hide_meta_ai_now(enabled)
+
     def configure_spellcheck(self):
         """Configura o corretor ortográfico."""
         if self.user.enable:
@@ -526,6 +535,9 @@ class WebView(QWebEngineView):
             AppearanceSettings().resizable_chat_list_enabled
         )
         self._whatsapp().set_native_navigation(self._unified_sidebar_enabled)
+        self._whatsapp().set_hide_meta_ai(
+            AppearanceSettings().hide_meta_ai_enabled
+        )
         self._request_initial_load()
 
     def _request_initial_load(self):
