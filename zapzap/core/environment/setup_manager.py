@@ -28,6 +28,11 @@ GPU_MEMORY_BUFFER_VIDEO_FRAMES_FLAG = (
 )
 ZERO_COPY_FLAG = "--disable-zero-copy"
 SOFTWARE_VIDEO_DECODING_FLAG = "--disable-accelerated-video-decode"
+SCREEN_SHARING_EGL_PLATFORM = "surfaceless"
+# Holds the EGL_PLATFORM that ZapZap replaced (empty when there was none): an
+# in-app restart inherits the environment, and the replacement must not outlive
+# the option.
+SCREEN_SHARING_EGL_MARKER = "ZAPZAP_PREVIOUS_EGL_PLATFORM"
 
 
 def update_chromium_flag(
@@ -65,6 +70,9 @@ class SetupManager:
 
     _is_flatpak = QFileInfo(__file__).absolutePath().startswith('/app/')
     _qt_platform_xcb = "xcb"  # Valor padrão: X11
+    # Decided once at startup: on Linux screen capture must come with the EGL
+    # platform set by _enable_screen_sharing(), which only applies at start.
+    screen_sharing = False
 
     @staticmethod
     def apply():
@@ -141,6 +149,8 @@ class SetupManager:
         if SettingsManager.get("performance/disable_accessibility", False):
             environ["QT_LINUX_ACCESSIBILITY_ALWAYS_ON"] = "0"
             environ["QT_ACCESSIBILITY"] = "0"
+
+        SetupManager.screen_sharing = SetupManager._enable_screen_sharing()
 
         # --------------------------------------------------
         # GPU / Renderização
@@ -233,6 +243,40 @@ class SetupManager:
             STRICT_PROXY_WEBRTC_FLAG,
             ProxyManager.strict_isolation_active(),
         )
+
+    @staticmethod
+    def _enable_screen_sharing() -> bool:
+        """Return whether this session turns on screen capture in calls."""
+        previous = environ.pop(SCREEN_SHARING_EGL_MARKER, None)
+        if previous is not None:
+            if previous:
+                environ["EGL_PLATFORM"] = previous
+            else:
+                environ.pop("EGL_PLATFORM", None)
+        if not PerformanceSettings().get_boolean_setting("screen_sharing"):
+            return False
+        if IS_WINDOWS or IS_MAC:
+            return True
+        if not SetupManager._qt_platform_is_wayland():
+            return False
+        # With screen capture on and the default or Wayland EGL platform,
+        # ending a call in WhatsApp's separate call window made memory run
+        # away; a surfaceless default display avoided it (#848). Sessions can
+        # carry EGL_PLATFORM=wayland without the user choosing it, so any
+        # other value is replaced.
+        current = environ.get("EGL_PLATFORM")
+        if current != SCREEN_SHARING_EGL_PLATFORM:
+            environ[SCREEN_SHARING_EGL_MARKER] = current or ""
+            environ["EGL_PLATFORM"] = SCREEN_SHARING_EGL_PLATFORM
+        return True
+
+    @staticmethod
+    def _qt_platform_is_wayland() -> bool:
+        """Return whether Qt will start on Wayland, as far as the environment says."""
+        platform = environ.get("QT_QPA_PLATFORM", "")
+        if platform:
+            return platform.split(";")[0].strip().startswith("wayland")
+        return bool(environ.get("WAYLAND_DISPLAY"))
 
     @staticmethod
     def apply_qt_scale_factor_rounding_policy():

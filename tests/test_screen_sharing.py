@@ -1,0 +1,145 @@
+"""Regression tests for the experimental screen sharing option (#848)."""
+
+import os
+import unittest
+from unittest.mock import PropertyMock, patch
+
+from PyQt6 import sip
+from PyQt6.QtWebEngineCore import QWebEngineSettings
+
+from qt_test_case import QtTestCase
+from zapzap.core.config.dictionary_store import (
+    DictionaryStore,
+    DictionaryStorePreparation,
+)
+from zapzap.core.config.settings.performance import PerformanceSettings
+from zapzap.core.config.settings_manager import SettingsManager
+from zapzap.core.diagnostics import crash_handler
+from zapzap.core.environment.setup_manager import SetupManager
+from zapzap.features.accounts.domain.user import User
+from zapzap.features.browser.web.web_view import WebView
+
+
+WAYLAND_SESSION = {"XDG_SESSION_TYPE": "wayland", "WAYLAND_DISPLAY": "wayland-0"}
+X11_SESSION = {"XDG_SESSION_TYPE": "x11", "DISPLAY": ":0"}
+
+
+def start_session(screen_sharing, environment=WAYLAND_SESSION, platform="linux"):
+    """Run the startup setup; return the decision, EGL_PLATFORM and the environment."""
+    with (
+        patch.dict(os.environ, environment, clear=True),
+        patch.object(
+            DictionaryStore,
+            "prepare",
+            return_value=DictionaryStorePreparation("/tmp/dictionaries"),
+        ),
+        patch(
+            "zapzap.core.environment.setup_manager.preferred_render_node",
+            return_value=None,
+        ),
+        patch(
+            "zapzap.core.environment.setup_manager.has_headless_secondary_gpu",
+            return_value=False,
+        ),
+        patch(
+            "zapzap.core.environment.setup_manager.IS_WINDOWS",
+            platform == "windows",
+        ),
+        patch("zapzap.core.environment.setup_manager.IS_MAC", platform == "mac"),
+        patch.object(
+            SettingsManager,
+            "get",
+            side_effect=lambda key, default=None: default,
+        ),
+        patch.object(
+            PerformanceSettings,
+            "js_memory_limit_mb",
+            new_callable=PropertyMock,
+            return_value=0,
+        ),
+        patch.object(
+            PerformanceSettings,
+            "get_boolean_setting",
+            side_effect=lambda name: screen_sharing if name == "screen_sharing" else False,
+        ),
+    ):
+        SetupManager.apply()
+        return (
+            SetupManager.screen_sharing,
+            os.environ.get("EGL_PLATFORM"),
+            dict(os.environ),
+        )
+
+
+class ScreenSharingStartupTests(unittest.TestCase):
+
+    def tearDown(self):
+        SetupManager.screen_sharing = False
+
+    def test_option_off_keeps_capture_and_egl_platform_untouched(self):
+        self.assertEqual(start_session(False)[:2], (False, None))
+
+    def test_option_on_wayland_turns_on_capture_with_surfaceless_egl(self):
+        self.assertEqual(start_session(True)[:2], (True, "surfaceless"))
+
+    def test_surfaceless_set_by_the_user_is_kept_and_turns_on_capture(self):
+        decision, egl, environment = start_session(
+            True, {**WAYLAND_SESSION, "EGL_PLATFORM": "surfaceless"}
+        )
+        self.assertEqual((decision, egl), (True, "surfaceless"))
+
+        # Not marked as ZapZap's own, so turning the option off keeps it.
+        self.assertEqual(start_session(False, environment)[:2], (False, "surfaceless"))
+
+    def test_another_egl_platform_is_replaced_and_comes_back_without_the_option(self):
+        decision, egl, inherited = start_session(
+            True, {**WAYLAND_SESSION, "EGL_PLATFORM": "wayland"}
+        )
+        self.assertEqual((decision, egl), (True, "surfaceless"))
+
+        # An in-app restart inherits the replacement and the value it replaced.
+        self.assertEqual(start_session(True, inherited)[:2], (True, "surfaceless"))
+        self.assertEqual(start_session(False, inherited)[:2], (False, "wayland"))
+
+    def test_x11_session_keeps_capture_and_egl_platform_untouched(self):
+        self.assertEqual(start_session(True, X11_SESSION)[:2], (False, None))
+
+    def test_restart_after_turning_the_option_off_drops_zapzaps_egl_platform(self):
+        _decision, _egl, inherited = start_session(True)
+
+        # An in-app restart starts the new process with this environment.
+        self.assertEqual(start_session(True, inherited)[:2], (True, "surfaceless"))
+        self.assertEqual(start_session(False, inherited)[:2], (False, None))
+
+    def test_option_on_windows_and_macos_needs_no_egl_platform(self):
+        for platform in ("windows", "mac"):
+            with self.subTest(platform=platform):
+                self.assertEqual(
+                    start_session(True, {}, platform=platform)[:2], (True, None)
+                )
+
+
+class ScreenCaptureProfileTests(QtTestCase):
+
+    def tearDown(self):
+        SetupManager.screen_sharing = False
+
+    def profile_attribute(self, user_id):
+        view = WebView(User(id=user_id, name="Screen capture", enable=False), 0)
+        self.addCleanup(lambda: sip.delete(view))
+        view._configure_profile()
+        self.addCleanup(crash_handler.unregister_profile, view.profile)
+        return view.profile.settings().testAttribute(
+            QWebEngineSettings.WebAttribute.ScreenCaptureEnabled
+        )
+
+    def test_account_profile_follows_the_startup_decision(self):
+        SetupManager.screen_sharing = True
+        self.assertTrue(self.profile_attribute("screen-capture-on"))
+
+        SetupManager.screen_sharing = False
+        self.assertFalse(self.profile_attribute("screen-capture-off"))
+
+
+if __name__ == "__main__":
+    unittest.main()

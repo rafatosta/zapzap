@@ -49,6 +49,7 @@ from zapzap.core.config.settings.performance import (
 )
 from zapzap.core.diagnostics import crash_handler  # instância global
 from zapzap.core.diagnostics.webengine_probe import diagnostic_mode, probe
+from zapzap.core.environment.setup_manager import SetupManager
 
 
 _EVENT_MODE = diagnostic_mode()
@@ -196,6 +197,11 @@ class WebView(QWebEngineView):
         )
         self.profile.settings().setAttribute(
             QWebEngineSettings.WebAttribute.ScrollAnimatorEnabled, SettingsManager.get("web/scroll_animator", False))
+        # Qt WebEngine ships with screen capture off, and getDisplayMedia()
+        # then fails before any permission request reaches PageController.
+        self.profile.settings().setAttribute(
+            QWebEngineSettings.WebAttribute.ScreenCaptureEnabled,
+            SetupManager.screen_sharing)
         self._apply_pdf_click_behavior()
 
         self.configure_spellcheck()

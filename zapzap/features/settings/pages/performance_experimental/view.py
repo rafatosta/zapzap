@@ -33,6 +33,7 @@ class PerformanceExperimentalSettingsView(SettingsPage):
         self._setup_process_section()
         self._setup_js_section()
         self._setup_web_section()
+        self._setup_calls_section()
         self._setup_restore_section()
 
     def _setup_warning_section(self):
@@ -295,6 +296,24 @@ class PerformanceExperimentalSettingsView(SettingsPage):
             self.ctrl_arrow_visual_navigation_fix_row,
         ):
             card.add_row(row)
+        section.add_card(card)
+        self.add_section(section)
+
+    def _setup_calls_section(self):
+        section = SettingsSection(
+            _("Calls"),
+            _("Options for calls."),
+        )
+        card = SettingsCard()
+        self.screen_sharing_row = SettingsSwitchRow(
+            _("Enable screen sharing"),
+            _(
+                "Lets calls share your screen. Experimental; may cause "
+                "rendering problems on some systems."
+            ),
+        )
+        self.screen_sharing = self.screen_sharing_row.checkbox
+        card.add_row(self.screen_sharing_row)
         section.add_card(card)
         self.add_section(section)
 

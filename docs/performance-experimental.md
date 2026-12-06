@@ -76,3 +76,41 @@ through Flatpak, DEB, RPM, AppImage, Snap, or run from source. It does not
 disable all GPU acceleration. Software decoding can increase CPU usage and
 battery consumption, so leave the option disabled unless it is needed as a
 compatibility workaround.
+
+## Screen sharing
+
+**Enable screen sharing** (in **Calls**, off by default) lets WhatsApp Web
+calls share the screen. Qt WebEngine ships with screen capture turned off;
+without it, clicking "Share screen" does nothing.
+
+Turning capture on alone was not safe in testing. On Fedora KDE Plasma
+(Wayland) with Mesa on AMD and Qt 6.11.2, ending a call in WhatsApp's separate
+call window then made ZapZap's main process grow by about 1 GB a second, even
+when the screen was never shared; one run reached the kernel's out-of-memory
+killer. Started with `EGL_PLATFORM=surfaceless`, the same calls kept memory
+stable. Other GPUs and drivers are untested, and one report in #848 saw a
+blank window with `surfaceless` on an Intel and NVIDIA laptop.
+
+The option takes effect at the next start. ZapZap decides then, by platform:
+
+| Platform | Startup environment | Screen capture |
+|---|---|---|
+| Linux, Wayland, `EGL_PLATFORM` unset | `EGL_PLATFORM=surfaceless` | on |
+| Linux, Wayland, `EGL_PLATFORM=surfaceless` already set | unchanged | on |
+| Linux, Wayland, another `EGL_PLATFORM` value | `EGL_PLATFORM=surfaceless` | on |
+| Linux, X11 | unchanged | off (untested there) |
+| Windows, macOS | unchanged | on |
+
+Sessions can carry `EGL_PLATFORM=wayland` without the user choosing it, so
+another value is replaced too. ZapZap keeps the value it replaced (empty when
+there was none) in `ZAPZAP_PREVIOUS_EGL_PLATFORM` and puts it back at the next
+start with the option off, including a restart from the restart bar, which
+inherits the environment. Programs that ZapZap
+starts while the option is on, such as the browser for a link on a native
+package, inherit `EGL_PLATFORM=surfaceless` as well (inferred from the code,
+not tested); in Flatpak links open through the desktop portal instead.
+
+Sharing still asks for the screen-sharing permission (automatic or confirmed)
+and, on Wayland, for the choice in the desktop portal. System audio is not
+shared on Linux: Qt WebEngine captures it only on Windows, as reported in #848
+(not verified here).
