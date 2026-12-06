@@ -5164,6 +5164,10 @@ msgstr ""
 "\n"
 "È necessario riavviare."
 
+#: zapzap/features/browser/web/full_screen.py:37
+msgid "Press Esc to exit full screen"
+msgstr "Premi Esc per uscire dallo schermo intero"
+
 #, fuzzy
 #~ msgid "No accounts yet"
 #~ msgstr "Nuovo account"

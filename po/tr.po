@@ -5172,6 +5172,10 @@ msgstr ""
 "\n"
 "Yeniden başlatma gerekli."
 
+#: zapzap/features/browser/web/full_screen.py:37
+msgid "Press Esc to exit full screen"
+msgstr "Tam ekrandan çıkmak için Esc tuşuna basın"
+
 #~ msgid ""
 #~ "Show only chat avatars at a fixed width. Resizing is unavailable while "
 #~ "enabled."

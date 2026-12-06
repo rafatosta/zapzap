@@ -350,6 +350,20 @@ ou, com áudio, `DesktopAudioVideoCapture`) passa pelo `PageController` como as
 demais permissões, e no Wayland a escolha da tela fica com o portal
 ScreenCast.
 
+O perfil de cada conta também liga `FullScreenSupportEnabled`, desligado por
+padrão no Qt WebEngine. `FullScreenController`, criado por cada
+`PageController`, responde a `fullScreenRequested`: na visão da conta, a página
+passa para uma `FullScreenWindow` própria e volta ao `WebView` ao sair, porque
+a barra lateral e a barra de título ficam em volta da visão; a janela separada
+de uma chamada (`InternalWebPopup`) vai ela mesma para tela cheia. Esc e F11
+pedem a saída pela ação `ExitFullScreen` da página; se a página não responder
+em um segundo, o ZapZap sai sozinho. Os atalhos só valem durante a tela cheia
+(na janela da chamada ficam desativados fora dela), para não tirar o Esc do
+WhatsApp. Enquanto a página está na `FullScreenWindow`, `WebView.page()`
+continua devolvendo `whatsapp_page`: depois que outra visão assume a página,
+`QWebEngineView.page()` cria uma página nova no perfil padrão. `load_page()`
+sai da tela cheia antes de recarregar.
+
 `system/resizable_chat_list_enabled` (Aparência, `False` por padrão) controla o
 `resizable_chat_list.js`. Quando ligado, `WebView` registra o script no perfil
 da conta em `DocumentReady`, para que ele volte após recargas, e o executa na

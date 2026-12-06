@@ -5060,6 +5060,10 @@ msgid ""
 "Restart required."
 msgstr ""
 
+#: zapzap/features/browser/web/full_screen.py:37
+msgid "Press Esc to exit full screen"
+msgstr ""
+
 #, fuzzy
 #~ msgid "No accounts yet"
 #~ msgstr "חשבון חדש"
