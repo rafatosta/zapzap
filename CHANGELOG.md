@@ -62,6 +62,12 @@ releases and the AppStream metadata.
   focus is removed, so ZapZap no longer writes to the clipboard when it gains
   focus (#498, #523, #969). Its tests are replaced with tests for the new
   selection rules and for the paste script in a real WebEngine page.
+- Complete the Italian translation. Translate the 269 messages that had none,
+  rewrite the 80 fuzzy ones, which were often wrong ("Dictionary catalog
+  status" read "Lingua del dizionario"), and fix five translations that were
+  wrong, such as "Mostra o nascondi l'applicazione principale Chrome." for
+  "Show or hide primary application chrome." and "Candidati a" for "Apply to".
+  Recompile the Italian catalog.
 
 ## [7.5.1] - 2026-10-15
 
