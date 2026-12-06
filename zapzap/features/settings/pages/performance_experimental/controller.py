@@ -35,6 +35,7 @@ class PerformanceExperimentalSettingsController(PerformanceExperimentalSettingsV
         "process_per_site",
         "js_predictable_gc_schedule",
         "background_throttling",
+        "screen_sharing",
     }
 
     def __init__(self, parent=None):
@@ -213,6 +214,15 @@ class PerformanceExperimentalSettingsController(PerformanceExperimentalSettingsV
             app.restartInterface()
 
     def _add_tooltips(self):
+        self.screen_sharing.setToolTip(
+            _(
+                "Turns on screen capture in Qt WebEngine.\n"
+                "On Linux it works only on Wayland, where ZapZap also starts\n"
+                "with EGL_PLATFORM=surfaceless to avoid running out of memory\n"
+                "when a call ends.\n\n"
+                "Restart required."
+            )
+        )
         self.cache_type.setToolTip(
             _(
                 "Defines where the HTTP cache will be stored.\n"
