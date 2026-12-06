@@ -11,6 +11,17 @@ This mandatory record starts after version 7.4.1. The 7.4.1 entry below is the
 historical baseline; older release summaries remain available in the GitHub
 releases and the AppStream metadata.
 
+## [7.5.4] - In development
+
+### Fixed
+
+- Keep the update popover's hover test from failing in the full test suite.
+  The popover closes when the application stops being active, and the test
+  relied on a window left active by an earlier test; when that window went
+  away during the test's wait, the application was briefly inactive and the
+  popover closed. Adding a test to another module was enough to trigger it.
+  The test now shows and activates its own window.
+
 ## [7.5.3] - 2026-12-21
 
 ### Changed
@@ -1198,6 +1209,7 @@ releases and the AppStream metadata.
 - Improved reliability when ZapZap is closed by the operating system.
 - Included performance improvements.
 
+[7.5.4]: https://github.com/rafatosta/zapzap/compare/7.5.3...HEAD
 [7.5.3]: https://github.com/rafatosta/zapzap/compare/7.5.2...7.5.3
 [7.5.2]: https://github.com/rafatosta/zapzap/compare/7.5.1...7.5.2
 [7.5.1]: https://github.com/rafatosta/zapzap/compare/7.5...7.5.1
