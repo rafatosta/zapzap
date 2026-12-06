@@ -195,6 +195,17 @@ releases and the AppStream metadata.
   notice for Italian, Brazilian Portuguese and Turkish and document the manual
   validation.
 
+- Let files dragged onto a chat from outside the Flatpak's shared folders
+  reach WhatsApp (#1008). Qt WebEngine handed the page the host path, which
+  the sandbox cannot read, so WhatsApp got an empty file and refused it. When
+  a dragged file cannot be read, ZapZap now gives Qt WebEngine the paths the
+  document portal returns for the key that file managers such as Dolphin put
+  in the drag; without that key, or if the portal fails, it refuses the drag
+  and shows a notice that points to WhatsApp's attach button and the Flatpak
+  permissions. Add regression tests that drop files into a real WebEngine
+  page, translate the new notice for Italian, Brazilian Portuguese and Turkish
+  and document the manual validation.
+
 ## [7.5.1] - 2026-10-15
 
 ### Added
