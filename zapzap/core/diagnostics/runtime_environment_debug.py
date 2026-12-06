@@ -42,6 +42,7 @@ class RuntimeEnvironmentDebug:
         "AMD_VULKAN_ICD",
         "MESA_LOADER_DRIVER_OVERRIDE",
         "DRI_PRIME",
+        "EGL_PLATFORM",
         "FLATPAK_ID",
         "FLATPAK_BRANCH",
         "FLATPAK_ARCH",
@@ -361,6 +362,7 @@ class RuntimeEnvironmentDebug:
                 "auto_gpu_workaround": SettingsManager.get("performance/auto_gpu_workaround", True),
                 "software_rendering": SettingsManager.get("performance/software_rendering", False),
                 "background_throttling": SettingsManager.get("web/background_throttling", True),
+                "screen_sharing": SettingsManager.get("performance/screen_sharing", False),
             },
         }
         return details
