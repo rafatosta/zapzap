@@ -66,6 +66,14 @@ class AppearanceSettingsView(SettingsPage):
             _("Set the chat list to 85 px. You can resize it again afterwards."),
             _("Apply"),
         )
+        self.hide_meta_ai_row = SettingsSwitchRow(
+            _("Hide Meta AI"),
+            _(
+                "Hide the Meta AI button in the WhatsApp Web sidebar and on "
+                "the start screen."
+            ),
+        )
+        self._configure_row_accessibility(self.hide_meta_ai_row)
         self.scale_row = SettingsSelectRow(
             _("Interface scale"),
             _("Scale the interface for high-DPI or accessibility needs."),
@@ -74,11 +82,13 @@ class AppearanceSettingsView(SettingsPage):
         self.browser_sidebar = self.browser_sidebar_row.checkbox
         self.mainwindow_menu = self.mainwindow_menu_row.checkbox
         self.resizable_chat_list = self.resizable_chat_list_row.checkbox
+        self.hide_meta_ai = self.hide_meta_ai_row.checkbox
         self.scaleComboBox = self.scale_row.combo
         card.add_row(self.browser_sidebar_row)
         card.add_row(self.mainwindow_menu_row)
         card.add_row(self.resizable_chat_list_row)
         card.add_row(self.compact_chat_list_row)
+        card.add_row(self.hide_meta_ai_row)
         card.add_row(self.scale_row)
         section.add_card(card)
         self.add_section(section)

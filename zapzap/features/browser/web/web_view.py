@@ -84,6 +84,7 @@ class WebView(QWebEngineView):
     }
 
     RESIZABLE_CHAT_LIST_SCRIPT_NAME = "zapzap_resizable_chat_list"
+    HIDE_META_AI_SCRIPT_NAME = "zapzap_hide_meta_ai"
     # Chromium gives up after restarting a request too often: when a proxy
     # keeps refusing the credentials and, per its source, after repeated
     # certificate errors. Reloading cannot help either way.
@@ -517,6 +518,51 @@ class WebView(QWebEngineView):
         script.setWorldId(QWebEngineScript.ScriptWorldId.MainWorld)
         scripts.insert(script)
 
+    def set_hide_meta_ai_enabled(self, enabled: bool) -> None:
+        """Hide or show Meta AI in the loaded page and on reloads."""
+        if self.profile is None or self.whatsapp_page is None or self._shutting_down:
+            return
+        enabled = bool(enabled)
+        self._install_hide_meta_ai(enabled)
+        if enabled:
+            source = self._hide_meta_ai_source()
+            if source:
+                self.whatsapp_page.runJavaScript(source)
+        else:
+            self.whatsapp_page.runJavaScript(
+                "window.__zapzapHideMetaAi && "
+                "window.__zapzapHideMetaAi.setEnabled(false);"
+            )
+
+    def _install_hide_meta_ai(self, enabled: bool) -> None:
+        scripts = self.profile.scripts()
+        for script in scripts.find(self.HIDE_META_AI_SCRIPT_NAME):
+            scripts.remove(script)
+        if not enabled:
+            return
+        source = self._hide_meta_ai_source()
+        if not source:
+            return
+        script = QWebEngineScript()
+        script.setName(self.HIDE_META_AI_SCRIPT_NAME)
+        # Before WhatsApp draws anything, so Meta AI never shows up first.
+        script.setInjectionPoint(QWebEngineScript.InjectionPoint.DocumentCreation)
+        script.setRunsOnSubFrames(False)
+        script.setSourceCode(source)
+        script.setWorldId(QWebEngineScript.ScriptWorldId.MainWorld)
+        scripts.insert(script)
+
+    @staticmethod
+    def _hide_meta_ai_source() -> str:
+        js_path = os.path.join(os.path.dirname(__file__), "scripts", "hide_meta_ai.js")
+        try:
+            with open(js_path, "r", encoding="utf-8") as js_file:
+                js_code = js_file.read()
+        except OSError:
+            logger.exception("Failed to read the Meta AI hiding script")
+            return ""
+        return js_code
+
     @staticmethod
     def _resizable_chat_list_source() -> str:
         js_path = os.path.join(
@@ -587,6 +633,7 @@ class WebView(QWebEngineView):
         self._install_resizable_chat_list(
             AppearanceSettings().resizable_chat_list_enabled
         )
+        self._install_hide_meta_ai(AppearanceSettings().hide_meta_ai_enabled)
         self.load_page()
 
     def _on_render_crash(self, terminationStatus, exitCode):

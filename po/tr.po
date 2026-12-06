@@ -5136,6 +5136,17 @@ msgstr "Yayın tarihi: {date}"
 msgid "ZapZap {latest} is available. Current version: {current}."
 msgstr "ZapZap {latest} kullanılabilir. Mevcut sürüm: {current}."
 
+#: zapzap/features/settings/pages/appearance/view.py:70
+msgid "Hide Meta AI"
+msgstr "Meta AI düğmesini gizle"
+
+#: zapzap/features/settings/pages/appearance/view.py:72
+msgid ""
+"Hide the Meta AI button in the WhatsApp Web sidebar and on the start screen."
+msgstr ""
+"WhatsApp Web kenar çubuğundaki ve başlangıç ekranındaki Meta AI düğmesini "
+"gizle."
+
 #: zapzap/features/browser/web/web_view.py:741
 msgid ""
 "The proxy refused the user and password. Check them in Settings, then reload "
