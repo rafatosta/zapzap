@@ -1,5 +1,6 @@
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import (
+    QAbstractButton,
     QBoxLayout,
     QHBoxLayout,
     QSizePolicy,
@@ -85,6 +86,16 @@ class _BaseRow(QWidget):
                 control_stretch,
                 Qt.AlignmentFlag.AlignVCenter,
             )
+            # Assistive technology gets the row's visible copy unless the page
+            # set its own. A button keeps its text as its name, so voice
+            # control still finds "Apply", and gets the row title as context.
+            labeled = isinstance(control, QAbstractButton) and bool(control.text())
+            if not labeled and not control.accessibleName():
+                control.setAccessibleName(title)
+            if not control.accessibleDescription():
+                control.setAccessibleDescription(
+                    title if labeled else description or title
+                )
 
         self.control = control
 
@@ -92,7 +103,7 @@ class _BaseRow(QWidget):
 class SettingsLabelRow(_BaseRow):
 
     def __init__(self, title, description="", parent=None):
-        super().__init__(title, description, parent)
+        super().__init__(title, description, parent=parent)
 
 
 class SettingsSubgroupHeader(QWidget):
@@ -261,6 +272,10 @@ class SettingsPathRow(_BaseRow):
         )
 
         self.button = Button(button_text)
+        # The row's control is this container, so name the field itself.
+        self.line_edit.setAccessibleName(title)
+        self.line_edit.setAccessibleDescription(description or title)
+        self.button.setAccessibleDescription(title)
 
         layout.addWidget(self.line_edit, 1)
         layout.addWidget(self.button)
@@ -272,6 +287,9 @@ class SettingsPathRow(_BaseRow):
             parent,
             control_stretch=1,
         )
+        # Named above on the field; the container would only repeat it.
+        box.setAccessibleName("")
+        box.setAccessibleDescription("")
 
 
 class SettingsActionRow(_BaseRow):
