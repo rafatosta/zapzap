@@ -161,6 +161,15 @@ releases and the AppStream metadata.
   "Show or hide primary application chrome." and "Candidati a" for "Apply to".
   Recompile the Italian catalog.
 
+- Space out the reloads after a renderer crash. ZapZap reloaded the page one
+  second after every crash, so a renderer that kept crashing reloaded in a
+  loop. The delay is now 1, 3, 9, 27 and 81 seconds, then stays at 81 seconds.
+  The crash count resets only once a reloaded page has stayed up for five
+  minutes, not on a successful load, so a page that loads and crashes again
+  straight away keeps getting longer delays. Another reload, such as F5,
+  cancels a pending crash reload, and the retry after a failed load no longer
+  cuts a pending crash reload short. Add regression tests.
+
 ## [7.5.1] - 2026-10-15
 
 ### Added
