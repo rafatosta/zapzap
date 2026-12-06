@@ -152,7 +152,7 @@ documente o que ele protege.
 | `test_macos_notification_packaging.py` | spec relocável, recursos/identidade/atividade, ponte obrigatória e ABI nativa sem submissão de notificação |
 | `test_memory_benchmark.py` | procfs/USS, schema JSON/CSV/Markdown, isolamento WebEngine, factory stub, cenários e comparação relativa |
 | `test_native_titlebar_theme.py` | sincronização do esquema claro/escuro com decorações nativas, modo automático e fallback para Qt antigo |
-| `test_network_privacy_settings_ui.py` | proxy exclusivamente global, strict proxy, credenciais, aplicar/descartar, feedback de falha do Qt, restauração e WebRTC |
+| `test_network_privacy_settings_ui.py` | proxy exclusivamente global, strict proxy, credenciais, interruptor Lembrar senha (acessibilidade, rascunho e aplicar), aplicar/descartar, feedback de falha do Qt, restauração e WebRTC |
 | `test_do_not_disturb_monitor.py` | detecção do Não Perturbe (`Inhibited` e `show-banners`), transições e leitura tolerante de respostas D-Bus |
 | `test_notification_sound_guard.py` | script que silencia só o toque de mensagem (WebEngine real: voz, vídeo, chamada e anexados passam) e propagação do Não Perturbe a todas as contas, sem ler o estado real do desktop |
 | `test_notification_sound_setting.py` | mapeamento de som e tipos dos hints Portal/Freedesktop |
@@ -164,6 +164,7 @@ documente o que ele protege.
 | `test_portal_notification_backend.py` | ciclo de vida, falhas, ações e token no backend Portal |
 | `test_profile_sync.py` | validação de dados pontuais do perfil WhatsApp e normalização da foto |
 | `test_proxy_auth_reload.py` | sem nova tentativa automática quando o proxy recusa as credenciais (`ERR_TOO_MANY_RETRIES`), com aviso, também por um proxy local que responde 407 a tudo; outras falhas continuam tentando; toast com aspas e apóstrofos |
+| `test_proxy_password_memory.py` | senha do proxy lembrada como antes, removida das configurações e mantida em memória quando não lembrada, leitura da chave como texto, restauração, proxy da aplicação com a senha da sessão, pedido no startup só quando preciso, **Skip**, diálogo com eco de senha e ordem do pedido em `main()` |
 | `test_quick_access_integration.py` | integração dos interruptores de Aparência, atualização de contas e não lidas, IDs numéricos, ações existentes, fechamento e independência da janela flutuante, modos automáticos/sob demanda, dispensa e reabertura, persistência/recuperação/bloqueio de posição, flags de manter acima e host CSR/shutdown; seletor de outras contas, sinal de atividade por página, IDs numéricos, pedidos tardios, DOM/reinserção/tema e geometria WebChannel com zoom |
 | `test_quick_access_panels_ui.py` | estrutura renderizada, decoração nativa solicitada, atualização de linhas sem recriar controles, métodos de visibilidade e coexistência do painel flutuante e do seletor integrado; popover compacto sem conta atual, ordenação por atividade e fechamento após seleção/Esc |
 | `test_qt_parameter_fallbacks.py` | escala, tema da bandeja, geometria, tipos e fail-closed do proxy global, zoom e download inválidos com autocura ou fallback restrito |
@@ -184,7 +185,7 @@ documente o que ele protege.
 | `test_translations.py` | descoberta de catálogos gettext e traduções chinesas sem entradas vazias ou fuzzy |
 | `test_turkish_translation.py` | catálogo turco sem traduções ativas vazias ou marcadas como fuzzy |
 | `test_system_startup_settings_ui.py` | semântica de fechamento, diálogo nativo, seleção do backend gráfico, reinício e acessibilidade |
-| `test_unix_signal_shutdown.py` | ponte POSIX, restauração do estado global e `SIGTERM` real chegando a `aboutToQuit` em subprocesso isolado |
+| `test_unix_signal_shutdown.py` | ponte POSIX, restauração do estado global e `SIGTERM` real chegando a `aboutToQuit` em subprocesso isolado, também com um diálogo aberto antes do loop principal |
 | `test_update_checker.py` | versões, política de builds, respostas/falhas assíncronas, metadados seguros e popover acessível compartilhado entre sidebar e Sobre |
 | `test_webengine_diagnostics.py` | assinatura fatal por thread/sinal, ambiente da sessão anterior, rotação/truncamento/legado, trace opt-in limitado, falhas de I/O e variantes WebView em processos novos |
 | `test_whatsapp_app_lock.py` | botão acessível da sidebar, conta ativa, foco, sequência Qt nativa e estados transitórios do WebView |
@@ -237,6 +238,7 @@ documente o que ele protege.
 - `test_portal_notification_backend.py`
 - `test_profile_sync.py`
 - `test_proxy_auth_reload.py`
+- `test_proxy_password_memory.py`
 - `test_qt_parameter_fallbacks.py`
 - `test_quick_access_integration.py`
 - `test_quick_access_panels_ui.py`
@@ -506,6 +508,26 @@ que o Chromium não cria UDP WebRTC não proxyficado. Desative separadamente o
 WebRTC Shield legado para confirmar que a política nativa não depende do script
 `webrtc_shield.js`. Repita com proxy do sistema e confirme que a UI não promete
 isolamento estrito e que a flag não é aplicada.
+
+## Validação manual da senha do proxy não lembrada
+
+Use um proxy HTTP ou SOCKS5 de teste com usuário e senha. Para conferir o
+arquivo de configurações sem expor a senha, procure só o nome da chave, por
+exemplo com `grep -c '^password=' ~/.var/app/com.rtosta.zapzap/config/ZapZap/ZapZap.conf`
+no Flatpak.
+
+1. Configure o proxy com usuário e senha, desligue **Remember password** e
+   aplique: a chave `password` some da seção `[proxy]`, e o WhatsApp Web
+   continua carregando pelo proxy.
+2. Reinicie o ZapZap: antes da janela, um diálogo pede a senha do usuário para
+   o servidor. Informe-a: todas as contas carregam pelo proxy sem outro pedido.
+3. Reinicie e escolha **Skip**: o ZapZap abre sem a senha, a página mostra
+   `ERR_TOO_MANY_RETRIES` e o proxy recebe novas tentativas a cada 5 s. Informe
+   a senha nas configurações, aplique e recarregue: o WhatsApp Web volta a
+   carregar.
+4. Com início em segundo plano, confirme que o diálogo aparece no startup.
+5. Ligue **Remember password** de novo e aplique: a chave volta, e o próximo
+   startup não pede a senha.
 
 ## Validação manual de credenciais recusadas pelo proxy
 

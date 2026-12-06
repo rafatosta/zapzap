@@ -203,6 +203,9 @@ dados reais para testes destrutivos de conta, cache ou configurações.
   `<user_id>/proxy/*` e não reaplique proxy ao trocar de conta.
 - Aplique `ProxyManager.apply()` depois de criar `SingleApplication`, mas antes
   de construir a janela, o `BrowserController` ou qualquer perfil WebEngine.
+  O pedido da senha não lembrada fica no mesmo intervalo, depois do tema.
+- Leia a senha só por `ProxyManager.password()`, e grave `proxy/password` só
+  quando `proxy/rememberPassword` estiver ligado.
 - Em falha de validação ou do Qt, preserve o proxy anterior e o rascunho da UI;
   nunca tente `NoProxy`, `DIRECT` ou outro fallback automático e nunca registre
   host, usuário ou senha.
