@@ -146,7 +146,7 @@ documente o que ele protege.
 | `test_native_titlebar_theme.py` | sincronização do esquema claro/escuro com decorações nativas, modo automático e fallback para Qt antigo |
 | `test_network_privacy_settings_ui.py` | proxy exclusivamente global, strict proxy, credenciais, aplicar/descartar, feedback de falha do Qt, restauração e WebRTC |
 | `test_do_not_disturb_monitor.py` | detecção do Não Perturbe (`Inhibited` e `show-banners`), transições e leitura tolerante de respostas D-Bus |
-| `test_notification_sound_guard.py` | script que silencia só o toque de mensagem (WebEngine real: voz, vídeo, chamada e anexados passam) e propagação do Não Perturbe a todas as contas |
+| `test_notification_sound_guard.py` | script que silencia só o toque de mensagem (WebEngine real: voz, vídeo, chamada e anexados passam) e propagação do Não Perturbe a todas as contas, sem ler o estado real do desktop |
 | `test_notification_sound_setting.py` | mapeamento de som e tipos dos hints Portal/Freedesktop |
 | `test_notification_window_activation.py` | conexão QtDBus, tokens Portal/Wayland, startup X11, foco e limpeza |
 | `test_notifications_settings_ui.py` | rótulos, dependências, privacidade, som e lembrete de apoio |

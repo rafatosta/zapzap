@@ -138,6 +138,14 @@ class DoNotDisturbFanOutTests(QtTestCase):
         )
         counter.start()
         self.addCleanup(counter.stop)
+        # start() would read the desktop's real Do Not Disturb state from the
+        # session bus; these tests set the state through _update() alone.
+        monitor = patch(
+            "zapzap.features.notifications.do_not_disturb_monitor."
+            "DoNotDisturbMonitor.start"
+        )
+        self.monitor_start = monitor.start()
+        self.addCleanup(monitor.stop)
         self.addCleanup(self._restore_setting, NotificationSettings().respect_dnd)
 
     @staticmethod
@@ -166,6 +174,7 @@ class DoNotDisturbFanOutTests(QtTestCase):
     def test_dnd_silences_every_account_and_ending_it_restores_them(self):
         NotificationSettings().respect_dnd = True
         window = self._window()
+        self.monitor_start.assert_called_once_with()
         self.assertEqual(self._states(window), [False, False])
 
         window._dnd_monitor._update(inhibited=True)
