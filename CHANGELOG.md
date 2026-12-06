@@ -195,6 +195,13 @@ releases and the AppStream metadata.
   notice for Italian, Brazilian Portuguese and Turkish and document the manual
   validation.
 
+- Keep the update popover's hover test from failing in the full test suite.
+  The popover closes when the application stops being active, and the test
+  relied on a window left active by an earlier test; when that window went
+  away during the test's wait, the application was briefly inactive and the
+  popover closed. Adding a test to another module was enough to trigger it.
+  The test now shows and activates its own window.
+
 ## [7.5.1] - 2026-10-15
 
 ### Added
