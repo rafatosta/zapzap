@@ -477,3 +477,28 @@ Abaixo de 200 px, confirme que **Nova conversa** aparece no início da barra do
 WhatsApp e funciona por clique e teclado, também após recarga, montagem tardia,
 troca de tema e zoom; ao ampliar, restaurar ou desativar, o botão original
 reaparece.
+
+## Compartilhamento de tela
+
+Exige sessão gráfica real (de preferência Wayland) e uma segunda conta de
+teste para a chamada; `offscreen` não abre o portal. Acompanhe a memória do
+processo principal (`ps -o rss= -p <pid>` a cada 2 s) e esteja pronto para
+encerrá-lo: a falha que a proteção evita esgota a memória em segundos.
+
+1. Com **Ativar compartilhamento de tela** desligado em **Desempenho
+   experimental**, **Compartilhar tela** numa chamada não faz nada, como antes.
+2. Ligue a opção e reinicie. As **Informações de execução** de **Reportar um
+   problema** mostram `EGL_PLATFORM=surfaceless` (Linux/Wayland) e
+   `screen_sharing: true`. A janela e as conversas devem ser desenhadas
+   normalmente; janela em branco é o defeito de `surfaceless` relatado em GPU
+   híbrida Intel+NVIDIA.
+3. Numa chamada de vídeo na janela separada, clique em **Compartilhar tela**:
+   o portal abre um único diálogo; escolha uma tela e confirme que o outro
+   lado a vê. Com **Compartilhamento de tela** desligado em **Permissões**, o
+   ZapZap pergunta antes do portal (o Qt às vezes não repete o pedido logo
+   após uma autorização; regra não verificada).
+4. Pare, compartilhe de novo e encerre a chamada: a janela da chamada segue
+   desenhada, o ZapZap não fecha e a memória fica estável por um minuto.
+5. Desligue a opção e reinicie pela barra de reinício: `EGL_PLATFORM` some das
+   informações de execução (ou volta ao valor anterior) e o passo 1 vale.
+6. Em X11, com a opção ligada, `EGL_PLATFORM` não aparece e o passo 1 vale.

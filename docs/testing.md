@@ -134,6 +134,7 @@ e na seção de testes de cada área.
 - `test_reporting.py`
 - `test_reporting_ui.py`
 - `test_resizable_chat_list.py`
+- `test_screen_sharing.py`
 - `test_segmented_control.py`
 - `test_send_message_to_number.py`
 - `test_settings_card.py`

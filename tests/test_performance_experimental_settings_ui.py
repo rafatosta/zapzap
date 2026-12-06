@@ -49,6 +49,34 @@ class PerformanceExperimentalSettingsUiTests(QtTestCase):
 
         self.assertIsNone(page.restart_bar.restart_kind)
 
+    def test_screen_sharing_is_off_by_default_and_needs_a_full_restart(self):
+        page = PerformanceExperimentalSettingsController()
+
+        self.assertEqual(
+            page.screen_sharing_row.title_label.text(), "Enable screen sharing"
+        )
+        self.assertIn(
+            "Experimental",
+            page.screen_sharing_row.description_label.text(),
+        )
+        self.assertIn("EGL_PLATFORM=surfaceless", page.screen_sharing.toolTip())
+        self.assertFalse(page.screen_sharing.isChecked())
+
+        page.screen_sharing.click()
+
+        self.assertTrue(page.model.get_boolean_setting("screen_sharing"))
+        self.assertTrue(SettingsManager.get("performance/screen_sharing", False))
+        self.assertEqual(
+            page.restart_bar.restart_kind,
+            SettingsRestartBar.APPLICATION,
+        )
+
+        page.btn_restore.click()
+
+        self.assertFalse(page.screen_sharing.isChecked())
+        self.assertFalse(page.model.get_boolean_setting("screen_sharing"))
+        self.assertIsNone(page.restart_bar.restart_kind)
+
     def test_default_profile_applies_and_persists_exact_rendering_defaults(self):
         settings = PerformanceSettings()
         settings.apply_rendering_profile(RenderingProfile.COMPATIBILITY)

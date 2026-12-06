@@ -86,6 +86,27 @@ releases and the AppStream metadata.
   widgets, per-instance style sheets, eagerly created popovers and
   prioritized simplifications, without code changes.
 
+- Add an experimental **Enable screen sharing** option to Performance
+  experimental (#848), off by default. Qt WebEngine ships with screen capture
+  turned off, so `getDisplayMedia()` failed before any permission request and
+  clicking "Share screen" in a call did nothing. Turning screen capture on
+  alone was not safe in testing: on Fedora KDE Plasma (Wayland) with Mesa on
+  AMD and Qt 6.11.2, ending a call in WhatsApp's separate call window then
+  made the main process grow by about 1 GB a second, even without sharing (one
+  run reached the kernel's out-of-memory killer). With
+  `EGL_PLATFORM=surfaceless` it did not. When the option is on, ZapZap starts
+  with screen capture on in every account; on Linux only under Wayland and
+  together with `EGL_PLATFORM=surfaceless`, which replaces any other value,
+  since sessions can carry `EGL_PLATFORM=wayland` unasked. The option applies
+  at the next start, and the replaced value comes back once the option is off,
+  also across an in-app restart. The request still goes through ZapZap's
+  permission handling and, on Wayland, the desktop portal's picker. Translate
+  the new strings for Italian, Brazilian Portuguese and Turkish, add
+  regression tests for the startup decision, the profile and the settings
+  page, list `EGL_PLATFORM` and the option in the runtime diagnostics and
+  document the option, its manual validation and how to turn it off when
+  the window stays blank (#1075, contributed by the-beper).
+
 ### Security
 
 - Refuse to hand popup URLs with schemes other than `http`, `https` and

@@ -33,6 +33,22 @@ bootstrap: [arquitetura](../architecture.md#ciclo-de-vida-do-processo).
   escolha. No Linux, `QT_QPA_PLATFORM` externo e `--wayland` têm precedência.
   O Flatpak não define `QT_QPA_PLATFORM` (o runtime escolhe entre Wayland e
   `fallback-x11`), por isso a opção não aparece nele.
+- **Compartilhamento de tela (#848):** o Qt WebEngine deixa
+  `ScreenCaptureEnabled` desligado e `getDisplayMedia()` falha antes de
+  qualquer pedido de permissão. `performance/screen_sharing` (padrão `False`)
+  é lido uma vez em `SetupManager.apply()` e a decisão fica em
+  `SetupManager.screen_sharing`, que `WebView._configure_profile` copia para o
+  perfil de cada conta. No Linux a captura só liga no Wayland e sempre junto
+  com `EGL_PLATFORM=surfaceless`: com o display EGL padrão do Mesa, o
+  `eglTerminate()` do capturador Wayland do WebRTC derruba o display da thread
+  de GPU do QtWebEngine (mesmo processo), e parar o compartilhamento ou
+  encerrar a chamada trava ou estoura a memória. Qualquer outro
+  `EGL_PLATFORM` é substituído; o anterior fica em
+  `ZAPZAP_PREVIOUS_EGL_PLATFORM` e volta no início seguinte com a opção
+  desligada, inclusive após reinício pelo app (que herda o ambiente). X11
+  mantém a captura desligada (não medido); Windows e macOS só ligam o
+  atributo. Nunca ligue o atributo sem essa decisão de início. Detalhes e
+  recuperação: [desempenho experimental](../performance-experimental.md#screen-sharing).
 
 ## Invariantes e armadilhas
 
@@ -57,4 +73,5 @@ bootstrap: [arquitetura](../architecture.md#ciclo-de-vida-do-processo).
 envie `SIGTERM` ao runner), `test_flatpak_temp_dir.py`,
 `test_display_backend.py`, `test_software_video_decoding.py`,
 `test_gpu_environment.py`, `test_desktop_application_dbus.py`,
-`test_single_instance_lock.py` (instâncias reais em subprocessos).
+`test_single_instance_lock.py` (instâncias reais em subprocessos),
+`test_screen_sharing.py`.
