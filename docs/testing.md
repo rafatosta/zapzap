@@ -141,6 +141,7 @@ documente o que ele protege.
 | `test_donations_page.py` | URLs HTTPS oficiais, fallback externo, cartões responsivos/acessíveis, troca imediata de idioma e rota única pela sidebar, Configurações e Sobre |
 | `test_external_link_lifecycle.py` | classificação interna/externa de pop-ups, profile compartilhado, entrega única ao navegador e cleanup no fechamento/shutdown |
 | `test_freedesktop_notification_backend.py` | avisos nas saídas antecipadas da inicialização D-Bus, falhas de `Notify`/`CloseNotification`, aviso único na transição para indisponível e fachada sem backend |
+| `test_full_screen.py` | tela cheia de vídeos: página da visão da conta movida para uma janela em tela cheia e devolvida, janela de chamada em tela cheia própria com Esc só durante a tela cheia, pedido sem visão recusado, janela descartada quando a página some, perfil com `FullScreenSupportEnabled` e `WebView.page()` devolvendo a página da conta |
 | `test_global_mute.py` | estado persistente de mute global, sincronização dos controles, fan-out para todas as contas e roteamento do atalho de colagem para a conta ativa |
 | `test_gpu_environment.py` | detecção multi-GPU, conectores e seleção de render node |
 | `test_browser_grid_view_ui.py` | cartões nativos da grade, avatar/nome, badge de não lidas, atualização por sinal e seleção por ID |
@@ -217,6 +218,7 @@ documente o que ele protege.
 - `test_download_settings.py`
 - `test_external_link_lifecycle.py`
 - `test_freedesktop_notification_backend.py`
+- `test_full_screen.py`
 - `test_global_mute.py`
 - `test_gpu_environment.py`
 - `test_http_cache_size.py`
@@ -505,6 +507,24 @@ memória em poucos segundos.
    **Informações de execução** e o passo 1 volta a valer.
 7. Em uma sessão X11, ligue a opção e reinicie: `EGL_PLATFORM` não aparece e o
    passo 1 continua valendo.
+
+## Validação manual da tela cheia
+
+Exige uma sessão gráfica real; `offscreen` não comprova foco, compositor nem
+aparência.
+
+1. Em uma conversa, abra um vídeo e use o botão de tela cheia: o vídeo ocupa a
+   tela inteira, sem a barra lateral nem a barra de título, e um aviso
+   **Pressione Esc para sair da tela cheia** aparece por alguns segundos.
+2. Pressione Esc: o vídeo volta à conversa e o teclado volta a funcionar na
+   visão da conta. Repita com F11, saindo pelo botão do próprio vídeo e fechando
+   a janela em tela cheia pelo compositor.
+3. Em uma videochamada na janela separada, use a tela cheia se o WhatsApp
+   oferecer a opção, saia com Esc e confirme que a janela volta ao tamanho
+   anterior e que Esc volta a servir ao WhatsApp.
+4. Com um vídeo em tela cheia, clique em uma notificação de mensagem da mesma
+   conta e depois saia da tela cheia: a conversa e a visão da conta continuam
+   funcionando.
 
 ## Validação manual do proxy estrito
 
