@@ -83,6 +83,23 @@ User (SQLite) -> registro desativado (botão, page=None)
   E.164 e monta a URL; `PageController` navega para `web.whatsapp.com/send`.
   Nunca persista número ou mensagem.
 
+## Tela cheia
+
+O perfil de cada conta liga `FullScreenSupportEnabled`, desligado por padrão no
+Qt WebEngine. `FullScreenController`, criado por cada `PageController`, responde
+a `fullScreenRequested`: na visão da conta, a página passa para uma
+`FullScreenWindow` própria e volta ao `WebView` ao sair, porque a barra lateral
+e a barra de título ficam em volta da visão; a janela separada de uma chamada
+(`InternalWebPopup`) vai ela mesma para tela cheia.
+
+- Esc e F11 pedem a saída pela ação `ExitFullScreen` da página; se a página não
+  responder em um segundo, o ZapZap sai sozinho. Os atalhos só existem durante a
+  tela cheia, para não tirar o Esc do WhatsApp.
+- Enquanto a página está na `FullScreenWindow`, `WebView.page()` continua
+  devolvendo `whatsapp_page`: depois que outra visão assume a página,
+  `QWebEngineView.page()` cria uma página nova no perfil padrão.
+- `load_page()` sai da tela cheia antes de recarregar.
+
 ## Arquivos arrastados (Flatpak)
 
 O QtWebEngine lê os caminhos quando o arraste **entra** na view
@@ -103,8 +120,10 @@ criação, desmontagem e callbacks sem Chromium), `test_account_data_removal.py`
 `test_proxy_auth_reload.py`, `test_external_link_lifecycle.py`,
 `test_portal_file_drop.py`, `test_send_message_to_number.py`,
 `test_deeplink.py`, `test_profile_sync.py`, `test_whatsapp_app_lock.py`,
-`test_browser_page_button_ui.py`, `test_browser_grid_view_ui.py`,
+`test_full_screen.py`, `test_browser_page_button_ui.py`,
+`test_browser_grid_view_ui.py`,
 `test_accounts_settings_ui.py`, `test_custom_js_injection.py`,
 `test_qt_parameter_fallbacks.py`. Manual:
 [arraste no Flatpak](../manual-checks.md#arquivos-arrastados-no-flatpak),
+[tela cheia](../manual-checks.md#tela-cheia),
 [bloqueio](../manual-checks.md#bloqueio-do-whatsapp-web).

@@ -104,6 +104,7 @@ e na seção de testes de cada área.
 - `test_external_link_lifecycle.py`
 - `test_flatpak_temp_dir.py`
 - `test_freedesktop_notification_backend.py`
+- `test_full_screen.py`
 - `test_global_mute.py`
 - `test_gpu_environment.py`
 - `test_http_cache_size.py`

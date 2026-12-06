@@ -510,3 +510,21 @@ encerrá-lo: a falha que a proteção evita esgota a memória em segundos.
    das flags (a menos que **Desativar GPU** esteja ligado) e o passo 1 vale.
    **Permitir todas** volta a ligar as duas permissões de tela.
 6. Em X11, com a permissão ligada, `EGL_PLATFORM` não aparece e o passo 1 vale.
+
+## Tela cheia
+
+Exige uma sessão gráfica real; `offscreen` não comprova foco, compositor nem
+aparência.
+
+1. Em uma conversa, abra um vídeo e use o botão de tela cheia: o vídeo ocupa a
+   tela inteira, sem a barra lateral nem a barra de título, e um aviso
+   **Pressione Esc para sair da tela cheia** aparece por alguns segundos.
+2. Pressione Esc: o vídeo volta à conversa e o teclado volta a funcionar na
+   visão da conta. Repita com F11, saindo pelo botão do próprio vídeo e fechando
+   a janela em tela cheia pelo compositor.
+3. Em uma videochamada na janela separada, use a tela cheia se o WhatsApp
+   oferecer a opção, saia com Esc e confirme que a janela volta ao tamanho
+   anterior e que Esc volta a servir ao WhatsApp.
+4. Com um vídeo em tela cheia, clique em uma notificação de mensagem da mesma
+   conta e depois saia da tela cheia: a conversa e a visão da conta continuam
+   funcionando.

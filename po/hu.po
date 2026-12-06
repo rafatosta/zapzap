@@ -4076,6 +4076,10 @@ msgstr "Aktiválja"
 msgid "Not now"
 msgstr "Most nem"
 
+#: zapzap/features/browser/web/full_screen.py:37
+msgid "Press Esc to exit full screen"
+msgstr ""
+
 #: zapzap/features/browser/web/popup_window.py:65
 #, fuzzy
 msgid "Manual close unavailable"

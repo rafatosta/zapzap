@@ -4966,6 +4966,10 @@ msgstr "ZapZap {latest} 已可用。当前版本：{current}。"
 msgid "Calls"
 msgstr "通话"
 
+#: zapzap/features/browser/web/full_screen.py:37
+msgid "Press Esc to exit full screen"
+msgstr ""
+
 #: zapzap/features/settings/pages/network_privacy/view.py:62
 msgid "Remember password"
 msgstr "记住密码"

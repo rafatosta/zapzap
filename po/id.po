@@ -3802,6 +3802,10 @@ msgstr "Aktifkan"
 msgid "Not now"
 msgstr "Nanti saja"
 
+#: zapzap/features/browser/web/full_screen.py:37
+msgid "Press Esc to exit full screen"
+msgstr "Tekan Esc untuk keluar dari layar penuh"
+
 #: zapzap/features/browser/web/popup_window.py:65
 msgid "Manual close unavailable"
 msgstr "Tutup manual tidak tersedia"
