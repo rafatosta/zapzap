@@ -39,7 +39,8 @@ class NetworkPrivacySettingsModel:
             "host": str(SettingsManager.get(f"{prefix}hostName", "")),
             "port": str(SettingsManager.get(f"{prefix}port", "")),
             "user": str(SettingsManager.get(f"{prefix}user", "")),
-            "password": str(SettingsManager.get(f"{prefix}password", "")),
+            "password": ProxyManager.password(),
+            "remember_password": ProxyManager.remember_password(),
         }
 
     def save_proxy_settings(
@@ -51,15 +52,26 @@ class NetworkPrivacySettingsModel:
         port: str,
         user: str,
         password: str,
+        remember_password: bool = True,
     ) -> None:
-        """Persist the sole application-wide proxy configuration."""
+        """Persist the sole application-wide proxy configuration.
+
+        A password that is not remembered is removed from the settings and
+        kept in memory until ZapZap exits.
+        """
         prefix = self._GLOBAL_PROXY_PREFIX
         SettingsManager.set(f"{prefix}proxyEnable", bool(enabled))
         SettingsManager.set(f"{prefix}proxyType", str(proxy_type))
         SettingsManager.set(f"{prefix}hostName", str(host))
         SettingsManager.set(f"{prefix}port", str(port))
         SettingsManager.set(f"{prefix}user", str(user))
-        SettingsManager.set(f"{prefix}password", str(password))
+        SettingsManager.set(ProxyManager.REMEMBER_PASSWORD_KEY, bool(remember_password))
+        if remember_password:
+            SettingsManager.set(f"{prefix}password", str(password))
+            ProxyManager.set_session_password("")
+        else:
+            SettingsManager.remove(f"{prefix}password")
+            ProxyManager.set_session_password(password)
 
     def restore_proxy_settings(self) -> None:
         """Reset only the global proxy configuration."""

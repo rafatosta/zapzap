@@ -7,6 +7,7 @@ from PyQt6.QtCore import QCoreApplication, QTimer
 from PyQt6.QtCore import QUrl
 from PyQt6.QtGui import QDesktopServices, QGuiApplication
 
+from zapzap.app.proxy_password_prompt import ask_for_proxy_password
 from zapzap.app.single_application import SingleApplication
 from zapzap.app.desktop_application_dbus import DesktopApplicationDBus
 from zapzap.app.main_window_controller import MainWindowController
@@ -115,13 +116,23 @@ def main():
             app.restartApplication()
             return
 
-        app.getWindow().xdgOpenChat(result)
+        window = app.getWindow()
+        # A link can arrive while the proxy password prompt is still open,
+        # before the window exists.
+        if window is None:
+            return
+        window.xdgOpenChat(result)
 
     # Callback instance
     app.messageReceived.connect(handle_instance_message)
 
     # Initialize ThemeManager
     ThemeManager.start()
+
+    # Still before any WebEngine profile, and themed: a password that is not
+    # remembered is asked for once and joins the global proxy.
+    if ask_for_proxy_password():
+        ProxyManager.apply()
 
     # The session state survives interface-only restarts, preventing a second
     # request while restoring an already-known update in the rebuilt UI.
@@ -187,6 +198,11 @@ def main():
     app.aboutToQuit.connect(app.shutdownInterface)
     if unix_signal_bridge is not None:
         app.aboutToQuit.connect(unix_signal_bridge.close)
+
+    if unix_signal_bridge is not None and unix_signal_bridge.quit_requested:
+        # SIGTERM came before the main loop, for example during the proxy
+        # password prompt; leave through the normal exit path below.
+        QTimer.singleShot(0, app.quit)
 
     crash_session_monitor.mark_running()
     exit_code = app.exec()
