@@ -784,6 +784,13 @@ class BrowserController(BrowserView):
             if callable(setter):
                 setter(bool(enabled))
 
+    def set_hide_meta_ai_enabled(self, enabled: bool) -> None:
+        """Apply the Meta AI hiding preference to every live account."""
+        for runtime in self._active_runtimes():
+            setter = getattr(runtime.page, "set_hide_meta_ai_enabled", None)
+            if callable(setter):
+                setter(bool(enabled))
+
     def compact_chat_list(self) -> None:
         """Move every live chat list to its minimum width."""
         for runtime in self._active_runtimes():

@@ -122,7 +122,7 @@ documente o que ele protege.
 | `test_about_settings_ui.py` | identidade, links, detalhes técnicos, cópia, licença e créditos |
 | `test_account_data_removal.py` | remoção segura e idempotente de dados de perfis desativados |
 | `test_accounts_settings_ui.py` | card responsivo com ações diretas, remoção, estados/avisos e diálogo transacional sem moldura |
-| `test_appearance_settings_ui.py` | grupos, dependências, visibilidade da sidebar sem subopções, layout responsivo, persistência, opções subordinadas do painel flutuante, aplicação ao vivo e limitação de posicionamento Wayland, interruptor da lista de conversas redimensionável, acessibilidade |
+| `test_appearance_settings_ui.py` | grupos, dependências, visibilidade da sidebar sem subopções, layout responsivo, persistência, opções subordinadas do painel flutuante, aplicação ao vivo e limitação de posicionamento Wayland, interruptor da lista de conversas redimensionável, interruptor Ocultar Meta AI (cartão, acessibilidade, persistência e aplicação ao vivo), acessibilidade |
 | `test_appimage_packaging.py` | coerência FFmpeg/Qt WebEngine, verificação de ABI, caminhos relocáveis e rejeição de recursos/locales/helper ausentes, nome final fornecido ao quick-sharun e ausência de renomeação posterior do AppImage/zsync |
 | `test_browser_account_lifecycle.py` | registro estável, criação lazy de contas desativadas, isolamento/retentativa de perfil com erro, reativação, remoção, notificações e encerramento idempotente |
 | `test_browser_page_button_ui.py` | avatar sem número, grayscale de conta desativada, ponto de estado, card, temas, escala e clique |
@@ -143,6 +143,7 @@ documente o que ele protege.
 | `test_freedesktop_notification_backend.py` | avisos nas saídas antecipadas da inicialização D-Bus, falhas de `Notify`/`CloseNotification`, aviso único na transição para indisponível e fachada sem backend |
 | `test_global_mute.py` | estado persistente de mute global, sincronização dos controles, fan-out para todas as contas e roteamento do atalho de colagem para a conta ativa |
 | `test_gpu_environment.py` | detecção multi-GPU, conectores e seleção de render node |
+| `test_hide_meta_ai.py` | Meta AI oculto numa página WebEngine real com a estrutura do WhatsApp: entrada da barra e separador ocultos desde o primeiro carregamento, bloco da tela inicial já oculto no primeiro quadro após a inserção, também com o ícone ou o título do ícone preenchidos depois, bloco reaproveitado para outro ícone visível de novo, ligar com a página já aberta, opção desligada sem efeito, desligar e religar ao vivo com o script no perfil em `DocumentCreation`, e preferência chegando a todas as contas |
 | `test_browser_grid_view_ui.py` | cartões nativos da grade, avatar/nome, badge de não lidas, atualização por sinal e seleção por ID |
 | `test_http_cache_size.py` | cache em MiB, tipos de cache, política de cookies, memória JavaScript, autocura persistida e fallbacks de perfil sem WebEngine real |
 | `test_indonesian_translation.py` | catálogo de tradução indonésio (`po/id.po`, `po/LINGUAS`, `.mo` compilado e placeholders) |
@@ -218,6 +219,7 @@ documente o que ele protege.
 - `test_freedesktop_notification_backend.py`
 - `test_global_mute.py`
 - `test_gpu_environment.py`
+- `test_hide_meta_ai.py`
 - `test_http_cache_size.py`
 - `test_indonesian_translation.py`
 - `test_initial_setup_ui.py`
@@ -764,6 +766,20 @@ a lista redimensionável abaixo de 200 CSS px. Um botão espelho encaminha o cli
 original, oculto sem sair da árvore React; ao ampliar, restaurar ou desativar,
 o original reaparece. Sem ação/rail reconhecíveis, o cabeçalho é preservado.
 Valide clique, teclado, recarga, montagem tardia, temas e zoom em sessão real.
+
+## Validação manual de Ocultar Meta AI
+
+Use uma sessão gráfica real com uma conta que mostre Meta AI; `offscreen` não
+comprova o que se vê.
+
+1. Ligue **Ocultar Meta AI** em **Aparência**: a entrada de Meta AI e o
+   separador acima dela somem da barra lateral, e o bloco de Meta AI some da
+   tela inicial, sem reiniciar e sem buracos entre os outros botões.
+2. Abra uma conversa e saia com Esc pelo menos dez vezes seguidas, olhando a
+   área dos blocos: o bloco de Meta AI não deve aparecer nem por um instante.
+3. Reinicie o ZapZap com a opção ligada: Meta AI não aparece nem durante o
+   carregamento.
+4. Desligue a opção: a entrada e o bloco voltam na hora. Repita com duas contas.
 
 ## Diagnóstico de crashes e variantes A/B
 

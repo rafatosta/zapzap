@@ -31,6 +31,15 @@ releases and the AppStream metadata.
   monitor, the tone guard against a real WebEngine and the settings UI with
   regression tests, translate the two new strings for Italian and Brazilian
   Portuguese and document the manual validation.
+- Add a **Hide Meta AI** option to Appearance, off by default, that hides the
+  Meta AI entry in WhatsApp Web's sidebar and its "Ask Meta AI" tile on the
+  start screen. It applies at once to every account and to later reloads. CSS
+  hides the sidebar entry from the first frame, and a MutationObserver marks
+  the tile as it is inserted, so the tile is not drawn even for a frame when a
+  chat is closed; no timer is involved. Translate the new strings for Italian,
+  Brazilian Portuguese and Turkish, add regression tests that read the tile in
+  the first animation frame after it appears, and document the option and its
+  manual validation.
 
 - Add Czech (`cs`) interface translation with all 1,059 catalog
   messages translated.
@@ -194,6 +203,13 @@ releases and the AppStream metadata.
   of them through a local proxy that refuses every request, translate the
   notice for Italian, Brazilian Portuguese and Turkish and document the manual
   validation.
+
+- Keep the update popover's hover test from failing in the full test suite.
+  The popover closes when the application stops being active, and the test
+  relied on a window left active by an earlier test; when that window went
+  away during the test's wait, the application was briefly inactive and the
+  popover closed. Adding a test to another module was enough to trigger it.
+  The test now shows and activates its own window.
 
 ## [7.5.1] - 2026-10-15
 

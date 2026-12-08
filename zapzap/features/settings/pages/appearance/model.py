@@ -164,6 +164,14 @@ class AppearanceSettingsModel:
     def resizable_chat_list_enabled(self, value: bool) -> None:
         self._settings.resizable_chat_list_enabled = value
 
+    @property
+    def hide_meta_ai_enabled(self) -> bool:
+        return self._settings.hide_meta_ai_enabled
+
+    @hide_meta_ai_enabled.setter
+    def hide_meta_ai_enabled(self, value: bool) -> None:
+        self._settings.hide_meta_ai_enabled = value
+
     def available_csr_button_themes(self) -> list[str]:
         """Return available CSR button theme names."""
         return CSRButtonThemeProvider.available_theme_names()

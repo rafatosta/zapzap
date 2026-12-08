@@ -374,6 +374,12 @@ class UpdateUiTests(QtTestCase):
             user_provider=lambda: [],
         )
         self.addCleanup(window.deleteLater)
+        # The popover closes when the application stops being active, so this
+        # test owns the active window instead of inheriting one from an earlier
+        # test that may go away during the waits below.
+        window.show()
+        window.activateWindow()
+        self.assertTrue(QTest.qWaitForWindowActive(window))
         window.update_state.set_info(UpdateInfo("7.4", "7.5", True))
         button = window.browser.btn_update_available
         popover = window.browser._update_popover

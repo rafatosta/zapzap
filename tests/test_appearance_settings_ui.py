@@ -28,6 +28,7 @@ class FakeAppearanceSettingsModel:
         floating_monitoring_panel_enabled=False,
         integrated_account_selector_enabled=False,
         resizable_chat_list_enabled=False,
+        hide_meta_ai_enabled=False,
     ):
         self.floating_panel_mode = "always"
         self.floating_panel_on_top = False
@@ -51,6 +52,7 @@ class FakeAppearanceSettingsModel:
             integrated_account_selector_enabled
         )
         self.resizable_chat_list_enabled = resizable_chat_list_enabled
+        self.hide_meta_ai_enabled = hide_meta_ai_enabled
 
     @staticmethod
     def available_csr_button_themes():
@@ -322,6 +324,46 @@ class AppearanceSettingsUiTests(QtTestCase):
             self.assertTrue(page.resizable_chat_list.isEnabled())
             window.browser.set_resizable_chat_list_enabled.assert_called_once_with(True)
             window.browser.compact_chat_list.assert_called_once_with()
+        page.close()
+
+    def test_hide_meta_ai_switch_lives_in_the_interface_card_and_is_off(self):
+        page, _model = self._controller()
+
+        self.assertIs(page.hide_meta_ai_row.parentWidget(), page.interface_card)
+        self.assertIs(page.hide_meta_ai, page.hide_meta_ai_row.checkbox)
+        self.assertEqual(page.hide_meta_ai_row.title_label.text(), "Hide Meta AI")
+        self.assertEqual(
+            page.hide_meta_ai.accessibleName(),
+            page.hide_meta_ai_row.title_label.text(),
+        )
+        self.assertTrue(page.hide_meta_ai.accessibleDescription())
+        self.assertFalse(page.hide_meta_ai.isChecked())
+        page.close()
+
+    def test_persisted_hide_meta_ai_preference_is_loaded(self):
+        page, _model = self._controller(hide_meta_ai_enabled=True)
+
+        self.assertTrue(page.hide_meta_ai.isChecked())
+        page.close()
+
+    def test_toggling_hide_meta_ai_saves_and_applies_live(self):
+        page, model = self._controller()
+        window = Mock()
+        app = Mock()
+        app.getWindow.return_value = window
+
+        with patch(
+            "zapzap.features.settings.pages.appearance.controller."
+            "QApplication.instance",
+            return_value=app,
+        ):
+            page.hide_meta_ai.click()
+            self.assertTrue(model.hide_meta_ai_enabled)
+            window.browser.set_hide_meta_ai_enabled.assert_called_once_with(True)
+
+            page.hide_meta_ai.click()
+            self.assertFalse(model.hide_meta_ai_enabled)
+            window.browser.set_hide_meta_ai_enabled.assert_called_with(False)
         page.close()
 
     def test_resizable_chat_list_switch_lives_in_the_interface_card(self):
