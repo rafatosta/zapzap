@@ -4,6 +4,7 @@ import unittest
 from unittest.mock import patch
 
 from qt_test_case import QtTestCase
+from PyQt6 import sip
 from PyQt6.QtCore import QEventLoop, QTimer
 from PyQt6.QtWebEngineCore import QWebEnginePage
 
@@ -11,6 +12,7 @@ from zapzap.features.browser.web.web_view import WebView
 
 
 WEBENGINE_TIMEOUT_MS = 15000
+WEBENGINE_STARTUP_TIMEOUT_MS = 60000
 
 
 class RecordingPage:
@@ -57,7 +59,28 @@ class DestroyedPageHost(PageHost):
 
 class PlainTextPasteTests(QtTestCase):
 
-    WEBENGINE_TIMEOUT_MS = 15000
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        # The first page of a process also starts Chromium, and on the macOS
+        # CI runner the first page load ran past WEBENGINE_TIMEOUT_MS. Load
+        # one page with a budget of its own, so the tests' timeout covers
+        # only their own page, whichever test runs first.
+        finished = []
+        page = QWebEnginePage()
+        try:
+            loop = QEventLoop()
+            # A failed load still means Chromium is up.
+            page.loadFinished.connect(lambda ok: (finished.append(ok), loop.quit()))
+            QTimer.singleShot(WEBENGINE_STARTUP_TIMEOUT_MS, loop.quit)
+            page.setHtml("<html><body></body></html>")
+            loop.exec()
+        finally:
+            sip.delete(page)
+        if not finished:
+            raise RuntimeError(
+                f"WebEngine did not load a first page within {WEBENGINE_STARTUP_TIMEOUT_MS} ms"
+            )
 
     def _wait_for_load(self, page, html):
         result = []

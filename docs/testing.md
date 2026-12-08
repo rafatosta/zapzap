@@ -104,6 +104,13 @@ nativo habilitam `ZAPZAP_EXPERIMENTAL_NATIVE_NOTIFICATIONS=1` apenas no processo
 de teste com a ponte substituída por um fake. Aceitação sintética não qualifica
 entrega visível na sessão macOS.
 
+A primeira página WebEngine de um processo também inicia o Chromium, e no
+runner macOS o primeiro carregamento já passou de 15 s, provavelmente por isso
+(a causa não foi medida). Um módulo da matriz que espera páginas carregarem deve
+abrir antes uma página em `setUpClass`, com prazo próprio, como faz
+`test_plain_text_paste.py`; assim o tempo limite de cada teste cobre só a sua
+página, qualquer que seja o primeiro teste.
+
 ## Cobertura por módulo
 
 O inventário abaixo descreve a responsabilidade de cada módulo. O bloco de

@@ -68,6 +68,13 @@ releases and the AppStream metadata.
   already silenced. The tests now set the state themselves and only check that
   the window starts the monitor.
 
+- Keep the plain-text paste tests from timing out on the macOS CI runner,
+  where the first page load of the test process ran past the 15-second
+  timeout, probably because it also starts Chromium. The test class now loads
+  one page with a 60-second budget of its own before its tests run, and fails
+  with its own message if even that page does not load. The testing guide
+  describes the pattern.
+
 ## [7.5.1] - 2026-10-15
 
 ### Added
