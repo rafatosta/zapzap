@@ -47,9 +47,10 @@ releases and the AppStream metadata.
   advertise `body-markup`. The body comes from the page (message text and
   contact names), and servers such as KDE Plasma render a subset of HTML in
   it, including clickable `<a href>` links. The capability is read once per
-  connection with `GetCapabilities`; servers without markup, or a failed
-  query, keep receiving plain text. Cover the three cases with regression
-  tests.
+  connection with `GetCapabilities`; servers without markup keep receiving plain text. Unknown capabilities
+  use escaped text without disabling notifications. Bound the capability
+  query to 500 ms and restore the original D-Bus timeout. Cover failures
+  and reconnection with regression tests.
 
 ### Fixed
 

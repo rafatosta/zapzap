@@ -138,7 +138,7 @@ class DBusConnection(QObject):
         self.interface = None
         self.available = False
         self._signals_connected = False
-        self._body_markup = False
+        self._body_markup = None
         self._notifications: dict[int, DBusNotification] = {}
         self._activation_tokens: dict[int, str] = {}
 
@@ -147,7 +147,7 @@ class DBusConnection(QObject):
     def _init(self):
         self.interface = None
         self.available = False
-        self._body_markup = False
+        self._body_markup = None
 
         if not self.bus.isConnected():
             logger.warning(
@@ -183,27 +183,33 @@ class DBusConnection(QObject):
         self._body_markup = self._server_supports_body_markup(interface)
 
     @staticmethod
-    def _server_supports_body_markup(interface) -> bool:
+    def _server_supports_body_markup(interface) -> bool | None:
         """Return whether the server interprets markup in the body.
 
         Servers that advertise ``body-markup`` render a subset of HTML in the
         body. The body comes from the web page (contact names and message
-        text), so it must then be escaped. A failed query keeps plain text.
+        text), so it must then be escaped. Unknown capabilities use escaping.
         """
         try:
-            reply = interface.call("GetCapabilities")
-            if reply.type() == QDBusMessage.MessageType.ErrorMessage:
-                return False
+            previous_timeout = interface.timeout()
+            try:
+                interface.setTimeout(500)
+                reply = interface.call("GetCapabilities")
+            finally:
+                interface.setTimeout(previous_timeout)
+            if reply.type() != QDBusMessage.MessageType.ReplyMessage:
+                return None
             arguments = reply.arguments()
         except Exception:
             logger.debug("GetCapabilities failed", exc_info=True)
-            return False
-        if not arguments or not isinstance(arguments[0], (list, tuple)):
-            return False
+            return None
+        if (not arguments or not isinstance(arguments[0], (list, tuple))
+                or not all(isinstance(item, str) for item in arguments[0])):
+            return None
         return "body-markup" in arguments[0]
 
     def _body_for_server(self, body: str) -> str:
-        if self._body_markup:
+        if self._body_markup is not False:
             return html.escape(body or "", quote=False)
         return body
 

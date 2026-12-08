@@ -38,18 +38,34 @@ class FakeReply:
 
 
 class FakeInterface:
-    def __init__(self, valid=True, reply=None, error=None, capabilities=None):
+    def __init__(self, valid=True, reply=None, error=None, capabilities=None, capability_error=None, capability_reply=None):
         self._valid = valid
         self._reply = reply or FakeReply(QDBusMessage.MessageType.ReplyMessage)
         self._error = error
         self._capabilities = capabilities
+        self._capability_error = capability_error
+        self._capability_reply = capability_reply
+        self._timeout = -1
+        self.timeouts = []
         self.calls = []
 
     def isValid(self):
         return self._valid
 
+    def timeout(self):
+        return self._timeout
+
+    def setTimeout(self, value):
+        self._timeout = value
+        self.timeouts.append(value)
+
     def call(self, method, *args):
         self.calls.append((method, *args))
+        if method == "GetCapabilities":
+            if self._capability_error is not None:
+                raise self._capability_error
+            if self._capability_reply is not None:
+                return self._capability_reply
         if self._error is not None:
             raise self._error
         if method == "GetCapabilities" and self._capabilities is not None:
@@ -218,6 +234,8 @@ class FreedesktopBodyMarkupTests(QtTestCase):
         notification.body = self.HOSTILE_BODY
         self.assertTrue(connection.notify(notification))
         notify_call = [c for c in interface.calls if c[0] == "Notify"][-1]
+        self.assertTrue(connection.available)
+        self.assertEqual(interface.timeouts, [500, -1])
         return notify_call[5]
 
     def test_body_is_escaped_when_the_server_renders_markup(self):
@@ -234,9 +252,33 @@ class FreedesktopBodyMarkupTests(QtTestCase):
         body = self._notified_body(FakeInterface(capabilities=["actions", "body"]))
         self.assertEqual(body, self.HOSTILE_BODY)
 
-    def test_body_stays_plain_when_capabilities_cannot_be_read(self):
-        body = self._notified_body(FakeInterface())
-        self.assertEqual(body, self.HOSTILE_BODY)
+    def test_body_is_escaped_when_capabilities_cannot_be_read(self):
+        for interface in (
+            FakeInterface(),
+            FakeInterface(capability_error=RuntimeError("query failed")),
+            FakeInterface(capability_reply=FakeReply(QDBusMessage.MessageType.ErrorMessage)),
+            FakeInterface(capabilities=[7]),
+        ):
+            with self.subTest(interface=interface):
+                self.assertEqual(
+                    self._notified_body(interface),
+                    backend_module.html.escape(self.HOSTILE_BODY, quote=False),
+                )
+
+    def test_capabilities_are_refreshed_on_reconnection(self):
+        first = FakeInterface(capabilities=["body"])
+        second = FakeInterface(capabilities=["body", "body-markup"])
+        with (
+            patch.object(backend_module.QtDBusConnection, "sessionBus", return_value=fake_bus()),
+            patch.object(backend_module, "QDBusInterface", side_effect=[first, second]),
+        ):
+            connection = DBusConnection("zapzap-tests")
+            self.assertEqual(connection._body_for_server(self.HOSTILE_BODY), self.HOSTILE_BODY)
+            connection._mark_unavailable()
+            notification = FakeNotification()
+            notification.body = self.HOSTILE_BODY
+            self.assertTrue(connection.notify(notification))
+            self.assertEqual(second.calls[-1][5], backend_module.html.escape(self.HOSTILE_BODY, quote=False))
 
 
 class IconRendererTests(QtTestCase):
