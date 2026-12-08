@@ -54,6 +54,13 @@ releases and the AppStream metadata.
 
 ### Fixed
 
+- Open the keyboard shortcuts window with Ctrl+? (#888), which is Ctrl+Shift+/
+  on US and ABNT2 layouts. Both keys were registered as one two-step sequence,
+  which made the action unreachable from the keyboard. Register a single
+  shortcut, since alternatives for the same physical key are ambiguous for Qt
+  and trigger nothing. Add regression coverage for the registered shortcut and
+  the key dispatch.
+
 - Pre-configure `QGuiApplication.setDesktopFileName` before constructing
   `SingleApplication` in `zapzap/app/application.py`. This ensures `xdg-desktop-portal`
   associates the D-Bus connection with the application ID during initial platform
