@@ -732,6 +732,13 @@ em `zapzap/ui/components`. Ambos usam cores semânticas da paleta e `Typography`
 evitando uma segunda linguagem visual. QSS pode sobrescrever fontes: quando
 necessário, aplique `setFont()` depois de `setStyleSheet()`.
 
+O controlador de tema do WhatsApp só sinaliza prontidão depois de encontrar
+o contexto React e aplicar o tema, independentemente da ordem de conexão do
+WebChannel. `PageController` continua consultando o controlador durante o
+fallback e desativa `ForceDarkMode` somente após uma aplicação nativa bem-sucedida.
+Inicialização pendente não conta como sucesso; falhas preservam o fallback.
+Essa transição afeta apenas o perfil da conta e não exige outra recarga.
+
 Uma classe visual não deve ser escondida dentro de uma feature apenas porque
 seu primeiro consumidor surgiu ali. Views completas podem continuar próximas
 da feature, mas widgets e diálogos reutilizados por fluxos diferentes devem ser

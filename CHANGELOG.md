@@ -54,6 +54,10 @@ releases and the AppStream metadata.
 
 ### Fixed
 
+- Restore native WhatsApp colors when the theme controller recovers after
+  ZapZap has enabled Chromium's forced dark mode. Wait for the page to
+  apply the native theme before releasing the fallback for that account.
+
 - Stop the resizable chat list from flickering in WhatsApp Web's Calls view
   (#1042). The widest allowed width was measured against the column's parent,
   which in that view shrinks to the column itself, so each applied width

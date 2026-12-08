@@ -175,14 +175,13 @@ class PageController(QWebEnginePage):
     ) -> None:
         if self._force_dark_mode_fallback_active:
             self.fall_back_to_force_dark_mode()
-            return
 
         script = f"""
             (() => {{
                 try {{
                     if (typeof _zapZapWAWebThemeController === 'undefined') {{
                         // Injection is still pending.
-                        return true;
+                        return null;
                     }}
 
                     if (
@@ -197,7 +196,7 @@ class PageController(QWebEnginePage):
 
                     if (!_zapZapWAWebThemeController.is_ready()) {{
                         // Controller is still initializing.
-                        return true;
+                        return null;
                     }}
 
                     _zapZapWAWebThemeController.currentColorScheme = "{current_color_scheme.name.lower()}";
@@ -210,9 +209,26 @@ class PageController(QWebEnginePage):
         """
         self.runJavaScript(script, self.on_apply_theme_result)
 
-    def on_apply_theme_result(self, result: bool, message: str | None = None) -> None:
+    def on_apply_theme_result(self, result: bool | None, message: str | None = None) -> None:
         with probe.scope("theme_callback", self):
+            if result is None:
+                return
+
             if result:
+                try:
+                    profile = self.profile()
+                    settings = profile.settings() if profile else None
+                    if not settings:
+                        return
+                    settings.setAttribute(
+                        QWebEngineSettings.WebAttribute.ForceDarkMode, False
+                    )
+                except Exception:
+                    logger.exception(
+                        "Failed to release the ForceDarkMode theme fallback"
+                    )
+                    return
+                self._force_dark_mode_fallback_active = False
                 return
 
             print(
