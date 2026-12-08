@@ -377,6 +377,27 @@ original, oculto sem sair da árvore React; ao ampliar, restaurar ou desativar,
 o original reaparece. Sem ação/rail reconhecíveis, o cabeçalho é preservado.
 Valide clique, teclado, recarga, montagem tardia, temas e zoom em sessão real.
 
+Arquivos arrastados de um gerenciador de arquivos passam por
+`WebView.dragEnterEvent`. O QtWebEngine lê os caminhos quando o arraste entra
+na view (`WebContentsAdapter::enterDrag`) e reaproveita esses caminhos no drop,
+então qualquer troca precisa acontecer na entrada. No Flatpak, um arquivo fora
+das pastas compartilhadas chegaria à página vazio, porque o sandbox não lê o
+caminho do host, e o WhatsApp o recusaria. Se algum caminho local não é legível,
+`PortalFileDrop` lê a chave de FileTransfer que o gerenciador de arquivos põe no
+arraste (`application/vnd.portal.filetransfer`, ou `application/vnd.portal.files`,
+nome usado antes pelo GTK 3) e pede ao portal de documentos, com
+`RetrieveFiles`, caminhos em `/run/user/<uid>/doc`; o QtWebEngine recebe esses
+caminhos, e o drop, a sobreposição do WhatsApp e a prévia continuam nativos. O
+portal é consultado uma vez por chave, porque o Qt repete saída e entrada
+enquanto o arraste atravessa a view. Sem chave, ou se o portal falhar, o arraste
+é recusado e um toast indica o botão de anexo do WhatsApp ou as permissões do
+Flatpak. Como a troca acontece na entrada, basta um arraste passar sobre a
+janela para o portal dar ao ZapZap acesso a esses arquivos até o fim da sessão:
+a exportação é transitória e não fica no permission store. O portal espera no
+máximo 1 s, porque a janela fica parada enquanto isso; uma falha também vale
+para o arraste inteiro.
+Fora do Flatpak, ou com todos os caminhos legíveis, nada muda.
+
 Novas janelas solicitadas pelo WhatsApp passam primeiro por
 `PopupRoutingPage`, que classifica a primeira URL significativa antes do
 carregamento. Hosts de `__allowed_hosts__` e os esquemas internos `blob`,

@@ -5136,6 +5136,14 @@ msgstr "Yayın tarihi: {date}"
 msgid "ZapZap {latest} is available. Current version: {current}."
 msgstr "ZapZap {latest} kullanılabilir. Mevcut sürüm: {current}."
 
+#: zapzap/features/browser/web/web_view.py:636
+msgid ""
+"ZapZap cannot read files from this folder. Use WhatsApp's attach button, or "
+"allow access to the folder in Flatpak permissions."
+msgstr ""
+"ZapZap bu klasördeki dosyaları okuyamıyor. WhatsApp'ın ekleme düğmesini "
+"kullanın veya Flatpak izinlerinden klasöre erişim izni verin."
+
 #: zapzap/features/browser/web/web_view.py:741
 msgid ""
 "The proxy refused the user and password. Check them in Settings, then reload "

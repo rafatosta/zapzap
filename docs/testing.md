@@ -161,6 +161,7 @@ documente o que ele protege.
 | `test_performance_experimental_settings_ui.py` | perfis de renderização, controles manuais, migração e reinício |
 | `test_permissions_settings_ui.py` | grupos e ações globais/individuais de permissões |
 | `test_plain_text_paste.py` | inserção text/plain no editor WebEngine selecionado, resolução de contenteditable pela seleção DOM e fallback PasteAndMatchStyle sem tocar no Ctrl+V |
+| `test_portal_file_drop.py` | arquivo arrastado de fora das pastas compartilhadas do Flatpak lido inteiro por uma página WebEngine real com um portal falso, caminho do host ilegível sem a troca, arquivo legível sem consultar o portal, recusa com aviso único sem chave, os dois formatos da chave, vários arquivos na ordem do portal, falha do portal, uma consulta por arraste e chamada D-Bus `RetrieveFiles` |
 | `test_portal_notification_backend.py` | ciclo de vida, falhas, ações e token no backend Portal |
 | `test_profile_sync.py` | validação de dados pontuais do perfil WhatsApp e normalização da foto |
 | `test_proxy_auth_reload.py` | sem nova tentativa automática quando o proxy recusa as credenciais (`ERR_TOO_MANY_RETRIES`), com aviso, também por um proxy local que responde 407 a tudo; outras falhas continuam tentando; toast com aspas e apóstrofos |
@@ -234,6 +235,7 @@ documente o que ele protege.
 - `test_performance_experimental_settings_ui.py`
 - `test_permissions_settings_ui.py`
 - `test_plain_text_paste.py`
+- `test_portal_file_drop.py`
 - `test_portal_notification_backend.py`
 - `test_profile_sync.py`
 - `test_proxy_auth_reload.py`
@@ -447,6 +449,24 @@ sensíveis.
 4. Alterne o foco entre o ZapZap e outra janela várias vezes e confirme, por
    exemplo com `wl-paste --watch` ou um gerenciador de clipboard, que o ZapZap
    não escreve no clipboard em nenhum momento.
+
+## Validação manual de arquivos arrastados no Flatpak
+
+Use o Flatpak numa sessão gráfica real e um arquivo de teste numa pasta que o
+ZapZap não enxerga, como `/var/tmp`. Confira com
+`flatpak info --file-access=/var/tmp/arquivo com.rtosta.zapzap`, que deve
+responder `hidden`.
+
+1. Arraste o arquivo do Dolphin para uma conversa aberta: a sobreposição e a
+   prévia do WhatsApp devem abrir com o arquivo inteiro, sem o erro de arquivo
+   vazio.
+2. Repita com um arquivo de `~/Documents`, que o Flatpak compartilha: o
+   comportamento deve ser o mesmo.
+3. Arraste vários arquivos de uma vez da pasta não compartilhada: todos devem
+   aparecer na prévia.
+4. Se houver um gerenciador de arquivos sem suporte ao portal de documentos,
+   arraste dele o mesmo arquivo: o arraste deve ser recusado e o aviso deve
+   aparecer uma única vez.
 
 ## Validação manual do mute global
 
