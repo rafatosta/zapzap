@@ -11,6 +11,7 @@
   const keyboardResizeStep = 20;
   const handleReachDistance = 8;
   const columnSlotAttribute = 'data-zapzap-chat-list-slot';
+  const verticalSlotValue = 'vertical';
   const customWidthAttribute = 'data-zapzap-chat-list-custom-width';
   const draggingAttribute = 'data-zapzap-chat-list-dragging';
   const columnWidthProperty = '--zapzap-chat-list-width';
@@ -26,9 +27,13 @@
     const stylesheet = new CSSStyleSheet();
     stylesheet.replaceSync(`
       :root[${customWidthAttribute}] [${columnSlotAttribute}] {
-        flex: 0 0 var(${columnWidthProperty}) !important;
         max-width: var(${columnWidthProperty}) !important;
         min-width: 0 !important;
+      }
+      /* In a vertical flex container flex-basis would set the height, so keep
+         the native flex there: the width follows the enclosing slot. */
+      :root[${customWidthAttribute}] [${columnSlotAttribute}]:not([${columnSlotAttribute}="${verticalSlotValue}"]) {
+        flex: 0 0 var(${columnWidthProperty}) !important;
       }
       :root[${draggingAttribute}], :root[${draggingAttribute}] * {
         cursor: col-resize !important;
@@ -288,13 +293,19 @@
       return style.flexGrow === '0' && style.flexBasis.endsWith('%');
     };
 
+    const slotValueFor = (container) =>
+      getComputedStyle(container).flexDirection.startsWith('column') ? verticalSlotValue : '';
+
     const markColumnSlots = (columnContainer) => {
-      column.setAttribute(columnSlotAttribute, '');
+      const columnSlotValue = slotValueFor(columnContainer);
+      if (column.getAttribute(columnSlotAttribute) !== columnSlotValue) {
+        column.setAttribute(columnSlotAttribute, columnSlotValue);
+      }
       for (const layer of columnContainer.children) {
         const overlaySlot = layer.firstElementChild;
         if (!overlaySlot || overlaySlot.hasAttribute(columnSlotAttribute)) continue;
         if (getComputedStyle(layer).position === 'absolute' && hasNativeColumnSizing(overlaySlot)) {
-          overlaySlot.setAttribute(columnSlotAttribute, '');
+          overlaySlot.setAttribute(columnSlotAttribute, slotValueFor(layer));
         }
       }
     };
@@ -307,8 +318,9 @@
       root.style.removeProperty(measuredWidthProperty);
     };
 
+    // Measure against the viewport to avoid oscillation in Calls.
     const widestColumnWidth = () => Math.round(
-      column.parentElement.getBoundingClientRect().right
+      document.documentElement.clientWidth
         - column.getBoundingClientRect().left
         - minimumConversationWidth,
     );
