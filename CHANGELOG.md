@@ -28,6 +28,9 @@ releases and the AppStream metadata.
   regression tests, translate the two new strings for Italian and Brazilian
   Portuguese and document the manual validation.
 
+- Add Czech (`cs`) interface translation with all 1,059 catalog
+  messages translated.
+
 ### Fixed
 
 - Prevent QtWebEngine `SIGABRT` (`Single mode supports only single profile.`)
