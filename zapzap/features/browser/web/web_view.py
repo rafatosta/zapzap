@@ -20,6 +20,7 @@ from zapzap.core.config.settings.downloads import (
 )
 from zapzap.features.browser.web.page_controller import PageController
 from zapzap.features.browser.web.popup_window import InternalWebPopup
+from zapzap.features.browser.web.renderer_crash_backoff import RendererCrashBackoff
 from zapzap.features.accounts.domain.user import (
     MAX_ZOOM_FACTOR,
     MIN_ZOOM_FACTOR,
@@ -134,6 +135,7 @@ class WebView(QWebEngineView):
         self._render_crash_reload_timer.timeout.connect(self.load_page)
         probe.watch(self._reload_timer, "reload-timer", self)
         probe.watch(self._render_crash_reload_timer, "renderer-reload-timer", self)
+        self._render_crash_backoff = RendererCrashBackoff()
 
         self._signals_configured = False
 
@@ -591,9 +593,11 @@ class WebView(QWebEngineView):
         with probe.scope("renderer_terminated", self, status=terminationStatus, exit_code=exitCode):
             if self._shutting_down or not self.user.enable or not self.whatsapp_page:
                 return
+            delay_ms = self._render_crash_backoff.next_delay_ms()
             print(
-                f"Tab renderer crashed (status={terminationStatus}, code={exitCode}). Reloading...")
-            self._render_crash_reload_timer.start(1000)
+                f"Tab renderer crashed (status={terminationStatus}, code={exitCode}). "
+                f"Reloading in {delay_ms // 1000} s...")
+            self._render_crash_reload_timer.start(delay_ms)
 
     def contextMenuEvent(self, event):
         """Cria o menu de contexto personalizado ao clicar com o botão direito."""
@@ -718,7 +722,8 @@ class WebView(QWebEngineView):
         with probe.scope("load_callback", self):
             if self._shutting_down or not self.user.enable or not self.whatsapp_page:
                 return
-            if not success:
+            # A crash reload already waiting must not be cut short.
+            if not success and not self._render_crash_reload_timer.isActive():
                 print("You are not connected to the Internet.")
                 self._reload_timer.start(5000)
 
@@ -1073,6 +1078,9 @@ class WebView(QWebEngineView):
     def load_page(self):
         """Carrega a página do WhatsApp."""
         with probe.scope("load_page", self):
+            # Any other reload (F5, settings) replaces a pending crash reload,
+            # which would otherwise reload the live page later.
+            self._render_crash_reload_timer.stop()
             if self._shutting_down:
                 return
 
