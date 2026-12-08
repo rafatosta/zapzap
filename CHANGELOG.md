@@ -62,6 +62,11 @@ releases and the AppStream metadata.
   focus is removed, so ZapZap no longer writes to the clipboard when it gains
   focus (#498, #523, #969). Its tests are replaced with tests for the new
   selection rules and for the paste script in a real WebEngine page.
+- Keep the Do Not Disturb fan-out tests from failing while the desktop's Do
+  Not Disturb is on. The main window started the real monitor, which read the
+  state from the session bus, so the first assertion found every account
+  already silenced. The tests now set the state themselves and only check that
+  the window starts the monitor.
 
 ## [7.5.1] - 2026-10-15
 
