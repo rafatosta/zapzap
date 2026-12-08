@@ -54,6 +54,12 @@ releases and the AppStream metadata.
 
 ### Fixed
 
+- Keep the emoji, GIF and sticker panel inside the window when the chat list
+  is compact (#1026). WhatsApp Web centres the panel on the composer button
+  without clamping it to the viewport, so with the 85 px list it opened about
+  117 px off-screen to the left. In compact mode the panel now starts to the
+  right of the chat list, with a regression test.
+
 - Align the "Message yourself" row with the other chats in the compact chat
   list (#962). Only the regular chat frame had its side margins cleared, so
   the self-chat avatar sat 10 px to the right of every other avatar. Clear the
