@@ -119,6 +119,10 @@ releases and the AppStream metadata.
 
 ### Changed
 
+- Add a troubleshooting note to the README for stickers that keep loading
+  forever while WhatsApp's automatic photo download is off. The same guidance
+  left the documentation when `docs/technical-documentation.md` was removed.
+
 - Prepare 7.5.1 for publication with dated release notes, a versioned
   comparison link and a user-facing AppStream summary for Flathub.
 
