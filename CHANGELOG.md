@@ -75,6 +75,13 @@ releases and the AppStream metadata.
   with its own message if even that page does not load. The testing guide
   describes the pattern.
 
+- Complete the Italian translation. Translate the 269 messages that had none,
+  rewrite the 80 fuzzy ones, which were often wrong ("Dictionary catalog
+  status" read "Lingua del dizionario"), and fix five translations that were
+  wrong, such as "Mostra o nascondi l'applicazione principale Chrome." for
+  "Show or hide primary application chrome." and "Candidati a" for "Apply to".
+  Recompile the Italian catalog.
+
 ## [7.5.1] - 2026-10-15
 
 ### Added

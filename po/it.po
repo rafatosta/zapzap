@@ -34,7 +34,7 @@ msgstr "Non chiedermelo più"
 #: zapzap/features/tray/sys_tray_manager.py:250
 #: zapzap/ui/components/floating_monitoring_panel.py:335
 msgid "Unmute"
-msgstr ""
+msgstr "Riattiva audio"
 
 #: zapzap/app/main_window_controller.py:326
 #: zapzap/features/shortcuts/model.py:29
@@ -158,31 +158,28 @@ msgstr "Non è stato possibile rimuovere l’account. Riprova."
 #: zapzap/features/accounts/card_user_controller.py:130
 #: zapzap/ui/components/edit_account_dialog.py:683
 #: zapzap/ui/components/edit_account_dialog.py:698
-#, fuzzy
 msgid "Could not sync profile photo"
-msgstr "Impossibile salvare il file."
+msgstr "Impossibile sincronizzare la foto del profilo"
 
 #: zapzap/features/accounts/card_user_controller.py:115
 #: zapzap/ui/components/edit_account_dialog.py:684
-#, fuzzy
 msgid "This account does not have an active WhatsApp session."
-msgstr "Questo stile utente non ha come target WhatsApp Web."
+msgstr "Questo account non ha una sessione WhatsApp attiva."
 
 #: zapzap/features/accounts/card_user_controller.py:131
 #: zapzap/features/accounts/domain/profile_sync.py:70
-#, fuzzy
 msgid "No profile photo is available."
-msgstr "Nessuna anteprima disponibile."
+msgstr "Nessuna foto del profilo disponibile."
 
 #: zapzap/features/accounts/card_user_controller.py:137
 #: zapzap/ui/components/edit_account_dialog.py:705
 msgid "WhatsApp profile photo found"
-msgstr ""
+msgstr "Foto del profilo di WhatsApp trovata"
 
 #: zapzap/features/accounts/card_user_controller.py:138
 #: zapzap/ui/components/edit_account_dialog.py:706
 msgid "Update this account photo?"
-msgstr ""
+msgstr "Aggiornare la foto di questo account?"
 
 #: zapzap/features/accounts/card_user_controller.py:225
 msgid "Remove account?"
@@ -243,22 +240,20 @@ msgid "The notification state could not be changed."
 msgstr "Non è stato possibile modificare lo stato delle notifiche."
 
 #: zapzap/features/alerts/external_url.py:39
-#, fuzzy
 msgid "Could not open link"
-msgstr "Impossibile aprire il file per la modifica."
+msgstr "Impossibile aprire il link"
 
 #: zapzap/features/alerts/external_url.py:40
 msgid "The address could not be opened in your default browser."
-msgstr ""
+msgstr "Non è stato possibile aprire l'indirizzo nel browser predefinito."
 
 #: zapzap/features/alerts/external_url.py:41
 msgid "You can copy the address and open it manually."
-msgstr ""
+msgstr "Puoi copiare l'indirizzo e aprirlo manualmente."
 
 #: zapzap/features/alerts/external_url.py:44
-#, fuzzy
 msgid "Copy address"
-msgstr "Copia indirizzo del link"
+msgstr "Copia indirizzo"
 
 #: zapzap/features/alerts/external_url.py:45
 #: zapzap/features/reporting/dialogs.py:360
@@ -302,9 +297,8 @@ msgstr ""
 "Non è possibile creare altri utenti!"
 
 #: zapzap/features/alerts/alert_manager.py:260
-#, fuzzy
 msgid "Single process mode active"
-msgstr "Processo unico"
+msgstr "Modalità processo unico attiva"
 
 #: zapzap/features/alerts/alert_manager.py:262
 msgid ""
@@ -312,17 +306,21 @@ msgid ""
 "Disable 'Single process' in Performance settings and restart ZapZap to use "
 "multiple accounts."
 msgstr ""
+"La modalità processo unico supporta un solo account.\n"
+"Disattiva “Processo unico” nelle impostazioni delle prestazioni e riavvia "
+"ZapZap per usare più account."
 
 #: zapzap/features/alerts/alert_manager.py:271
-#, fuzzy
 msgid "Cannot enable single process mode"
-msgstr "Abilita un singolo processo per GPU e rendering"
+msgstr "Impossibile attivare la modalità processo unico"
 
 #: zapzap/features/alerts/alert_manager.py:273
 msgid ""
 "Single process mode supports only 1 account profile.\n"
 "Remove extra accounts before enabling 'Single process'."
 msgstr ""
+"La modalità processo unico supporta un solo account.\n"
+"Rimuovi gli account in più prima di attivare “Processo unico”."
 
 #: zapzap/features/alerts/alert_manager.py:280
 msgid "Attention"
@@ -333,19 +331,17 @@ msgid "No active account!"
 msgstr "Nessun account attivo!"
 
 #: zapzap/features/dictionaries/dictionary_manager.py:113
-#, fuzzy
 msgid "Remove dictionary"
-msgstr "Rimuovi l'indicatore di notifica"
+msgstr "Rimuovi dizionario"
 
 #: zapzap/features/dictionaries/dictionary_manager.py:114
 #, python-brace-format
 msgid "Remove the dictionary {code}?"
-msgstr ""
+msgstr "Rimuovere il dizionario {code}?"
 
 #: zapzap/features/dictionaries/dictionary_manager.py:124
-#, fuzzy
 msgid "Disable spell checker and remove"
-msgstr "Abilita il controllo ortografico"
+msgstr "Disattiva il controllo ortografico e rimuovi"
 
 #: zapzap/features/dictionaries/dictionary_manager.py:126
 #, python-brace-format
@@ -353,70 +349,79 @@ msgid ""
 "This is the last active dictionary. Disable the spell checker and remove "
 "{code}?"
 msgstr ""
+"Questo è l'ultimo dizionario attivo. Disattivare il controllo ortografico e "
+"rimuovere {code}?"
 
 #: zapzap/features/dictionaries/dictionary_manager.py:145
 #: zapzap/features/dictionaries/dictionary_manager.py:174
-#, fuzzy
 msgid "Replace dictionary"
-msgstr "Rimuovi l'indicatore di notifica"
+msgstr "Sostituisci dizionario"
 
 #: zapzap/features/dictionaries/dictionary_manager.py:147
 #: zapzap/features/dictionaries/dictionary_manager.py:176
 #, python-brace-format
 msgid "A different dictionary named {code} is installed. Replace it?"
-msgstr ""
+msgstr "Esiste già un altro dizionario chiamato {code}. Sostituirlo?"
 
 #: zapzap/features/donation/model.py:40
 msgid "GitHub Sponsors"
-msgstr ""
+msgstr "GitHub Sponsors"
 
 #: zapzap/features/donation/model.py:42
 msgid "Support ZapZap through GitHub and help fund its long-term development."
 msgstr ""
+"Sostieni ZapZap tramite GitHub e contribuisci a finanziarne lo sviluppo a "
+"lungo termine."
 
 #: zapzap/features/donation/model.py:50
 msgid "Pix"
-msgstr ""
+msgstr "Pix"
 
 #: zapzap/features/donation/model.py:52
 msgid ""
 "Continue securely in your browser and complete the contribution with your "
 "banking app."
 msgstr ""
+"Continua in modo sicuro nel browser e completa il contributo con l'app della "
+"tua banca."
 
 #: zapzap/features/donation/model.py:60
 msgid "PayPal"
-msgstr ""
+msgstr "PayPal"
 
 #: zapzap/features/donation/model.py:61
 msgid "A simple and secure way to support ZapZap from anywhere."
-msgstr ""
+msgstr "Un modo semplice e sicuro per sostenere ZapZap da qualsiasi luogo."
 
 #: zapzap/features/donation/model.py:67
 msgid "Wise"
-msgstr ""
+msgstr "Wise"
 
 #: zapzap/features/donation/model.py:69
 msgid ""
 "International contributions with reduced fees and competitive exchange rates."
 msgstr ""
+"Contributi internazionali con commissioni ridotte e tassi di cambio "
+"competitivi."
 
 #: zapzap/features/donation/model.py:77
 msgid "Ko-fi"
-msgstr ""
+msgstr "Ko-fi"
 
 #: zapzap/features/donation/model.py:79
 msgid ""
 "Make a one-time or recurring contribution and help keep the project active."
 msgstr ""
+"Fai un contributo una tantum o ricorrente e aiuta a mantenere attivo il "
+"progetto."
 
 #: zapzap/features/donation/page.py:62 zapzap/features/donation/page.py:106
 msgid "Opens in your browser"
-msgstr ""
+msgstr "Si apre nel browser"
 
 #: zapzap/features/donation/page.py:67 zapzap/features/donation/page.py:108
 msgid "External link. Opens in your default browser."
-msgstr ""
+msgstr "Link esterno. Si apre nel browser predefinito."
 
 #: zapzap/features/donation/page.py:71 zapzap/features/donation/page.py:110
 msgid "Donate"
@@ -425,57 +430,61 @@ msgstr "Dona"
 #: zapzap/features/donation/page.py:73 zapzap/features/donation/page.py:112
 #, python-brace-format
 msgid "Open {method} in your browser"
-msgstr ""
+msgstr "Apri {method} nel browser"
 
 #: zapzap/features/donation/page.py:76 zapzap/features/donation/page.py:115
 msgid "Opens the official external contribution page."
-msgstr ""
+msgstr "Apre la pagina ufficiale per i contributi esterni."
 
 #: zapzap/features/donation/page.py:79 zapzap/features/donation/page.py:118
 #, python-brace-format
 msgid "Open the official {method} page in your browser"
-msgstr ""
+msgstr "Apri la pagina ufficiale di {method} nel browser"
 
 #: zapzap/features/donation/page.py:163 zapzap/features/donation/page.py:272
 msgid "Help keep ZapZap alive"
-msgstr ""
+msgstr "Aiuta a mantenere ZapZap attivo"
 
 #: zapzap/features/donation/page.py:165 zapzap/features/donation/page.py:275
 msgid ""
 "ZapZap is free and open source. Your contributions help keep the project "
 "active, improve the application, and develop new features."
 msgstr ""
+"ZapZap è gratuito e open source. I tuoi contributi aiutano a mantenere "
+"attivo il progetto, migliorare l'applicazione e sviluppare nuove "
+"funzionalità."
 
 #: zapzap/features/donation/page.py:195 zapzap/features/donation/page.py:280
-#, fuzzy
 msgid "Close donations page"
-msgstr "Chiudi conversazione"
+msgstr "Chiudi pagina delle donazioni"
 
 #: zapzap/features/donation/page.py:198 zapzap/features/donation/page.py:283
-#, fuzzy
 msgid "Return to the previous browser page."
-msgstr "Le modifiche all'ambito precedente sono state salvate."
+msgstr "Torna alla pagina precedente del browser."
 
 #: zapzap/features/donation/page.py:216 zapzap/features/donation/page.py:285
-#, fuzzy
 msgid "Choose how to support"
-msgstr "Scegli foto"
+msgstr "Scegli come sostenere"
 
 #: zapzap/features/donation/page.py:218 zapzap/features/donation/page.py:288
 msgid ""
 "Every option opens its official page in your default browser. ZapZap never "
 "processes payment information."
 msgstr ""
+"Ogni opzione apre la sua pagina ufficiale nel browser predefinito. ZapZap "
+"non elabora mai dati di pagamento."
 
 #: zapzap/features/donation/page.py:245 zapzap/features/donation/page.py:292
 msgid "Your support makes a difference"
-msgstr ""
+msgstr "Il tuo sostegno fa la differenza"
 
 #: zapzap/features/donation/page.py:252 zapzap/features/donation/page.py:295
 msgid ""
 "Every contribution helps cover infrastructure costs, fix problems, and keep "
 "ZapZap free for everyone."
 msgstr ""
+"Ogni contributo aiuta a coprire i costi dell'infrastruttura, a risolvere i "
+"problemi e a mantenere ZapZap gratuito per tutti."
 
 #: zapzap/features/donation/view.py:213 zapzap/features/shortcuts/view.py:60
 #: zapzap/features/settings/pages/debugging/view.py:425
@@ -497,9 +506,8 @@ msgstr ""
 #: zapzap/features/settings/shell/settings_view.py:34
 #: zapzap/features/settings/pages/about/view.py:274
 #: zapzap/ui/components/browser_sidebar.py:212
-#, fuzzy
 msgid "Support ZapZap"
-msgstr "Configura ZapZap"
+msgstr "Sostieni ZapZap"
 
 #: zapzap/features/donation/view.py:221
 msgid "Don't show again"
@@ -595,7 +603,7 @@ msgstr "Avanti"
 
 #: zapzap/features/initial_setup/view.py:137
 msgid "Language and appearance"
-msgstr "Linguaggio e aspetto"
+msgstr "Lingua e aspetto"
 
 #: zapzap/features/initial_setup/view.py:138
 msgid "Start with the interface language and a comfortable visual theme."
@@ -773,7 +781,7 @@ msgstr "Configura il comportamento di chiusura."
 #: zapzap/features/initial_setup/view.py:274
 #: zapzap/features/settings/pages/system_startup/view.py:68
 msgid "Close behavior"
-msgstr "Comportamento ravvicinato"
+msgstr "Comportamento alla chiusura"
 
 #: zapzap/features/initial_setup/view.py:275
 #: zapzap/features/settings/pages/system_startup/view.py:70
@@ -1029,7 +1037,7 @@ msgstr ""
 #: zapzap/features/initial_setup/view.py:452
 #: zapzap/features/settings/pages/permissions/view.py:151
 msgid "Install Flatseal on Linux | Flathub"
-msgstr "Installa Flatseal su Linux |Hub piatto"
+msgstr "Installa Flatseal su Linux | Flathub"
 
 #: zapzap/features/initial_setup/view.py:467
 msgid "You're ready"
@@ -1067,142 +1075,147 @@ msgstr "Nuovo messaggio..."
 
 #: zapzap/features/reporting/coordinator.py:32
 msgid "ZapZap found a problem"
-msgstr ""
+msgstr "ZapZap ha rilevato un problema"
 
 #: zapzap/features/reporting/coordinator.py:33
 msgid "ZapZap closed unexpectedly during the last run."
-msgstr ""
+msgstr "ZapZap si è chiuso inaspettatamente durante l'ultima esecuzione."
 
 #: zapzap/features/reporting/coordinator.py:35
 msgid ""
 "A sanitized report was prepared on this device. ZapZap will not send it; "
 "after reviewing, you can copy it and open GitHub."
 msgstr ""
+"Sul dispositivo è stato preparato un rapporto anonimizzato. ZapZap non lo "
+"invierà; dopo la verifica puoi copiarlo e aprire GitHub."
 
 #: zapzap/features/reporting/coordinator.py:40
 msgid "Keep locally"
-msgstr ""
+msgstr "Conserva localmente"
 
 #: zapzap/features/reporting/coordinator.py:41
 msgid "Discard report"
-msgstr ""
+msgstr "Scarta rapporto"
 
 #: zapzap/features/reporting/coordinator.py:42
 #: zapzap/features/reporting/dialogs.py:214
 msgid "Review report"
-msgstr ""
+msgstr "Rivedi rapporto"
 
 #: zapzap/features/reporting/dialogs.py:29
 msgid "ZapZap closed unexpectedly"
-msgstr ""
+msgstr "ZapZap si è chiuso inaspettatamente"
 
 #: zapzap/features/reporting/dialogs.py:30
 msgid "Something is not working"
-msgstr ""
+msgstr "Qualcosa non funziona"
 
 #: zapzap/features/reporting/dialogs.py:31
 msgid "Notification problem"
-msgstr ""
+msgstr "Problema con le notifiche"
 
 #: zapzap/features/reporting/dialogs.py:32
 msgid "Audio or video problem"
-msgstr ""
+msgstr "Problema audio o video"
 
 #: zapzap/features/reporting/dialogs.py:33
 msgid "File problem"
-msgstr ""
+msgstr "Problema con i file"
 
 #: zapzap/features/reporting/dialogs.py:34
 msgid "Visual problem"
-msgstr ""
+msgstr "Problema visivo"
 
 #: zapzap/features/reporting/dialogs.py:35
 msgid "Other"
-msgstr ""
+msgstr "Altro"
 
 #: zapzap/features/reporting/dialogs.py:38
 #: zapzap/features/settings/pages/appearance/view.py:124
 msgid "Always"
-msgstr ""
+msgstr "Sempre"
 
 #: zapzap/features/reporting/dialogs.py:39
 msgid "Sometimes"
-msgstr ""
+msgstr "A volte"
 
 #: zapzap/features/reporting/dialogs.py:40
 msgid "It happened once"
-msgstr ""
+msgstr "È successo una volta"
 
 #: zapzap/features/reporting/dialogs.py:41
 msgid "I don't know"
-msgstr ""
+msgstr "Non lo so"
 
 #: zapzap/features/reporting/dialogs.py:58
 msgid "Check all the information below before continuing to GitHub."
 msgstr ""
+"Controlla tutte le informazioni seguenti prima di continuare su GitHub."
 
 #: zapzap/features/reporting/dialogs.py:60
 msgid "Your report"
-msgstr ""
+msgstr "Il tuo rapporto"
 
 #: zapzap/features/reporting/dialogs.py:61
 #, python-brace-format
 msgid "Problem type: {value}"
-msgstr ""
+msgstr "Tipo di problema: {value}"
 
 #: zapzap/features/reporting/dialogs.py:64
 #: zapzap/features/reporting/dialogs.py:369
 msgid "Unexpected closing"
-msgstr ""
+msgstr "Chiusura imprevista"
 
 #: zapzap/features/reporting/dialogs.py:69
 msgid "Description:"
-msgstr ""
+msgstr "Descrizione:"
 
 #: zapzap/features/reporting/dialogs.py:71
 msgid "Expected result:"
-msgstr ""
+msgstr "Risultato atteso:"
 
 #: zapzap/features/reporting/dialogs.py:74
 #, python-brace-format
 msgid "Frequency: {value}"
-msgstr ""
+msgstr "Frequenza: {value}"
 
 #: zapzap/features/reporting/dialogs.py:82
 msgid "Application information"
-msgstr ""
+msgstr "Informazioni sull'applicazione"
 
 #: zapzap/features/reporting/dialogs.py:92
 msgid "Error information"
-msgstr ""
+msgstr "Informazioni sull'errore"
 
 #: zapzap/features/reporting/dialogs.py:94
 #, python-brace-format
 msgid "Error type: {value}"
-msgstr ""
+msgstr "Tipo di errore: {value}"
 
 #: zapzap/features/reporting/dialogs.py:96
 #, python-brace-format
 msgid "Error details: {value}"
-msgstr ""
+msgstr "Dettagli dell'errore: {value}"
 
 #: zapzap/features/reporting/dialogs.py:98
 msgid "Sanitized logs are included in the technical information."
-msgstr ""
+msgstr "I registri anonimizzati sono inclusi nelle informazioni tecniche."
 
 #: zapzap/features/reporting/dialogs.py:101
 msgid "Report destination"
-msgstr ""
+msgstr "Destinazione del rapporto"
 
 #: zapzap/features/reporting/dialogs.py:102
 msgid "Official ZapZap repository on GitHub: rafatosta/zapzap"
-msgstr ""
+msgstr "Repository ufficiale di ZapZap su GitHub: rafatosta/zapzap"
 
 #: zapzap/features/reporting/dialogs.py:104
 msgid ""
 "ZapZap will copy the report to the clipboard and open GitHub. Paste it into "
 "the issue description before publishing. A GitHub account is required."
 msgstr ""
+"ZapZap copierà il rapporto negli appunti e aprirà GitHub. Incollalo nella "
+"descrizione della segnalazione prima di pubblicarla. Serve un account GitHub."
 
 #: zapzap/features/reporting/dialogs.py:109
 #: zapzap/features/settings/pages/network_privacy/view.py:249
@@ -1215,6 +1228,9 @@ msgid ""
 "Never sent: messages, contacts, phone numbers, cookies, WhatsApp session "
 "data, conversation content, passwords, or authentication tokens."
 msgstr ""
+"Mai inviati: messaggi, contatti, numeri di telefono, cookie, dati della "
+"sessione WhatsApp, contenuto delle conversazioni, password o token di "
+"autenticazione."
 
 #: zapzap/features/reporting/dialogs.py:136
 #: zapzap/features/reporting/dialogs.py:159
@@ -1231,129 +1247,139 @@ msgid ""
 "Describe what happened. You will review everything before anything is copied "
 "or GitHub is opened."
 msgstr ""
+"Descrivi cosa è successo. Verificherai tutto prima che venga copiato "
+"qualcosa o che si apra GitHub."
 
 #: zapzap/features/reporting/dialogs.py:170
 msgid ""
 "Avoid phone numbers, messages, contact names, or other personal information."
 msgstr ""
+"Evita numeri di telefono, messaggi, nomi dei contatti o altre informazioni "
+"personali."
 
 #: zapzap/features/reporting/dialogs.py:186
 msgid "What is the problem?"
-msgstr ""
+msgstr "Qual è il problema?"
 
 #: zapzap/features/reporting/dialogs.py:187
 msgid "Describe what happened"
-msgstr ""
+msgstr "Descrivi cosa è successo"
 
 #: zapzap/features/reporting/dialogs.py:188
 msgid "What did you expect to happen?"
-msgstr ""
+msgstr "Cosa ti aspettavi che accadesse?"
 
 #: zapzap/features/reporting/dialogs.py:189
 msgid "Can you repeat the problem?"
-msgstr ""
+msgstr "Riesci a riprodurre il problema?"
 
 #: zapzap/features/reporting/dialogs.py:193
 msgid "Include system technical information"
-msgstr ""
+msgstr "Includi informazioni tecniche di sistema"
 
 #: zapzap/features/reporting/dialogs.py:198
 msgid "Include error technical information, when available"
-msgstr ""
+msgstr "Includi informazioni tecniche sull'errore, se disponibili"
 
 #: zapzap/features/reporting/dialogs.py:203
 msgid "Include sanitized logs, when available"
-msgstr ""
+msgstr "Includi i registri anonimizzati, se disponibili"
 
 #: zapzap/features/reporting/dialogs.py:223
 msgid "Review your report"
-msgstr ""
+msgstr "Rivedi il tuo rapporto"
 
 #: zapzap/features/reporting/dialogs.py:226
 msgid ""
 "The complete report will be copied to the clipboard. After GitHub opens, "
 "paste it into the issue description."
 msgstr ""
+"Il rapporto completo verrà copiato negli appunti. Dopo l'apertura di GitHub, "
+"incollalo nella descrizione della segnalazione."
 
 #: zapzap/features/reporting/dialogs.py:237
 msgid "Complete report preview"
-msgstr ""
+msgstr "Anteprima del rapporto completo"
 
 #: zapzap/features/reporting/dialogs.py:240
 #: zapzap/features/reporting/dialogs.py:311
 msgid "Show technical information"
-msgstr ""
+msgstr "Mostra informazioni tecniche"
 
 #: zapzap/features/reporting/dialogs.py:252
 msgid "Complete report to copy to GitHub"
-msgstr ""
+msgstr "Rapporto completo da copiare su GitHub"
 
 #: zapzap/features/reporting/dialogs.py:257
 msgid "Back and edit"
-msgstr ""
+msgstr "Indietro e modifica"
 
 #: zapzap/features/reporting/dialogs.py:259
 msgid "Copy and open GitHub"
-msgstr ""
+msgstr "Copia e apri GitHub"
 
 #: zapzap/features/reporting/dialogs.py:264
 msgid "Copy report to the clipboard and open GitHub"
-msgstr ""
+msgstr "Copia il rapporto negli appunti e apri GitHub"
 
 #: zapzap/features/reporting/dialogs.py:268
 msgid "After GitHub opens, paste the copied report into the issue description."
 msgstr ""
+"Dopo l'apertura di GitHub, incolla il rapporto copiato nella descrizione "
+"della segnalazione."
 
 #: zapzap/features/reporting/dialogs.py:292
 msgid "Describe what happened before continuing."
-msgstr ""
+msgstr "Descrivi cosa è successo prima di continuare."
 
 #: zapzap/features/reporting/dialogs.py:309
 msgid "Hide technical information"
-msgstr ""
+msgstr "Nascondi informazioni tecniche"
 
 #: zapzap/features/reporting/dialogs.py:330
 msgid "Could not open GitHub"
-msgstr ""
+msgstr "Impossibile aprire GitHub"
 
 #: zapzap/features/reporting/dialogs.py:332
 msgid ""
 "The report is still copied to the clipboard. Open the official ZapZap "
 "repository and paste it into a new issue."
 msgstr ""
+"Il rapporto è comunque copiato negli appunti. Apri il repository ufficiale "
+"di ZapZap e incollalo in una nuova segnalazione."
 
 #: zapzap/features/reporting/dialogs.py:344
 msgid "Local reports"
-msgstr ""
+msgstr "Rapporti locali"
 
 #: zapzap/features/reporting/dialogs.py:354
 msgid "Review and open selected report"
-msgstr ""
+msgstr "Rivedi e apri il rapporto selezionato"
 
 #: zapzap/features/reporting/dialogs.py:369
 msgid "Problem report"
-msgstr ""
+msgstr "Rapporto sul problema"
 
 #: zapzap/features/reporting/dialogs.py:371
 #: zapzap/features/reporting/dialogs.py:375
 msgid "Saved locally"
-msgstr ""
+msgstr "Salvato localmente"
 
 #: zapzap/features/reporting/dialogs.py:372
 msgid "Waiting for review"
-msgstr ""
+msgstr "In attesa di verifica"
 
 #: zapzap/features/reporting/dialogs.py:373
 msgid "Copied"
-msgstr ""
+msgstr "Copiato"
 
 #: zapzap/features/reporting/dialogs.py:374
 msgid "Opened on GitHub"
-msgstr ""
+msgstr "Aperto su GitHub"
 
 #: zapzap/features/reporting/dialogs.py:389
 msgid "Complete report to copy"
-msgstr ""
+msgstr "Rapporto completo da copiare"
 
 #: zapzap/features/shortcuts/model.py:12
 #: zapzap/ui/components/browser_sidebar.py:204
@@ -1526,7 +1552,7 @@ msgstr "Account"
 #: zapzap/features/settings/pages/appearance/view.py:147
 #: zapzap/ui/components/main_window.py:163
 msgid "Show monitoring panel"
-msgstr ""
+msgstr "Mostra pannello di monitoraggio"
 
 #: zapzap/features/tray/sys_tray_manager.py:72
 #: zapzap/features/settings/shell/settings_view.py:38
@@ -1580,7 +1606,7 @@ msgstr "Chiudi le impostazioni"
 #: zapzap/features/settings/shell/settings_view.py:36
 #: zapzap/features/settings/pages/about/view.py:275
 msgid "Learn how to contribute to the project's development."
-msgstr ""
+msgstr "Scopri come contribuire allo sviluppo del progetto."
 
 #: zapzap/features/settings/pages/about/controller.py:57
 #: zapzap/features/settings/pages/about/view.py:323
@@ -1677,13 +1703,12 @@ msgstr "Progetto e sostegno"
 #: zapzap/features/settings/pages/about/view.py:257
 #: zapzap/ui/components/update_available_popover.py:70
 #: zapzap/ui/components/update_available_popover.py:173
-#, fuzzy
 msgid "Update available"
-msgstr "non disponibile"
+msgstr "Aggiornamento disponibile"
 
 #: zapzap/features/settings/pages/about/view.py:258
 msgid "Visit the official website"
-msgstr ""
+msgstr "Visita il sito ufficiale"
 
 #: zapzap/features/settings/pages/about/view.py:264
 msgid "Project page"
@@ -1705,14 +1730,14 @@ msgstr ""
 
 #: zapzap/features/settings/pages/about/view.py:357
 #: zapzap/ui/components/browser_sidebar.py:226
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "ZapZap {version} is available"
-msgstr "{count} disponibile"
+msgstr "ZapZap {version} è disponibile"
 
 #: zapzap/features/settings/pages/about/view.py:363
 #: zapzap/ui/components/browser_sidebar.py:231
 msgid "Open the official ZapZap website to download it."
-msgstr ""
+msgstr "Apri il sito ufficiale di ZapZap per scaricarlo."
 
 #: zapzap/features/settings/pages/about/view.py:368
 msgid "Information copied"
@@ -1740,6 +1765,8 @@ msgid ""
 "Single process mode supports only 1 account. Disable 'Single process' in "
 "Performance settings to add more accounts."
 msgstr ""
+"La modalità processo unico supporta un solo account. Disattiva “Processo "
+"unico” nelle impostazioni delle prestazioni per aggiungere altri account."
 
 #: zapzap/features/settings/pages/accounts/view.py:90
 #, python-brace-format
@@ -2092,7 +2119,7 @@ msgstr ""
 
 #: zapzap/features/settings/pages/advanced_customizations/view.py:208
 msgid "Apply to"
-msgstr "Candidati a"
+msgstr "Applica a"
 
 #: zapzap/features/settings/pages/advanced_customizations/view.py:209
 msgid "Account customizations can inherit or extend the global configuration."
@@ -2223,14 +2250,13 @@ msgid "Windows"
 msgstr "Finestre"
 
 #: zapzap/features/settings/pages/appearance/view.py:25
-#, fuzzy
 msgid ""
 "Adjust interface chrome, quick access, theme, tray icon, grid view, and "
 "window decorations."
 msgstr ""
-"Regola la cromatura dell'interfaccia, il tema, l'icona della barra delle "
-"applicazioni, la visualizzazione della griglia e le decorazioni delle "
-"finestre."
+"Modifica gli elementi dell'interfaccia, l'accesso rapido, il tema, l'icona "
+"nella barra delle applicazioni, la vista a griglia e le decorazioni della "
+"finestra."
 
 #: zapzap/features/settings/pages/appearance/view.py:43
 msgid "Interface"
@@ -2238,7 +2264,7 @@ msgstr "Interfaccia"
 
 #: zapzap/features/settings/pages/appearance/view.py:44
 msgid "Show or hide primary application chrome."
-msgstr "Mostra o nascondi l'applicazione principale Chrome."
+msgstr "Mostra o nascondi gli elementi principali dell'interfaccia."
 
 #: zapzap/features/settings/pages/appearance/view.py:49
 msgid "Browser sidebar"
@@ -2258,21 +2284,26 @@ msgstr "Mostra la barra dei menu della finestra principale."
 
 #: zapzap/features/settings/pages/appearance/view.py:57
 msgid "Resizable chat list"
-msgstr ""
+msgstr "Elenco delle chat ridimensionabile"
 
 #: zapzap/features/settings/pages/appearance/view.py:59
 msgid ""
 "Drag the edge of the WhatsApp Web chat list to change its width. Double-"
 "click the edge to restore the default width."
 msgstr ""
+"Trascina il bordo dell'elenco delle chat di WhatsApp Web per cambiarne la "
+"larghezza. Fai doppio clic sul bordo per ripristinare la larghezza "
+"predefinita."
 
 #: zapzap/features/settings/pages/appearance/view.py:65
 msgid "Compact chat list"
-msgstr ""
+msgstr "Elenco delle chat compatto"
 
 #: zapzap/features/settings/pages/appearance/view.py:66
 msgid "Set the chat list to 85 px. You can resize it again afterwards."
 msgstr ""
+"Imposta l'elenco delle chat a 85 px. Puoi ridimensionarlo di nuovo in "
+"seguito."
 
 #: zapzap/features/settings/pages/appearance/view.py:67
 #: zapzap/ui/components/spellcheck_language_picker_dialog.py:276
@@ -2288,98 +2319,100 @@ msgid "Scale the interface for high-DPI or accessibility needs."
 msgstr "Adatta l'interfaccia alle esigenze di DPI elevato o di accessibilità."
 
 #: zapzap/features/settings/pages/appearance/view.py:88
-#, fuzzy
 msgid "Quick Access"
-msgstr "Azioni rapide"
+msgstr "Accesso rapido"
 
 #: zapzap/features/settings/pages/appearance/view.py:90
 msgid ""
 "Control the floating monitoring panel and the account selector integrated "
 "into WhatsApp Web. Both are independent and can be shown at the same time."
 msgstr ""
+"Controlla il pannello di monitoraggio fluttuante e il selettore di account "
+"integrato in WhatsApp Web. Sono indipendenti e possono essere mostrati "
+"contemporaneamente."
 
 #: zapzap/features/settings/pages/appearance/view.py:97
-#, fuzzy
 msgid "Floating monitoring panel"
-msgstr "Fissa pannello"
+msgstr "Pannello di monitoraggio fluttuante"
 
 #: zapzap/features/settings/pages/appearance/view.py:98
 msgid ""
 "Monitor accounts in a separate window. Closing it only hides it temporarily."
 msgstr ""
+"Monitora gli account in una finestra separata. Chiuderla la nasconde solo "
+"temporaneamente."
 
 #: zapzap/features/settings/pages/appearance/view.py:101
-#, fuzzy
 msgid "Integrated account selector"
-msgstr "Elenco dei conti"
+msgstr "Selettore di account integrato"
 
 #: zapzap/features/settings/pages/appearance/view.py:103
-#, fuzzy
 msgid "Show a compact account selector integrated into WhatsApp Web."
-msgstr "Mostra la navigazione dell'account nella shell del browser."
+msgstr "Mostra un selettore di account compatto integrato in WhatsApp Web."
 
 #: zapzap/features/settings/pages/appearance/view.py:119
 msgid "Show panel"
-msgstr ""
+msgstr "Mostra pannello"
 
 #: zapzap/features/settings/pages/appearance/view.py:120
 msgid "Choose when the panel appears automatically."
-msgstr ""
+msgstr "Scegli quando il pannello appare automaticamente."
 
 #: zapzap/features/settings/pages/appearance/view.py:125
 msgid "When the main window is hidden"
-msgstr ""
+msgstr "Quando la finestra principale è nascosta"
 
 #: zapzap/features/settings/pages/appearance/view.py:126
 msgid "On demand"
-msgstr ""
+msgstr "Su richiesta"
 
 #: zapzap/features/settings/pages/appearance/view.py:130
 msgid "Keep above other windows"
-msgstr ""
+msgstr "Mantieni sopra le altre finestre"
 
 #: zapzap/features/settings/pages/appearance/view.py:131
 msgid "Keep the panel visible while working in other applications."
-msgstr ""
+msgstr "Mantieni il pannello visibile mentre lavori in altre applicazioni."
 
 #: zapzap/features/settings/pages/appearance/view.py:135
 msgid "Restore the panel position the next time ZapZap starts."
-msgstr ""
+msgstr "Ripristina la posizione del pannello al successivo avvio di ZapZap."
 
 #: zapzap/features/settings/pages/appearance/view.py:136
 #: zapzap/features/settings/pages/appearance/view.py:144
 msgid "Your Wayland desktop controls window placement."
-msgstr ""
+msgstr "Il tuo desktop Wayland gestisce il posizionamento delle finestre."
 
 #: zapzap/features/settings/pages/appearance/view.py:139
 msgid "Remember position"
-msgstr ""
+msgstr "Ricorda posizione"
 
 #: zapzap/features/settings/pages/appearance/view.py:142
 msgid "Lock position"
-msgstr ""
+msgstr "Blocca posizione"
 
 #: zapzap/features/settings/pages/appearance/view.py:143
 msgid "Prevent dragging. Unlock directly in the panel to move it again."
 msgstr ""
+"Impedisce il trascinamento. Sblocca direttamente dal pannello per spostarlo "
+"di nuovo."
 
 #: zapzap/features/settings/pages/appearance/view.py:148
 msgid "Reopen the panel without changing its display mode."
-msgstr ""
+msgstr "Riapri il pannello senza cambiarne la modalità di visualizzazione."
 
 #: zapzap/features/settings/pages/appearance/view.py:152
 msgid "Reset panel position"
-msgstr ""
+msgstr "Reimposta posizione del pannello"
 
 #: zapzap/features/settings/pages/appearance/view.py:153
 msgid "Bring the panel back into the available screen area."
-msgstr ""
+msgstr "Riporta il pannello nell'area disponibile dello schermo."
 
 #: zapzap/features/settings/pages/appearance/view.py:154
 #: zapzap/features/settings/pages/language_downloads/view.py:124
-#, fuzzy
 msgid "Reset"
-msgstr "Reimposta…"
+msgstr "Reimposta"
 
 #: zapzap/features/settings/pages/appearance/view.py:193
 msgid "Control tray icon visibility, style, and unread counter."
@@ -2488,7 +2521,7 @@ msgstr "A sinistra"
 #: zapzap/features/settings/pages/debugging/controller.py:62
 #: zapzap/features/settings/pages/debugging/view.py:202
 msgid "Information and privacy"
-msgstr ""
+msgstr "Informazioni e privacy"
 
 #: zapzap/features/settings/pages/debugging/controller.py:64
 msgid ""
@@ -2502,10 +2535,21 @@ msgid ""
 "the official GitHub repository rafatosta/zapzap. You need a GitHub account "
 "to publish the public issue."
 msgstr ""
+"I rapporti possono includere la versione di ZapZap, il sistema operativo, il "
+"tipo di installazione, l'architettura, le versioni di Python e Qt, i "
+"dettagli degli errori e i registri anonimizzati.\n"
+"\n"
+"Mai inviati: messaggi, contatti, numeri di telefono, cookie, dati della "
+"sessione WhatsApp, contenuto delle conversazioni, password o token di "
+"autenticazione.\n"
+"\n"
+"ZapZap non invia rapporti. Dopo la verifica, ZapZap copia il rapporto e apre "
+"il repository ufficiale GitHub rafatosta/zapzap. Per pubblicare la "
+"segnalazione pubblica serve un account GitHub."
 
 #: zapzap/features/settings/pages/debugging/controller.py:74
 msgid "Notify me when a failure occurs?"
-msgstr ""
+msgstr "Avvisami quando si verifica un errore?"
 
 #: zapzap/features/settings/pages/debugging/controller.py:76
 msgid ""
@@ -2514,6 +2558,10 @@ msgid ""
 "\n"
 "ZapZap never transmits or publishes the report automatically."
 msgstr ""
+"ZapZap può preparare localmente un rapporto tecnico anonimizzato dopo un "
+"errore grave. Lo verificherai al prossimo avvio.\n"
+"\n"
+"ZapZap non trasmette né pubblica mai il rapporto automaticamente."
 
 #: zapzap/features/settings/pages/debugging/controller.py:111
 #: zapzap/features/settings/pages/debugging/view.py:377
@@ -2620,58 +2668,67 @@ msgstr "Dettagli completi"
 #: zapzap/features/settings/pages/debugging/view.py:161
 msgid "Prepare a sanitized report to publish with your GitHub account."
 msgstr ""
+"Prepara un rapporto anonimizzato da pubblicare con il tuo account GitHub."
 
 #: zapzap/features/settings/pages/debugging/view.py:179
 msgid ""
 "You will always review the complete report before copying it and opening "
 "GitHub."
 msgstr ""
+"Verificherai sempre il rapporto completo prima di copiarlo e aprire GitHub."
 
 #: zapzap/features/settings/pages/debugging/view.py:185
 msgid "Something is not working?"
-msgstr ""
+msgstr "Qualcosa non funziona?"
 
 #: zapzap/features/settings/pages/debugging/view.py:186
 msgid "Describe the problem in simple steps. Avoid personal information."
 msgstr ""
+"Descrivi il problema con passaggi semplici. Evita le informazioni personali."
 
 #: zapzap/features/settings/pages/debugging/view.py:187
 msgid "Report a problem…"
-msgstr ""
+msgstr "Segnala un problema…"
 
 #: zapzap/features/settings/pages/debugging/view.py:193
 msgid "Notify me when a failure occurs"
-msgstr ""
+msgstr "Avvisami quando si verifica un errore"
 
 #: zapzap/features/settings/pages/debugging/view.py:195
 msgid ""
 "ZapZap will prepare a sanitized local report after a serious failure. It "
 "will never publish or transmit it automatically."
 msgstr ""
+"ZapZap prepara localmente un rapporto anonimizzato dopo un errore grave. Non "
+"lo pubblica né lo trasmette mai automaticamente."
 
 #: zapzap/features/settings/pages/debugging/view.py:203
 msgid "See what reports may include and how publication on GitHub works."
 msgstr ""
+"Scopri cosa possono includere i rapporti e come funziona la pubblicazione su "
+"GitHub."
 
 #: zapzap/features/settings/pages/debugging/view.py:204
 msgid "View information"
-msgstr ""
+msgstr "Visualizza informazioni"
 
 #: zapzap/features/settings/pages/debugging/view.py:209
 msgid "Recent local reports"
-msgstr ""
+msgstr "Rapporti locali recenti"
 
 #: zapzap/features/settings/pages/debugging/view.py:211
 msgid "Review reports kept on this device and their GitHub handoff status."
 msgstr ""
+"Verifica i rapporti conservati su questo dispositivo e lo stato del "
+"passaggio a GitHub."
 
 #: zapzap/features/settings/pages/debugging/view.py:214
 msgid "View local reports"
-msgstr ""
+msgstr "Visualizza rapporti locali"
 
 #: zapzap/features/settings/pages/debugging/view.py:230
 msgid "Local crash files"
-msgstr ""
+msgstr "File locali degli arresti anomali"
 
 #: zapzap/features/settings/pages/debugging/view.py:233
 msgid "Debug log"
@@ -2679,13 +2736,15 @@ msgstr "Registro di debug"
 
 #: zapzap/features/settings/pages/debugging/view.py:258
 msgid "Technical files"
-msgstr ""
+msgstr "File tecnici"
 
 #: zapzap/features/settings/pages/debugging/view.py:259
 msgid ""
 "Manage local files used to diagnose errors. These files are not sent "
 "automatically."
 msgstr ""
+"Gestisci i file locali usati per diagnosticare gli errori. Questi file non "
+"vengono inviati automaticamente."
 
 #: zapzap/features/settings/pages/debugging/view.py:267
 msgid "Diagnostics folder"
@@ -2810,23 +2869,22 @@ msgstr "Chiedi dove salvare ogni volta"
 
 #: zapzap/features/settings/pages/language_downloads/controller.py:118
 msgid "Preview in WhatsApp"
-msgstr ""
+msgstr "Anteprima in WhatsApp"
 
 #: zapzap/features/settings/pages/language_downloads/controller.py:119
-#, fuzzy
 msgid "Download directly (where supported)"
-msgstr "Scarica la directory"
+msgstr "Scarica direttamente (dove supportato)"
 
 #: zapzap/features/settings/pages/language_downloads/controller.py:204
 #: zapzap/features/settings/pages/language_downloads/view.py:146
 #: zapzap/ui/components/spellcheck_language_picker_dialog.py:255
 msgid "No dictionary available"
-msgstr ""
+msgstr "Nessun dizionario disponibile"
 
 #: zapzap/features/settings/pages/language_downloads/controller.py:208
 #, python-brace-format
 msgid "{language} and {count} more"
-msgstr ""
+msgstr "{language} e altri {count}"
 
 #: zapzap/features/settings/pages/language_downloads/view.py:22
 msgid "Manage interface language, downloads folder and spell checker."
@@ -2848,13 +2906,15 @@ msgstr "Scegli cosa succede quando inizia un download."
 
 #: zapzap/features/settings/pages/language_downloads/view.py:69
 msgid "PDF file clicks"
-msgstr ""
+msgstr "Clic sui file PDF"
 
 #: zapzap/features/settings/pages/language_downloads/view.py:70
 msgid ""
 "Preview PDF files in WhatsApp or download them when the browser handles the "
 "PDF. WhatsApp's own preview may still open."
 msgstr ""
+"Mostra in anteprima i file PDF in WhatsApp o scaricali quando il browser "
+"gestisce il PDF. L'anteprima di WhatsApp potrebbe comunque aprirsi."
 
 #: zapzap/features/settings/pages/language_downloads/view.py:80
 msgid "Set a custom folder or restore the default download location."
@@ -2875,11 +2935,11 @@ msgstr "Ripristina"
 #: zapzap/features/settings/pages/language_downloads/view.py:92
 #: zapzap/features/settings/pages/language_downloads/view.py:96
 msgid "Remember last folder when using \"Save as\""
-msgstr ""
+msgstr "Ricorda l'ultima cartella quando usi “Salva con nome”"
 
 #: zapzap/features/settings/pages/language_downloads/view.py:93
 msgid "Only for the current account session."
-msgstr ""
+msgstr "Solo per la sessione dell'account corrente."
 
 #: zapzap/features/settings/pages/language_downloads/view.py:101
 msgid "Automatically open PDFs"
@@ -2913,39 +2973,40 @@ msgstr ""
 
 #: zapzap/features/settings/pages/language_downloads/view.py:145
 msgid "Spell checker languages"
-msgstr ""
+msgstr "Lingue del controllo ortografico"
 
 #: zapzap/features/settings/pages/language_downloads/view.py:147
 msgid "Select…"
-msgstr ""
+msgstr "Seleziona…"
 
 #: zapzap/features/settings/pages/language_downloads/view.py:151
 msgid "Select spell checker languages"
-msgstr ""
+msgstr "Seleziona le lingue del controllo ortografico"
 
 #: zapzap/features/settings/pages/language_downloads/view.py:153
-#, fuzzy
 msgid "Dictionary files"
-msgstr "Lingua del dizionario"
+msgstr "File dei dizionari"
 
 #: zapzap/features/settings/pages/language_downloads/view.py:154
 msgid "Install, remove, or import dictionaries in ZapZap storage."
 msgstr ""
+"Installa, rimuovi o importa dizionari nello spazio di archiviazione di "
+"ZapZap."
 
 #: zapzap/features/settings/pages/language_downloads/view.py:155
 msgid "Manage…"
-msgstr ""
+msgstr "Gestisci…"
 
 #: zapzap/features/settings/pages/language_downloads/view.py:158
 #: zapzap/ui/components/dictionary_manager_dialog.py:50
 #: zapzap/ui/components/dictionary_manager_dialog.py:89
 #: zapzap/ui/components/spellcheck_language_picker_dialog.py:274
 msgid "Manage dictionaries"
-msgstr ""
+msgstr "Gestisci dizionari"
 
 #: zapzap/features/settings/pages/language_downloads/view.py:160
 msgid "Open the Qt WebEngine dictionary manager."
-msgstr ""
+msgstr "Apri la gestione dei dizionari di Qt WebEngine."
 
 #: zapzap/features/settings/pages/network_privacy/controller.py:29
 msgid "No proxy"
@@ -2974,11 +3035,11 @@ msgstr "Cache FTP"
 
 #: zapzap/features/settings/pages/network_privacy/controller.py:150
 msgid "Uses Chromium's native WebRTC policy after restarting ZapZap."
-msgstr ""
+msgstr "Usa il criterio WebRTC nativo di Chromium dopo il riavvio di ZapZap."
 
 #: zapzap/features/settings/pages/network_privacy/controller.py:155
 msgid "Available only while an HTTP or SOCKS5 proxy is enabled."
-msgstr ""
+msgstr "Disponibile solo quando è attivo un proxy HTTP o SOCKS5."
 
 #: zapzap/features/settings/pages/network_privacy/controller.py:165
 msgid "No proxy configured"
@@ -2997,6 +3058,8 @@ msgstr "{status} · disabilitato"
 #: zapzap/features/settings/pages/network_privacy/controller.py:201
 msgid "Unable to apply the proxy settings. The previous proxy remains active."
 msgstr ""
+"Impossibile applicare le impostazioni del proxy. Il proxy precedente resta "
+"attivo."
 
 #: zapzap/features/settings/pages/network_privacy/controller.py:217
 msgid "Enter a proxy server."
@@ -3011,18 +3074,17 @@ msgid "Restore proxy settings?"
 msgstr "Ripristinare le impostazioni del proxy?"
 
 #: zapzap/features/settings/pages/network_privacy/controller.py:266
-#, fuzzy
 msgid ""
 "The global proxy settings will be removed and the default values will be "
 "restored."
 msgstr ""
-"Le impostazioni proxy per questo ambito verranno rimosse e verranno "
-"ripristinati i valori predefiniti."
+"Le impostazioni globali del proxy verranno rimosse e i valori predefiniti "
+"verranno ripristinati."
 
 #: zapzap/features/settings/pages/network_privacy/controller.py:270
-#, fuzzy
 msgid "Strict proxy isolation and WebRTC protection will not be changed."
-msgstr "La protezione WebRTC non verrà modificata."
+msgstr ""
+"L'isolamento proxy rigoroso e la protezione WebRTC non verranno modificati."
 
 #: zapzap/features/settings/pages/network_privacy/view.py:36
 #: zapzap/features/settings/pages/network_privacy/view.py:42
@@ -3066,11 +3128,12 @@ msgid "Proxy"
 msgstr "Proxy"
 
 #: zapzap/features/settings/pages/network_privacy/view.py:168
-#, fuzzy
 msgid ""
 "Route WhatsApp Web traffic through a proxy server. Existing connections may "
 "require reloading."
-msgstr "Instrada il traffico WhatsApp Web attraverso un server proxy."
+msgstr ""
+"Instrada il traffico di WhatsApp Web attraverso un server proxy. Le "
+"connessioni esistenti potrebbero richiedere un ricaricamento."
 
 #: zapzap/features/settings/pages/network_privacy/view.py:174
 msgid "Use proxy"
@@ -3106,21 +3169,23 @@ msgstr "Porta proxy."
 
 #: zapzap/features/settings/pages/network_privacy/view.py:191
 msgid "Strict proxy isolation"
-msgstr ""
+msgstr "Isolamento proxy rigoroso"
 
 #: zapzap/features/settings/pages/network_privacy/view.py:193
 msgid ""
 "Prevent direct network connections when an explicit proxy is configured."
 msgstr ""
+"Impedisce le connessioni di rete dirette quando è configurato un proxy "
+"esplicito."
 
 #: zapzap/features/settings/pages/network_privacy/view.py:213
 msgid "Restore proxy…"
 msgstr "Ripristina proxy..."
 
 #: zapzap/features/settings/pages/network_privacy/view.py:214
-#, fuzzy
 msgid "Remove the global proxy settings and restore defaults."
-msgstr "Rimuovi le impostazioni proxy solo dall'ambito selezionato."
+msgstr ""
+"Rimuovi le impostazioni globali del proxy e ripristina i valori predefiniti."
 
 #: zapzap/features/settings/pages/network_privacy/view.py:215
 msgid "Restore…"
@@ -3147,10 +3212,12 @@ msgid ""
 "Blocks WebRTC APIs in page scripts. This is independent from strict proxy "
 "isolation."
 msgstr ""
+"Blocca le API WebRTC negli script delle pagine. È indipendente "
+"dall'isolamento proxy rigoroso."
 
 #: zapzap/features/settings/pages/network_privacy/view.py:261
 msgid "Legacy script-based protection"
-msgstr ""
+msgstr "Protezione legacy basata su script"
 
 #: zapzap/features/settings/pages/notifications/view.py:20
 msgid "Configure notifications, privacy, and ZapZap messages."
@@ -3261,34 +3328,37 @@ msgstr ""
 
 #: zapzap/features/settings/pages/performance_experimental/view.py:58
 msgid "Rendering profile"
-msgstr ""
+msgstr "Profilo di rendering"
 
 #: zapzap/features/settings/pages/performance_experimental/view.py:60
 msgid ""
 "Choose a predefined rendering configuration or customize individual options."
 msgstr ""
+"Scegli una configurazione di rendering predefinita o personalizza le singole "
+"opzioni."
 
 #: zapzap/features/settings/pages/performance_experimental/view.py:66
 msgid "Compatibility"
-msgstr ""
+msgstr "Compatibilità"
 
 #: zapzap/features/settings/pages/performance_experimental/view.py:67
 msgid "Manual"
-msgstr ""
+msgstr "Manuale"
 
 #: zapzap/features/settings/pages/performance_experimental/view.py:69
 msgid "Recommended settings with hardware acceleration enabled."
-msgstr ""
+msgstr "Impostazioni consigliate con accelerazione hardware attiva."
 
 #: zapzap/features/settings/pages/performance_experimental/view.py:71
 msgid ""
 "Improves stability on systems with video, flickering or GPU rendering issues."
 msgstr ""
+"Migliora la stabilità sui sistemi con problemi di video, sfarfallio o "
+"rendering GPU."
 
 #: zapzap/features/settings/pages/performance_experimental/view.py:74
-#, fuzzy
 msgid "Use custom GPU and rendering options."
-msgstr "GPU e rendering"
+msgstr "Usa opzioni personalizzate per GPU e rendering."
 
 #: zapzap/features/settings/pages/performance_experimental/view.py:97
 msgid "Cache"
@@ -3311,9 +3381,8 @@ msgid "Maximum cache size"
 msgstr "Dimensione massima della cache"
 
 #: zapzap/features/settings/pages/performance_experimental/view.py:108
-#, fuzzy
 msgid "0 MiB uses Chromium's automatic cache management."
-msgstr "0 MB utilizza il comportamento predefinito di Chromium."
+msgstr "0 MiB usa la gestione automatica della cache di Chromium."
 
 #: zapzap/features/settings/pages/performance_experimental/view.py:112
 msgid "Persistent cookies"
@@ -3376,24 +3445,27 @@ msgstr "Utilizzare solo per problemi grafici."
 
 #: zapzap/features/settings/pages/performance_experimental/view.py:155
 msgid "Disable GPU memory buffer for video"
-msgstr ""
+msgstr "Disattiva buffer di memoria GPU per il video"
 
 #: zapzap/features/settings/pages/performance_experimental/view.py:157
 msgid ""
 "Avoid GPU-backed video frame buffers. May help with black screens, "
 "flickering and GPU crashes."
 msgstr ""
+"Evita i buffer dei frame video basati su GPU. Può aiutare con schermate "
+"nere, sfarfallio e arresti anomali della GPU."
 
 #: zapzap/features/settings/pages/performance_experimental/view.py:162
-#, fuzzy
 msgid "Disable zero-copy"
-msgstr "Disattiva account"
+msgstr "Disattiva zero-copy"
 
 #: zapzap/features/settings/pages/performance_experimental/view.py:164
 msgid ""
 "Disable zero-copy GPU buffer transfers. May improve compatibility with some "
 "graphics drivers."
 msgstr ""
+"Disattiva i trasferimenti zero-copy dei buffer GPU. Può migliorare la "
+"compatibilità con alcuni driver grafici."
 
 #: zapzap/features/settings/pages/performance_experimental/view.py:169
 msgid "Use software video decoding"
@@ -3559,13 +3631,13 @@ msgstr ""
 "Nessuna cache: utilizzo del disco inferiore, più lento."
 
 #: zapzap/features/settings/pages/performance_experimental/controller.py:226
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid ""
 "Maximum HTTP cache size: {maximum} MiB.\n"
 "0 MiB uses Chromium's automatic cache management."
 msgstr ""
-"Dimensione massima della cache HTTP.\n"
-"0 MB utilizza il comportamento predefinito Chromium."
+"Dimensione massima della cache HTTP: {maximum} MiB.\n"
+"0 MiB usa la gestione automatica della cache di Chromium."
 
 #: zapzap/features/settings/pages/performance_experimental/controller.py:231
 msgid ""
@@ -3631,6 +3703,9 @@ msgid ""
 "May help with black screens, flickering, and GPU crashes.\n"
 "Restart required."
 msgstr ""
+"Evita i buffer dei frame video basati su GPU.\n"
+"Può aiutare con schermate nere, sfarfallio e arresti anomali della GPU.\n"
+"Richiede il riavvio."
 
 #: zapzap/features/settings/pages/performance_experimental/controller.py:276
 msgid ""
@@ -3638,6 +3713,9 @@ msgid ""
 "May improve compatibility with some graphics drivers.\n"
 "Restart required."
 msgstr ""
+"Disattiva i trasferimenti zero-copy dei buffer GPU.\n"
+"Può migliorare la compatibilità con alcuni driver grafici.\n"
+"Richiede il riavvio."
 
 #: zapzap/features/settings/pages/performance_experimental/controller.py:283
 msgid ""
@@ -3880,39 +3958,43 @@ msgstr "Utilizza il selettore file fornito dall'ambiente desktop."
 
 #: zapzap/features/settings/pages/system_startup/view.py:128
 msgid "Display backend"
-msgstr ""
+msgstr "Backend di visualizzazione"
 
 #: zapzap/features/settings/pages/system_startup/view.py:130
 msgid ""
 "Automatic is recommended and uses the native backend for the current "
 "session. X11 is available as a compatibility fallback."
 msgstr ""
+"L'opzione automatica è consigliata e usa il backend nativo della sessione "
+"corrente. X11 è disponibile come alternativa di compatibilità."
 
 #: zapzap/features/settings/pages/system_startup/view.py:143
 msgid "Recommended. Use Wayland in Wayland sessions and X11 in X11 sessions."
 msgstr ""
+"Consigliato. Usa Wayland nelle sessioni Wayland e X11 nelle sessioni X11."
 
 #: zapzap/features/settings/pages/system_startup/view.py:148
 msgid "Wayland"
-msgstr ""
+msgstr "Wayland"
 
 #: zapzap/features/settings/pages/system_startup/view.py:150
-#, fuzzy
 msgid "Force the native Wayland backend."
-msgstr "Utilizza il backend Wayland quando disponibile."
+msgstr "Forza il backend Wayland nativo."
 
 #: zapzap/features/settings/pages/system_startup/view.py:153
 msgid "X11 / XWayland"
-msgstr ""
+msgstr "X11 / XWayland"
 
 #: zapzap/features/settings/pages/system_startup/view.py:156
 msgid "Use the X11 backend. In Wayland sessions, this runs through XWayland."
 msgstr ""
+"Usa il backend X11. Nelle sessioni Wayland viene eseguito tramite XWayland."
 
 #: zapzap/features/settings/pages/system_startup/view.py:172
-#, fuzzy
 msgid "Choose the Qt display backend. Changes require restart."
-msgstr "Utilizza il backend Wayland quando disponibile.Richiede il riavvio."
+msgstr ""
+"Scegli il backend di visualizzazione di Qt. Le modifiche richiedono il "
+"riavvio."
 
 #: zapzap/features/downloads/ui/download_dialog.py:101
 msgid "More"
@@ -3963,9 +4045,8 @@ msgid "Completed"
 msgstr "Completato"
 
 #: zapzap/features/downloads/ui/downloads_menu.py:622
-#, fuzzy
 msgid "Delete file"
-msgstr "Seleziona file"
+msgstr "Elimina file"
 
 #: zapzap/features/downloads/ui/downloads_menu.py:655
 msgid "Remove from download history"
@@ -4064,9 +4145,8 @@ msgid "Not now"
 msgstr "Non ora"
 
 #: zapzap/features/browser/web/popup_window.py:65
-#, fuzzy
 msgid "Manual close unavailable"
-msgstr "non disponibile"
+msgstr "Chiusura manuale non disponibile"
 
 #: zapzap/features/browser/web/popup_window.py:67
 msgid ""
@@ -4074,6 +4154,9 @@ msgid ""
 "closed manually. Use WhatsApp's End call button. The window will close when "
 "WhatsApp requests it."
 msgstr ""
+"Per evitare che l'applicazione smetta di rispondere, questa finestra non può "
+"essere chiusa manualmente. Usa il pulsante di WhatsApp per terminare la "
+"chiamata. La finestra si chiuderà quando lo richiede WhatsApp."
 
 #: zapzap/features/browser/web/page_controller.py:314
 msgid "your microphone"
@@ -4124,19 +4207,20 @@ msgstr ""
 
 #: zapzap/features/browser/web/web_view.py:357
 #: zapzap/ui/components/integrated_account_selector.py:57
-#, fuzzy
 msgid "Account selector"
-msgstr "Elenco dei conti"
+msgstr "Selettore di account"
 
 #: zapzap/features/browser/web/web_view.py:517
 msgid "Chat list width"
-msgstr ""
+msgstr "Larghezza dell'elenco delle chat"
 
 #: zapzap/features/browser/web/web_view.py:519
 msgid ""
 "Drag or use the arrow keys to resize. Double-click or press Enter to restore "
 "the default width."
 msgstr ""
+"Trascina o usa i tasti freccia per ridimensionare. Fai doppio clic o premi "
+"Invio per ripristinare la larghezza predefinita."
 
 #: zapzap/features/browser/web/web_view.py:600
 msgid "Undo"
@@ -4177,11 +4261,11 @@ msgstr "Controllo ortografico"
 
 #: zapzap/features/browser/web/web_view.py:657
 msgid "Languages…"
-msgstr ""
+msgstr "Lingue…"
 
 #: zapzap/features/browser/web/web_view.py:660
 msgid "Choose the languages used by the spell checker."
-msgstr ""
+msgstr "Scegli le lingue usate dal controllo ortografico."
 
 #: zapzap/features/browser/web/web_view.py:1178
 #: zapzap/ui/components/card_user.py:304
@@ -4194,45 +4278,41 @@ msgid "DevTools - {}"
 msgstr "Strumenti di sviluppo - {}"
 
 #: zapzap/features/accounts/domain/profile_sync.py:49
-#, fuzzy
 msgid "WhatsApp Web is unavailable."
-msgstr "{count} disponibile"
+msgstr "WhatsApp Web non è disponibile."
 
 #: zapzap/features/accounts/domain/profile_sync.py:56
 #: zapzap/features/accounts/domain/profile_sync.py:113
 msgid "The WhatsApp page returned invalid avatar data."
-msgstr ""
+msgstr "La pagina di WhatsApp ha restituito dati dell'avatar non validi."
 
 #: zapzap/features/accounts/domain/profile_sync.py:81
 msgid "The profile photo URL is invalid."
-msgstr ""
+msgstr "L'URL della foto del profilo non è valido."
 
 #: zapzap/features/accounts/domain/profile_sync.py:91
-#, fuzzy
 msgid "The profile photo could not be downloaded."
-msgstr "Non è stato possibile modificare lo stato dell'account."
+msgstr "Non è stato possibile scaricare la foto del profilo."
 
 #: zapzap/features/accounts/domain/profile_sync.py:95
 msgid "The profile photo is invalid."
-msgstr ""
+msgstr "La foto del profilo non è valida."
 
 #: zapzap/features/accounts/domain/profile_sync.py:120
 msgid "The profile photo is not readable."
-msgstr ""
+msgstr "La foto del profilo non è leggibile."
 
 #: zapzap/features/accounts/domain/profile_sync.py:124
 msgid "The profile photo is not base64 encoded."
-msgstr ""
+msgstr "La foto del profilo non è codificata in base64."
 
 #: zapzap/features/accounts/domain/profile_sync.py:127
-#, fuzzy
 msgid "The profile photo could not be decoded."
-msgstr "Non è stato possibile modificare lo stato dell'account."
+msgstr "Non è stato possibile decodificare la foto del profilo."
 
 #: zapzap/features/accounts/domain/profile_sync.py:131
-#, fuzzy
 msgid "The profile photo could not be read."
-msgstr "Non è stato possibile modificare lo stato dell'account."
+msgstr "Non è stato possibile leggere la foto del profilo."
 
 #: zapzap/ui/components/browser_grid_view.py:181
 msgid "Accounts overview"
@@ -4261,14 +4341,12 @@ msgid "WhatsApp lock"
 msgstr "Blocco di WhatsApp"
 
 #: zapzap/ui/components/browser_sidebar.py:213
-#, fuzzy
 msgid "Open donations page"
-msgstr "Posizione aperta"
+msgstr "Apri la pagina delle donazioni"
 
 #: zapzap/ui/components/browser_sidebar.py:215
-#, fuzzy
 msgid "Show ways to support ZapZap development."
-msgstr "Occasionalmente mostra messaggi che supportano lo sviluppo di ZapZap."
+msgstr "Mostra modi per sostenere lo sviluppo di ZapZap."
 
 #: zapzap/ui/components/browser_sidebar.py:221
 msgid "ZapZap Settings"
@@ -4330,7 +4408,7 @@ msgstr "L'account predefinito non può essere rimosso."
 #: zapzap/ui/components/edit_account_dialog.py:358
 #: zapzap/ui/components/edit_account_dialog.py:361
 msgid "Sync profile photo"
-msgstr ""
+msgstr "Sincronizza foto del profilo"
 
 #: zapzap/ui/components/card_user.py:505
 msgid "Disable account"
@@ -4363,290 +4441,274 @@ msgid ""
 "Install dictionaries from the official ZapZap catalog for Qt WebEngine spell "
 "checking."
 msgstr ""
+"Installa dizionari dal catalogo ufficiale di ZapZap per il controllo "
+"ortografico di Qt WebEngine."
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:114
 msgid "Search language or code"
-msgstr ""
+msgstr "Cerca lingua o codice"
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:116
-#, fuzzy
 msgid "Search dictionaries"
-msgstr "Cerca nella conversazione"
+msgstr "Cerca dizionari"
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:118
 msgid "Filter dictionaries by readable language name or technical code."
-msgstr ""
+msgstr "Filtra i dizionari per nome della lingua o codice tecnico."
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:121
 msgid "All"
-msgstr ""
+msgstr "Tutti"
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:122
 #: zapzap/ui/components/dictionary_manager_dialog.py:332
 msgid "Installed"
-msgstr ""
+msgstr "Installato"
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:123
 #: zapzap/ui/components/dictionary_manager_dialog.py:334
-#, fuzzy
 msgid "Available"
-msgstr "disponibile"
+msgstr "Disponibile"
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:124
-#, fuzzy
 msgid "Dictionary filter"
-msgstr "Directory del dizionario"
+msgstr "Filtro dei dizionari"
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:125
-#, fuzzy
 msgid "Refresh list"
-msgstr "Aggiorna"
+msgstr "Aggiorna elenco"
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:127
 msgid "Download the latest dictionary catalog."
-msgstr ""
+msgstr "Scarica l'ultimo catalogo dei dizionari."
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:133
 #: zapzap/ui/components/dictionary_manager_dialog.py:290
 msgid "Loading dictionary catalog…"
-msgstr ""
+msgstr "Caricamento del catalogo dei dizionari…"
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:134
-#, fuzzy
 msgid "Dictionary catalog status"
-msgstr "Lingua del dizionario"
+msgstr "Stato del catalogo dei dizionari"
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:136
 #: zapzap/ui/components/dictionary_manager_dialog.py:326
-#, fuzzy
 msgid "No active dictionary"
-msgstr "Rimuovi l'indicatore di notifica"
+msgstr "Nessun dizionario attivo"
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:137
-#, fuzzy
 msgid "Active spell checker languages"
-msgstr "Lingua del dizionario"
+msgstr "Lingue attive del controllo ortografico"
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:143
 msgid "Code"
-msgstr ""
+msgstr "Codice"
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:143
 msgid "Status"
-msgstr ""
+msgstr "Stato"
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:149
-#, fuzzy
 msgid "Dictionaries"
-msgstr "Directory del dizionario"
+msgstr "Dizionari"
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:151
 msgid "Select a dictionary to install, remove, or inspect its status."
 msgstr ""
+"Seleziona un dizionario per installarlo, rimuoverlo o controllarne lo stato."
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:165
 msgid "No dictionary matches this view."
-msgstr ""
+msgstr "Nessun dizionario corrisponde a questa vista."
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:172
-#, fuzzy
 msgid "Dictionary operation status"
-msgstr "Lingua del dizionario"
+msgstr "Stato dell'operazione sui dizionari"
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:177
-#, fuzzy
 msgid "Dictionary download progress"
-msgstr "Lingua del dizionario"
+msgstr "Avanzamento del download del dizionario"
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:187
-#, fuzzy
 msgid "Import files…"
-msgstr "Importa file"
+msgstr "Importa file…"
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:188
-#, fuzzy
 msgid "Import folder…"
-msgstr "Importa file"
+msgstr "Importa cartella…"
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:189
-#, fuzzy
 msgid "Active languages…"
-msgstr "Lingua del dizionario"
+msgstr "Lingue attive…"
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:190
 msgid "Install"
-msgstr ""
+msgstr "Installa"
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:192
-#, fuzzy
 msgid "Cancel download"
-msgstr "Lingua e download"
+msgstr "Annulla download"
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:274
 #, python-brace-format
 msgid "Offline catalog from {date}"
-msgstr ""
+msgstr "Catalogo offline del {date}"
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:278
 #, python-brace-format
 msgid "Catalog {revision}: {count} dictionaries"
-msgstr ""
+msgstr "Catalogo {revision}: {count} dizionari"
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:294
 msgid ""
 "The online catalog is unavailable. Installed dictionaries remain usable."
 msgstr ""
+"Il catalogo online non è disponibile. I dizionari installati restano "
+"utilizzabili."
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:303
 #, python-brace-format
 msgid "Could not refresh the catalog; using the saved copy. {detail}"
 msgstr ""
+"Impossibile aggiornare il catalogo; viene usata la copia salvata. {detail}"
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:309
 #, python-brace-format
 msgid "Could not load the dictionary catalog. {detail}"
-msgstr ""
+msgstr "Impossibile caricare il catalogo dei dizionari. {detail}"
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:323
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Active: {languages}"
-msgstr "Lingua del dizionario"
+msgstr "Attivi: {languages}"
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:330
-#, fuzzy
 msgid "Active"
-msgstr "Attiva"
+msgstr "Attivo"
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:336
-#, fuzzy
 msgid "Local"
-msgstr "Posizione"
+msgstr "Locale"
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:349
 #, python-brace-format
 msgid "{language}, {code}, {status}"
-msgstr ""
+msgstr "{language}, {code}, {status}"
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:379
 msgid "No dictionary matches the search."
-msgstr ""
+msgstr "Nessun dizionario corrisponde alla ricerca."
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:381
-#, fuzzy
 msgid "The dictionary catalog is loading."
-msgstr "Lingua del dizionario"
+msgstr "Il catalogo dei dizionari è in caricamento."
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:383
 msgid "No dictionaries are installed."
-msgstr ""
+msgstr "Nessun dizionario è installato."
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:385
-#, fuzzy
 msgid "The available catalog could not be loaded."
-msgstr "Non è stato possibile modificare lo stato dell'account."
+msgstr "Non è stato possibile caricare il catalogo disponibile."
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:387
 msgid "No dictionaries are available to install."
-msgstr ""
+msgstr "Nessun dizionario è disponibile per l'installazione."
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:389
 msgid "No dictionaries are installed or available."
-msgstr ""
+msgstr "Nessun dizionario è installato o disponibile."
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:460
-#, fuzzy
 msgid "Import dictionaries"
-msgstr "Importa file"
+msgstr "Importa dizionari"
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:462
-#, fuzzy
 msgid "Qt WebEngine dictionaries (*.bdic)"
-msgstr "Riconosce solo dizionari compilati (.bdic)"
+msgstr "Dizionari di Qt WebEngine (*.bdic)"
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:468
 msgid "Import dictionary folder"
-msgstr ""
+msgstr "Importa cartella del dizionario"
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:478
 #, python-brace-format
 msgid "Downloading {code}…"
-msgstr ""
+msgstr "Download di {code} in corso…"
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:499
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Dictionary {code} is ready."
-msgstr "Directory del dizionario"
+msgstr "Il dizionario {code} è pronto."
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:503
 #, python-brace-format
 msgid "Dictionary operation failed: {detail}"
-msgstr ""
+msgstr "Operazione sul dizionario non riuscita: {detail}"
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:512
 msgid "The file or filename is invalid."
-msgstr ""
+msgstr "Il file o il nome del file non è valido."
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:513
 msgid "A different dictionary with this name already exists."
-msgstr ""
+msgstr "Esiste già un dizionario diverso con questo nome."
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:514
 msgid "ZapZap could not write to the dictionary directory."
-msgstr ""
+msgstr "ZapZap non può scrivere nella cartella dei dizionari."
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:515
 msgid "There is not enough free disk space."
-msgstr ""
+msgstr "Lo spazio libero su disco non è sufficiente."
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:516
 msgid "The last active dictionary is protected."
-msgstr ""
+msgstr "L'ultimo dizionario attivo è protetto."
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:517
 msgid "The dictionary is not installed."
-msgstr ""
+msgstr "Il dizionario non è installato."
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:518
-#, fuzzy
 msgid "The download was cancelled."
-msgstr "Cancellazione annullata."
+msgstr "Il download è stato annullato."
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:519
 msgid "Check the connection and try again."
-msgstr ""
+msgstr "Controlla la connessione e riprova."
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:520
 msgid "The download timed out. Try again."
-msgstr ""
+msgstr "Il download è scaduto. Riprova."
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:521
 msgid "GitHub temporarily limited catalog requests."
-msgstr ""
+msgstr "GitHub ha limitato temporaneamente le richieste al catalogo."
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:522
 msgid "The dictionary server returned an error."
-msgstr ""
+msgstr "Il server dei dizionari ha restituito un errore."
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:523
 msgid "The server redirected to an untrusted address."
-msgstr ""
+msgstr "Il server ha reindirizzato a un indirizzo non attendibile."
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:524
 msgid "The downloaded size does not match the catalog."
-msgstr ""
+msgstr "La dimensione del file scaricato non corrisponde al catalogo."
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:525
 msgid "The downloaded file failed integrity verification."
-msgstr ""
+msgstr "La verifica di integrità del file scaricato non è riuscita."
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:526
-#, fuzzy
 msgid "This dictionary operation is already in progress."
-msgstr "Lingua del dizionario"
+msgstr "Questa operazione sul dizionario è già in corso."
 
 #: zapzap/ui/components/dictionary_manager_dialog.py:529
 msgid "Unknown dictionary error."
-msgstr ""
+msgstr "Errore sconosciuto del dizionario."
 
 #: zapzap/ui/components/edit_account_dialog.py:247
 msgid "Change the name and icon used to identify this account."
@@ -4749,28 +4811,26 @@ msgstr "Continua a modificare"
 
 #: zapzap/ui/components/floating_monitoring_panel.py:283
 #: zapzap/ui/components/floating_monitoring_panel.py:285
-#, fuzzy
 msgid "Quick access"
-msgstr "Azioni rapide"
+msgstr "Accesso rapido"
 
 #: zapzap/ui/components/floating_monitoring_panel.py:284
 msgid "No account activity to show yet."
-msgstr ""
+msgstr "Nessuna attività degli account da mostrare."
 
 #: zapzap/ui/components/floating_monitoring_panel.py:286
-#, fuzzy
 msgid "Monitoring panel"
-msgstr "Fissa pannello"
+msgstr "Pannello di monitoraggio"
 
 #: zapzap/ui/components/floating_monitoring_panel.py:287
 #: zapzap/ui/components/floating_monitoring_panel.py:288
 msgid "Unlock position"
-msgstr ""
+msgstr "Sblocca posizione"
 
 #: zapzap/ui/components/floating_monitoring_panel.py:291
 #: zapzap/ui/components/floating_monitoring_panel.py:292
 msgid "Audio"
-msgstr ""
+msgstr "Audio"
 
 #: zapzap/ui/components/main_window.py:140
 msgid "File"
@@ -4887,113 +4947,105 @@ msgstr "Ctrl+Shift+/, Ctrl+?"
 #: zapzap/ui/components/send_message_to_number_dialog.py:71
 #: zapzap/ui/components/send_message_to_number_dialog.py:122
 msgid "Send message to number"
-msgstr ""
+msgstr "Invia messaggio a un numero"
 
 #: zapzap/ui/components/send_message_to_number_dialog.py:127
 msgid "Chat with someone who is not in your contact list."
-msgstr ""
+msgstr "Avvia una chat con qualcuno che non è nei tuoi contatti."
 
 #: zapzap/ui/components/send_message_to_number_dialog.py:157
 #: zapzap/ui/components/send_message_to_number_dialog.py:166
-#, fuzzy
 msgid "Country code"
-msgstr "Codice CSS"
+msgstr "Prefisso internazionale"
 
 #: zapzap/ui/components/send_message_to_number_dialog.py:158
 #: zapzap/ui/components/send_message_to_number_dialog.py:181
 msgid "Phone number"
-msgstr ""
+msgstr "Numero di telefono"
 
 #: zapzap/ui/components/send_message_to_number_dialog.py:168
 msgid "Search by country name, region code, or international prefix."
-msgstr ""
+msgstr "Cerca per nome del paese, codice del paese o prefisso internazionale."
 
 #: zapzap/ui/components/send_message_to_number_dialog.py:173
 msgid "Example: 11 99999-9999"
-msgstr ""
+msgstr "Esempio: 11 99999-9999"
 
 #: zapzap/ui/components/send_message_to_number_dialog.py:183
 msgid "Enter the national number without repeating the country code."
 msgstr ""
+"Inserisci il numero nazionale senza ripetere il prefisso internazionale."
 
 #: zapzap/ui/components/send_message_to_number_dialog.py:194
-#, fuzzy
 msgid "Enter the national number without the country code."
-msgstr ""
-"Inserisci il numero di telefono con il prefisso internazionale (ad es. "
-"+5511999999999):"
+msgstr "Inserisci il numero nazionale senza il prefisso internazionale."
 
 #: zapzap/ui/components/send_message_to_number_dialog.py:202
-#, fuzzy
 msgid "Phone number error"
-msgstr "Errore nel nome dell'account"
+msgstr "Errore nel numero di telefono"
 
 #: zapzap/ui/components/send_message_to_number_dialog.py:208
 #: zapzap/ui/components/send_message_to_number_dialog.py:223
-#, fuzzy
 msgid "Optional message"
-msgstr "ZapZap messaggi"
+msgstr "Messaggio facoltativo"
 
 #: zapzap/ui/components/send_message_to_number_dialog.py:213
 msgid "Message character count"
-msgstr ""
+msgstr "Conteggio dei caratteri del messaggio"
 
 #: zapzap/ui/components/send_message_to_number_dialog.py:220
 msgid "Hello! How are you?"
-msgstr ""
+msgstr "Ciao! Come stai?"
 
 #: zapzap/ui/components/send_message_to_number_dialog.py:225
 msgid "Type an initial message. Press Control+Enter to continue."
-msgstr ""
+msgstr "Scrivi un messaggio iniziale. Premi Control+Enter per continuare."
 
 #: zapzap/ui/components/send_message_to_number_dialog.py:232
 msgid "Type a message to start the conversation."
-msgstr ""
+msgstr "Scrivi un messaggio per avviare la conversazione."
 
 #: zapzap/ui/components/send_message_to_number_dialog.py:244
 msgid "Your privacy is protected"
-msgstr ""
+msgstr "La tua privacy è protetta"
 
 #: zapzap/ui/components/send_message_to_number_dialog.py:248
 msgid "The message will be sent directly to the number provided."
-msgstr ""
+msgstr "Il messaggio verrà inviato direttamente al numero indicato."
 
 #: zapzap/ui/components/send_message_to_number_dialog.py:264
 #: zapzap/ui/components/send_message_to_number_dialog.py:269
-#, fuzzy
 msgid "Send message"
-msgstr "Nuovo messaggio..."
+msgstr "Invia messaggio"
 
 #: zapzap/ui/components/send_message_to_number_dialog.py:413
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "{count} of {maximum} characters used."
-msgstr "{count} di {limit} account configurati."
+msgstr "{count} di {maximum} caratteri usati."
 
 #: zapzap/ui/components/send_message_to_number_dialog.py:434
-#, fuzzy
 msgid "Select a country code."
-msgstr "Seleziona la modalità proxy."
+msgstr "Seleziona un prefisso internazionale."
 
 #: zapzap/ui/components/send_message_to_number_dialog.py:435
-#, fuzzy
 msgid "Enter a phone number."
-msgstr "Inserisci un server proxy."
+msgstr "Inserisci un numero di telefono."
 
 #: zapzap/ui/components/send_message_to_number_dialog.py:437
 msgid "The phone number appears to be incomplete."
-msgstr ""
+msgstr "Il numero di telefono sembra incompleto."
 
 #: zapzap/ui/components/send_message_to_number_dialog.py:440
 msgid "The phone number exceeds the international limit."
-msgstr ""
+msgstr "Il numero di telefono supera il limite internazionale."
 
 #: zapzap/ui/components/send_message_to_number_dialog.py:443
 msgid "Do not include the country code again in this field."
-msgstr ""
+msgstr "Non includere di nuovo il prefisso internazionale in questo campo."
 
 #: zapzap/ui/components/send_message_to_number_dialog.py:446
 msgid "The message can contain up to 500 characters."
-msgstr ""
+msgstr "Il messaggio può contenere fino a 500 caratteri."
 
 #: zapzap/ui/components/settings_restart_bar.py:54
 msgid "A restart is required to apply the changes."
@@ -5006,127 +5058,126 @@ msgstr "Ricomincia adesso"
 #: zapzap/ui/components/spellcheck_language_picker_dialog.py:126
 #: zapzap/ui/components/spellcheck_language_picker_dialog.py:169
 msgid "Languages"
-msgstr ""
+msgstr "Lingue"
 
 #: zapzap/ui/components/spellcheck_language_picker_dialog.py:184
 #: zapzap/ui/components/spellcheck_language_picker_dialog.py:186
 msgid "Search language"
-msgstr ""
+msgstr "Cerca lingua"
 
 #: zapzap/ui/components/spellcheck_language_picker_dialog.py:188
 msgid "Filter languages by name or dictionary code."
-msgstr ""
+msgstr "Filtra le lingue per nome o codice del dizionario."
 
 #: zapzap/ui/components/spellcheck_language_picker_dialog.py:195
 msgid "Selected languages"
-msgstr ""
+msgstr "Lingue selezionate"
 
 #: zapzap/ui/components/spellcheck_language_picker_dialog.py:201
 msgid "They will be used for spell checking."
-msgstr ""
+msgstr "Saranno usate per il controllo ortografico."
 
 #: zapzap/ui/components/spellcheck_language_picker_dialog.py:217
 msgid "Language selection status"
-msgstr ""
+msgstr "Stato della selezione delle lingue"
 
 #: zapzap/ui/components/spellcheck_language_picker_dialog.py:225
 msgid "Recent"
-msgstr ""
+msgstr "Recenti"
 
 #: zapzap/ui/components/spellcheck_language_picker_dialog.py:231
 #: zapzap/ui/components/spellcheck_language_picker_dialog.py:239
 msgid "All languages"
-msgstr ""
+msgstr "Tutte le lingue"
 
 #: zapzap/ui/components/spellcheck_language_picker_dialog.py:241
 msgid "Use Space to select or remove the focused language."
-msgstr ""
+msgstr "Usa Spazio per selezionare o rimuovere la lingua evidenziata."
 
 #: zapzap/ui/components/spellcheck_language_picker_dialog.py:246
 msgid "No language found"
-msgstr ""
+msgstr "Nessuna lingua trovata"
 
 #: zapzap/ui/components/spellcheck_language_picker_dialog.py:259
 msgid "Install or configure a dictionary to use the spell checker."
-msgstr ""
+msgstr "Installa o configura un dizionario per usare il controllo ortografico."
 
 #: zapzap/ui/components/spellcheck_language_picker_dialog.py:279
 msgid "Open the spell checker dictionary settings."
-msgstr ""
+msgstr "Apri le impostazioni dei dizionari del controllo ortografico."
 
 #: zapzap/ui/components/spellcheck_language_picker_dialog.py:411
 #: zapzap/ui/components/spellcheck_language_picker_dialog.py:477
 #: zapzap/ui/components/spellcheck_language_picker_dialog.py:512
 msgid "You can select up to 10 languages."
-msgstr ""
+msgstr "Puoi selezionare fino a 10 lingue."
 
 #: zapzap/ui/components/spellcheck_language_picker_dialog.py:421
 msgid "At least one language must remain selected."
-msgstr ""
+msgstr "Deve rimanere selezionata almeno una lingua."
 
 #: zapzap/ui/components/spellcheck_language_picker_dialog.py:451
 #, python-brace-format
 msgid "Remove {language}"
-msgstr ""
+msgstr "Rimuovi {language}"
 
 #: zapzap/ui/components/spellcheck_language_picker_dialog.py:453
 msgid "Remove this language from the temporary selection."
-msgstr ""
+msgstr "Rimuovi questa lingua dalla selezione temporanea."
 
 #: zapzap/ui/components/spellcheck_language_picker_dialog.py:462
 #, python-brace-format
 msgid "{count} of {maximum} languages selected"
-msgstr ""
+msgstr "{count} lingue su {maximum} selezionate"
 
 #: zapzap/ui/components/spellcheck_language_picker_dialog.py:485
 msgid "selected"
-msgstr ""
+msgstr "selezionato"
 
 #: zapzap/ui/components/spellcheck_language_picker_dialog.py:485
 msgid "not selected"
-msgstr ""
+msgstr "non selezionato"
 
 #: zapzap/ui/components/spellcheck_language_picker_dialog.py:506
 #, python-brace-format
 msgid "Add {language}"
-msgstr ""
+msgstr "Aggiungi {language}"
 
 #: zapzap/ui/components/spellcheck_language_picker_dialog.py:508
 msgid "Add this recent language to the temporary selection."
-msgstr ""
+msgstr "Aggiungi questa lingua recente alla selezione temporanea."
 
 #: zapzap/ui/components/update_available_popover.py:106
 msgid "Release notes"
-msgstr ""
+msgstr "Note di rilascio"
 
 #: zapzap/ui/components/update_available_popover.py:107
 msgid "Open release notes"
-msgstr ""
+msgstr "Apri le note di rilascio"
 
 #: zapzap/ui/components/update_available_popover.py:113
-#, fuzzy
 msgid "Open downloads page"
-msgstr "Posizione aperta"
+msgstr "Apri la pagina dei download"
 
 #: zapzap/ui/components/update_available_popover.py:146
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Current version: {version}"
-msgstr "Versione {version}"
+msgstr "Versione attuale: {version}"
 
 #: zapzap/ui/components/update_available_popover.py:149
-#, fuzzy, python-brace-format
+#, python-brace-format
 msgid "Latest version: {version}"
-msgstr "Versione {version}"
+msgstr "Ultima versione: {version}"
 
 #: zapzap/ui/components/update_available_popover.py:166
 #, python-brace-format
 msgid "Released on {date}"
-msgstr ""
+msgstr "Rilasciata il {date}"
 
 #: zapzap/ui/components/update_available_popover.py:171
 #, python-brace-format
 msgid "ZapZap {latest} is available. Current version: {current}."
-msgstr ""
+msgstr "ZapZap {latest} è disponibile. Versione attuale: {current}."
 
 #, fuzzy
 #~ msgid "No accounts yet"
