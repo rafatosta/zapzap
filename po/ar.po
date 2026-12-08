@@ -5045,6 +5045,12 @@ msgstr ""
 msgid "ZapZap {latest} is available. Current version: {current}."
 msgstr ""
 
+#: zapzap/features/browser/web/web_view.py:741
+msgid ""
+"The proxy refused the user and password. Check them in Settings, then reload "
+"the page."
+msgstr ""
+
 #, fuzzy
 #~ msgid "No accounts yet"
 #~ msgstr "حساب جديد"

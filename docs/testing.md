@@ -163,6 +163,7 @@ documente o que ele protege.
 | `test_plain_text_paste.py` | inserção text/plain no editor WebEngine selecionado, resolução de contenteditable pela seleção DOM e fallback PasteAndMatchStyle sem tocar no Ctrl+V |
 | `test_portal_notification_backend.py` | ciclo de vida, falhas, ações e token no backend Portal |
 | `test_profile_sync.py` | validação de dados pontuais do perfil WhatsApp e normalização da foto |
+| `test_proxy_auth_reload.py` | sem nova tentativa automática quando o proxy recusa as credenciais (`ERR_TOO_MANY_RETRIES`), com aviso, também por um proxy local que responde 407 a tudo; outras falhas continuam tentando; toast com aspas e apóstrofos |
 | `test_quick_access_integration.py` | integração dos interruptores de Aparência, atualização de contas e não lidas, IDs numéricos, ações existentes, fechamento e independência da janela flutuante, modos automáticos/sob demanda, dispensa e reabertura, persistência/recuperação/bloqueio de posição, flags de manter acima e host CSR/shutdown; seletor de outras contas, sinal de atividade por página, IDs numéricos, pedidos tardios, DOM/reinserção/tema e geometria WebChannel com zoom |
 | `test_quick_access_panels_ui.py` | estrutura renderizada, decoração nativa solicitada, atualização de linhas sem recriar controles, métodos de visibilidade e coexistência do painel flutuante e do seletor integrado; popover compacto sem conta atual, ordenação por atividade e fechamento após seleção/Esc |
 | `test_qt_parameter_fallbacks.py` | escala, tema da bandeja, geometria, tipos e fail-closed do proxy global, zoom e download inválidos com autocura ou fallback restrito |
@@ -234,6 +235,7 @@ documente o que ele protege.
 - `test_plain_text_paste.py`
 - `test_portal_notification_backend.py`
 - `test_profile_sync.py`
+- `test_proxy_auth_reload.py`
 - `test_qt_parameter_fallbacks.py`
 - `test_quick_access_integration.py`
 - `test_quick_access_panels_ui.py`
@@ -502,6 +504,18 @@ que o Chromium não cria UDP WebRTC não proxyficado. Desative separadamente o
 WebRTC Shield legado para confirmar que a política nativa não depende do script
 `webrtc_shield.js`. Repita com proxy do sistema e confirme que a UI não promete
 isolamento estrito e que a flag não é aplicada.
+
+## Validação manual de credenciais recusadas pelo proxy
+
+Use um proxy HTTP de teste que exija usuário e senha e registre as tentativas.
+
+1. Configure o proxy com o usuário e uma senha errada, aplique e recarregue: a página de erro do Chromium mostra `ERR_TOO_MANY_RETRIES` e o
+   aviso de credenciais recusadas aparece.
+2. Confirme no registro do proxy um único grupo de tentativas, sem novos grupos
+   a cada 5 s.
+3. Corrija a senha, aplique e recarregue: o WhatsApp Web carrega.
+4. Desligue o proxy de teste sem mudar as configurações e recarregue: a página
+   volta a tentar a cada 5 s, como em qualquer falha de rede.
 
 ## Validação manual da bandeja do sistema
 

@@ -4984,6 +4984,12 @@ msgstr "发布于 {date}"
 msgid "ZapZap {latest} is available. Current version: {current}."
 msgstr "ZapZap {latest} 已可用。当前版本：{current}。"
 
+#: zapzap/features/browser/web/web_view.py:741
+msgid ""
+"The proxy refused the user and password. Check them in Settings, then reload "
+"the page."
+msgstr ""
+
 #~ msgid ""
 #~ "Show only chat avatars at a fixed width. Resizing is unavailable while "
 #~ "enabled."

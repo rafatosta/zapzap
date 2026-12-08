@@ -1,4 +1,5 @@
 from typing import cast
+import json
 import logging
 
 from PyQt6.QtWebEngineCore import QWebEnginePage
@@ -408,6 +409,7 @@ class PageController(QWebEnginePage):
         script = f"""
         (function() {{
             var toast = document.createElement('div');
+            toast.setAttribute('role', 'status');
             toast.style.position = 'fixed';
             toast.style.bottom = '20px';
             toast.style.left = '50%';
@@ -419,7 +421,7 @@ class PageController(QWebEnginePage):
             toast.style.fontSize = '{Typography.px(Typography.BODY)}';
             toast.style.zIndex = '9999';
             toast.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
-            toast.innerText = '{message}';
+            toast.innerText = {json.dumps(message)};
 
             document.body.appendChild(toast);
 

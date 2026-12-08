@@ -332,6 +332,18 @@ WhatsApp. Scripts mantidos em `features/browser/web/scripts/` são ativos em
 tempo de execução e devem ser considerados pelo teste de código estático mesmo
 quando chamam identificadores Python indiretamente.
 
+Quando um carregamento falha, `WebView._on_load_finished` tenta de novo em 5 s.
+A exceção é `net::ERR_TOO_MANY_RETRIES` (-375), que o Chromium devolve quando
+desiste de reiniciar a requisição, por exemplo porque o proxy recusa as
+credenciais a cada tentativa. O QtWebEngine informa o código em
+`loadingChanged`, depois de `loadFinished(False)`; `_on_loading_changed` então
+para o temporizador e, se há um servidor de proxy configurado, mostra um toast
+que aponta para as configurações do proxy. Cada carregamento já reenvia as mesmas credenciais cerca de 30 vezes, e
+um proxy pode contar cada envio como login falho; repetir a cada 5 s
+multiplicaria as tentativas sem resolver nada. Pelo código do Chromium, o mesmo
+erro também encerra reinícios repetidos por erros de certificado, em que
+recarregar também não ajuda.
+
 `system/resizable_chat_list_enabled` (Aparência, `False` por padrão) controla o
 `resizable_chat_list.js`. Quando ligado, `WebView` registra o script no perfil
 da conta em `DocumentReady`, para que ele volte após recargas, e o executa na

@@ -161,6 +161,20 @@ releases and the AppStream metadata.
   "Show or hide primary application chrome." and "Candidati a" for "Apply to".
   Recompile the Italian catalog.
 
+- Stop reloading a page every 5 seconds when the proxy refuses the
+  credentials. Chromium gives up on such a load with
+  `net::ERR_TOO_MANY_RETRIES` after sending the credentials about 30 times,
+  and the automatic reload started over, so a missing or wrong proxy password
+  made the proxy receive about 6 attempts a second (a wrong one with the real
+  user name, which a directory-backed proxy may count as failed logins).
+  ZapZap now leaves the error page in place and, when a proxy server is
+  configured, shows a notice that points to the proxy settings. Other failures
+  keep the 5-second reload. Toasts now also show apostrophes and quotes in
+  their message, and screen readers announce them. Add regression tests, one
+  of them through a local proxy that refuses every request, translate the
+  notice for Italian, Brazilian Portuguese and Turkish and document the manual
+  validation.
+
 ## [7.5.1] - 2026-10-15
 
 ### Added

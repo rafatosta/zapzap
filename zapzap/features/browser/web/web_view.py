@@ -6,8 +6,9 @@ import json
 
 from PyQt6.QtWebChannel import QWebChannel
 from PyQt6.QtWebEngineWidgets import QWebEngineView
-from PyQt6.QtWebEngineCore import QWebEngineProfile, QWebEngineSettings, QWebEnginePage, QWebEngineScript
+from PyQt6.QtWebEngineCore import QWebEngineLoadingInfo, QWebEngineProfile, QWebEngineSettings, QWebEnginePage, QWebEngineScript
 from PyQt6.QtCore import QUrl, pyqtSignal, QTimer, QEvent, Qt, QFile, QTextStream, QObject, pyqtSlot, QRect
+from PyQt6.QtNetwork import QNetworkProxy
 from PyQt6.QtWidgets import QApplication, QWidget
 from PyQt6.QtGui import QAction, QKeySequence
 
@@ -82,6 +83,11 @@ class WebView(QWebEngineView):
     }
 
     RESIZABLE_CHAT_LIST_SCRIPT_NAME = "zapzap_resizable_chat_list"
+    # Chromium gives up after restarting a request too often: when a proxy
+    # keeps refusing the credentials and, per its source, after repeated
+    # certificate errors. Reloading cannot help either way.
+    ERR_TOO_MANY_RETRIES = -375
+    PROXY_CREDENTIALS_NOTICE_MS = 10000
 
     def __init__(self, user: User = None, page_index=None, parent=None):
         super().__init__(parent)
@@ -573,6 +579,7 @@ class WebView(QWebEngineView):
         self.whatsapp_page.setAudioMuted(SystemSettings().audio_muted)
         self.whatsapp_page.renderProcessTerminated.connect(
             self._on_render_crash)
+        self.whatsapp_page.loadingChanged.connect(self._on_loading_changed)
         self._inject_web_theme_controller()
         self._install_pdf_click_controller()
         self._install_resizable_chat_list(
@@ -714,6 +721,28 @@ class WebView(QWebEngineView):
             if not success:
                 print("You are not connected to the Internet.")
                 self._reload_timer.start(5000)
+
+    def _on_loading_changed(self, info):
+        """Stop retrying a load that Chromium gave up on after too many restarts."""
+        if self._shutting_down or not self.whatsapp_page:
+            return
+        # Qt reports the error here, after loadFinished(False) has already
+        # started the retry. Each load sends the credentials about 30 times,
+        # which a proxy may count as failed logins.
+        if (
+            info.status() != QWebEngineLoadingInfo.LoadStatus.LoadFailedStatus
+            or info.errorCode() != self.ERR_TOO_MANY_RETRIES
+        ):
+            return
+        self._reload_timer.stop()
+        if QNetworkProxy.applicationProxy().hostName():
+            self.whatsapp_page.show_toast(
+                _(
+                    "The proxy refused the user and password. Check them in "
+                    "Settings, then reload the page."
+                ),
+                self.PROXY_CREDENTIALS_NOTICE_MS,
+            )
 
     def event(self, event):
         """Intercept native gesture events to optionally disable pinch-to-zoom.
