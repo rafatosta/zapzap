@@ -54,6 +54,16 @@ releases and the AppStream metadata.
 
 ### Fixed
 
+- Select the system-language spell checker dictionary on first launch (#911).
+  When only unrelated dictionaries were installed, the first one (English
+  (Australia)) was saved as the selection before the system dictionary was
+  provisioned, and onboarding saved it again as a manual choice. Keep that
+  default provisional, refresh the onboarding list when the system dictionary
+  arrives and save the dictionary only when the user picks one. Earlier manual
+  and same-language selections are preserved. Add regression coverage and
+  document the manual first-run validation.
+
+
 - Space out the reloads after a renderer crash. ZapZap reloaded the page one
   second after every crash, so a renderer that kept crashing reloaded in a
   loop. The delay is now 1, 3, 9, 27 and 81 seconds, then stays at 81 seconds.
