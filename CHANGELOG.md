@@ -54,6 +54,11 @@ releases and the AppStream metadata.
 
 ### Fixed
 
+- Align the "Message yourself" row with the other chats in the compact chat
+  list (#962). Only the regular chat frame had its side margins cleared, so
+  the self-chat avatar sat 10 px to the right of every other avatar. Clear the
+  margins of `message-yourself-row` too, with a regression test.
+
 - Stop the theme shortcuts from hijacking AltGr combinations (#999). Windows
   reports AltGr as `Ctrl+Alt`, so `Ctrl+Alt+2` switched to the light theme
   instead of typing `@` on Spanish and other European layouts. Move the
