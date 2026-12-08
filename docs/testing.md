@@ -141,6 +141,7 @@ documente o que ele protege.
 | `test_donations_page.py` | URLs HTTPS oficiais, fallback externo, cartões responsivos/acessíveis, troca imediata de idioma e rota única pela sidebar, Configurações e Sobre |
 | `test_external_link_lifecycle.py` | classificação interna/externa de pop-ups, profile compartilhado, entrega única ao navegador e cleanup no fechamento/shutdown |
 | `test_freedesktop_notification_backend.py` | avisos nas saídas antecipadas da inicialização D-Bus, falhas de `Notify`/`CloseNotification`, aviso único na transição para indisponível e fachada sem backend |
+| `test_full_screen.py` | tela cheia de vídeos: página da visão da conta movida para uma janela em tela cheia e devolvida, janela de chamada em tela cheia própria com Esc só durante a tela cheia, pedido sem visão recusado, janela descartada quando a página some, perfil com `FullScreenSupportEnabled` e `WebView.page()` devolvendo a página da conta |
 | `test_global_mute.py` | estado persistente de mute global, sincronização dos controles, fan-out para todas as contas e roteamento do atalho de colagem para a conta ativa |
 | `test_gpu_environment.py` | detecção multi-GPU, conectores e seleção de render node |
 | `test_browser_grid_view_ui.py` | cartões nativos da grade, avatar/nome, badge de não lidas, atualização por sinal e seleção por ID |
@@ -158,7 +159,7 @@ documente o que ele protege.
 | `test_notification_sound_setting.py` | mapeamento de som e tipos dos hints Portal/Freedesktop |
 | `test_notification_window_activation.py` | conexão QtDBus, tokens Portal/Wayland, startup X11, foco e limpeza |
 | `test_notifications_settings_ui.py` | rótulos, dependências, privacidade, som e lembrete de apoio |
-| `test_performance_experimental_settings_ui.py` | perfis de renderização, controles manuais, migração e reinício |
+| `test_performance_experimental_settings_ui.py` | perfis de renderização, controles manuais, migração e reinício; opção de compartilhamento de tela desligada por padrão, persistida, com reinício completo e restaurada pelos padrões |
 | `test_permissions_settings_ui.py` | grupos e ações globais/individuais de permissões |
 | `test_plain_text_paste.py` | inserção text/plain no editor WebEngine selecionado, resolução de contenteditable pela seleção DOM e fallback PasteAndMatchStyle sem tocar no Ctrl+V |
 | `test_portal_notification_backend.py` | ciclo de vida, falhas, ações e token no backend Portal |
@@ -171,6 +172,7 @@ documente o que ele protege.
 | `test_reporting.py` | sanitização, minimização, Markdown, fila/TTL e captura local de encerramentos inesperados |
 | `test_reporting_ui.py` | formulário em duas etapas, prévia canônica, edição, cancelamento, clipboard e abertura segura do GitHub |
 | `test_resizable_chat_list.py` | geometria do frame envolvendo o avatar, margens compactas abaixo de 200 px, restauração e escopo restrito à lista; ação compacta aplicando/salvando o mínimo, recarga, montagem tardia e redimensionamento posterior; limite de 85 px preservando alturas, avatares, cabeçalho, busca, texto e clique nativos; largura salva aplicada à coluna e à camada sobreposta, limites mínimos da lista e da conversa, alça na borda como separador focável com faixa de largura, setas, Home, End e Enter, duplo clique restaurando o padrão, alça cedendo o ponteiro a painéis sobre a borda, desativação ao vivo sem script de recarga, reinstalação sem duplicar após recarga e encaminhamento às contas ativas |
+| `test_screen_sharing.py` | decisão de compartilhamento de tela no início da sessão: opção desligada sem efeito, `EGL_PLATFORM=surfaceless` junto com a captura no Wayland, `surfaceless` do usuário mantido, outro `EGL_PLATFORM` substituído e devolvido sem a opção, sessão X11 mantendo a captura desligada, valor do ZapZap removido após reinício com a opção desligada, Windows e macOS sem variável; perfil de cada conta seguindo essa decisão |
 | `test_segmented_control.py` | seleção exclusiva, sinais, mouse, teclado, acessibilidade, tamanhos, raios e temas |
 | `test_send_message_to_number.py` | normalização/URL, lista de países, validação, acessibilidade e teclado do diálogo de conversa por número |
 | `test_settings_card.py` | divisores e grupos do card compartilhado em `ui.components` |
@@ -216,6 +218,7 @@ documente o que ele protege.
 - `test_download_settings.py`
 - `test_external_link_lifecycle.py`
 - `test_freedesktop_notification_backend.py`
+- `test_full_screen.py`
 - `test_global_mute.py`
 - `test_gpu_environment.py`
 - `test_http_cache_size.py`
@@ -244,6 +247,7 @@ documente o que ele protege.
 - `test_reporting.py`
 - `test_reporting_ui.py`
 - `test_resizable_chat_list.py`
+- `test_screen_sharing.py`
 - `test_segmented_control.py`
 - `test_send_message_to_number.py`
 - `test_settings_card.py`
@@ -475,6 +479,52 @@ aqui.
 4. Desligue a opção com o Não Perturbe ativo: o toque volta imediatamente.
 5. No GNOME, confirme se o portal expõe `show-banners`; se não expuser, a
    detecção não funciona ali (não verificado).
+
+## Validação manual do compartilhamento de tela
+
+Exige uma sessão gráfica real, de preferência Wayland, e uma segunda conta de
+teste para a chamada; `offscreen` não abre o portal. Observe a memória do
+processo principal (por exemplo com `ps -o rss= -p <pid>` a cada dois
+segundos) e esteja pronto para encerrá-lo: a falha que a opção evita esgota a
+memória em poucos segundos.
+
+1. Com **Ativar compartilhamento de tela** desligado em **Desempenho
+   experimental**, clique em **Compartilhar tela** em uma chamada: nada deve
+   acontecer, como antes da opção.
+2. Ligue a opção e reinicie. Em **Reportar um problema**, as **Informações de
+   execução** devem mostrar `EGL_PLATFORM=surfaceless` (no Linux).
+3. Em uma chamada de vídeo na janela separada do WhatsApp, clique em
+   **Compartilhar tela**. No Wayland, o portal deve abrir um único diálogo com
+   as telas; escolha uma e confirme que o outro lado a vê.
+4. Com **Compartilhamento de tela** desligado em **Permissões**, confirme que
+   o ZapZap pede autorização antes do portal. Logo depois de uma autorização,
+   mesmo após reiniciar, o Qt às vezes não repete o pedido (observado, regra
+   não verificada).
+5. Pare o compartilhamento, compartilhe de novo e encerre a chamada: a janela
+   da chamada deve continuar sendo desenhada, a memória deve ficar estável por
+   pelo menos um minuto depois do fim da chamada e o ZapZap não deve fechar.
+6. Desligue a opção e reinicie pela barra de reinício: `EGL_PLATFORM` some das
+   **Informações de execução** e o passo 1 volta a valer.
+7. Em uma sessão X11, ligue a opção e reinicie: `EGL_PLATFORM` não aparece e o
+   passo 1 continua valendo.
+
+## Validação manual da tela cheia
+
+Exige uma sessão gráfica real; `offscreen` não comprova foco, compositor nem
+aparência.
+
+1. Em uma conversa, abra um vídeo e use o botão de tela cheia: o vídeo ocupa a
+   tela inteira, sem a barra lateral nem a barra de título, e um aviso
+   **Pressione Esc para sair da tela cheia** aparece por alguns segundos.
+2. Pressione Esc: o vídeo volta à conversa e o teclado volta a funcionar na
+   visão da conta. Repita com F11, saindo pelo botão do próprio vídeo e fechando
+   a janela em tela cheia pelo compositor.
+3. Em uma videochamada na janela separada, use a tela cheia se o WhatsApp
+   oferecer a opção, saia com Esc e confirme que a janela volta ao tamanho
+   anterior e que Esc volta a servir ao WhatsApp.
+4. Com um vídeo em tela cheia, clique em uma notificação de mensagem da mesma
+   conta e depois saia da tela cheia: a conversa e a visão da conta continuam
+   funcionando.
 
 ## Validação manual do proxy estrito
 

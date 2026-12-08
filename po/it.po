@@ -5179,6 +5179,46 @@ msgstr "Rilasciata il {date}"
 msgid "ZapZap {latest} is available. Current version: {current}."
 msgstr "ZapZap {latest} è disponibile. Versione attuale: {current}."
 
+#: zapzap/features/settings/pages/performance_experimental/view.py:304
+msgid "Calls"
+msgstr "Chiamate"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:305
+msgid "Options for calls."
+msgstr "Opzioni per le chiamate."
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:309
+msgid "Enable screen sharing"
+msgstr "Attiva la condivisione dello schermo"
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:311
+msgid ""
+"Lets calls share your screen. Experimental; may cause rendering problems on "
+"some systems."
+msgstr ""
+"Permette di condividere lo schermo nelle chiamate. Sperimentale; su alcuni "
+"sistemi può causare problemi di visualizzazione."
+
+#: zapzap/features/settings/pages/performance_experimental/controller.py:219
+msgid ""
+"Turns on screen capture in Qt WebEngine.\n"
+"On Linux it works only on Wayland, where ZapZap also starts\n"
+"with EGL_PLATFORM=surfaceless to avoid running out of memory\n"
+"when a call ends.\n"
+"\n"
+"Restart required."
+msgstr ""
+"Attiva la cattura dello schermo in Qt WebEngine.\n"
+"Su Linux funziona solo su Wayland, dove ZapZap si avvia anche\n"
+"con EGL_PLATFORM=surfaceless per non esaurire la memoria\n"
+"alla fine di una chiamata.\n"
+"\n"
+"È necessario riavviare."
+
+#: zapzap/features/browser/web/full_screen.py:37
+msgid "Press Esc to exit full screen"
+msgstr "Premi Esc per uscire dallo schermo intero"
+
 #: zapzap/features/browser/web/web_view.py:741
 msgid ""
 "The proxy refused the user and password. Check them in Settings, then reload "

@@ -17,6 +17,7 @@ from zapzap.features.customizations.customizations_manager import Customizations
 from zapzap.core.theme.theme_manager import ThemeManager
 from zapzap.features.permissions.permissions_manager import PermissionsManager
 from zapzap.features.browser.web.deeplink import build_open_chat_script
+from zapzap.features.browser.web.full_screen import FullScreenController
 from zapzap.features.browser.web.open_chat import ChatTarget, build_open_chat_url
 from zapzap.ui.typography import Typography
 
@@ -78,6 +79,7 @@ class PageController(QWebEnginePage):
         self.featurePermissionRequested.connect(
             self._on_feature_permission_requested
         )
+        self.full_screen = FullScreenController(self)
 
     def createWindow(self, _type):
         """Create a page that routes its first meaningful URL safely."""

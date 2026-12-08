@@ -35,6 +35,26 @@ releases and the AppStream metadata.
 - Add Czech (`cs`) interface translation with all 1,059 catalog
   messages translated.
 
+- Add an experimental **Enable screen sharing** option to Performance
+  experimental (#848), off by default. Qt WebEngine ships with screen capture
+  turned off, so `getDisplayMedia()` failed before any permission request and
+  clicking "Share screen" in a call did nothing. Turning screen capture on
+  alone was not safe in testing: on Fedora KDE Plasma (Wayland) with Mesa on
+  AMD and Qt 6.11.2, ending a call in WhatsApp's separate call window then
+  made the main process grow by about 1 GB a second, even without sharing (one
+  run reached the kernel's out-of-memory killer). With
+  `EGL_PLATFORM=surfaceless` it did not. When the option is on, ZapZap starts
+  with screen capture on in every account; on Linux only under Wayland and
+  together with `EGL_PLATFORM=surfaceless`, which replaces any other value,
+  since sessions can carry `EGL_PLATFORM=wayland` unasked. The option applies
+  at the next start, and the replaced value comes back once the option is off,
+  also across an in-app restart. The request still goes through ZapZap's
+  permission handling and, on Wayland, the desktop portal's picker. Translate
+  the new strings for Italian, Brazilian Portuguese and Turkish, add
+  regression tests for the startup decision, the profile and the settings
+  page, list `EGL_PLATFORM` and the option in the runtime diagnostics and
+  document the option and its manual validation.
+
 ### Security
 
 - Refuse to hand popup URLs with schemes other than `http`, `https` and
@@ -194,6 +214,20 @@ releases and the AppStream metadata.
   of them through a local proxy that refuses every request, translate the
   notice for Italian, Brazilian Portuguese and Turkish and document the manual
   validation.
+
+- Make the fullscreen button of videos work. Qt WebEngine ships with
+  fullscreen support turned off and ZapZap did not answer the page's
+  fullscreen requests, so the button of a video in a chat did nothing. Each
+  account's profile now turns it on. In the account view, the page moves into
+  a fullscreen window of its own and returns afterwards, so the account
+  sidebar and the title bar stay out of the way; a call in WhatsApp's separate
+  window goes full screen itself. Esc or F11 leaves fullscreen, as a short
+  notice says, and so does closing the fullscreen window; if the page does not
+  answer within a second, ZapZap leaves on its own. `WebView.page()` keeps
+  returning the account's page meanwhile, because Qt would otherwise hand out
+  a new page on the default profile. Translate the notice for Italian,
+  Brazilian Portuguese and Turkish, add regression tests and document the
+  manual validation.
 
 ## [7.5.1] - 2026-10-15
 

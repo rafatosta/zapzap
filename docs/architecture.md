@@ -332,6 +332,38 @@ WhatsApp. Scripts mantidos em `features/browser/web/scripts/` são ativos em
 tempo de execução e devem ser considerados pelo teste de código estático mesmo
 quando chamam identificadores Python indiretamente.
 
+O Qt WebEngine deixa `ScreenCaptureEnabled` desligado, e sem ele
+`getDisplayMedia()` falha antes de qualquer pedido de permissão. A opção
+experimental `performance/screen_sharing` (desligada por padrão) liga a captura
+no perfil de cada conta. `SetupManager.apply()` decide uma única vez, no início
+da sessão, em `SetupManager.screen_sharing`: no Linux a captura só é ligada no
+Wayland e junto com `EGL_PLATFORM=surfaceless`, porque com a plataforma EGL
+padrão o fim de uma chamada na janela separada fez a memória crescer cerca de
+1 GB por segundo, até o OOM killer do kernel em uma execução (#848). Um
+`EGL_PLATFORM` diferente é substituído, porque sessões podem trazer
+`EGL_PLATFORM=wayland` sem que o usuário o tenha escolhido; o valor anterior
+(vazio quando não havia) fica em `ZAPZAP_PREVIOUS_EGL_PLATFORM` e volta no
+início seguinte com a opção desligada, inclusive depois de um reinício pelo
+aplicativo, que herda o ambiente. Por isso a opção só vale a partir do próximo
+início. O pedido de captura da tela (`DesktopVideoCapture`
+ou, com áudio, `DesktopAudioVideoCapture`) passa pelo `PageController` como as
+demais permissões, e no Wayland a escolha da tela fica com o portal
+ScreenCast.
+
+O perfil de cada conta também liga `FullScreenSupportEnabled`, desligado por
+padrão no Qt WebEngine. `FullScreenController`, criado por cada
+`PageController`, responde a `fullScreenRequested`: na visão da conta, a página
+passa para uma `FullScreenWindow` própria e volta ao `WebView` ao sair, porque
+a barra lateral e a barra de título ficam em volta da visão; a janela separada
+de uma chamada (`InternalWebPopup`) vai ela mesma para tela cheia. Esc e F11
+pedem a saída pela ação `ExitFullScreen` da página; se a página não responder
+em um segundo, o ZapZap sai sozinho. Os atalhos só valem durante a tela cheia
+(na janela da chamada ficam desativados fora dela), para não tirar o Esc do
+WhatsApp. Enquanto a página está na `FullScreenWindow`, `WebView.page()`
+continua devolvendo `whatsapp_page`: depois que outra visão assume a página,
+`QWebEngineView.page()` cria uma página nova no perfil padrão. `load_page()`
+sai da tela cheia antes de recarregar.
+
 Quando um carregamento falha, `WebView._on_load_finished` tenta de novo em 5 s.
 A exceção é `net::ERR_TOO_MANY_RETRIES` (-375), que o Chromium devolve quando
 desiste de reiniciar a requisição, por exemplo porque o proxy recusa as

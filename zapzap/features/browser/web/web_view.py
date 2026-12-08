@@ -49,6 +49,7 @@ from zapzap.core.config.settings.performance import (
 )
 from zapzap.core.diagnostics import crash_handler  # instância global
 from zapzap.core.diagnostics.webengine_probe import diagnostic_mode, probe
+from zapzap.core.environment.setup_manager import SetupManager
 
 
 _EVENT_MODE = diagnostic_mode()
@@ -142,6 +143,14 @@ class WebView(QWebEngineView):
         if user.enable:
             self._initialize()
 
+    def page(self) -> QWebEnginePage:
+        """Return the account's page, also while a video shows it full screen."""
+        # FullScreenWindow holds the page then; QWebEngineView.page() would
+        # create an unrelated page on the default profile here instead.
+        if self.whatsapp_page is not None:
+            return self.whatsapp_page
+        return super().page()
+
     def _save_zoom_factor(self):
         try:
             if self.user and not self.isHidden():
@@ -196,6 +205,14 @@ class WebView(QWebEngineView):
         )
         self.profile.settings().setAttribute(
             QWebEngineSettings.WebAttribute.ScrollAnimatorEnabled, SettingsManager.get("web/scroll_animator", False))
+        # Qt WebEngine ships with screen capture off, and getDisplayMedia()
+        # then fails before any permission request reaches PageController.
+        self.profile.settings().setAttribute(
+            QWebEngineSettings.WebAttribute.ScreenCaptureEnabled,
+            SetupManager.screen_sharing)
+        # Off by default too: a video's fullscreen button then does nothing.
+        self.profile.settings().setAttribute(
+            QWebEngineSettings.WebAttribute.FullScreenSupportEnabled, True)
         self._apply_pdf_click_behavior()
 
         self.configure_spellcheck()
@@ -1085,6 +1102,9 @@ class WebView(QWebEngineView):
                 return
 
             if self.user.enable and self.whatsapp_page:
+                # A reload after a renderer crash must not take the page away
+                # from a fullscreen window.
+                self.whatsapp_page.full_screen.leave()
                 probe.record("set_page", self, owner=probe.key(self.whatsapp_page) if probe.enabled else None)
                 self.setPage(self.whatsapp_page)
                 self.load(QUrl(__whatsapp_url__))

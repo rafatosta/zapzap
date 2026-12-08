@@ -5123,6 +5123,38 @@ msgstr ""
 msgid "ZapZap {latest} is available. Current version: {current}."
 msgstr ""
 
+#: zapzap/features/settings/pages/performance_experimental/view.py:304
+msgid "Calls"
+msgstr ""
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:305
+msgid "Options for calls."
+msgstr ""
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:309
+msgid "Enable screen sharing"
+msgstr ""
+
+#: zapzap/features/settings/pages/performance_experimental/view.py:311
+msgid ""
+"Lets calls share your screen. Experimental; may cause rendering problems on "
+"some systems."
+msgstr ""
+
+#: zapzap/features/settings/pages/performance_experimental/controller.py:219
+msgid ""
+"Turns on screen capture in Qt WebEngine.\n"
+"On Linux it works only on Wayland, where ZapZap also starts\n"
+"with EGL_PLATFORM=surfaceless to avoid running out of memory\n"
+"when a call ends.\n"
+"\n"
+"Restart required."
+msgstr ""
+
+#: zapzap/features/browser/web/full_screen.py:37
+msgid "Press Esc to exit full screen"
+msgstr ""
+
 #: zapzap/features/browser/web/web_view.py:741
 msgid ""
 "The proxy refused the user and password. Check them in Settings, then reload "
