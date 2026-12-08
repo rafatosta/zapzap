@@ -638,6 +638,12 @@ podem optar por `divider=False`. Mudanças que pedem reinício usam
 feature decide quando exibir ou acionar esses elementos, mas sua implementação
 visual permanece localizável em `ui`.
 
+As linhas de `ui.components.settings_rows` dão ao controle o título da linha como nome acessível e a descrição (ou, sem
+ela, o título) como descrição acessível, salvo quando a página já definiu
+outros. Um botão com texto mantém o texto como nome, que o controle por voz
+reconhece, e recebe o título como descrição; numa `SettingsPathRow` o nome vai
+para o campo, e o botão também recebe o título como descrição.
+
 Ao criar uma página:
 
 1. crie o pacote `pages/<nome>/` com `model`, `view`, `controller` e

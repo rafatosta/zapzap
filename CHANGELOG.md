@@ -54,6 +54,16 @@ releases and the AppStream metadata.
 
 ### Fixed
 
+- Give every settings row control an accessible name. 45 controls on several
+  settings pages (35 switches, 9 drop-down lists and one text field) exposed
+  no name to assistive technology, and nine buttons exposed only their own
+  text, such as "Apply" or "Reset", not the row they belong to. The settings
+  row component now names its control after the row's title and describes it
+  with the row's description, unless the page set its own; a button keeps its
+  text as its name, so voice control still matches it, and gets the row's
+  title as description. Add regression tests, including one that builds every
+  settings page and fails on any unnamed row control.
+
 - Restore native WhatsApp colors when the theme controller recovers after
   ZapZap has enabled Chromium's forced dark mode. Wait for the page to
   apply the native theme before releasing the fallback for that account.
