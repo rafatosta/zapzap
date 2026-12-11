@@ -129,13 +129,15 @@ class ClipboardImageSelectionTests(QtTestCase):
 
 class PasteShortcutFilterTests(QtTestCase):
 
-    def _filter(self, key, modifiers, handled):
+    def _filter(self, key, modifiers, handled,
+                event_type=QEvent.Type.KeyPress):
         calls = []
         owner = SimpleNamespace(
             paste_clipboard_image=lambda: (calls.append(True), handled)[1],
+            takes_clipboard_image_paste=lambda: handled,
             clear_download_directory=lambda: None,
         )
-        event = QKeyEvent(QEvent.Type.KeyPress, key, modifiers)
+        event = QKeyEvent(event_type, key, modifiers)
         return WebView.eventFilter(owner, owner, event), calls
 
     def test_ctrl_v_in_web_content_goes_through_the_image_path(self):
@@ -148,6 +150,20 @@ class PasteShortcutFilterTests(QtTestCase):
         none = Qt.KeyboardModifier.NoModifier
         self.assertEqual(self._filter(Qt.Key.Key_V, none, True), (False, []))
         self.assertEqual(self._filter(Qt.Key.Key_A, none, True), (False, []))
+
+    def test_shortcut_override_is_kept_from_webengine_for_images(self):
+        # QtWebEngine turns an accepted ShortcutOverride into a pending
+        # "Paste" edit command that rides on the next key down; it must not
+        # see the override when the KeyPress goes to the image path.
+        ctrl = Qt.KeyboardModifier.ControlModifier
+        override = QEvent.Type.ShortcutOverride
+        self.assertEqual(
+            self._filter(Qt.Key.Key_V, ctrl, True, override), (True, [])
+        )
+        # Not an image: QtWebEngine keeps its native paste command.
+        self.assertEqual(
+            self._filter(Qt.Key.Key_V, ctrl, False, override), (False, [])
+        )
 
 
 class ImagePasteScriptTests(QtTestCase):
