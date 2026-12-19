@@ -262,6 +262,12 @@ releases and the AppStream metadata.
   accounts, autostart, Portal notifications, crash dump and signal bridge
   modules. The command line feedback of `startup_options` stays on stdout.
 
+- Shorten `AGENTS.md` to a code map, an on-demand reading table, the rules
+  and the validation commands. It no longer asks agents to read about 210 KB
+  of documentation before every change; only the `In development` section of
+  the changelog and the documents that match the task. Add `CLAUDE.md`, which
+  imports `AGENTS.md`, so Claude Code reads the same guide.
+
 ## [7.5.1] - 2026-10-15
 
 ### Added
