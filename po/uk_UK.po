@@ -5162,6 +5162,12 @@ msgstr ""
 #~ msgid "Unread messages: {count}"
 #~ msgstr "Лічильник непрочитаних"
 
+#: zapzap/features/browser/web/web_view.py:636
+msgid ""
+"ZapZap cannot read files from this folder. Use WhatsApp's attach button, or "
+"allow access to the folder in Flatpak permissions."
+msgstr ""
+
 #~ msgid "Search accounts..."
 #~ msgstr "Пошук облікових записів..."
 

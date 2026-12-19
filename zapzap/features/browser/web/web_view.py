@@ -3,6 +3,7 @@ import shutil
 import os
 import logging
 import json
+import time
 
 from PyQt6.QtWebChannel import QWebChannel
 from PyQt6.QtWebEngineWidgets import QWebEngineView
@@ -10,7 +11,7 @@ from PyQt6.QtWebEngineCore import QWebEngineLoadingInfo, QWebEngineProfile, QWeb
 from PyQt6.QtCore import QUrl, pyqtSignal, QTimer, QEvent, Qt, QFile, QTextStream, QObject, pyqtSlot, QRect
 from PyQt6.QtNetwork import QNetworkProxy
 from PyQt6.QtWidgets import QApplication, QWidget
-from PyQt6.QtGui import QAction, QKeySequence
+from PyQt6.QtGui import QAction, QDragEnterEvent, QKeySequence
 
 from zapzap.core.theme.theme_manager import ThemeManager
 from zapzap.core.config.settings.appearance import AppearanceSettings
@@ -18,7 +19,9 @@ from zapzap.assets.icons.system_icon import SystemIcon
 from zapzap.core.config.settings.downloads import (
     DownloadSettings, PDFClickBehavior, download_settings_events,
 )
+from zapzap.core.environment.setup_manager import SetupManager
 from zapzap.features.browser.web.page_controller import PageController
+from zapzap.features.browser.web.portal_file_drop import PortalFileDrop
 from zapzap.features.browser.web.popup_window import InternalWebPopup
 from zapzap.features.browser.web.renderer_crash_backoff import RendererCrashBackoff
 from zapzap.features.accounts.domain.user import (
@@ -84,6 +87,7 @@ class WebView(QWebEngineView):
     }
 
     RESIZABLE_CHAT_LIST_SCRIPT_NAME = "zapzap_resizable_chat_list"
+    UNREADABLE_DROP_NOTICE_MS = 6000
     # Chromium gives up after restarting a request too often: when a proxy
     # keeps refusing the credentials and, per its source, after repeated
     # certificate errors. Reloading cannot help either way.
@@ -111,6 +115,9 @@ class WebView(QWebEngineView):
 
         self._last_tmp_file = None
         self._shutting_down = False
+
+        self._portal_file_drop = PortalFileDrop()
+        self._unreadable_drop_notice_shown_at = None
 
         self._web_channel_bridge = None
         self._integrated_selector_enabled = AppearanceSettings().integrated_account_selector_enabled
@@ -598,6 +605,50 @@ class WebView(QWebEngineView):
                 f"Tab renderer crashed (status={terminationStatus}, code={exitCode}). "
                 f"Reloading in {delay_ms // 1000} s...")
             self._render_crash_reload_timer.start(delay_ms)
+
+    def dragEnterEvent(self, event):
+        """Give Qt WebEngine readable paths for files dragged in from outside the sandbox."""
+        if not SetupManager._is_flatpak:
+            return super().dragEnterEvent(event)
+        original = event.mimeData()
+        mime = self._portal_file_drop.resolve(original)
+        if mime is original:
+            return super().dragEnterEvent(event)
+        if mime is None:
+            # An unreadable path would reach WhatsApp as an empty file.
+            event.ignore()
+            self._show_unreadable_drop_notice()
+            return
+        # Qt WebEngine takes the paths from this event, not from the drop.
+        replaced = QDragEnterEvent(
+            event.position().toPoint(),
+            event.possibleActions(),
+            mime,
+            event.buttons(),
+            event.modifiers(),
+        )
+        super().dragEnterEvent(replaced)
+        event.setDropAction(replaced.dropAction())
+        event.setAccepted(replaced.isAccepted())
+
+    def _show_unreadable_drop_notice(self):
+        now = time.monotonic()
+        last = self._unreadable_drop_notice_shown_at
+        # Qt repeats the enter while one drag crosses the view.
+        if last is not None and now - last < self.UNREADABLE_DROP_NOTICE_MS / 1000:
+            return
+        page = self.page()
+        if not isinstance(page, PageController):
+            return
+        self._unreadable_drop_notice_shown_at = now
+        page.show_toast(
+            _(
+                "ZapZap cannot read files from this folder. Use WhatsApp's "
+                "attach button, or allow access to the folder in Flatpak "
+                "permissions."
+            ),
+            self.UNREADABLE_DROP_NOTICE_MS,
+        )
 
     def contextMenuEvent(self, event):
         """Cria o menu de contexto personalizado ao clicar com o botão direito."""

@@ -5165,6 +5165,14 @@ msgstr ""
 "Proxy kullanıcıyı ve şifreyi reddetti. Bunları Ayarlar'dan kontrol edin, "
 "ardından sayfayı yeniden yükleyin."
 
+#: zapzap/features/browser/web/web_view.py:636
+msgid ""
+"ZapZap cannot read files from this folder. Use WhatsApp's attach button, or "
+"allow access to the folder in Flatpak permissions."
+msgstr ""
+"ZapZap bu klasördeki dosyaları okuyamıyor. WhatsApp'ın ekleme düğmesini "
+"kullanın veya Flatpak izinlerinden klasöre erişim izni verin."
+
 #~ msgid ""
 #~ "Show only chat avatars at a fixed width. Resizing is unavailable while "
 #~ "enabled."

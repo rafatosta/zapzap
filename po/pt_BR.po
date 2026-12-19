@@ -5157,6 +5157,14 @@ msgstr ""
 "O proxy recusou o usuário e a senha. Verifique-os nas Configurações e "
 "recarregue a página."
 
+#: zapzap/features/browser/web/web_view.py:636
+msgid ""
+"ZapZap cannot read files from this folder. Use WhatsApp's attach button, or "
+"allow access to the folder in Flatpak permissions."
+msgstr ""
+"O ZapZap não consegue ler arquivos desta pasta. Use o botão de anexar do "
+"WhatsApp ou permita o acesso à pasta nas permissões do Flatpak."
+
 #~ msgid ""
 #~ "Show only chat avatars at a fixed width. Resizing is unavailable while "
 #~ "enabled."
