@@ -268,6 +268,13 @@ releases and the AppStream metadata.
   the changelog and the documents that match the task. Add `CLAUDE.md`, which
   imports `AGENTS.md`, so Claude Code reads the same guide.
 
+- Read and register every injected WhatsApp Web script through one helper
+  module, `features/browser/web/page_scripts.py`, instead of six copies of
+  the same `QWebEngineScript` setup with three ways of reading files and
+  replacing placeholders. Qt's `qwebchannel.js` is now its own
+  `DocumentCreation` script rather than being pasted into the theme
+  controller source, which keeps the theme script about 16 KB smaller.
+
 ## [7.5.1] - 2026-10-15
 
 ### Added

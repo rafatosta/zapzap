@@ -345,6 +345,13 @@ WhatsApp. Scripts mantidos em `features/browser/web/scripts/` são ativos em
 tempo de execução e devem ser considerados pelo teste de código estático mesmo
 quando chamam identificadores Python indiretamente.
 
+Toda leitura e registro desses scripts passa por
+`features/browser/web/page_scripts.py`: `read_script()` substitui os
+placeholders numa única passada e `install_script()` registra o
+`QWebEngineScript` no perfil substituindo outro de mesmo nome. O
+`qwebchannel.js` do Qt é registrado à parte (`install_web_channel()`, em
+`DocumentCreation`), antes do controlador de tema que o usa.
+
 Quando um carregamento falha, `WebView._on_load_finished` tenta de novo em 5 s.
 A exceção é `net::ERR_TOO_MANY_RETRIES` (-375), que o Chromium devolve quando
 desiste de reiniciar a requisição, por exemplo porque o proxy recusa as

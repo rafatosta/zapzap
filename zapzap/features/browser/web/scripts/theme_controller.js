@@ -1,5 +1,3 @@
-{qwebchannel_js_code}
-
 (() => {
     const LOG_PREFIX = "[ZapZap WAWeb Theme Controller]";
 

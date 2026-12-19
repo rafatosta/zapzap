@@ -119,6 +119,7 @@ class DownloadSettingsTests(TemporarySettingsTest):
         from zapzap.features.browser.web.web_view import WebView
 
         profile = Mock()
+        profile.scripts.return_value.find.return_value = []
         owner = SimpleNamespace(profile=profile)
         WebView._install_pdf_click_controller(owner)
 

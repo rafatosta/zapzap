@@ -1,6 +1,4 @@
-import re
 import shutil
-import os
 import logging
 import json
 import time
@@ -8,7 +6,7 @@ import time
 from PyQt6.QtWebChannel import QWebChannel
 from PyQt6.QtWebEngineWidgets import QWebEngineView
 from PyQt6.QtWebEngineCore import QWebEngineLoadingInfo, QWebEngineProfile, QWebEngineSettings, QWebEnginePage, QWebEngineScript
-from PyQt6.QtCore import QUrl, pyqtSignal, QTimer, QEvent, Qt, QFile, QTextStream, QObject, pyqtSlot, QRect
+from PyQt6.QtCore import QUrl, pyqtSignal, QTimer, QEvent, Qt, QObject, pyqtSlot, QRect
 from PyQt6.QtNetwork import QNetworkProxy
 from PyQt6.QtWidgets import QApplication, QWidget
 from PyQt6.QtGui import QAction, QDragEnterEvent, QKeySequence
@@ -21,6 +19,13 @@ from zapzap.core.config.settings.downloads import (
 )
 from zapzap.core.environment.setup_manager import SetupManager
 from zapzap.features.browser.web.page_controller import PageController
+from zapzap.features.browser.web.page_scripts import (
+    InjectionPoint,
+    install_script,
+    install_web_channel,
+    read_script,
+    remove_scripts,
+)
 from zapzap.features.browser.web.portal_file_drop import PortalFileDrop
 from zapzap.features.browser.web.popup_window import InternalWebPopup
 from zapzap.features.browser.web.renderer_crash_backoff import RendererCrashBackoff
@@ -240,34 +245,19 @@ class WebView(QWebEngineView):
         The initial state is baked into the source so that every new document,
         including reloads, starts with the current Do Not Disturb decision.
         """
-        js_path = os.path.join(
-            os.path.dirname(__file__),
-            "scripts",
-            "notification_sound_guard.js",
-        )
         try:
-            with open(js_path, "r", encoding="utf-8") as f:
-                js_code = f.read()
+            js_code = read_script("notification_sound_guard.js")
         except OSError as e:
             logger.warning("Could not load notification_sound_guard.js: %s", e)
             return
 
-        previous = self._notification_sound_script
-        if previous is not None:
-            self.profile.scripts().remove(previous)
-
         initial = "true" if self._notification_sound_suppressed else "false"
-        script = QWebEngineScript()
-        script.setName("zapzap_notification_sound_guard")
-        script.setInjectionPoint(
-            QWebEngineScript.InjectionPoint.DocumentCreation)
-        script.setRunsOnSubFrames(False)
-        script.setSourceCode(
-            f"window.__zapzapNotificationSoundInitial = {initial};\n{js_code}"
+        self._notification_sound_script = install_script(
+            self.profile,
+            "zapzap_notification_sound_guard",
+            f"window.__zapzapNotificationSoundInitial = {initial};\n{js_code}",
+            injection_point=InjectionPoint.DocumentCreation,
         )
-        script.setWorldId(QWebEngineScript.ScriptWorldId.MainWorld)
-        self.profile.scripts().insert(script)
-        self._notification_sound_script = script
 
     def set_notification_sound_suppressed(self, suppressed: bool) -> None:
         """Silence or restore the message tone of this account's page."""
@@ -306,43 +296,24 @@ class WebView(QWebEngineView):
     def _install_pdf_click_controller(self):
         """Install a document-click handler inside WhatsApp's page world."""
         try:
-            path = os.path.join(
-                os.path.dirname(__file__), "scripts", "pdf_click_controller.js"
-            )
-            with open(path, encoding="utf-8") as script_file:
-                source = script_file.read()
-            script = QWebEngineScript()
-            script.setName("zapzap_pdf_click_controller")
-            script.setInjectionPoint(QWebEngineScript.InjectionPoint.DocumentReady)
-            script.setRunsOnSubFrames(False)
-            script.setWorldId(QWebEngineScript.ScriptWorldId.MainWorld)
             mode = json.dumps(DownloadSettings().pdf_click_behavior)
-            script.setSourceCode(
-                source.replace("__ZAPZAP_PDF_CLICK_MODE__", mode)
+            install_script(
+                self.profile,
+                "zapzap_pdf_click_controller",
+                read_script(
+                    "pdf_click_controller.js",
+                    {"__ZAPZAP_PDF_CLICK_MODE__": mode},
+                ),
             )
-            self.profile.scripts().insert(script)
         except Exception:
             logger.exception("Failed to install PDF document click handler")
 
     def _install_ctrl_arrow_visual_navigation_fix(self):
         if SettingsManager.get("web/ctrl_arrow_visual_navigation_fix", True):
-            try:
-                base_dir = os.path.dirname(__file__)
-                js_path = os.path.join(
-                    base_dir, "scripts", "ctrl_arrow_visual_navigation_fix.js")
-                with open(js_path, "r", encoding="utf-8") as f:
-                    js_code = f.read()
-
-                script = QWebEngineScript()
-                script.setName("ctrl_arrow_visual_navigation_fix")
-                script.setInjectionPoint(
-                    QWebEngineScript.InjectionPoint.DocumentCreation)
-                script.setRunsOnSubFrames(True)
-                script.setSourceCode(js_code)
-                script.setWorldId(QWebEngineScript.ScriptWorldId.MainWorld)
-                self.profile.scripts().insert(script)
-            except Exception as e:
-                logger.warning(f"Error injecting ctrl_arrow_visual_navigation_fix: {e}")
+            self._install_optional_script(
+                "ctrl_arrow_visual_navigation_fix",
+                "ctrl_arrow_visual_navigation_fix.js",
+            )
 
     def _inject_webrtc_shield(self):
         """Inject the legacy page-level WebRTC candidate obfuscation shim.
@@ -351,55 +322,39 @@ class WebView(QWebEngineView):
         starts through Chromium's native IP handling policy.
         """
         if SettingsManager.get("privacy/webrtc_shield", False):
-            try:
-                base_dir = os.path.dirname(__file__)
-                js_path = os.path.join(base_dir, "scripts", "webrtc_shield.js")
-                with open(js_path, "r", encoding="utf-8") as f:
-                    js_code = f.read()
+            self._install_optional_script("webrtc_shield", "webrtc_shield.js")
 
-                script = QWebEngineScript()
-                script.setName("webrtc_shield")
-                script.setInjectionPoint(
-                    QWebEngineScript.InjectionPoint.DocumentCreation)
-                script.setRunsOnSubFrames(True)
-                script.setSourceCode(js_code)
-                script.setWorldId(QWebEngineScript.ScriptWorldId.MainWorld)
-                self.profile.scripts().insert(script)
-            except Exception as e:
-                logger.warning(f"Error injecting WebRTC shield: {e}")
+    def _install_optional_script(self, name, file_name):
+        """Register a small fix that must also run in sub-frames."""
+        try:
+            install_script(
+                self.profile,
+                name,
+                read_script(file_name),
+                injection_point=InjectionPoint.DocumentCreation,
+                runs_on_subframes=True,
+            )
+        except Exception:
+            logger.exception("Error injecting %s", name)
 
     def _inject_web_theme_controller(self):
-        """Injects the JavaScript code for the ZapZap WAWeb Theme Controller and QWebChannel support."""
+        """Injects the ZapZap WAWeb Theme Controller and its QWebChannel support."""
         try:
             self._setup_web_channel()
-            placeholders = {
-                "{qwebchannel_js_code}": self._get_web_channel_js_code(),
-                "{quick_accounts_visible}": json.dumps(self._integrated_selector_enabled),
-                "{quick_accounts_icon}": SystemIcon.SVG_ICONS["view_grid"].format(fill_color="currentColor"),
-                "{selector_label}": json.dumps(_("Account selector")),
-                "{selector_activity_label}": json.dumps(_("Notifications")),
-                "{current_color_scheme}": (
-                    ThemeManager.get_current_color_scheme().name.lower()
-                ),
-            }
-            base_dir = os.path.dirname(__file__)
-            js_path = os.path.join(base_dir, "scripts", "theme_controller.js")
-            file = QFile(js_path)
-            if not file.open(QFile.OpenModeFlag.ReadOnly):
-                raise RuntimeError(file.errorString())
-            js_code = QTextStream(file).readAll()
-            pattern = re.compile(
-                "|".join(re.escape(key) for key in placeholders)
+            install_web_channel(self.profile)
+            install_script(
+                self.profile,
+                "zapzap_web_theme_controller",
+                read_script("theme_controller.js", {
+                    "{quick_accounts_visible}": json.dumps(self._integrated_selector_enabled),
+                    "{quick_accounts_icon}": SystemIcon.SVG_ICONS["view_grid"].format(fill_color="currentColor"),
+                    "{selector_label}": json.dumps(_("Account selector")),
+                    "{selector_activity_label}": json.dumps(_("Notifications")),
+                    "{current_color_scheme}": (
+                        ThemeManager.get_current_color_scheme().name.lower()
+                    ),
+                }),
             )
-            js_code = pattern.sub(lambda m: placeholders[m.group(0)], js_code)
-            script = QWebEngineScript()
-            script.setName("zapzap_web_theme_controller")
-            script.setInjectionPoint(
-                QWebEngineScript.InjectionPoint.DocumentReady)
-            script.setRunsOnSubFrames(False)
-            script.setSourceCode(js_code)
-            script.setWorldId(QWebEngineScript.ScriptWorldId.MainWorld)
-            self.profile.scripts().insert(script)
         except Exception:
             logger.exception(
                 "Failed to install the web theme controller; using ForceDarkMode"
@@ -508,50 +463,28 @@ class WebView(QWebEngineView):
         )
 
     def _install_resizable_chat_list(self, enabled: bool) -> None:
-        scripts = self.profile.scripts()
-        for script in scripts.find(self.RESIZABLE_CHAT_LIST_SCRIPT_NAME):
-            scripts.remove(script)
+        remove_scripts(self.profile, self.RESIZABLE_CHAT_LIST_SCRIPT_NAME)
         if not enabled:
             return
         source = self._resizable_chat_list_source()
-        if not source:
-            return
-        script = QWebEngineScript()
-        script.setName(self.RESIZABLE_CHAT_LIST_SCRIPT_NAME)
-        script.setInjectionPoint(QWebEngineScript.InjectionPoint.DocumentReady)
-        script.setRunsOnSubFrames(False)
-        script.setSourceCode(source)
-        script.setWorldId(QWebEngineScript.ScriptWorldId.MainWorld)
-        scripts.insert(script)
+        if source:
+            install_script(
+                self.profile, self.RESIZABLE_CHAT_LIST_SCRIPT_NAME, source
+            )
 
     @staticmethod
     def _resizable_chat_list_source() -> str:
-        js_path = os.path.join(
-            os.path.dirname(__file__), "scripts", "resizable_chat_list.js"
-        )
         try:
-            with open(js_path, "r", encoding="utf-8") as js_file:
-                js_code = js_file.read()
+            return read_script("resizable_chat_list.js", {
+                "{resize_handle_label}": json.dumps(_("Chat list width")),
+                "{resize_handle_hint}": json.dumps(
+                    _("Drag or use the arrow keys to resize. Double-click or "
+                      "press Enter to restore the default width.")
+                ),
+            })
         except OSError:
             logger.exception("Failed to read the resizable chat list script")
             return ""
-        placeholders = {
-            "{resize_handle_label}": json.dumps(_("Chat list width")),
-            "{resize_handle_hint}": json.dumps(
-                _("Drag or use the arrow keys to resize. Double-click or "
-                  "press Enter to restore the default width.")
-            ),
-        }
-        for placeholder, value in placeholders.items():
-            js_code = js_code.replace(placeholder, value)
-        return js_code
-
-    @staticmethod
-    def _get_web_channel_js_code() -> str:
-        file = QFile(":/qtwebchannel/qwebchannel.js")
-        if not file.open(QFile.OpenModeFlag.ReadOnly):
-            raise RuntimeError(file.errorString())
-        return QTextStream(file).readAll()
 
     def configure_spellcheck(self):
         """Configura o corretor ortográfico."""

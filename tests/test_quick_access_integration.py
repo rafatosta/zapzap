@@ -13,6 +13,7 @@ from zapzap.assets.icons.user_icon import UserIcon
 from zapzap.core.config.settings.appearance import AppearanceSettings
 from zapzap.core.i18n.translation_manager import TranslationManager
 from zapzap.features.accounts.domain.user import User
+from zapzap.features.browser.web.page_scripts import web_channel_source
 from zapzap.features.browser.web.web_view import WebView
 from zapzap.ui.components import (
     FloatingMonitoringPanel,
@@ -524,7 +525,7 @@ class IntegratedSelectorWebTests(QtTestCase):
             "{quick_accounts_icon}", '<svg viewBox="0 0 24 24"></svg>').replace(
             "{selector_label}", '"Account selector"').replace(
             "{selector_activity_label}", '"Notifications"')
-        self.javascript(page, view._get_web_channel_js_code() +
+        self.javascript(page, web_channel_source() +
                         "const QuickAccountsController =" + controller +
                         "QuickAccountsController.boot();" +
                         "new QWebChannel(qt.webChannelTransport,channel=>" +
@@ -723,7 +724,6 @@ class ThemeContextDiscoveryWebTests(QtTestCase):
         script = (Path(__file__).parents[1] /
                   "zapzap/features/browser/web/scripts/theme_controller.js").read_text()
         for key, value in {
-            "{qwebchannel_js_code}": "",
             "{quick_accounts_visible}": "false",
             "{quick_accounts_icon}": "<svg></svg>",
             "{selector_label}": json.dumps("Account selector"),
@@ -833,7 +833,6 @@ class ThemeFallbackRecoveryWebTests(QtTestCase):
         script = (Path(__file__).parents[1] /
                   "zapzap/features/browser/web/scripts/theme_controller.js").read_text()
         for key, value in {
-            "{qwebchannel_js_code}": WebView._get_web_channel_js_code(),
             "{quick_accounts_visible}": "false",
             "{quick_accounts_icon}": "<svg></svg>",
             "{selector_label}": json.dumps("Account selector"),
@@ -841,7 +840,7 @@ class ThemeFallbackRecoveryWebTests(QtTestCase):
             "{current_color_scheme}": "dark",
         }.items():
             script = script.replace(key, value)
-        self.javascript(page, script + ";true")
+        self.javascript(page, web_channel_source() + script + ";true")
 
     def _mount_context(self, page):
         self.javascript(page, """
