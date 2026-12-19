@@ -1,8 +1,0 @@
-PyQt6
-PyQt6-WebEngine
-python-gettext
-pyinstaller
-setuptools
-wheel
-
-
