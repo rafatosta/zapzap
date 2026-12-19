@@ -22,12 +22,15 @@ repetíveis pertencem aqui.
 
 7. [Crashes do QtWebEngine](webengine-crash-investigation.md): atribuição por
    sessão, instrumentação opt-in, A/B e captura de backtrace nativo.
+8. [Revisão da arquitetura](architecture-review.md): medições, fronteira com o
+   WhatsApp Web e plano de refatoração incremental (dez/2026).
 
 Inventário de documentos técnicos:
 
 <!-- structure-check:docs:start -->
 - `COMMIT_CONVENTION.md`
 - `README.md`
+- `architecture-review.md`
 - `architecture.md`
 - `maintenance.md`
 - `memory-benchmark.md`

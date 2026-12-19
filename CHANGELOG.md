@@ -47,6 +47,11 @@ releases and the AppStream metadata.
 - Add Czech (`cs`) interface translation with all 1,059 catalog
   messages translated.
 
+- Add an architecture review (`docs/architecture-review.md`) with measurements
+  of the main process memory, application event filters and injected
+  MutationObservers, a map of every channel between ZapZap and WhatsApp Web,
+  prioritized recommendations and an incremental refactoring plan.
+
 ### Security
 
 - Refuse to hand popup URLs with schemes other than `http`, `https` and
