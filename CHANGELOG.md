@@ -275,6 +275,20 @@ releases and the AppStream metadata.
   `DocumentCreation` script rather than being pasted into the theme
   controller source, which keeps the theme script about 16 KB smaller.
 
+- Use one application event filter for all accounts instead of one per
+  `WebView`. Every filter installed on `QApplication` costs a Python call for
+  each event of the process (about 0.55 µs per filter in a benchmark), so five
+  accounts made every event about ten times more expensive than no filter. The
+  shared filter discards unrelated event types first and forwards Escape,
+  Paste and native gestures only to the view that owns the target widget. The
+  update popover's outside-click filter now exists only while the popover is
+  visible.
+- Space out the first load of accounts started together. The selected account
+  loads at once and each other enabled account waits one more second, so the
+  renderers do not all compete for CPU and network while the window appears.
+  Showing an account that is still waiting loads it immediately, and an
+  account added later loads at once. No account is suspended.
+
 ## [7.5.1] - 2026-10-15
 
 ### Added

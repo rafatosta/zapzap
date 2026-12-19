@@ -189,6 +189,7 @@ documente o que ele protege.
 | `test_system_startup_settings_ui.py` | semântica de fechamento, diálogo nativo, seleção do backend gráfico, reinício e acessibilidade |
 | `test_unix_signal_shutdown.py` | ponte POSIX, restauração do estado global e `SIGTERM` real chegando a `aboutToQuit` em subprocesso isolado, também com um diálogo aberto antes do loop principal |
 | `test_update_checker.py` | versões, política de builds, respostas/falhas assíncronas, metadados seguros e popover acessível compartilhado entre sidebar e Sobre |
+| `test_web_load_and_input_routing.py` | primeira carga das contas iniciadas juntas espaçada em 1 s, conta adicionada depois carregando na hora, filtro de eventos de aplicação único que só existe com uma `WebView` registrada e encaminha teclas e gestos apenas à view dona do widget |
 | `test_webengine_diagnostics.py` | assinatura fatal por thread/sinal, ambiente da sessão anterior, rotação/truncamento/legado, trace opt-in limitado, falhas de I/O e variantes WebView em processos novos |
 | `test_whatsapp_app_lock.py` | botão acessível da sidebar, conta ativa, foco, sequência Qt nativa e estados transitórios do WebView |
 | `test_window_state_restore.py` | ciclo de vida compartilhado, restauração normal, maximizada e fullscreen e destruição segura do host CSR |
@@ -265,6 +266,7 @@ documente o que ele protege.
 - `test_turkish_translation.py`
 - `test_unix_signal_shutdown.py`
 - `test_update_checker.py`
+- `test_web_load_and_input_routing.py`
 - `test_webengine_diagnostics.py`
 - `test_whatsapp_app_lock.py`
 - `test_window_state_restore.py`

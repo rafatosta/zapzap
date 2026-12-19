@@ -1,4 +1,5 @@
 import shutil
+import weakref
 import logging
 import json
 import time
@@ -147,6 +148,12 @@ class WebView(QWebEngineView):
         self._render_crash_reload_timer.timeout.connect(self.load_page)
         probe.watch(self._reload_timer, "reload-timer", self)
         probe.watch(self._render_crash_reload_timer, "renderer-reload-timer", self)
+
+        # First load of an account started together with others; see
+        # _StartupLoadPacer. Showing the view loads it at once.
+        self._initial_load_timer = QTimer(self)
+        self._initial_load_timer.setSingleShot(True)
+        self._initial_load_timer.timeout.connect(self.load_page)
         self._render_crash_backoff = RendererCrashBackoff()
 
         self._signals_configured = False
@@ -168,10 +175,11 @@ class WebView(QWebEngineView):
 
         self._setup_page()
 
-        # Install one application-level filter for native gestures delivered
-        # directly to the internal WebEngine render widget.
+        # Native gestures, Escape and Paste are delivered directly to the
+        # internal WebEngine render widget. One application-level filter,
+        # shared by every account, routes them to the owning view.
         if not self._gesture_filter_installed:
-            QApplication.instance().installEventFilter(self)
+            _WEB_INPUT_FILTER.register(self)
             self._gesture_filter_installed = True
 
     def _configure_signals(self):
@@ -527,7 +535,19 @@ class WebView(QWebEngineView):
         self._install_resizable_chat_list(
             AppearanceSettings().resizable_chat_list_enabled
         )
-        self.load_page()
+        self._request_initial_load()
+
+    def _request_initial_load(self):
+        delay_ms = _STARTUP_LOAD_PACER.next_delay_ms()
+        if delay_ms <= 0:
+            self.load_page()
+        else:
+            self._initial_load_timer.start(delay_ms)
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        if self._initial_load_timer.isActive():
+            self.load_page()
 
     def _on_render_crash(self, terminationStatus, exitCode):
         with probe.scope("renderer_terminated", self, status=terminationStatus, exit_code=exitCode):
@@ -996,9 +1016,12 @@ class WebView(QWebEngineView):
             self.page().triggerAction(QWebEnginePage.WebAction.Paste)
 
     def eventFilter(self, watched, event):
-        """Handle WebEngine child events that do not reach WebView directly."""
-        # This filter sees every application event once per account; check the
-        # cheap event type before walking widget ancestry.
+        """Handle WebEngine child events that do not reach WebView directly.
+
+        Called by the shared ``_WebInputFilter`` for events aimed at this view
+        or one of its descendants.
+        """
+        # Check the cheap event type before walking widget ancestry.
         event_type = event.type()
         if probe.enabled and watched is self:
             probe.record("filter_event", self, event_type=event_type)
@@ -1091,6 +1114,7 @@ class WebView(QWebEngineView):
             # Any other reload (F5, settings) replaces a pending crash reload,
             # which would otherwise reload the live page later.
             self._render_crash_reload_timer.stop()
+            self._initial_load_timer.stop()
             if self._shutting_down:
                 return
 
@@ -1224,6 +1248,7 @@ class WebView(QWebEngineView):
         for timer in (
                 getattr(self, "_reload_timer", None),
                 getattr(self, "_render_crash_reload_timer", None),
+                getattr(self, "_initial_load_timer", None),
         ):
             if timer:
                 timer.stop()
@@ -1238,9 +1263,7 @@ class WebView(QWebEngineView):
             self._close_internal_popups()
 
             if self._gesture_filter_installed:
-                app = QApplication.instance()
-                if app:
-                    app.removeEventFilter(self)
+                _WEB_INPUT_FILTER.unregister(self)
                 self._gesture_filter_installed = False
 
             page = self.whatsapp_page
@@ -1308,6 +1331,93 @@ class WebView(QWebEngineView):
         self._devtools_view.show()
         self._devtools_view.raise_()
         self._devtools_view.activateWindow()
+
+
+class _StartupLoadPacer:
+    """Space out the first load of accounts created at the same moment.
+
+    At startup every enabled account builds its profile and loads WhatsApp
+    Web. Loading them together makes all renderers compete for CPU and
+    network while the window appears. The first account (the selected one)
+    loads at once and each following one waits ``INTERVAL_MS`` more. Every
+    account still loads and receives notifications; nothing is suspended.
+    An account created later, alone, loads immediately.
+    """
+
+    INTERVAL_MS = 1000
+
+    def __init__(self, clock=time.monotonic):
+        self._clock = clock
+        self._next_slot = None
+
+    def next_delay_ms(self) -> int:
+        now = self._clock()
+        slot = now if self._next_slot is None else max(now, self._next_slot)
+        self._next_slot = slot + self.INTERVAL_MS / 1000
+        return round((slot - now) * 1000)
+
+
+_STARTUP_LOAD_PACER = _StartupLoadPacer()
+
+
+class _WebInputFilter(QObject):
+    """Single application event filter shared by every active ``WebView``.
+
+    A filter installed on ``QApplication`` costs a Python call for every
+    event of the process. Installing one per account multiplied that cost;
+    this filter is installed while at least one view is registered, discards
+    unrelated event types first and forwards the rest only to the view that
+    owns the target widget.
+    """
+
+    _ROUTED_TYPES = frozenset((QEvent.Type.KeyPress, QEvent.Type.NativeGesture))
+
+    def __init__(self):
+        super().__init__()
+        self._views = weakref.WeakSet()
+        self._installed_on = None
+
+    def register(self, view):
+        self._views.add(view)
+        app = QApplication.instance()
+        if app is not None and self._installed_on is not app:
+            app.installEventFilter(self)
+            self._installed_on = app
+
+    def unregister(self, view):
+        self._views.discard(view)
+        if not self._views and self._installed_on is not None:
+            try:
+                self._installed_on.removeEventFilter(self)
+            except RuntimeError:
+                pass
+            self._installed_on = None
+
+    def _owner(self, watched):
+        widget = watched if isinstance(watched, QWidget) else None
+        while widget is not None:
+            if widget in self._views:
+                return widget
+            widget = widget.parentWidget()
+        return None
+
+    def eventFilter(self, watched, event):
+        if event.type() not in self._ROUTED_TYPES and not (
+            probe.enabled and watched in self._views
+        ):
+            return False
+        owner = self._owner(watched)
+        if owner is None:
+            return False
+        try:
+            return owner.eventFilter(watched, event)
+        except RuntimeError:
+            # The view was destroyed by Qt before it could unregister.
+            self._views.discard(owner)
+            return False
+
+
+_WEB_INPUT_FILTER = _WebInputFilter()
 
 
 # Import-time, process-only A/B: inherit Qt dispatch without a Python override.

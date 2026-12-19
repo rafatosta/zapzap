@@ -112,9 +112,11 @@ class BrowserController(BrowserView):
         self.account_selector.account_activation_requested.connect(self.activate_account)
         self.accounts_changed.connect(self._refresh_integrated_selector)
         self.pages.currentChanged.connect(self._integrated_selection_changed)
+        # Outside clicks close the update popover. The application filter that
+        # sees them exists only while the popover is visible.
+        self._popover_click_filter_installed = False
         app = QApplication.instance()
         if app is not None:
-            app.installEventFilter(self)
             app.applicationStateChanged.connect(
                 self._handle_application_state_changed
             )
@@ -146,9 +148,7 @@ class BrowserController(BrowserView):
         if self._shutting_down:
             return
         self._shutting_down = True
-        app = QApplication.instance()
-        if app is not None:
-            app.removeEventFilter(self)
+        self._stop_watching_popover_clicks()
         self._update_popover.close()
         self.account_selector.hide_selector()
         self.close_pages()
@@ -244,10 +244,27 @@ class BrowserController(BrowserView):
     def show_update_popover(self, focus_actions=False):
         """Show release details beside the update tag without blocking the UI."""
         self._cancel_update_popover_close()
-        return self._update_popover.popup_for(
+        result = self._update_popover.popup_for(
             self.btn_update_available,
             focus_actions=focus_actions,
         )
+        if self._update_popover.isVisible():
+            self._watch_popover_clicks()
+        return result
+
+    def _watch_popover_clicks(self):
+        app = QApplication.instance()
+        if app is not None and not self._popover_click_filter_installed:
+            app.installEventFilter(self)
+            self._popover_click_filter_installed = True
+
+    def _stop_watching_popover_clicks(self):
+        if not self._popover_click_filter_installed:
+            return
+        app = QApplication.instance()
+        if app is not None:
+            app.removeEventFilter(self)
+        self._popover_click_filter_installed = False
 
     def _schedule_update_popover_close(self):
         if self._update_popover.isVisible():
@@ -261,9 +278,12 @@ class BrowserController(BrowserView):
             self._update_popover.close()
 
     def eventFilter(self, watched, event):
+        if not self._update_popover.isVisible():
+            # Closed by a timer, Escape or focus loss: stop filtering.
+            self._stop_watching_popover_clicks()
+            return False
         if (
             event.type() == QEvent.Type.MouseButtonPress
-            and self._update_popover.isVisible()
             and hasattr(event, "globalPosition")
         ):
             position = event.globalPosition().toPoint()

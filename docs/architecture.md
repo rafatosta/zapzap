@@ -175,7 +175,10 @@ entrada possui o `User`, o botão lateral, a posição de apresentação, um est
 de ciclo de vida e uma referência opcional para a `WebView`. Uma conta
 desativada é registrada sem construir `QWebEngineView` ou perfil; todas as
 contas habilitadas, inclusive as que não estão selecionadas, são iniciadas
-automaticamente. A grade de contas é uma composição nativa de cartões PyQt6,
+automaticamente. A primeira carga é espaçada por `_StartupLoadPacer`, em
+`web_view.py`: a conta selecionada carrega na hora e cada outra criada no mesmo
+instante espera 1 s a mais; mostrar uma conta ainda pendente a carrega
+imediatamente. Nenhuma conta é suspensa. A grade de contas é uma composição nativa de cartões PyQt6,
 alimentada pelos mesmos `User`, `BrowserPageButton` e contadores de notificações
 da sidebar; ela não captura nem renderiza `WebView`s. Cada conta usa um perfil
 WebEngine próprio. O fluxo básico é:
@@ -582,7 +585,10 @@ conta. `DownloadManager._choose_download_target` compartilha o seletor entre
 sugestão. "Salvar" e o modo automático sempre usam `system/download_path`.
 A preferência `downloads/remember_last_save_as_directory` (padrão `True`)
 controla a sugestão, sem persistir o diretório. Desativá-la emite um sinal do
-domínio para limpar imediatamente as WebViews vivas. O filtro existente observa
+domínio para limpar imediatamente as WebViews vivas. O filtro de eventos de
+aplicação, único para todas as contas (`_WebInputFilter`, instalado só enquanto
+há uma `WebView` ativa), encaminha à view dona do widget as teclas e gestos
+nativos que o QtWebEngine entrega ao widget interno; ele observa
 `Esc` no conteúdo web sem consumir a tecla; `close_conversation`, fechamento
 para segundo plano e teardown também descartam o estado. Alternar contas sem
 destruí-las preserva suas sugestões independentes. Os seletores continuam usando

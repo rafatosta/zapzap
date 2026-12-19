@@ -64,6 +64,7 @@ def fake_view(**fields):
         _render_crash_backoff=RendererCrashBackoff(clock=FakeClock()),
         _render_crash_reload_timer=Mock(),
         _reload_timer=Mock(),
+        _initial_load_timer=Mock(),
     )
     for name, value in fields.items():
         setattr(view, name, value)
