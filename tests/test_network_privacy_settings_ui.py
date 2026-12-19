@@ -30,6 +30,7 @@ class FakeNetworkPrivacySettingsModel:
             "port": "8080",
             "user": "",
             "password": "",
+            "remember_password": True,
         }
         if settings is not None:
             self.settings.update(settings)
@@ -66,6 +67,7 @@ class FakeNetworkPrivacySettingsModel:
             "port": "",
             "user": "",
             "password": "",
+            "remember_password": True,
         }
 
     def apply_proxy(self):
@@ -194,6 +196,37 @@ class NetworkPrivacySettingsUiTests(QtTestCase):
         self.assertEqual(model.apply_count, 1)
         self.assertTrue(page.pending_changes_bar.isHidden())
         self.assertEqual(page.restart_bar.restart_kind, "application")
+
+    def test_remember_password_switch_is_accessible_and_on_by_default(self):
+        page, _model = self._controller()
+
+        self.assertIs(
+            page.remember_password_row.parentWidget(),
+            page.authentication.contents,
+        )
+        self.assertTrue(page.rememberPasswordCheckBox.isChecked())
+        self.assertEqual(
+            page.rememberPasswordCheckBox.accessibleName(),
+            "Remember password",
+        )
+        self.assertIn(
+            "does not ask for it at startup",
+            page.rememberPasswordCheckBox.accessibleDescription(),
+        )
+
+    def test_remember_password_is_part_of_the_draft(self):
+        page, model = self._controller({"remember_password": False})
+        self.assertFalse(page.rememberPasswordCheckBox.isChecked())
+
+        page.rememberPasswordCheckBox.setChecked(True)
+        self.assertFalse(page.pending_changes_bar.isHidden())
+        self.assertEqual(model.saved, [])
+        page.btn_discard.click()
+        self.assertFalse(page.rememberPasswordCheckBox.isChecked())
+
+        page.rememberPasswordCheckBox.setChecked(True)
+        page.btn_ok.click()
+        self.assertTrue(model.saved[-1]["remember_password"])
 
     def test_proxy_status_never_contains_credentials(self):
         page, _model = self._controller({

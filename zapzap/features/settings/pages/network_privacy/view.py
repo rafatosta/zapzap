@@ -58,8 +58,13 @@ class AuthenticationExpander(QWidget):
             _("Password"),
             _("Optional proxy password."),
         )
+        self.remember_password_row = SettingsSwitchRow(
+            _("Remember password"),
+            _("Save the password so ZapZap does not ask for it at startup."),
+        )
         contents_layout.addWidget(self.user_row)
         contents_layout.addWidget(self.password_row)
+        contents_layout.addWidget(self.remember_password_row)
         layout.addWidget(self.contents)
         self.set_expanded(False)
 
@@ -187,6 +192,7 @@ class NetworkPrivacySettingsView(SettingsPage):
         self.authentication = AuthenticationExpander()
         self.user_row = self.authentication.user_row
         self.password_row = self.authentication.password_row
+        self.remember_password_row = self.authentication.remember_password_row
         self.strict_proxy_row = SettingsSwitchRow(
             _("Strict proxy isolation"),
             _(
@@ -238,6 +244,7 @@ class NetworkPrivacySettingsView(SettingsPage):
         self.setPort.setPlaceholderText(_("8080"))
         self.setUser = self.user_row.line_edit
         self.setPassword = self.password_row.line_edit
+        self.rememberPasswordCheckBox = self.remember_password_row.checkbox
         self.strictProxyCheckBox = self.strict_proxy_row.checkbox
         self.btn_restore = self.restore_row.button
 
@@ -276,6 +283,7 @@ class NetworkPrivacySettingsView(SettingsPage):
             (self.setPort, self.port_row),
             (self.setUser, self.user_row),
             (self.setPassword, self.password_row),
+            (self.rememberPasswordCheckBox, self.remember_password_row),
             (self.strictProxyCheckBox, self.strict_proxy_row),
             (self.webrtcShieldCheckBox, self.webrtc_row),
         )

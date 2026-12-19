@@ -8,6 +8,7 @@ import socket
 import sys
 
 from PyQt6.QtCore import QObject, QSocketNotifier
+from PyQt6.QtWidgets import QApplication, QDialog
 
 
 def _defer_signal_to_event_loop(_signum, _frame):
@@ -67,6 +68,18 @@ class UnixSignalBridge(QObject):
         self._quit_requested = True
         self._notifier.setEnabled(False)
         self._app.quit()
+        # quit() does nothing before the main loop runs, for example while the
+        # startup proxy password prompt is open: close the dialog, and main()
+        # quits once its loop starts.
+        application = QApplication.instance()
+        if isinstance(application, QApplication):
+            modal = application.activeModalWidget()
+            if isinstance(modal, QDialog):
+                modal.reject()
+
+    @property
+    def quit_requested(self) -> bool:
+        return self._quit_requested
 
     def close(self):
         """Restore process signal state and release the notifier sockets."""

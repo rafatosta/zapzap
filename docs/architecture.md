@@ -108,7 +108,8 @@ O caminho principal está em `zapzap/app/application.py`:
 3. instala idioma e tratamento de falhas;
 4. cria `SingleApplication`, impedindo duas instâncias concorrentes;
 5. aplica o proxy global antes de qualquer perfil WebEngine funcional;
-6. inicia tema e constrói a janela principal;
+6. inicia o tema, pede a senha do proxy quando ela não é lembrada e constrói a
+   janela principal;
 7. no Flatpak, exporta `org.freedesktop.Application` por D-Bus;
 8. decide visibilidade inicial e mostra o onboarding se preciso;
 9. no encerramento, remove notificações, para D-Bus e tema e libera páginas
@@ -399,6 +400,31 @@ O proxy é único e global ao processo. Somente as chaves `proxy/*` alimentam
 `ProxyManager`; trocar, ativar ou exibir uma conta não consulta nem reaplica
 proxy. As chaves históricas `<user_id>/proxy/*` não são migradas nem lidas, para
 evitar escolher silenciosamente uma configuração de conta como padrão global.
+
+`proxy/rememberPassword` (`True` por padrão) decide onde fica a senha. Ligado,
+`proxy/password` continua nas configurações, como antes. Desligado, aplicar a
+página remove `proxy/password` e guarda a senha só em memória, em
+`ProxyManager`, até o processo terminar; reinícios só da interface a conservam.
+No bootstrap, depois do tema e antes de qualquer perfil WebEngine,
+`ask_for_proxy_password` pede a senha com um `QInputDialog` quando um proxy com
+servidor (HTTP, SOCKS5 ou de cache) está ativo, há usuário e nenhuma senha em
+memória, e então reaplica o proxy. Uma senha basta para todas as contas: o
+QtWebEngine responde aos desafios do proxy com o usuário e a senha do proxy da
+aplicação quando host e porta coincidem
+(`WebEngineContext::qProxyNetworkAuthentication`). Com **Skip**, o ZapZap
+inicia sem senha. O QtWebEngine responde então aos desafios do proxy com
+credenciais vazias: `QWebEnginePagePrivate::authenticationRequired` define o
+realm antes de emitir `proxyAuthenticationRequired`, e o `QAuthenticator` deixa
+de ser nulo, mesmo sem resposta. O Chromium repete o pedido até
+`ERR_TOO_MANY_RETRIES`, que a página mostra, e o `WebView` recarrega a página
+5 s depois de cada falha: num teste com um proxy local foram 32 `CONNECT` por
+carregamento, cerca de 6 por segundo, até a senha ser informada. O mesmo já
+acontece com qualquer proxy que exige credenciais quando nenhuma está
+disponível, ou quando a senha salva está errada; nesse caso as tentativas
+levariam o usuário real (não testado). Enquanto o diálogo está aberto, o loop principal ainda não roda: um `SIGTERM` fecha o
+diálogo pelo `UnixSignalBridge`, e `main()` encerra pelo caminho normal assim
+que o loop começa. Um link recebido de outra instância nesse intervalo é
+descartado, porque a janela ainda não existe.
 No bootstrap, `privacy/strict_proxy` acrescenta a política nativa Chromium
 `disable_non_proxied_udp` apenas quando um proxy HTTP ou SOCKS5 explícito está
 habilitado. Proxy do sistema, `NoProxy` e proxies de cache não recebem essa

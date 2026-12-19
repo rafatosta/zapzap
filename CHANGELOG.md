@@ -31,6 +31,18 @@ releases and the AppStream metadata.
   monitor, the tone guard against a real WebEngine and the settings UI with
   regression tests, translate the two new strings for Italian and Brazilian
   Portuguese and document the manual validation.
+- Add a "Remember password" switch to the proxy credentials, on by default, so
+  nothing changes for existing setups. When it is off, applying the settings
+  removes `proxy/password` from ZapZap's settings and keeps the password in
+  memory until ZapZap exits; at the next start ZapZap asks for it once, before
+  any WebEngine profile exists, and Qt WebEngine uses it for every account. A
+  SIGTERM while the prompt is open closes it and quits ZapZap through the
+  usual exit path, and a link sent by another instance in that moment is
+  ignored instead of raising an `AttributeError`. Cover the storage, the
+  startup prompt, its place in the startup order, the signal handling and the
+  settings switch with regression tests, translate the new strings for
+  Italian, Brazilian Portuguese and Turkish and document the manual
+  validation.
 
 - Add Czech (`cs`) interface translation with all 1,059 catalog
   messages translated.

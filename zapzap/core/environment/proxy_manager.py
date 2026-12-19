@@ -60,6 +60,9 @@ class ProxyManager:
     }
     EXPLICIT_PROXY_TYPES = {"Socks5Proxy", "HttpProxy"}
     _PREFIX = "proxy/"
+    REMEMBER_PASSWORD_KEY = "proxy/rememberPassword"
+    # Held only while ZapZap runs, for users who chose not to remember it.
+    _session_password = ""
 
     @staticmethod
     def _configuration() -> tuple[str, bool]:
@@ -75,6 +78,44 @@ class ProxyManager:
     @staticmethod
     def _server_value(key: str) -> Any:
         return SettingsManager.get(f"{ProxyManager._PREFIX}{key}", "")
+
+    @staticmethod
+    def remember_password() -> bool:
+        return bool(SettingsManager.get(ProxyManager.REMEMBER_PASSWORD_KEY, True))
+
+    @staticmethod
+    def password() -> str:
+        """The saved password, or the one entered in this session when it is not remembered."""
+        if not ProxyManager.remember_password():
+            return ProxyManager._session_password
+        value = ProxyManager._server_value("password")
+        return "" if value in (None, "") else str(value)
+
+    @staticmethod
+    def set_session_password(password: str) -> None:
+        ProxyManager._session_password = str(password)
+
+    @staticmethod
+    def session_password_request() -> tuple[str, str] | None:
+        """Return the user and server to ask a password for at startup, or None."""
+        if ProxyManager.remember_password() or ProxyManager._session_password:
+            return None
+        try:
+            proxy_type, enabled = ProxyManager._configuration()
+        except ValueError:
+            return None
+        user = ProxyManager._server_value("user")
+        host = ProxyManager._server_value("hostName")
+        if (
+            not enabled
+            or proxy_type not in ProxyManager.SERVER_PROXY_TYPES
+            or not isinstance(user, str)
+            or not user
+            or not isinstance(host, str)
+            or not host.strip()
+        ):
+            return None
+        return user, f"{host.strip()}:{ProxyManager._server_value('port')}"
 
     @staticmethod
     def _build_proxy(proxy_type: str, enabled: bool):
@@ -98,13 +139,12 @@ class ProxyManager:
 
         proxy.setHostName(host.strip())
         proxy.setPort(port_number)
-        for key, setter in (
-            ("user", proxy.setUser),
-            ("password", proxy.setPassword),
-        ):
-            value = ProxyManager._server_value(key)
-            if value not in (None, ""):
-                setter(str(value))
+        user = ProxyManager._server_value("user")
+        if user not in (None, ""):
+            proxy.setUser(str(user))
+        password = ProxyManager.password()
+        if password:
+            proxy.setPassword(password)
         return proxy
 
     @staticmethod

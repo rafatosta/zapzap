@@ -5179,6 +5179,27 @@ msgstr "Rilasciata il {date}"
 msgid "ZapZap {latest} is available. Current version: {current}."
 msgstr "ZapZap {latest} è disponibile. Versione attuale: {current}."
 
+#: zapzap/features/settings/pages/network_privacy/view.py:62
+msgid "Remember password"
+msgstr "Ricorda la password"
+
+#: zapzap/features/settings/pages/network_privacy/view.py:63
+msgid "Save the password so ZapZap does not ask for it at startup."
+msgstr "Salva la password, così ZapZap non la chiede all'avvio."
+
+#: zapzap/app/proxy_password_prompt.py:15
+msgid "Enter proxy password"
+msgstr "Inserisci la password del proxy"
+
+#: zapzap/app/proxy_password_prompt.py:17
+#, python-brace-format
+msgid "Enter the proxy password for {user} on {server}."
+msgstr "Inserisci la password del proxy per {user} su {server}."
+
+#: zapzap/app/proxy_password_prompt.py:23
+msgid "Skip"
+msgstr "Salta"
+
 #: zapzap/features/browser/web/web_view.py:741
 msgid ""
 "The proxy refused the user and password. Check them in Settings, then reload "

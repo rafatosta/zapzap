@@ -68,6 +68,9 @@ class NetworkPrivacySettingsController(NetworkPrivacySettingsView):
         self.setPort.setText(str(settings["port"]))
         self.setUser.setText(str(settings["user"]))
         self.setPassword.setText(str(settings["password"]))
+        self.rememberPasswordCheckBox.setChecked(
+            bool(settings["remember_password"])
+        )
         self.authentication.set_expanded(
             bool(settings["user"] or settings["password"])
         )
@@ -102,6 +105,9 @@ class NetworkPrivacySettingsController(NetworkPrivacySettingsView):
             self.setPassword,
         ):
             field.textChanged.connect(self._on_proxy_form_changed)
+        self.rememberPasswordCheckBox.toggled.connect(
+            self._on_proxy_form_changed
+        )
         self.strictProxyCheckBox.toggled.connect(
             self._on_proxy_form_changed
         )
@@ -237,6 +243,7 @@ class NetworkPrivacySettingsController(NetworkPrivacySettingsView):
             port=self.setPort.text(),
             user=self.setUser.text(),
             password=self.setPassword.text(),
+            remember_password=self.rememberPasswordCheckBox.isChecked(),
         )
         self.model.strict_proxy_enabled = self.strictProxyCheckBox.isChecked()
 
