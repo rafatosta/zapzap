@@ -968,6 +968,10 @@ class WebView(QWebEngineView):
             return False
         return True
 
+    def takes_clipboard_image_paste(self):
+        """Whether Ctrl+V on the current selection goes to the image path."""
+        return clipboard_image(QApplication.clipboard()) is not None
+
     def paste_clipboard_image(self):
         """Give an image-only clipboard to WhatsApp as a file (#284, #974).
 
@@ -1021,12 +1025,21 @@ class WebView(QWebEngineView):
         is_native_gesture = event_type == QEvent.Type.NativeGesture
         # matches() looks up the platform key bindings, so only ask for keys
         # that can be bound to Paste (Ctrl+V, Shift+Insert, F18, Paste).
-        is_paste = (
-            event_type == QEvent.Type.KeyPress
+        is_paste_key = (
+            event_type in (QEvent.Type.KeyPress, QEvent.Type.ShortcutOverride)
             and event.key() in _PASTE_KEYS
             and event.matches(QKeySequence.StandardKey.Paste)
         )
-        if not is_escape and not is_native_gesture and not is_paste:
+        is_paste = is_paste_key and event_type == QEvent.Type.KeyPress
+        is_paste_override = (
+            is_paste_key and event_type == QEvent.Type.ShortcutOverride
+        )
+        if (
+            not is_escape
+            and not is_native_gesture
+            and not is_paste
+            and not is_paste_override
+        ):
             return False
 
         targets_web_content = watched is self or (
@@ -1039,6 +1052,19 @@ class WebView(QWebEngineView):
             and (watched is self or watched.window() is self.window())
         ):
             self.clear_download_directory()
+
+        if (
+            is_paste_override
+            and targets_web_content
+            and (watched is self or watched.window() is self.window())
+        ):
+            # QtWebEngine stores the "Paste" edit command when it accepts the
+            # ShortcutOverride and sends it with the next key down. Taking
+            # only the KeyPress left it pending, so the next key (usually
+            # Enter in the media preview) pasted the image a second time.
+            # Keep the override away from QtWebEngine whenever the KeyPress
+            # will be taken by the image path.
+            return self.takes_clipboard_image_paste()
 
         if (
             is_paste

@@ -161,6 +161,13 @@ releases and the AppStream metadata.
   focus is removed, so ZapZap no longer writes to the clipboard when it gains
   focus (#498, #523, #969). Its tests are replaced with tests for the new
   selection rules and for the paste script in a real WebEngine page.
+- Paste a clipboard image only once. The image path took the Ctrl+V
+  `KeyPress`, but Qt WebEngine had already accepted the `ShortcutOverride`
+  and stored a "Paste" edit command, which it sends with the next key down.
+  The next key, usually Enter in WhatsApp's media preview, then pasted the
+  image a second time. The event filter now also keeps the `ShortcutOverride`
+  from Qt WebEngine when the image path will take the `KeyPress`, with a
+  regression test.
 - Keep the Do Not Disturb fan-out tests from failing while the desktop's Do
   Not Disturb is on. The main window started the real monitor, which read the
   state from the session bus, so the first assertion found every account
