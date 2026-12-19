@@ -762,8 +762,6 @@ class ThemeFallbackRecoveryWebTests(QtTestCase):
     def setUp(self):
         for target, options in (
             ("zapzap.features.browser.web.page_controller."
-             "AddonsManager.inject_addons", {}),
-            ("zapzap.features.browser.web.page_controller."
              "PageController.apply_customizations", {}),
             ("zapzap.core.theme.theme_manager.ThemeManager."
              "get_current_color_scheme", {"return_value": Qt.ColorScheme.Dark}),

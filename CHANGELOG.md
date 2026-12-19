@@ -246,6 +246,22 @@ releases and the AppStream metadata.
   #1096, #1089) and recompile their catalogs, which the translation pull
   requests left out.
 
+### Removed
+
+- Remove code with no callers: `AddonsManager`, which looked for a
+  `features/js` directory that does not exist and injected an empty list on
+  every page load, the unused `ExtensionRuntimeManager`, the theme observer
+  registry that nothing registered with, and 40 methods, a widget class and
+  unused imports reported by `tests/check_unused_code.py` and confirmed to
+  have no reference in the code, tests or tools. Persisted settings keys are
+  untouched.
+
+### Changed
+
+- Send diagnostics through `logging` instead of `print()` in the browser,
+  accounts, autostart, Portal notifications, crash dump and signal bridge
+  modules. The command line feedback of `startup_options` stays on stdout.
+
 ## [7.5.1] - 2026-10-15
 
 ### Added

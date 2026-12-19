@@ -342,7 +342,7 @@ class WebView(QWebEngineView):
                 script.setWorldId(QWebEngineScript.ScriptWorldId.MainWorld)
                 self.profile.scripts().insert(script)
             except Exception as e:
-                print(f"Error injecting ctrl_arrow_visual_navigation_fix: {e}")
+                logger.warning(f"Error injecting ctrl_arrow_visual_navigation_fix: {e}")
 
     def _inject_webrtc_shield(self):
         """Inject the legacy page-level WebRTC candidate obfuscation shim.
@@ -366,7 +366,7 @@ class WebView(QWebEngineView):
                 script.setWorldId(QWebEngineScript.ScriptWorldId.MainWorld)
                 self.profile.scripts().insert(script)
             except Exception as e:
-                print(f"Error injecting WebRTC shield: {e}")
+                logger.warning(f"Error injecting WebRTC shield: {e}")
 
     def _inject_web_theme_controller(self):
         """Injects the JavaScript code for the ZapZap WAWeb Theme Controller and QWebChannel support."""
@@ -601,7 +601,7 @@ class WebView(QWebEngineView):
             if self._shutting_down or not self.user.enable or not self.whatsapp_page:
                 return
             delay_ms = self._render_crash_backoff.next_delay_ms()
-            print(
+            logger.warning(
                 f"Tab renderer crashed (status={terminationStatus}, code={exitCode}). "
                 f"Reloading in {delay_ms // 1000} s...")
             self._render_crash_reload_timer.start(delay_ms)
@@ -750,7 +750,7 @@ class WebView(QWebEngineView):
 
     def _toggle_spellcheck(self, toggled):
         """Ativa/desativa a correção ortográfica."""
-        print("Correção ortográfica:", toggled)
+        logger.debug("Spell checking toggled: %s", toggled)
         SettingsManager.set("system/spellCheckers", toggled)
         QApplication.instance().getWindow().browser.update_spellcheck()
 
@@ -775,7 +775,7 @@ class WebView(QWebEngineView):
                 return
             # A crash reload already waiting must not be cut short.
             if not success and not self._render_crash_reload_timer.isActive():
-                print("You are not connected to the Internet.")
+                logger.warning("You are not connected to the Internet.")
                 self._reload_timer.start(5000)
 
     def _on_loading_changed(self, info):
@@ -1270,16 +1270,6 @@ class WebView(QWebEngineView):
         cache_path, storage_path = cls.profile_paths(user_id)
         shutil.rmtree(cache_path, ignore_errors=True)
         shutil.rmtree(storage_path, ignore_errors=True)
-
-    def enable_page(self):
-        """Ativa a página, configurando novamente."""
-        if self._shutting_down:
-            return
-
-        if self.whatsapp_page is None and self.profile is None:
-            self._initialize()
-
-        self.setVisible(True)
 
     def disable_page(self):
         """Permanently tear down this disabled runtime instance."""

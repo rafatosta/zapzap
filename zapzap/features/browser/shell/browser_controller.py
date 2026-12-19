@@ -619,12 +619,6 @@ class BrowserController(BrowserView):
             self.parent.menuUsers.addAction(new_action)
 
     # === Funções Auxiliares ===
-    def _find_button_and_page_by_user(self, user: User):
-        """Busca o botão e a página correspondentes ao usuário."""
-        runtime = self._accounts.get(user.id)
-        if runtime is None:
-            return None, None
-        return runtime.button, runtime.page
 
     def _find_button_and_page_enabled(self):
         """Busca o primeiro botão e página habilitados."""
@@ -675,7 +669,6 @@ class BrowserController(BrowserView):
         if runtime is None or runtime.state is not AccountLifecycle.ACTIVE:
             return False
         button = button or runtime.button
-        old_page = self.pages.currentWidget()
         self._reset_button_styles()
         self.pages.setCurrentWidget(page)
         self._last_active_webview = page
@@ -755,10 +748,6 @@ class BrowserController(BrowserView):
         """Fecha todas as conversas abertas."""
         for runtime in self._active_runtimes():
             runtime.page.close_conversation()
-
-    def apply_custom_css_all_pages(self):
-        for runtime in self._active_runtimes():
-            runtime.page.apply_custom_css()
 
     def set_audio_muted(self, muted: bool) -> None:
         """Apply one application-wide audio state to every live account."""
@@ -861,7 +850,7 @@ class BrowserController(BrowserView):
             try:
                 page.configure_spellcheck()
             except Exception as error:
-                print(f"Unable to update spellcheck for one profile: {error}")
+                logger.warning(f"Unable to update spellcheck for one profile: {error}")
 
     # === Notificações ===
     def _update_runtime_notifications(self, runtime, number_notifications):

@@ -141,10 +141,6 @@ class BrowserPageButton(QPushButton):
         return self._number_notifications
 
     @property
-    def isSelected(self):
-        return self._is_selected
-
-    @property
     def indicator_state(self):
         return self._resolve_indicator_state()
 

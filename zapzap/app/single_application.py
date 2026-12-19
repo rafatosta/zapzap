@@ -54,15 +54,6 @@ class SingleApplication(QApplication):
         if self._server:
             self._server.close()
 
-    def isRunning(self):
-        return self._isRunning
-
-    def appid(self):
-        return self._appid
-
-    def activationWindow(self):
-        return self._activationWindow
-
     def setActivationWindow(self, activationWindow, activateOnMessage=True):
         self._activationWindow = activationWindow
         self._activateOnMessage = activateOnMessage

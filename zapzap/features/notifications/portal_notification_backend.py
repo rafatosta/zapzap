@@ -22,6 +22,9 @@ from zapzap.features.notifications.window_activation import (
     portal_activation_token,
 )
 from zapzap.core.config.settings_manager import SettingsManager
+import logging
+
+logger = logging.getLogger(__name__)
 
 if TYPE_CHECKING:
     from zapzap.features.browser.web.web_view import WebView
@@ -151,7 +154,7 @@ class PortalNotificationBackend(QObject):
                 notification.show()
                 break
 
-            print(error_msg.format(reply.errorMessage()))
+            logger.warning(error_msg.format(reply.errorMessage()))
 
         # Only learn from a field that was actually sent: a notification that
         # had no icon to offer must not disable icons for the rest of the session.
@@ -256,7 +259,7 @@ class PortalNotificationBackend(QObject):
             return data
 
         except Exception as e:
-            print("[Portal] Failed to create notification icon:", e)
+            logger.warning("[Portal] Failed to create notification icon: %s", e)
             return None
 
 
@@ -296,6 +299,6 @@ class PortalNotificationBackend(QObject):
                 notification.close()
 
         except Exception as e:
-            print("Portal ActionInvoked error:", e)
+            logger.warning("Portal ActionInvoked error: %s", e)
         finally:
             self._remove_notification(notification_id)

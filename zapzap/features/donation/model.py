@@ -7,7 +7,6 @@ from gettext import gettext as _
 from typing import Tuple
 
 from zapzap import (
-    __donationPage__,
     __githubSponsor__,
     __kofi__,
     __paypal__,
@@ -106,10 +105,6 @@ class DonationModel:
         packaging = _(EnvironmentDetector.PACKAGING)
         channel = _(EnvironmentDetector.CHANNEL)
         return f"v{__version__} - {packaging} - {channel}"
-
-    @property
-    def donation_url(self) -> str:
-        return __donationPage__
 
     @property
     def website_url(self) -> str:

@@ -5,10 +5,12 @@ from __future__ import annotations
 import os
 import signal
 import socket
-import sys
 
 from PyQt6.QtCore import QObject, QSocketNotifier
 from PyQt6.QtWidgets import QApplication, QDialog
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 def _defer_signal_to_event_loop(_signum, _frame):
@@ -113,8 +115,5 @@ def install_unix_signal_bridge(app):
     try:
         return UnixSignalBridge(app)
     except (OSError, ValueError, RuntimeError) as error:
-        print(
-            f"Warning: graceful SIGTERM handling is unavailable: {error}",
-            file=sys.stderr,
-        )
+        logger.warning("Graceful SIGTERM handling is unavailable: %s", error)
         return None

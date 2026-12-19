@@ -29,26 +29,11 @@ class LanguageDownloadSettingsModel:
     def spellcheck_enabled(self, value):
         self._spellcheck_settings.enabled = value
 
-    def get_dictionaries_path(self):
-        return DictionariesManager.get_path()
-
     def list_dictionary_options(self):
         return DictionariesManager.options()
 
-    def get_current_dictionary(self):
-        return DictionariesManager.get_current_dict()
-
     def get_selected_dictionaries(self):
         return DictionariesManager.get_selected_languages()
-
-    def set_dictionary_language(self, language):
-        DictionariesManager.set_lang(language)
-
-    def set_dictionary_path(self, path):
-        DictionariesManager.set_spell_folder(path)
-
-    def restore_dictionary_path(self):
-        return DictionariesManager.restore_default_path()
 
     @property
     def download_behavior(self):

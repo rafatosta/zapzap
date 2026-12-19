@@ -455,10 +455,6 @@ class AdvancedCustomizationsSettingsView(SettingsPage):
         super().resizeEvent(event)
         self._position_pending_bar()
 
-    def set_category_enabled(self, asset_type, enabled):
-        panel = self.css_panel if asset_type == "css" else self.js_panel
-        panel.set_dependent_enabled(enabled)
-
     # Compatibility aliases used by the controller.
     @property
     def btn_css_create(self):

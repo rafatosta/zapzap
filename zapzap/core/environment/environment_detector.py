@@ -26,15 +26,3 @@ class EnvironmentDetector:
     PROVIDER = BUILD_PROVIDER
     BUILD_REPOSITORY = BUILD_REPOSITORY
     PACKAGING = BUILD_PACKAGING
-
-    @classmethod
-    def is_official(cls) -> bool:
-        return cls.CHANNEL == BuildChannel.OFFICIAL.value
-
-    @classmethod
-    def is_community(cls) -> bool:
-        return cls.CHANNEL == BuildChannel.COMMUNITY.value
-
-    @classmethod
-    def is_custom(cls) -> bool:
-        return cls.CHANNEL == BuildChannel.CUSTOM.value

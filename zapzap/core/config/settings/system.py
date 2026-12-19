@@ -29,17 +29,6 @@ class SystemSettings(BaseSettings):
     _AUDIO_MUTED = ("system/audio_muted", False)
 
     @property
-    def wayland_enabled(self) -> bool:
-        """Compatibility facade for the former Wayland boolean setting."""
-        return self.display_backend == DisplayBackend.WAYLAND
-
-    @wayland_enabled.setter
-    def wayland_enabled(self, value: bool) -> None:
-        self.display_backend = (
-            DisplayBackend.WAYLAND if value else DisplayBackend.AUTO
-        )
-
-    @property
     def display_backend(self) -> DisplayBackend:
         """Return the explicit backend choice, migrating the legacy switch."""
         key, _default = self._DISPLAY_BACKEND

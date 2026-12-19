@@ -38,22 +38,3 @@ class EnvironmentManager:
             return Packaging.RPM  # Assuming it's an RPM package
 
         return Packaging.UNOFFICIAL
-
-    @staticmethod
-    def show_information():
-        """Displays information about the identified packaging."""
-        packaging = EnvironmentManager.identify_packaging()
-        print(f"Empacotamento identificado: {packaging.value}")
-
-        if packaging == Packaging.APPIMAGE:
-            appdir = os.getenv("APPDIR", "")
-            if appdir:
-                print(f"Diretório do AppImage: {appdir}")
-                print(f"Arquivos no diretório: {os.listdir(appdir)}")
-
-    @staticmethod
-    def isOfficial() -> bool:
-        if EnvironmentManager.identify_packaging() == Packaging.UNOFFICIAL:
-            return False
-
-        return True

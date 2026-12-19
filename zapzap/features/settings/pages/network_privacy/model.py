@@ -24,10 +24,6 @@ class NetworkPrivacySettingsModel:
         """Return available proxy type keys."""
         return list(ProxyManager.PROXY_TYPES.keys())
 
-    def proxy_description(self, proxy_type: str) -> str:
-        """Return a human-readable description for a proxy type."""
-        return ProxyManager.get_proxy_description(proxy_type)
-
     def load_proxy_settings(self) -> dict[str, str | bool]:
         """Load the sole application-wide proxy configuration."""
         prefix = self._GLOBAL_PROXY_PREFIX

@@ -46,7 +46,7 @@ class UnixSignalBridgeTest(QtTestCase):
                 "zapzap.app.unix_signal_bridge.socket.socketpair",
                 side_effect=OSError("unavailable"),
             ),
-            patch("zapzap.app.unix_signal_bridge.print") as warning,
+            patch("zapzap.app.unix_signal_bridge.logger.warning") as warning,
         ):
             bridge = install_unix_signal_bridge(app)
 

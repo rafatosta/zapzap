@@ -43,7 +43,6 @@ from PyQt6.QtWidgets import (
     QWidget,
 )
 
-from zapzap.assets.icons.system_icon import SystemIcon
 from zapzap.core.theme.theme_manager import ThemeManager
 from zapzap.features.downloads.download_events import download_events
 from zapzap.features.downloads.download_manager import DownloadManager

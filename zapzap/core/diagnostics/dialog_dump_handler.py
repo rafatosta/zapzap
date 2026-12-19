@@ -6,6 +6,9 @@ from PyQt6.QtGui import QDesktopServices
 from gettext import gettext as _
 
 from zapzap.features.alerts.alert_manager import AlertManager
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 class DialogDumpHandler:
@@ -19,8 +22,8 @@ class DialogDumpHandler:
         folder_url = QUrl.fromLocalFile(str(folder_path))
 
         # Debug auxiliar (opcional)
-        print(f"Showing crash dialog for dump at: {zip_path}")
-        print(f"Folder URL: {folder_url.toString()}")
+        logger.info(f"Showing crash dialog for dump at: {zip_path}")
+        logger.info(f"Folder URL: {folder_url.toString()}")
 
         open_folder = AlertManager.critical_action(
             None,

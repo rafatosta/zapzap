@@ -2,7 +2,7 @@
 
 from gettext import gettext as _
 
-from PyQt6.QtCore import QPoint, QSignalBlocker, QSize, Qt
+from PyQt6.QtCore import QSignalBlocker, Qt
 from PyQt6.QtGui import QColor, QIcon
 from PyQt6.QtWidgets import (
     QDialog,

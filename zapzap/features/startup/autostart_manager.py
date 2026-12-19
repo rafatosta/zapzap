@@ -10,6 +10,9 @@ from PyQt6.QtDBus import (
 )
 
 import os
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 class AutostartManager:
@@ -48,7 +51,7 @@ class AutostartManager:
                     except FileNotFoundError:
                         pass
         except Exception as e:
-            print(f"Error managing Windows autostart: {e}")
+            logger.warning(f"Error managing Windows autostart: {e}")
 
     @staticmethod
     def _handle_macos(enable_autostart: bool):
@@ -85,7 +88,7 @@ class AutostartManager:
                 if os.path.exists(plist_path):
                     os.remove(plist_path)
         except Exception as e:
-            print(f"Error managing macOS autostart: {e}")
+            logger.warning(f"Error managing macOS autostart: {e}")
 
     @staticmethod
     def _handle_flatpak(enable_autostart: bool) -> bool:
@@ -101,7 +104,7 @@ class AutostartManager:
         )
 
         if not interface.isValid():
-            print(
+            logger.warning(
                 "Error managing Flatpak autostart: "
                 "org.freedesktop.portal.Background is unavailable"
             )
@@ -143,7 +146,7 @@ class AutostartManager:
         )
 
         if reply.type() == QDBusMessage.MessageType.ErrorMessage:
-            print(
+            logger.warning(
                 "Error managing Flatpak autostart: "
                 f"{reply.errorName()}: {reply.errorMessage()}"
             )
@@ -183,7 +186,7 @@ X-GNOME-SingleWindow=true"""
             with open(AutostartManager.CONFIG_PATH, 'w') as file:
                 file.write(desktop_entry_content)
         except Exception as e:
-            print(f"Error creating desktop entry: {e}")
+            logger.warning(f"Error creating desktop entry: {e}")
 
     @staticmethod
     def _remove_local_desktop_entry():
@@ -192,4 +195,4 @@ X-GNOME-SingleWindow=true"""
             if os.path.exists(AutostartManager.CONFIG_PATH):
                 os.remove(AutostartManager.CONFIG_PATH)
         except Exception as e:
-            print(f"Error removing desktop entry: {e}")
+            logger.warning(f"Error removing desktop entry: {e}")

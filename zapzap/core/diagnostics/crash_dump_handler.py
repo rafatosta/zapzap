@@ -14,6 +14,9 @@ from zapzap.core.diagnostics.dialog_dump_handler import DialogDumpHandler
 
 
 from zapzap import __appname__
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 class CrashDumpHandler:
@@ -144,7 +147,7 @@ class CrashDumpHandler:
 
         except Exception as dump_error:
             # Última linha de defesa — nunca falhar silenciosamente
-            print("Erro ao gerar crash dump:", dump_error)
+            logger.warning("Erro ao gerar crash dump: %s", dump_error)
 
         finally:
             # Limpeza do diretório temporário
@@ -161,7 +164,7 @@ class CrashDumpHandler:
 
             CrashReportCapture().capture(exc_type, exc_value, exc_traceback)
         except Exception as report_error:
-            print("Falha ao preparar relatório local:", report_error)
+            logger.warning("Falha ao preparar relatório local: %s", report_error)
 
     # ==================================================
     # Dumps individuais
@@ -182,7 +185,7 @@ class CrashDumpHandler:
                 path = work_dir / f"webengine-profile-{idx}.json"
                 self._dump_single_webengine_profile(profile, path)
             except Exception as e:
-                print(f"Falha ao gerar dump do profile {idx}:", e)
+                logger.warning(f"Falha ao gerar dump do profile {idx}: %s", e)
 
     def _dump_single_webengine_profile(self, profile, path: Path) -> None:
         data = {
@@ -241,7 +244,7 @@ class CrashDumpHandler:
                 all_threads=True
             )
         except Exception as e:
-            print("Falha ao ativar faulthandler:", e)
+            logger.warning("Falha ao ativar faulthandler: %s", e)
 
     def _attach_faulthandler_log(self, work_dir: Path) -> None:
         try:
@@ -257,7 +260,7 @@ class CrashDumpHandler:
                     (work_dir / "faulthandler-current-session.log").write_text(
                         ReportSanitizer().sanitize_text(text), encoding="utf-8")
         except Exception as e:
-            print("Falha ao anexar faulthandler.log:", e)
+            logger.warning("Falha ao anexar faulthandler.log: %s", e)
 
     def _prune_dumps(self):
         try:

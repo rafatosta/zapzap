@@ -100,12 +100,6 @@ class _BaseRow(QWidget):
         self.control = control
 
 
-class SettingsLabelRow(_BaseRow):
-
-    def __init__(self, title, description="", parent=None):
-        super().__init__(title, description, parent=parent)
-
-
 class SettingsSubgroupHeader(QWidget):
     """Compact label that names a set of dependent controls."""
 

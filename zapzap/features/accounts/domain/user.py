@@ -156,7 +156,7 @@ class User:
             cursor.execute(SQL)
             conn.commit()
         except Exception as e:
-            print(f"Erro ao verificar/criar a tabela {cls._table_name}: {e}")
+            logger.warning(f"Erro ao verificar/criar a tabela {cls._table_name}: {e}")
         finally:
             conn.close()
 
@@ -176,7 +176,7 @@ class User:
             id = cursor.execute("SELECT last_insert_rowid()").fetchone()[0]
             return User.select_by_id(id)
         except Exception as e:
-            print(e)
+            logger.warning("Account database operation failed: %s", e)
         finally:
             conn.close()
 
@@ -193,7 +193,7 @@ class User:
                 user.enable), user.zoomFactor, id])
             conn.commit()
         except Exception as e:
-            print(e)
+            logger.warning("Account database operation failed: %s", e)
         finally:
             conn.close()
 
@@ -211,7 +211,7 @@ class User:
                 users.append(
                     User(row[0], row[1], row[2], bool(row[3]), row[4]))
         except Exception as e:
-            print(e)
+            logger.warning("Account database operation failed: %s", e)
         finally:
             conn.close()
         return users
@@ -228,7 +228,7 @@ class User:
             if row:
                 return User(row[0], row[1], row[2], bool(row[3]), row[4])
         except Exception as e:
-            print(e)
+            logger.warning("Account database operation failed: %s", e)
         finally:
             conn.close()
 
@@ -242,7 +242,7 @@ class User:
             cursor.execute(SQL, [id])
             conn.commit()
         except Exception as e:
-            print(e)
+            logger.warning("Account database operation failed: %s", e)
         finally:
             conn.close()
 
@@ -258,7 +258,7 @@ class User:
             count = cursor.fetchone()[0]
             return count
         except Exception as e:
-            print(f"Erro ao contar os usuários: {e}")
+            logger.warning(f"Erro ao contar os usuários: {e}")
             return 0
         finally:
             conn.close()
@@ -301,7 +301,7 @@ class User:
         # Verifica o número de usuários cadastrados
         limit = User.user_limit()
         if User.count_users() >= limit:
-            print(f"""Limite de {
+            logger.warning(f"""Limite de {
                   limit} usuários atingido. Não é possível criar mais usuários.""")
             return None
 

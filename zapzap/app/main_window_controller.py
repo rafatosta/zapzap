@@ -275,14 +275,6 @@ class MainWindowController(MainWindowView):
         """Restaura as configurações salvas da janela e do sistema."""
         self.lifecycle.load_settings()
 
-    def _setup_toolbar(self):
-        """Ativa o toolBar com o menu de usuários (personalização futura)"""
-        self.toolbar = self.addToolBar("toolBar")
-        # Permitir apenas nas áreas direita e esquerda
-        self.toolbar.setAllowedAreas(
-            Qt.ToolBarArea.LeftToolBarArea | Qt.ToolBarArea.RightToolBarArea)
-        self.toolbar.addWidget(self.browser.frame)
-
     # === Conexões de Ações do Menu ===
     def _connect_menu_actions(self):
         """Conecta ações do menu às funções correspondentes."""
@@ -896,11 +888,6 @@ class MainWindowController(MainWindowView):
         return self.app_settings.open_page_id(
             self.app_settings.LANGUAGE_DOWNLOADS_PAGE_ID
         )
-
-    def open_language_download_settings(self):
-        """Open Settings directly on dictionary and language management."""
-        self.open_settings()
-        return self.app_settings.open_language_downloads()
 
     # === Eventos externos ===
     def xdgOpenChat(self, url):

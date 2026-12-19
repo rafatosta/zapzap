@@ -777,14 +777,6 @@ class DownloadManager:
         return None
 
     @staticmethod
-    def active_downloads():
-        return [
-            item["path"]
-            for item in DownloadManager.download_items()
-            if item.get("live") and item.get("path")
-        ]
-
-    @staticmethod
     def progress_summary():
         count = 0
         received_total = 0

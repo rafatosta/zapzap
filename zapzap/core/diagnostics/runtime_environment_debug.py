@@ -2,8 +2,6 @@ import configparser
 import json
 import os
 import re
-import shutil
-import subprocess
 import sys
 from datetime import datetime
 from importlib.metadata import PackageNotFoundError, version
@@ -65,13 +63,6 @@ class RuntimeEnvironmentDebug:
     # =========================================================
     def _get_env(self, key: str) -> str | None:
         return self.env.get(key)
-
-    def _safe_env(self) -> Dict[str, str]:
-        return {
-            key: " ".join(self._split_flags(value)) if key == "QTWEBENGINE_CHROMIUM_FLAGS" else value
-            for key, value in self.env.items()
-            if key in self._ENV_ALLOWLIST and value
-        }
 
     def _read_file(self, path: str) -> str | None:
         p = Path(path)
@@ -324,24 +315,6 @@ class RuntimeEnvironmentDebug:
             pass
         return metadata
 
-    def _command_output(self, command: list[str]) -> str | None:
-        if shutil.which(command[0]) is None:
-            return None
-        try:
-            result = subprocess.run(
-                command,
-                capture_output=True,
-                text=True,
-                timeout=0.5,
-                check=False,
-                env={**os.environ, "LC_ALL": "C"},
-            )
-        except (FileNotFoundError, OSError, subprocess.TimeoutExpired):
-            return None
-        if not result.stdout:
-            return None
-        return result.stdout.strip()
-
     def _process_details(self) -> Dict[str, Any]:
         details = {
             "graphics": self._graphics_session_summary(),
@@ -535,21 +508,6 @@ class RuntimeEnvironmentDebug:
     # =========================================================
     # Saídas
     # =========================================================
-    def print_debug_report(self) -> None:
-        report = self.build_report()
-
-        print("\n=== Runtime Environment Debug Report ===\n")
-        for section, values in report.items():
-            print(f"[{section}]")
-            if isinstance(values, dict):
-                for key, value in values.items():
-                    if isinstance(value, dict):
-                        print(f"  {key}:")
-                        for k, v in value.items():
-                            print(f"    {k}: {v}")
-                    elif value:
-                        print(f"  {key}: {value}")
-            print()
 
     def to_json(self, pretty: bool = True) -> str:
         return json.dumps(
@@ -558,7 +516,3 @@ class RuntimeEnvironmentDebug:
             ensure_ascii=False,
             sort_keys=True,
         )
-
-    def save_json(self, path: str) -> None:
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(self.to_json())

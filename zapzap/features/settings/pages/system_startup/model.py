@@ -1,7 +1,6 @@
 """Data access for the general settings page."""
 
 from zapzap.features.startup.autostart_manager import AutostartManager
-from zapzap.features.dictionaries.dictionaries_manager import DictionariesManager
 from zapzap.features.downloads.download_manager import DownloadManager
 from zapzap.core.config.settings.system import DisplayBackend, SystemSettings
 from zapzap.core.environment.setup_manager import SetupManager
@@ -62,24 +61,6 @@ class SystemStartupSettingsModel:
     @dont_use_native_dialog.setter
     def dont_use_native_dialog(self, value: bool) -> None:
         self._system_settings.dont_use_native_dialog = value
-
-    def get_dictionaries_path(self):
-        return DictionariesManager.get_path()
-
-    def list_dictionaries(self):
-        return DictionariesManager.list()
-
-    def get_current_dictionary(self):
-        return DictionariesManager.get_current_dict()
-
-    def set_dictionary_language(self, language):
-        DictionariesManager.set_lang(language)
-
-    def set_dictionary_path(self, path):
-        DictionariesManager.set_spell_folder(path)
-
-    def restore_dictionary_path(self):
-        return DictionariesManager.restore_default_path()
 
     def get_download_path(self):
         return DownloadManager.get_path()

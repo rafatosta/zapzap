@@ -11,7 +11,6 @@ from PyQt6.QtGui import QDesktopServices
 
 from zapzap.core.diagnostics.webengine_probe import probe
 from zapzap import __allowed_hosts__
-from zapzap.features.customizations.addons_manager import AddonsManager
 from zapzap.features.alerts.alert_manager import AlertManager
 from zapzap.features.customizations.customizations_manager import CustomizationsManager
 from zapzap.core.theme.theme_manager import ThemeManager
@@ -232,7 +231,7 @@ class PageController(QWebEnginePage):
                 self._force_dark_mode_fallback_active = False
                 return
 
-            print(
+            logger.warning(
                 "[ZapZap WAWeb Theme Controller] "
                 f"{message or 'Unable to set the WhatsApp Web Theme via JavaScript'}"
             )
@@ -263,7 +262,7 @@ class PageController(QWebEnginePage):
             return
 
         self._force_dark_mode_fallback_active = True
-        print(
+        logger.warning(
             f'[ZapZap WAWeb Theme Controller] Controller #{self.parent().page_index} '
             'activated ForceDarkMode fallback.'
         )
@@ -373,8 +372,6 @@ class PageController(QWebEnginePage):
     def _on_load_finished(self, success):
         """Ações realizadas após o carregamento da página."""
         if success:
-            # Injeta os addons
-            AddonsManager.inject_addons(self)
             self.apply_customizations()
 
             # Permite notificações automaticamente

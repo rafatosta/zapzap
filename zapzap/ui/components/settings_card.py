@@ -46,9 +46,6 @@ class SettingsCard(QFrame):
         self.layout.addWidget(subgroup)
         return subgroup
 
-    def add_space(self, width=10):
-        self.layout.addSpacing(width)
-
     def _apply_style(self):
         self.setStyleSheet("""
             QFrame#SettingsCard {

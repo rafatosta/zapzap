@@ -1,6 +1,9 @@
 from zapzap.core.environment.environment_manager import Packaging
 from zapzap.core.config.settings_manager import SettingsManager
 import os
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 class PathManager:
@@ -68,27 +71,8 @@ class PathManager:
         return None
 
     @staticmethod
-    def show_paths(packaging_type):
-        """Exibe os caminhos no formato ilustrativo para o usuário."""
-        paths = PathManager.get_paths(packaging_type)
-        if paths:
-            print(f"Caminho: {paths['path']}")
-            print(f"Caminho Padrão: {paths['default']}")
-            print(f"Caminho Ilustrativo: {paths['user_friendly']}")
-        else:
-            print("Tipo de empacotamento não encontrado.")
-
-    @staticmethod
-    def set_custom_path(packaging_type, new_path):
-        """Altera o caminho customizado e armazena no SettingsManager."""
-        SettingsManager.set(
-            f"""spellcheck/folder_{packaging_type.value}""", new_path)
-        print(
-            f"""Caminho customizado para {packaging_type.value} alterado para: {new_path}""")
-
-    @staticmethod
     def restore_default_path(packaging_type):
         """Restaura o caminho para o padrão removendo o customizado."""
         SettingsManager.remove(f"spellcheck/folder_{packaging_type.value}")
-        print(
+        logger.info(
             f"""Restaura caminho customizado para {packaging_type.value} restaurado para o padrão.""")

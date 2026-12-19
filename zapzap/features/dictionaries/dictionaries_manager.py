@@ -122,20 +122,6 @@ class DictionariesManager:
         return not DictionariesManager.uses_default_catalog()
 
     @staticmethod
-    def list_files():
-        """
-        Exibe no console os idiomas disponíveis no diretório de dicionários.
-        """
-        dictionaries_path = DictionariesManager.get_path()
-        if dictionaries_path and os.path.isdir(dictionaries_path):
-            print("Linguagens disponíveis:")
-            for file in os.listdir(dictionaries_path):
-                if file.endswith(".bdic"):
-                    print(file.replace(".bdic", ""))
-        else:
-            print("Caminho de dicionários não encontrado ou inválido.")
-
-    @staticmethod
     def list() -> list:
         """
         Retorna uma lista com os idiomas disponíveis no diretório de dicionários.
