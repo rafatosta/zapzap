@@ -237,6 +237,10 @@ releases and the AppStream metadata.
   the private `/tmp` keeps being used and the new launch still finds it. Add
   tests for the selection rules and the bootstrap order.
 
+- Complete the Spanish, French and European Portuguese translations (#1097,
+  #1096, #1089) and recompile their catalogs, which the translation pull
+  requests left out.
+
 ## [7.5.1] - 2026-10-15
 
 ### Added
