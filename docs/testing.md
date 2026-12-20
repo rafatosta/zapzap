@@ -157,7 +157,7 @@ documente o que ele protege.
 | `test_do_not_disturb_monitor.py` | detecção do Não Perturbe (`Inhibited` e `show-banners`), transições e leitura tolerante de respostas D-Bus |
 | `test_notification_sound_guard.py` | script que silencia só o toque de mensagem (WebEngine real: voz, vídeo, chamada e anexados passam) e propagação do Não Perturbe a todas as contas, sem ler o estado real do desktop |
 | `test_notification_sound_setting.py` | mapeamento de som e tipos dos hints Portal/Freedesktop |
-| `test_notification_window_activation.py` | conexão QtDBus, tokens Portal/Wayland, startup X11, foco e limpeza |
+| `test_notification_window_activation.py` | conexão QtDBus, tokens Portal/Wayland, startup X11, foco e limpeza, e o caminho único do clique na notificação até a janela e a conta (`account_activation`) |
 | `test_notifications_settings_ui.py` | rótulos, dependências, privacidade, som e lembrete de apoio |
 | `test_performance_experimental_settings_ui.py` | perfis de renderização, controles manuais, migração e reinício |
 | `test_permissions_settings_ui.py` | grupos e ações globais/individuais de permissões |

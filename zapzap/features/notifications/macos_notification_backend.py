@@ -14,6 +14,7 @@ from PyQt6.QtWidgets import QApplication, QSystemTrayIcon
 from PyQt6.QtWebEngineCore import QWebEngineNotification
 
 from zapzap.core.config.settings_manager import SettingsManager
+from zapzap.features.notifications.account_activation import activate_account
 from zapzap.features.notifications.macos_native_notifications import NativeMacNotifications
 
 if TYPE_CHECKING:
@@ -195,15 +196,8 @@ class MacosNotificationBackend(QObject):
 
     @staticmethod
     def _activate(page, notification):
-        application = QApplication.instance()
-        main = application.getWindow() if application is not None else None
-        if not main:
-            return
-        main.show()
-        main.raise_()
-        main.activateWindow()
-        main.browser.activate_account(page.user.id)
-        notification.click()
+        if activate_account(page.user.id):
+            notification.click()
 
     def _notify_legacy(self, page, notification, title, message):
         from zapzap.features.tray.sys_tray_manager import SysTrayManager

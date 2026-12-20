@@ -289,6 +289,14 @@ releases and the AppStream metadata.
   Showing an account that is still waiting loads it immediately, and an
   account added later loads at once. No account is suspended.
 
+- Route every notification click through
+  `features/notifications/account_activation.py`. The Portal, Freedesktop,
+  Windows and macOS backends each looked up the main window with
+  `QApplication.instance().getWindow()` and called the browser themselves;
+  they now pass only the account id and, on Linux, the activation token. The
+  Freedesktop backend also no longer fails when a click arrives while there
+  is no main window. Cover the shared path with regression tests.
+
 ## [7.5.1] - 2026-10-15
 
 ### Added

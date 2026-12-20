@@ -752,6 +752,11 @@ seleciona um backend:
 | Windows | backend Windows |
 | macOS | backend macOS |
 
+O clique em qualquer notificação passa por `account_activation.activate_account`:
+é o único ponto que localiza a janela principal, a apresenta (no Linux com
+`window_activation.activate_window` e o token de ativação recebido) e seleciona
+a conta pelo `User.id`. Os backends não consultam a janela nem o navegador.
+
 No macOS, o backend Qt é o padrão. A ponte nativa só é inicializada quando o
 processo recebe `ZAPZAP_EXPERIMENTAL_NATIVE_NOTIFICATIONS=1`; variável ausente ou
 outro valor mantém Qt, sem carregar a biblioteca nem instalar o delegate

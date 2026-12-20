@@ -168,7 +168,7 @@ class PortalNotificationBackendTests(QtTestCase):
         app.getWindow.return_value = main_window
 
         with patch(
-            "zapzap.features.notifications.portal_notification_backend."
+            "zapzap.features.notifications.account_activation."
             "QApplication.instance",
             return_value=app,
         ):
@@ -203,7 +203,7 @@ class PortalNotificationBackendTests(QtTestCase):
 
         with (
             patch(
-                "zapzap.features.notifications.portal_notification_backend."
+                "zapzap.features.notifications.account_activation."
                 "QApplication.instance",
                 return_value=app,
             ),

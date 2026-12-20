@@ -14,9 +14,9 @@ from PyQt6.QtDBus import (
     QDBusVariant,
 )
 from PyQt6.QtWebEngineCore import QWebEngineNotification
-from PyQt6.QtWidgets import QApplication
 
 from zapzap.features.notifications.freedesktop_notification_backend import IconRenderer
+from zapzap.features.notifications.account_activation import activate_account
 from zapzap.features.notifications.window_activation import (
     activate_window,
     portal_activation_token,
@@ -278,21 +278,12 @@ class PortalNotificationBackend(QObject):
             return
 
         try:
-            app = QApplication.instance()
-            if not app:
-                return
-
-            main_window = app.getWindow()
-            if not main_window:
-                return
-
-            activate_window(
-                main_window,
+            if not activate_account(
+                page.user.id if page is not None else None,
                 portal_activation_token(parameters),
-            )
-
-            if page is not None:
-                main_window.browser.activate_account(page.user.id)
+                present=activate_window,
+            ):
+                return
 
             if notification:
                 notification.click()

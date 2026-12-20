@@ -306,5 +306,53 @@ class FreedesktopQtDBusConnectionTests(unittest.TestCase):
         self.assertIsNone(connection.interface)
 
 
+class AccountActivationTests(unittest.TestCase):
+    """The single path from a notification click to the window and account."""
+
+    def _application(self, window):
+        application = MagicMock()
+        application.getWindow.return_value = window
+        return patch(
+            "zapzap.features.notifications.account_activation."
+            "QApplication.instance",
+            return_value=application,
+        )
+
+    def test_presents_the_window_then_selects_the_account(self):
+        from zapzap.features.notifications.account_activation import (
+            activate_account,
+        )
+        window = MagicMock()
+        present = MagicMock(side_effect=lambda w, token: window.presented(token))
+        with self._application(window):
+            self.assertTrue(activate_account(42, "token", present=present))
+        self.assertEqual(window.method_calls, [
+            call.presented("token"), call.browser.activate_account(42),
+        ])
+
+    def test_default_presentation_shows_raises_and_activates(self):
+        from zapzap.features.notifications.account_activation import (
+            activate_account,
+        )
+        window = MagicMock()
+        with self._application(window):
+            activate_account(7)
+        self.assertEqual(window.method_calls, [
+            call.show(), call.raise_(), call.activateWindow(),
+            call.browser.activate_account(7),
+        ])
+
+    def test_without_account_only_presents_and_without_window_does_nothing(self):
+        from zapzap.features.notifications.account_activation import (
+            activate_account,
+        )
+        window = MagicMock()
+        with self._application(window):
+            self.assertTrue(activate_account(None))
+        window.browser.activate_account.assert_not_called()
+        with self._application(None):
+            self.assertFalse(activate_account(3))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

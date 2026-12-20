@@ -30,19 +30,15 @@ class WindowsNotificationBackend:
         message: str,
     ):
         from zapzap.features.tray.sys_tray_manager import SysTrayManager
-        from PyQt6.QtWidgets import QApplication
+        from zapzap.features.notifications.account_activation import (
+            activate_account,
+        )
 
         tray: QSystemTrayIcon = SysTrayManager.instance()._tray
 
         def _on_message_clicked():
-            main = QApplication.instance().getWindow()
-            if not main:
-                return
-            main.show()
-            main.raise_()
-            main.activateWindow()
-            main.browser.activate_account(page.user.id)
-            notification.click()
+            if activate_account(page.user.id):
+                notification.click()
 
         # Disconnect any previous one-shot connection to avoid stacking
         try:

@@ -24,11 +24,11 @@ from PyQt6.QtDBus import (
     QDBusVariant,
 )
 from PyQt6.QtGui import QPainter, QImage, QBrush, QPen
-from PyQt6.QtWidgets import QApplication
 from PyQt6.QtWebEngineCore import QWebEngineNotification
 
 from zapzap.assets.icons.tray_icon import TrayIcon
 from zapzap.core.config.settings_manager import SettingsManager
+from zapzap.features.notifications.account_activation import activate_account
 from zapzap.features.notifications.window_activation import activate_window
 from zapzap import __appname__
 
@@ -516,10 +516,10 @@ class FreedesktopNotificationBackend:
         notify.setIconPath(icon_path)  # 👈 ESSENCIAL
 
         def on_click(activation_token=None):
-            main = QApplication.instance().getWindow()
-            activate_window(main, activation_token)
-            main.browser.activate_account(page.user.id)
-            notification.click()
+            if activate_account(
+                page.user.id, activation_token, present=activate_window
+            ):
+                notification.click()
 
         notify.add_action("default", "", on_click)
 
