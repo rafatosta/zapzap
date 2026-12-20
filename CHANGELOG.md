@@ -75,6 +75,14 @@ releases and the AppStream metadata.
 
 ### Fixed
 
+- Let the macOS app ask for the microphone and camera (#993): the bundle's
+  `Info.plist` now declares `NSMicrophoneUsageDescription` and
+  `NSCameraUsageDescription`, without which macOS denied capture silently.
+- Give the macOS app its icon (#940): the new `build-icon.sh` renders the
+  app SVG into an `.icns` with QtSvg and `iconutil`, and the spec passes it
+  to the bundle and stops the build when it is missing. The spec test checks
+  both keys and the icon, and renders every iconset size.
+
 - Select the system-language spell checker dictionary on first launch (#911).
   When only unrelated dictionaries were installed, the first one (English
   (Australia)) was saved as the selection before the system dictionary was
