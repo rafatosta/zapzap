@@ -44,10 +44,14 @@ SCREEN_SHARING_OVERRIDES = ("EGL_PLATFORM", "XDG_SESSION_TYPE", "WAYLAND_DISPLAY
 # Screen sharing on Linux also turns GPU acceleration off: with the surfaceless
 # EGL platform the page stayed blank on an Intel + NVIDIA laptop with an HDMI
 # display connected, and software rendering kept both the page and sharing
-# working there. The marker says ZapZap added the flag, so an in-app restart
-# with sharing off gives the GPU back.
+# working there. An in-app restart composes the flags from the original
+# value, so turning sharing off gives the GPU back.
 DISABLE_GPU_FLAG = "--disable-gpu"
-SCREEN_SHARING_GPU_MARKER = "ZAPZAP_SCREEN_SHARING_DISABLED_GPU"
+
+# The in-app restart starts a child that inherits the composed flags. The
+# value ZapZap was started with is kept here so each start composes from it
+# instead of treating the previous process's flags as the user's own.
+ORIGINAL_CHROMIUM_FLAGS_MARKER = "ZAPZAP_ORIGINAL_CHROMIUM_FLAGS"
 
 
 def update_chromium_flag(
@@ -177,12 +181,16 @@ class SetupManager:
         # --------------------------------------------------
         # Flags do Chromium (Qt WebEngine)
         # --------------------------------------------------
-        existing_flags = environ.get("QTWEBENGINE_CHROMIUM_FLAGS", "")
+        existing_flags = environ.get(
+            ORIGINAL_CHROMIUM_FLAGS_MARKER,
+            environ.get("QTWEBENGINE_CHROMIUM_FLAGS", ""),
+        )
         settings_flags = SettingsManager.get("QTWEBENGINE_CHROMIUM_FLAGS", "")
         if not isinstance(existing_flags, str):
             existing_flags = ""
         if not isinstance(settings_flags, str):
             settings_flags = ""
+        environ[ORIGINAL_CHROMIUM_FLAGS_MARKER] = existing_flags
 
         flags = []
 
@@ -191,10 +199,7 @@ class SetupManager:
                 flags.append(flag)
 
         if existing_flags:
-            inherited = existing_flags.split()
-            if environ.pop(SCREEN_SHARING_GPU_MARKER, None):
-                inherited = [f for f in inherited if f != DISABLE_GPU_FLAG]
-            flags.extend(inherited)
+            flags.extend(existing_flags.split())
 
         if settings_flags:
             flags.extend(settings_flags.split())
@@ -222,7 +227,6 @@ class SetupManager:
             and DISABLE_GPU_FLAG not in flags
         ):
             add_flag(DISABLE_GPU_FLAG)
-            environ[SCREEN_SHARING_GPU_MARKER] = "1"
 
         if SettingsManager.get("performance/auto_gpu_workaround", True):
             has_render_node_override = any(

@@ -24,6 +24,17 @@ releases and the AppStream metadata.
   set again on every pass. Add a regression test that watches a settled
   compact list for DOM writes.
 
+- Rebuild the Chromium flags on a restart from the restart bar. The new
+  process inherited the Chromium flags the old one had built and treated them
+  as the user's own, so turning off an option such as in-process GPU, process
+  per site, Disable GPU or the JavaScript memory limit kept its flag until a
+  cold start. ZapZap now keeps the flags it was started with in
+  `ZAPZAP_ORIGINAL_CHROMIUM_FLAGS` and composes from them at every start. The
+  environment variables that some options set (`QT_OPENGL` for software
+  rendering, `QTWEBENGINE_FORCE_USE_GBM`, the accessibility switches) are
+  still inherited until a cold start. Add regression tests and document the
+  composition.
+
 ## [7.5.3] - 2026-12-21
 
 ### Changed
