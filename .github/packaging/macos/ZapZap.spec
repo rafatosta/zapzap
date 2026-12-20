@@ -1,4 +1,4 @@
-"""Repository-relative Mac bundle; native bridge is built by build-native.sh."""
+"""Repository-relative Mac bundle; build-native.sh and build-icon.sh run first."""
 import ast
 from pathlib import Path
 
@@ -15,6 +15,9 @@ version = next(
 bridge = source / "build" / "native" / "libZapZapNotifications.dylib"
 if not bridge.is_file():
     raise SystemExit("Run .github/packaging/macos/build-native.sh before PyInstaller")
+icon = source / "build" / "icon" / "ZapZap.icns"
+if not icon.is_file():
+    raise SystemExit("Run .github/packaging/macos/build-icon.sh before PyInstaller")
 
 a = Analysis(
     [str(source / "zapzap" / "__main__.py")],
@@ -37,11 +40,16 @@ exe = EXE(
 )
 coll = COLLECT(exe, a.binaries, a.datas, name="ZapZap")
 app = BUNDLE(
-    coll, name="ZapZap.app", bundle_identifier="ZapZap",
+    coll, name="ZapZap.app", bundle_identifier="ZapZap", icon=str(icon),
     info_plist={
         "CFBundleShortVersionString": version,
         "CFBundleVersion": version,
         "NSHighResolutionCapable": True,
         "NSUserActivityTypes": ["INSendMessageIntent"],
+        # Without these keys macOS denies capture without asking (#993).
+        "NSMicrophoneUsageDescription":
+            "ZapZap uses the microphone for WhatsApp voice messages and calls.",
+        "NSCameraUsageDescription":
+            "ZapZap uses the camera for WhatsApp video calls and photos.",
     },
 )

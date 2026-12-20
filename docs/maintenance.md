@@ -103,8 +103,11 @@ do Flathub bloqueiam a publicação).
   depois de movê-lo, em x86_64 e aarch64.
 - **macOS:** `build-native.sh` compila `macos_notifications.m` (deployment
   target 12.0, warnings como erro) e `build.sh` passa `ZapZap.spec` ao
-  PyInstaller. O spec deriva caminhos do checkout, exige a dylib e declara
-  `INSendMessageIntent`. Cada arquitetura compila no runner nativo, sem
+  PyInstaller. `build-icon.sh` renderiza `share/icons/com.rtosta.zapzap.svg`
+  com QtSvg num iconset e gera o `.icns` com `iconutil`. O spec deriva
+  caminhos do checkout, exige a dylib e o `.icns`, declara
+  `INSendMessageIntent` e as descrições de uso de microfone e câmera, sem as
+  quais o macOS nega a captura sem perguntar. Cada arquitetura compila no runner nativo, sem
   bibliotecas pré-compiladas ou caminhos de `/Applications`. O backend Qt
   continua padrão; nunca ative o opt-in nativo num build.
 - **Windows:** matriz nativa `x86_64`/`arm64`; runner, `setup-python`,

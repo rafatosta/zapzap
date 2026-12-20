@@ -23,6 +23,9 @@ rm -rf dist build
 echo "# === Compiling native notification bridge ==="
 bash .github/packaging/macos/build-native.sh
 
+echo "# === Building app icon ==="
+bash .github/packaging/macos/build-icon.sh
+
 echo "# === Running PyInstaller ==="
 python -m PyInstaller \
     --noconfirm \
