@@ -35,6 +35,7 @@ SOUND_GUARD_SCRIPT_NAME = "zapzap_notification_sound_guard"
 PDF_CLICK_SCRIPT_NAME = "zapzap_pdf_click_controller"
 THEME_CONTROLLER_SCRIPT_NAME = "zapzap_web_theme_controller"
 RESIZABLE_CHAT_LIST_SCRIPT_NAME = "zapzap_resizable_chat_list"
+NATIVE_NAVIGATION_SCRIPT_NAME = "zapzap_native_navigation"
 CTRL_ARROW_FIX_SCRIPT_NAME = "ctrl_arrow_visual_navigation_fix"
 WEBRTC_SHIELD_SCRIPT_NAME = "webrtc_shield"
 
@@ -138,6 +139,27 @@ class WhatsAppSession:
         if source:
             install_script(self.profile, RESIZABLE_CHAT_LIST_SCRIPT_NAME, source)
 
+    def set_native_navigation(self, enabled: bool) -> None:
+        """Register the native navigation controller for the next documents.
+
+        It stays registered while disabled so that turning the single-column
+        sidebar back on works without a reload; disabled, it only reports.
+        """
+        source = self.native_navigation_source(enabled)
+        if source:
+            install_script(self.profile, NATIVE_NAVIGATION_SCRIPT_NAME, source)
+
+    @staticmethod
+    def native_navigation_source(enabled: bool) -> str:
+        try:
+            return read_script(
+                "native_navigation.js",
+                commands.native_navigation_placeholders(enabled),
+            )
+        except OSError:
+            logger.exception("Failed to read the native navigation script")
+            return ""
+
     @staticmethod
     def resizable_chat_list_source() -> str:
         try:
@@ -181,6 +203,19 @@ class WhatsAppSession:
 
     def compact_chat_list(self) -> None:
         self.run(commands.compact_chat_list())
+
+    def apply_native_navigation_now(self, enabled: bool) -> None:
+        """Start or stop the native navigation controller in the loaded page."""
+        if enabled:
+            # Boots the controller, or re-enables the one already running.
+            source = self.native_navigation_source(True)
+            if source:
+                self.run(source)
+        else:
+            self.run(commands.set_native_navigation_enabled(False))
+
+    def open_native_destination(self, destination: str) -> None:
+        self.run(commands.open_native_destination(destination))
 
     def paste_plain_text(self, text: str, callback: Callable) -> None:
         """Insert ``text``; ``callback`` receives True when it was inserted."""

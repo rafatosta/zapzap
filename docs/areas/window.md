@@ -68,11 +68,42 @@ Onde: `app/main_window_controller.py`, `app/window_lifecycle.py`,
   independentes entre si e da sidebar do ZapZap (`system/sidebar`); ambos
   `False` por padrão.
 
+## Sidebar de coluna única
+
+Ligada por padrão (`system/unified_sidebar_enabled`, interruptor em
+Aparência > Interface). `UnifiedSidebarController`
+(`features/browser/shell/unified_sidebar.py`) só decide o que a coluna Qt
+mostra; botões em `BrowserSidebar`, ações no `BrowserController`.
+
+```text
+native_navigation.js -> zapZapBridge -> WebView.native_navigation (validado)
+   -> BrowserController -> UnifiedSidebarController.apply() -> arrange_actions()
+```
+
+- Três layouts: **unificado** (conta atual achou todos os destinos: Conversas,
+  Chamadas, Status, fixados, contextuais, Silenciar, Mais, Configurações,
+  Perfil; a página esconde a coluna nativa), **fallback** (preferência ligada
+  e algum destino faltando: contas, Nova conta, fixados do ZapZap,
+  contextuais, Silenciar, Mais, Configurações; a coluna do WhatsApp fica) e
+  **original** (preferência desligada, ordem de antes).
+- O estado é por conta e por documento: `loadStarted` volta a "não
+  disponível", e trocar para grade, doações ou outra conta reaplica.
+- Downloads só aparece com download ativo, por mais 2 min após terminar ou
+  fixado; atualização só com versão nova. Os dois sempre estão no Mais.
+- Itens fixados: IDs estáveis em `system/unified_sidebar_pinned` (padrão
+  `["communities"]`), nunca rótulos. Fixar e desafixar ficam no submenu
+  "Pin to the sidebar" do Mais.
+- Contas mostram o número de não lidas no avatar só neste modo; com a opção
+  desligada, volta o ponto.
+- Nova conversa sai da coluna (o WhatsApp tem o botão); Ajuda do Flatpak vai
+  para o Mais.
+
 ## Testes
 
-`test_window_state_restore.py`, `test_native_titlebar_theme.py`,
+`test_unified_sidebar.py`, `test_window_state_restore.py`, `test_native_titlebar_theme.py`,
 `test_main_window_shortcuts.py`, `test_quick_access_integration.py`,
 `test_quick_access_panels_ui.py`, `test_appearance_settings_ui.py`. Manual:
 [barra de título](../manual-checks.md#barra-de-título-nativa),
 [painel flutuante](../manual-checks.md#painel-flutuante-de-acesso-rápido),
-[seletor integrado](../manual-checks.md#seletor-integrado-de-contas).
+[seletor integrado](../manual-checks.md#seletor-integrado-de-contas),
+[sidebar de coluna única](../manual-checks.md#sidebar-de-coluna-única).

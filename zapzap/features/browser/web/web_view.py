@@ -70,6 +70,8 @@ logger = logging.getLogger(__name__)
 
 class WebView(QWebEngineView):
     integrated_selector_requested = pyqtSignal(object)
+    # Validated dict from commands.native_navigation_state().
+    native_navigation_changed = pyqtSignal(object)
     update_button_signal = pyqtSignal(int, int)  # Sinal para atualizar botões
 
     QWEBENGINE_CACHE_TYPES = {
@@ -123,6 +125,8 @@ class WebView(QWebEngineView):
         self._web_channel_bridge = None
         self._integrated_selector_enabled = AppearanceSettings().integrated_account_selector_enabled
         self._integrated_other_unread = False
+        self._unified_sidebar_enabled = AppearanceSettings().unified_sidebar_enabled
+        self._native_navigation = commands.native_navigation_state(None)
 
         # In-memory only: last directory chosen with Save As for this
         # conversation. Never persisted.
@@ -183,6 +187,7 @@ class WebView(QWebEngineView):
             return
         self.titleChanged.connect(self._on_title_changed)
         self.loadFinished.connect(self._on_load_finished)
+        self.loadStarted.connect(self._reset_native_navigation)
         ThemeManager.instance().theme_changed.connect(self.apply_theme)
         self._signals_configured = True
 
@@ -368,6 +373,9 @@ class WebView(QWebEngineView):
         bridge.theme_failed.connect(self._on_theme_controller_failure)
         bridge.quick_accounts_ready.connect(self._sync_integrated_selector)
         bridge.quick_accounts_clicked.connect(self._on_quick_accounts_clicked)
+        on_navigation = getattr(self, "_on_native_navigation_state", None)
+        if on_navigation is not None:
+            bridge.native_navigation_changed.connect(on_navigation)
 
     def _reapply_app_theme(self):
         """WhatsApp Web always follows ZapZap's theme, never its own setting."""
@@ -403,6 +411,53 @@ class WebView(QWebEngineView):
         self._whatsapp().set_quick_accounts_state(
             self._integrated_selector_enabled, self._integrated_other_unread
         )
+
+    @property
+    def native_navigation(self) -> dict:
+        """Last validated state of WhatsApp's own navigation column."""
+        return self._native_navigation
+
+    def _on_native_navigation_state(self, raw):
+        if self._shutting_down:
+            return
+        state = commands.native_navigation_state(raw)
+        if not self._unified_sidebar_enabled:
+            state["available"] = False
+        if state != self._native_navigation:
+            self._native_navigation = state
+            self.native_navigation_changed.emit(state)
+
+    def _reset_native_navigation(self):
+        """A new document starts with WhatsApp's own column on screen."""
+        if self._shutting_down:
+            return
+        state = commands.native_navigation_state(None)
+        if state != self._native_navigation:
+            self._native_navigation = state
+            self.native_navigation_changed.emit(state)
+
+    def set_unified_sidebar_enabled(self, enabled: bool) -> None:
+        """Hand WhatsApp's navigation to the ZapZap sidebar, or give it back."""
+        enabled = bool(enabled)
+        self._unified_sidebar_enabled = enabled
+        if self.profile is None or self.whatsapp_page is None or self._shutting_down:
+            return
+        session = self._whatsapp()
+        session.set_native_navigation(enabled)
+        session.apply_native_navigation_now(enabled)
+        if not enabled:
+            self._reset_native_navigation()
+
+    def open_native_destination(self, destination: str) -> bool:
+        """Open Chats, Calls, Status... through WhatsApp's own hidden button."""
+        if (
+            self.whatsapp_page is None
+            or self._shutting_down
+            or destination not in self._native_navigation["found"]
+        ):
+            return False
+        self._whatsapp().open_native_destination(destination)
+        return True
 
     def set_resizable_chat_list_enabled(self, enabled: bool) -> None:
         """Turn chat list resizing on or off in the loaded page and on reloads."""
@@ -464,6 +519,7 @@ class WebView(QWebEngineView):
         self._install_resizable_chat_list(
             AppearanceSettings().resizable_chat_list_enabled
         )
+        self._whatsapp().set_native_navigation(self._unified_sidebar_enabled)
         self._request_initial_load()
 
     def _request_initial_load(self):

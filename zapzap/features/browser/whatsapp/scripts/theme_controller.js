@@ -566,6 +566,10 @@
             try {
                 new QWebChannel(qt.webChannelTransport, (channel) => {
                     this.bridge = channel.objects && channel.objects.zapZapBridge;
+                    // One QWebChannel per transport: other ZapZap scripts
+                    // (native_navigation.js) reuse this bridge.
+                    window._zapZapBridge = this.bridge;
+                    window.dispatchEvent(new Event("zapzap-bridge-ready"));
                     QuickAccountsController.setBridge(this.bridge);
                     this._notifyInjectionSuccess();
                 });

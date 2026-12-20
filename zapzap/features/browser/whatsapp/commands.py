@@ -140,6 +140,102 @@ def set_quick_accounts_state(visible: bool, other_unread: bool) -> str:
     )
 
 
+# Destinations of WhatsApp Web's own navigation column, by stable ID. The
+# order is the order of the single-column sidebar and its "More" menu.
+NATIVE_DESTINATIONS = (
+    "chats",
+    "calls",
+    "status",
+    "communities",
+    "channels",
+    "meta_ai",
+    "media",
+    "settings",
+    "profile",
+)
+# The native column is hidden only when all of these were found. Meta AI and
+# Media exist only in some regions and builds, so they are optional.
+REQUIRED_NATIVE_DESTINATIONS = (
+    "chats",
+    "calls",
+    "status",
+    "communities",
+    "channels",
+    "settings",
+    "profile",
+)
+_MAX_BADGE = 9999
+
+
+def native_navigation_state(raw) -> dict:
+    """Validate the state ``native_navigation.js`` reports.
+
+    Anything unexpected turns into "not available", which keeps WhatsApp's
+    own column on screen and the sidebar in its fallback layout.
+    """
+    state = {
+        "available": False,
+        "found": (),
+        "active": None,
+        "counts": {},
+    }
+    try:
+        data = json.loads(raw) if isinstance(raw, str) else None
+    except ValueError:
+        data = None
+    if not isinstance(data, dict):
+        return state
+    found = data.get("found")
+    found = tuple(
+        destination for destination in NATIVE_DESTINATIONS
+        if isinstance(found, list) and destination in found
+    )
+    counts = {}
+    raw_counts = data.get("counts")
+    if isinstance(raw_counts, dict):
+        for destination in found:
+            value = raw_counts.get(destination)
+            if isinstance(value, int) and not isinstance(value, bool) and value > 0:
+                counts[destination] = min(value, _MAX_BADGE)
+    active = data.get("active")
+    state.update(
+        available=(
+            data.get("available") is True
+            and all(item in found for item in REQUIRED_NATIVE_DESTINATIONS)
+        ),
+        found=found,
+        active=active if active in found else None,
+        counts=counts,
+    )
+    return state
+
+
+def native_navigation_placeholders(enabled: bool) -> dict:
+    """Values baked into ``native_navigation.js`` when it is registered."""
+    return {
+        "{enabled}": json.dumps(bool(enabled)),
+        "{required}": json.dumps(list(REQUIRED_NATIVE_DESTINATIONS)),
+    }
+
+
+def set_native_navigation_enabled(enabled: bool) -> str:
+    """Start or stop the native navigation controller in the loaded page."""
+    return (
+        "window._zapZapNativeNavigation && "
+        f"window._zapZapNativeNavigation.setEnabled({json.dumps(bool(enabled))});"
+    )
+
+
+def open_native_destination(destination: str) -> str:
+    """Click one of WhatsApp's own navigation items, by stable ID."""
+    if destination not in NATIVE_DESTINATIONS:
+        raise ValueError(f"Unknown WhatsApp destination: {destination!r}")
+    return (
+        "window._zapZapNativeNavigation ? "
+        f"window._zapZapNativeNavigation.open({json.dumps(destination)}) : false;"
+    )
+
+
 def destroy_resizable_chat_list() -> str:
     return (
         "window._zapZapResizableChatList && "

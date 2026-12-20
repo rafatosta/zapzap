@@ -49,6 +49,16 @@ class AppearanceSettingsView(SettingsPage):
             _("Browser sidebar"),
             _("Show account navigation in the browser shell."),
         )
+        self.unified_sidebar_row = SettingsSwitchRow(
+            _("Single-column sidebar"),
+            _(
+                "Show WhatsApp's Chats, Calls, Status and Communities in the "
+                "ZapZap sidebar and hide WhatsApp's own column. If WhatsApp "
+                "Web changes and a destination is not found, both columns "
+                "stay visible."
+            ),
+        )
+        self._configure_row_accessibility(self.unified_sidebar_row)
         self.mainwindow_menu_row = SettingsSwitchRow(
             _("Menu bar"),
             _("Show the main window menu bar."),
@@ -72,10 +82,12 @@ class AppearanceSettingsView(SettingsPage):
             [f"{scale} %" for scale in range(50, 201, 5)],
         )
         self.browser_sidebar = self.browser_sidebar_row.checkbox
+        self.unified_sidebar = self.unified_sidebar_row.checkbox
         self.mainwindow_menu = self.mainwindow_menu_row.checkbox
         self.resizable_chat_list = self.resizable_chat_list_row.checkbox
         self.scaleComboBox = self.scale_row.combo
         card.add_row(self.browser_sidebar_row)
+        card.add_row(self.unified_sidebar_row)
         card.add_row(self.mainwindow_menu_row)
         card.add_row(self.resizable_chat_list_row)
         card.add_row(self.compact_chat_list_row)

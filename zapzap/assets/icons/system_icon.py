@@ -42,8 +42,8 @@ class SystemIcon:
         ),
         "update_available": (
             """
-            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="{fill_color}" viewBox="0 0 256 256">
-                <path d="M128 24a8 8 0 0 1 8 8v96.7l26.3-26.4a8 8 0 0 1 11.4 11.4l-40 40a8 8 0 0 1-11.4 0l-40-40a8 8 0 0 1 11.4-11.4L120 128.7V32a8 8 0 0 1 8-8Zm88 136a8 8 0 0 0-8 8v40H48v-40a8 8 0 0 0-16 0v40a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16v-40a8 8 0 0 0-8-8Z"/>
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" stroke="{fill_color}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 256 256">
+                <circle cx="128" cy="128" r="96"/><path d="M128 172V88M92 120l36-36 36 36"/>
             </svg>
             """
         ),
@@ -148,7 +148,77 @@ class SystemIcon:
         "download": (
             """
             <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="{fill_color}" viewBox="0 0 256 256">
-                <path d="M224,152v56a16,16,0,0,1-16,16H48a16,16,0,0,1-16-16V152a8,8,0,0,1,16,0v56H208V152a8,8,0,0,1,16,0ZM93.66,93.66,120,67.31V152a8,8,0,0,0,16,0V67.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,93.66Z"/>
+                <path d="M128 24a8 8 0 0 1 8 8v96.7l26.3-26.4a8 8 0 0 1 11.4 11.4l-40 40a8 8 0 0 1-11.4 0l-40-40a8 8 0 0 1 11.4-11.4L120 128.7V32a8 8 0 0 1 8-8Zm88 136a8 8 0 0 0-8 8v40H48v-40a8 8 0 0 0-16 0v40a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16v-40a8 8 0 0 0-8-8Z"/>
+            </svg>
+            """
+        ),
+        "nav_chats": (
+            """
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" stroke="{fill_color}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 256 256">
+                <path d="M128 32a96 96 0 0 0-83.3 143.8L32 224l48.2-12.7A96 96 0 1 0 128 32Z"/>
+            </svg>
+            """
+        ),
+        "nav_calls": (
+            """
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" stroke="{fill_color}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 256 256">
+                <path d="M92 40H60a20 20 0 0 0-20 20c0 86 70 156 156 156a20 20 0 0 0 20-20v-32l-48-20-24 24c-26-12-48-34-60-60l24-24Z"/>
+            </svg>
+            """
+        ),
+        "nav_status": (
+            """
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" stroke="{fill_color}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 256 256">
+                <circle cx="128" cy="128" r="96" stroke-dasharray="44 18"/><circle cx="128" cy="128" r="44"/>
+            </svg>
+            """
+        ),
+        "nav_communities": (
+            """
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" stroke="{fill_color}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 256 256">
+                <circle cx="128" cy="92" r="32"/><path d="M68 204c8-34 32-56 60-56s52 22 60 56"/><circle cx="56" cy="112" r="20"/><circle cx="200" cy="112" r="20"/><path d="M24 188c4-18 16-30 32-32M232 188c-4-18-16-30-32-32"/>
+            </svg>
+            """
+        ),
+        "nav_channels": (
+            """
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" stroke="{fill_color}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 256 256">
+                <circle cx="128" cy="128" r="16"/><path d="M88 88a56 56 0 0 0 0 80M168 88a56 56 0 0 1 0 80M60 60a96 96 0 0 0 0 136M196 60a96 96 0 0 1 0 136"/>
+            </svg>
+            """
+        ),
+        "nav_meta_ai": (
+            """
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" stroke="{fill_color}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 256 256">
+                <circle cx="128" cy="128" r="92"/><circle cx="128" cy="128" r="52"/>
+            </svg>
+            """
+        ),
+        "nav_media": (
+            """
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" stroke="{fill_color}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 256 256">
+                <rect x="36" y="48" width="184" height="160" rx="16"/><circle cx="96" cy="100" r="16"/><path d="M36 176l60-60 48 48 32-32 44 44"/>
+            </svg>
+            """
+        ),
+        "nav_settings": (
+            """
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" stroke="{fill_color}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 256 256">
+                <circle cx="128" cy="128" r="36"/><path d="M128 24v32M128 200v32M24 128h32M200 128h32M54.5 54.5l22.6 22.6M178.9 178.9l22.6 22.6M54.5 201.5l22.6-22.6M178.9 77.1l22.6-22.6"/>
+            </svg>
+            """
+        ),
+        "nav_profile": (
+            """
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" stroke="{fill_color}" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 256 256">
+                <circle cx="128" cy="128" r="96"/><circle cx="128" cy="112" r="36"/><path d="M66 198c14-26 36-40 62-40s48 14 62 40"/>
+            </svg>
+            """
+        ),
+        "more": (
+            """
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="{fill_color}" viewBox="0 0 256 256">
+                <circle cx="60" cy="128" r="16"/><circle cx="128" cy="128" r="16"/><circle cx="196" cy="128" r="16"/>
             </svg>
             """
         ),

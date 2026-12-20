@@ -25,6 +25,7 @@ from zapzap.core.config.settings.system import SystemSettings
 from zapzap.core.environment.setup_manager import SetupManager
 from zapzap.features.tray.sys_tray_manager import SysTrayManager
 from zapzap.features.browser.shell.browser_view import BrowserView
+from zapzap.features.browser.shell.unified_sidebar import UnifiedSidebarController
 from zapzap.features.browser.web.native_shortcuts import (
     request_whatsapp_app_lock,
 )
@@ -140,6 +141,9 @@ class BrowserController(BrowserView):
             self.btn_mute,
             self.btn_downloads,
             self.btn_open_settings,
+            self.sidebar.btn_more,
+            self.sidebar.btn_profile,
+            *self.sidebar.destination_buttons.values(),
         ):
             button.setMinimumSize(40, 40)
             button.setMaximumSize(40, 40)
@@ -162,6 +166,7 @@ class BrowserController(BrowserView):
         self._configure_signals()
         self._setup_grid_view()
         self._setup_donations_page()
+        self.unified_sidebar = UnifiedSidebarController(self)
         self._load_users()
         self._select_default_page()
         self._update_user_menu()
@@ -171,6 +176,10 @@ class BrowserController(BrowserView):
             ThemeManager.get_current_theme(),
             ThemeManager.get_current_color_scheme()
         )
+        self.pages.currentChanged.connect(
+            lambda _index: self.unified_sidebar.apply()
+        )
+        self.unified_sidebar.apply()
 
     def _setup_grid_view(self):
         """Create the styled account overview page and sidebar entry point."""
@@ -253,6 +262,35 @@ class BrowserController(BrowserView):
         self.sidebar.set_update_available(
             info.latest_version if available else None
         )
+        unified = getattr(self, "unified_sidebar", None)
+        if unified is not None:
+            unified.apply()
+
+    def update_available(self):
+        """Whether the sidebar should offer the update action."""
+        return self._update_info is not None
+
+    # === Barra lateral de coluna única ===
+    def set_unified_sidebar_enabled(self, enabled: bool):
+        """Turn the single-column sidebar on or off for every account."""
+        self.unified_sidebar.set_enabled(enabled)
+        for runtime in self._active_runtimes():
+            setter = getattr(runtime.page, "set_unified_sidebar_enabled", None)
+            if callable(setter):
+                setter(bool(enabled))
+
+    def set_downloads_active(self, active: bool):
+        """Show the contextual Downloads action while downloads run."""
+        self.unified_sidebar.set_downloads_active(active)
+
+    def downloads_anchor(self):
+        """Visible widget the downloads popover opens next to."""
+        if not self.unified_sidebar.enabled:
+            return self.btn_downloads
+        return self.unified_sidebar.downloads_anchor()
+
+    def show_downloads(self, anchor):
+        self.parent.show_downloads_menu(anchor)
 
     def show_update_popover(self, focus_actions=False):
         """Show release details beside the update tag without blocking the UI."""
@@ -455,6 +493,9 @@ class BrowserController(BrowserView):
         )
 
         self.page_buttons_layout.addWidget(page_button)
+        unified = getattr(self, "unified_sidebar", None)
+        if unified is not None:
+            unified.decorate_account_button(page_button)
         runtime = AccountRuntime(user, page_button, page_index)
         self._accounts[user.id] = runtime
         if user.enable:
@@ -486,6 +527,13 @@ class BrowserController(BrowserView):
                     self._update_runtime_notifications(entry, count)
                 )
             )
+            navigation_changed = getattr(page, "native_navigation_changed", None)
+            if navigation_changed is not None:
+                navigation_changed.connect(
+                    lambda _state, entry=runtime: (
+                        self._native_navigation_changed(entry)
+                    )
+                )
             selector_requested = getattr(page, "integrated_selector_requested", None)
             if selector_requested is not None:
                 selector_requested.connect(
@@ -512,6 +560,13 @@ class BrowserController(BrowserView):
         runtime.page = page
         runtime.state = AccountLifecycle.ACTIVE
         return page
+
+    def _native_navigation_changed(self, runtime):
+        """Ignore late signals from a disposed page generation."""
+        if self._shutting_down or self._accounts.get(runtime.user.id) is not runtime:
+            return
+        if runtime.page is not None:
+            self.unified_sidebar.page_state_changed(runtime.page)
 
     def _destroy_webview(self, runtime: AccountRuntime, *, disabled=False,
                          remove_files=False):
@@ -931,8 +986,12 @@ class BrowserController(BrowserView):
             SystemIcon.get_icon("donation_heart", theme))
         self.btn_update_available.setIcon(
             SystemIcon.get_icon("update_available", theme))
-        self.btn_downloads.setIcon(
-            SystemIcon.get_icon("update_available", theme))
+        self.btn_downloads.setIcon(SystemIcon.get_icon("download", theme))
+        self.sidebar.btn_more.setIcon(SystemIcon.get_icon("more", theme))
+        self.sidebar.btn_profile.setIcon(
+            SystemIcon.get_icon("nav_profile", theme))
+        for destination, button in self.sidebar.destination_buttons.items():
+            button.setIcon(SystemIcon.get_icon(f"nav_{destination}", theme))
         if hasattr(self, "btn_flatpak_help"):
             self.btn_flatpak_help.setIcon(
                 SystemIcon.get_icon("flatpak_help", theme))

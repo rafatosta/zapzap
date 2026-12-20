@@ -123,6 +123,17 @@ class WhatsAppAppLockTests(QtTestCase):
         self.assertEqual(button.accessibleDescription(), button.toolTip())
         self.assertTrue(button.focusPolicy() & Qt.FocusPolicy.TabFocus)
 
+        # The single-column sidebar (default) keeps the lock in "More".
+        self.assertEqual(browser.layout_2.indexOf(button), -1)
+        menu = browser.unified_sidebar.build_more_menu()
+        self.addCleanup(menu.deleteLater)
+        self.assertIn(
+            "more_whatsapp_lock",
+            [action.objectName() for action in menu.actions()],
+        )
+
+        # The original layout keeps it in the utility group.
+        browser.set_unified_sidebar_enabled(False)
         layout = browser.layout_2
         self.assertLess(layout.indexOf(browser.btn_new_chat), layout.indexOf(button))
         self.assertLess(layout.indexOf(button), layout.indexOf(browser.btn_grid_view))

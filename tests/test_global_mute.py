@@ -102,9 +102,10 @@ class GlobalMuteTests(QtTestCase):
             browser.btn_mute.iconSize(),
             browser.btn_downloads.iconSize(),
         )
+        # Bottom group in both sidebar layouts: mute sits above settings.
         self.assertLess(
             browser.layout_2.indexOf(browser.btn_mute),
-            browser.layout_2.indexOf(browser.btn_downloads),
+            browser.layout_2.indexOf(browser.btn_open_settings),
         )
 
         browser.btn_mute.click()

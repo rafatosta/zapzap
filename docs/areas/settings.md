@@ -54,7 +54,9 @@ dentro de uma página.
   download rejeitado tenta o padrão. Nada disso envolve o bootstrap num
   `try/except` amplo.
 - **Sidebar:** `system/sidebar` é independente do painel flutuante e do
-  seletor integrado.
+  seletor integrado. `system/unified_sidebar_enabled` (padrão `True`) e
+  `system/unified_sidebar_pinned` (lista de IDs; vazia é gravada como `""`
+  para não voltar ao padrão) ficam em `AppearanceSettings`.
 
 ## Testes
 

@@ -26,6 +26,7 @@ class AppearanceSettingsController(AppearanceSettingsView):
 
     def _load_settings(self):
         self.browser_sidebar.setChecked(self.model.browser_sidebar_visible)
+        self.unified_sidebar.setChecked(self.model.unified_sidebar_enabled)
         self.mainwindow_menu.setChecked(self.model.menubar_visible)
         self.resizable_chat_list.setChecked(
             self.model.resizable_chat_list_enabled
@@ -103,6 +104,7 @@ class AppearanceSettingsController(AppearanceSettingsView):
 
     def _connect_signals(self):
         self.browser_sidebar.clicked.connect(self._handle_sidebar)
+        self.unified_sidebar.toggled.connect(self._handle_unified_sidebar)
         self.mainwindow_menu.clicked.connect(self._handle_menubar)
         self.resizable_chat_list.toggled.connect(
             self._handle_resizable_chat_list_enabled
@@ -172,6 +174,11 @@ class AppearanceSettingsController(AppearanceSettingsView):
     def _handle_sidebar(self):
         enabled = self.browser_sidebar.isChecked()
         QApplication.instance().getWindow().set_sidebar_visible(enabled)
+
+    def _handle_unified_sidebar(self, enabled):
+        self.model.unified_sidebar_enabled = enabled
+        window = QApplication.instance().getWindow()
+        window.browser.set_unified_sidebar_enabled(enabled)
 
     def _handle_menubar(self):
         self.model.menubar_visible = self.mainwindow_menu.isChecked()

@@ -16,6 +16,7 @@ from zapzap.assets.icons.user_icon import UserIcon
 from zapzap.core.config.settings_manager import SettingsManager
 from zapzap.core.theme.theme_manager import ThemeManager
 from zapzap.features.accounts.domain.user import User
+from zapzap.ui.components.browser_sidebar import paint_count_badge
 
 
 class AccountIndicatorState(Enum):
@@ -120,6 +121,7 @@ class BrowserPageButton(QPushButton):
         self.page_index = page_index
         self._number_notifications = 0
         self._is_selected = False
+        self._show_unread_count = False
         self._card_background_role = QPalette.ColorRole.Window
         self._avatar_cache_key = None
         self._avatar_cache_icon = QIcon()
@@ -306,6 +308,13 @@ class BrowserPageButton(QPushButton):
         self._number_notifications = number_notifications
         self.update_user_icon()
 
+    def set_show_unread_count(self, show):
+        """Paint the unread number instead of the dot (single-column sidebar)."""
+        show = bool(show)
+        if show != self._show_unread_count:
+            self._show_unread_count = show
+            self.update()
+
     def selected(self):
         """Mark the button as selected."""
         self._is_selected = True
@@ -341,6 +350,20 @@ class BrowserPageButton(QPushButton):
         """Paint a non-interactive status dot over the avatar."""
         super().paintEvent(event)
         if self.indicator_state == AccountIndicatorState.NONE:
+            return
+
+        if self._show_unread_count:
+            icon_size = min(self.iconSize().width(), self.iconSize().height())
+            content = QRectF(self.contentsRect())
+            avatar = QRectF(
+                content.center().x() - (icon_size / 2),
+                content.center().y() - (icon_size / 2),
+                icon_size,
+                icon_size,
+            )
+            painter = QPainter(self)
+            paint_count_badge(self, painter, self._number_notifications, avatar)
+            painter.end()
             return
 
         outer_rect = self.indicator_rect()

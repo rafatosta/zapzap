@@ -15,6 +15,26 @@ releases and the AppStream metadata.
 
 ### Added
 
+- Add a single-column sidebar, on by default with a switch in Appearance >
+  Interface. ZapZap's column shows the accounts with their unread number,
+  WhatsApp Web's Chats, Calls and Status, pinned items, Downloads and the
+  update action only while they matter, Mute, a "More" menu for the rest
+  (Channels, Communities, Meta AI, Media, WhatsApp settings and the rarer
+  ZapZap actions, each pinnable) and the WhatsApp profile. A new injected
+  script (`native_navigation.js`) finds WhatsApp's own navigation column by
+  `data-navbar-item` or its geometry and the destinations by `data-icon`, and
+  hides that column only while every required destination was found, no
+  button is unknown and ZapZap listens on the bridge; otherwise the column
+  stays and the sidebar falls back to accounts and ZapZap actions. The theme
+  controller now shares its `QWebChannel` bridge as `window._zapZapBridge`.
+  New preferences: `system/unified_sidebar_enabled` and
+  `system/unified_sidebar_pinned` (stable IDs). The WhatsApp smoke test now
+  checks the navigation column and each native button the sidebar uses.
+  Cover the state contract, the script on a synthetic DOM, the three layouts,
+  pinning, contextual downloads and the settings switch with regression
+  tests (`tests/test_unified_sidebar.py`) and document the area, the
+  WhatsApp boundary and the manual validation.
+
 - Add Indonesian (`id`) interface translation catalog (`po/id.po`,
   `po/LINGUAS`, compiled `zapzap/po/id/LC_MESSAGES/zapzap.mo`) and
   regression test coverage (`tests/test_indonesian_translation.py`).
@@ -74,6 +94,12 @@ releases and the AppStream metadata.
   and reconnection with regression tests.
 
 ### Fixed
+
+- Give Downloads and the update action different icons: the sidebar's
+  Downloads button reused the update arrow, and the floating panel's
+  Downloads button showed an upload arrow. Downloads now uses a tray with a
+  downward arrow everywhere and the update action an upward arrow in a
+  circle.
 
 - Let the macOS app ask for the microphone and camera (#993): the bundle's
   `Info.plist` now declares `NSMicrophoneUsageDescription` and

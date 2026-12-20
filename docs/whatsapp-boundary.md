@@ -11,7 +11,7 @@ Detalhes de cada recurso ficam na área correspondente; o plano completo está e
 |---|---|
 | `session.py` | `WhatsAppSession`: por conta, registra os scripts no perfil, liga a ponte e executa comandos no documento carregado. Sem estado além da ponte; a `WebView` a recria (`WebView._whatsapp()`) quando o perfil ou a página mudam |
 | `commands.py` | JavaScript executado no documento já carregado, como funções puras sem Qt (toast, tema, som, PDF, seletor, lista, colar texto, Esc, novo chat) e a leitura do contador no título |
-| `bridge.py` | `ZapZapBridge`, o objeto `zapZapBridge` do `QWebChannel`. Os nomes dos slots são contrato com `theme_controller.js`; cada chamada vira um sinal Qt que a `WebView` trata |
+| `bridge.py` | `ZapZapBridge`, o objeto `zapZapBridge` do `QWebChannel`. Os nomes dos slots são contrato com `theme_controller.js` e `native_navigation.js`; cada chamada vira um sinal Qt que a `WebView` trata |
 | `page_scripts.py` | leitura de `scripts/*.js` com placeholders e registro de `QWebEngineScript` |
 | `scripts/` | os scripts injetados |
 
@@ -32,6 +32,7 @@ que o `BrowserController` usa. Ainda fora do pacote: `clipboard_image.py`,
 | Som de mensagem | app → página | `notification_sound_guard.js` | script + `runJavaScript` |
 | Tema e seletor integrado de contas | ambos | `theme_controller.js`, `bridge.py`, `session.py`, `PageController` | `QWebChannel` + módulos internos do WhatsApp |
 | Lista de conversas redimensionável | app → página | `resizable_chat_list.js` | script + `runJavaScript` |
+| Navegação nativa (sidebar de coluna única) | ambos | `native_navigation.js`, `commands.native_navigation_state`, `WebView`, `UnifiedSidebarController` | script + `QWebChannel` + `runJavaScript` |
 | Clique em PDF | app → página | `pdf_click_controller.js` | script |
 | Downloads e permissões | página → app | `DownloadManager`, `PageController` | sinais do QtWebEngine |
 | Pop-ups e links externos | página → app | `PageController.createWindow`, `popup_window.py` | `acceptNavigationRequest` |
@@ -55,7 +56,11 @@ o problema é do ZapZap:
   `msg-container`, `expressions-panel`, `message-yourself-row`, e prefixos de
   documento/mídia/download em `pdf_click_controller.js`), `data-icon` e
   `data-lexical-editor`;
-- URLs de `static.whatsapp.net` (avatar) e o formato do título (contador).
+- URLs de `static.whatsapp.net` (avatar) e o formato do título (contador);
+- coluna de navegação à esquerda: `[data-navbar-item]` (ou geometria da
+  coluna) e nomes de `data-icon` dos destinos em `native_navigation.js`
+  (`chats`, `calls`/`phone`, `status`, `newsletter`, `communit`, `meta-ai`,
+  `media`, `settings`; perfil por `img`).
 
 ## Regras
 
@@ -74,6 +79,15 @@ o problema é do ZapZap:
   sem necessidade; ignore mutações em `#main` e `#side` quando o recurso não
   depende delas e revalide o alvo antes de varrer de novo. Cada observer é
   multiplicado pelo número de contas.
+- Só existe um `QWebChannel` por transporte: `theme_controller.js` publica a
+  ponte em `window._zapZapBridge` (evento `zapzap-bridge-ready`) e os outros
+  scripts a reutilizam; nunca crie um segundo `new QWebChannel`.
+- `native_navigation.js` só esconde a coluna nativa com todos os destinos
+  obrigatórios achados (`REQUIRED_NATIVE_DESTINATIONS`), nenhum botão
+  desconhecido na coluna e a ponte conectada; qualquer falha a mostra de
+  novo. Ele mede com a coluna visível dentro de um bloco síncrono (sem
+  pintura) e observa só a coluna. O estado enviado tem IDs, booleanos e
+  números, nunca texto da página.
 - Prontidão do tema só conta depois de achar o contexto React e aplicar o
   tema, em qualquer ordem com o WebChannel. Injeção pendente não é sucesso.
 - Pedidos vindos da página (ponte WebChannel) são validados contra a página
@@ -91,8 +105,11 @@ o problema é do ZapZap:
 `theme_controller.js` e confere se as dependências frágeis acima ainda
 existem: `#side`, `#main`, `chatlist-header`, linhas e títulos da lista,
 filtros, contador de não lidas, formato do título, compositor Lexical,
-`msg-container`, módulos `WAWebUserPrefsGeneral`/`WAWebSettingsFBT` e a
-prontidão do controlador de tema. A sonda só conta elementos e lê booleanos:
+`msg-container`, módulos `WAWebUserPrefsGeneral`/`WAWebSettingsFBT`, a
+prontidão do controlador de tema e, pelo próprio `native_navigation.js`
+(registrado desligado, sem esconder nada), a coluna de navegação, cada botão
+nativo usado pela sidebar de coluna única (`native_nav_*`; Meta AI e Mídia
+só avisam) e a ausência de botões desconhecidos. A sonda só conta elementos e lê booleanos:
 não devolve texto de mensagens, nomes nem números. Fica fora da suíte porque
 exige tela, internet e login; rode antes de cada release ou quando um recurso
 injetado parar de funcionar.

@@ -156,6 +156,15 @@ class AppearanceSettingsModel:
         self._settings.integrated_account_selector_enabled = value
 
     @property
+    def unified_sidebar_enabled(self) -> bool:
+        """Whether the single-column sidebar preference is enabled."""
+        return self._settings.unified_sidebar_enabled
+
+    @unified_sidebar_enabled.setter
+    def unified_sidebar_enabled(self, value: bool) -> None:
+        self._settings.unified_sidebar_enabled = value
+
+    @property
     def resizable_chat_list_enabled(self) -> bool:
         """Whether the WhatsApp Web chat list can be resized by dragging."""
         return self._settings.resizable_chat_list_enabled

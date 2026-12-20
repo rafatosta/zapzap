@@ -27,6 +27,7 @@ class FakeAppearanceSettingsModel:
         floating_monitoring_panel_enabled=False,
         integrated_account_selector_enabled=False,
         resizable_chat_list_enabled=False,
+        unified_sidebar_enabled=True,
     ):
         self.floating_panel_mode = "always"
         self.floating_panel_on_top = False
@@ -50,6 +51,7 @@ class FakeAppearanceSettingsModel:
             integrated_account_selector_enabled
         )
         self.resizable_chat_list_enabled = resizable_chat_list_enabled
+        self.unified_sidebar_enabled = unified_sidebar_enabled
 
     @staticmethod
     def available_csr_button_themes():
@@ -323,6 +325,37 @@ class AppearanceSettingsUiTests(QtTestCase):
             page.resizable_chat_list_row.title_label.text(),
         )
         self.assertTrue(page.resizable_chat_list.accessibleDescription())
+        page.close()
+
+    def test_unified_sidebar_switch_lives_in_the_interface_card(self):
+        page = AppearanceSettingsView()
+
+        self.assertIs(page.unified_sidebar_row.parentWidget(), page.interface_card)
+        self.assertEqual(
+            page.unified_sidebar.accessibleName(),
+            page.unified_sidebar_row.title_label.text(),
+        )
+        self.assertTrue(page.unified_sidebar.accessibleDescription())
+        page.close()
+
+    def test_unified_sidebar_switch_loads_saves_and_applies_live(self):
+        page, model = self._controller()
+        self.assertTrue(page.unified_sidebar.isChecked())
+        window = Mock()
+        app = Mock()
+        app.getWindow.return_value = window
+
+        with patch(
+            "zapzap.features.settings.pages.appearance.controller."
+            "QApplication.instance",
+            return_value=app,
+        ):
+            page.unified_sidebar.click()
+
+            self.assertFalse(model.unified_sidebar_enabled)
+            window.browser.set_unified_sidebar_enabled.assert_called_once_with(
+                False
+            )
         page.close()
 
     def test_persisted_resizable_chat_list_preference_is_loaded(self):

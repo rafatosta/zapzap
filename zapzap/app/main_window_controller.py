@@ -384,6 +384,7 @@ class MainWindowController(MainWindowView):
 
     def _refresh_download_progress(self):
         count, percent, show_ring = DownloadManager.progress_indicator()
+        self.browser.set_downloads_active(count > 0)
 
         if count <= 0:
             self._downloads_were_active = False
@@ -699,10 +700,11 @@ class MainWindowController(MainWindowView):
         return (
             self.menubar
             if self._appearance_settings.menubar_visible
-            else self.browser.btn_downloads
+            else self.browser.downloads_anchor()
         )
 
     def _on_direct_download_started(self, _path):
+        self.browser.set_downloads_active(True)
         if self.isVisible():
             self.show_downloads_menu(
                 self._downloads_anchor(),

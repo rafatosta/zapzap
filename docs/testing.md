@@ -148,6 +148,7 @@ e na seção de testes de cada área.
 - `test_taskbar_badge.py`
 - `test_translations.py`
 - `test_turkish_translation.py`
+- `test_unified_sidebar.py`
 - `test_unix_signal_shutdown.py`
 - `test_update_checker.py`
 - `test_web_load_and_input_routing.py`

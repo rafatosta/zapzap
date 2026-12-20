@@ -46,6 +46,9 @@ class AppearanceSettings(BaseSettings):
         "system/resizable_chat_list_enabled",
         False,
     )
+    _UNIFIED_SIDEBAR_ENABLED = ("system/unified_sidebar_enabled", True)
+    # Stable item IDs (never labels) pinned to the single-column sidebar.
+    _UNIFIED_SIDEBAR_PINNED = ("system/unified_sidebar_pinned", ["communities"])
 
     _FLOATING_MODE = ("system/floating_monitoring_panel_mode", "always")
     _FLOATING_ON_TOP = ("system/floating_monitoring_panel_on_top", False)
@@ -274,3 +277,37 @@ class AppearanceSettings(BaseSettings):
     @resizable_chat_list_enabled.setter
     def resizable_chat_list_enabled(self, value: bool) -> None:
         self._set_bool(self._RESIZABLE_CHAT_LIST_ENABLED, value)
+
+    @property
+    def unified_sidebar_enabled(self) -> bool:
+        """Whether ZapZap's column also takes over WhatsApp's navigation."""
+        return self._get_bool(self._UNIFIED_SIDEBAR_ENABLED)
+
+    @unified_sidebar_enabled.setter
+    def unified_sidebar_enabled(self, value: bool) -> None:
+        self._set_bool(self._UNIFIED_SIDEBAR_ENABLED, value)
+
+    @property
+    def unified_sidebar_pinned(self) -> list[str]:
+        """Pinned item IDs, in stored order, without duplicates or junk."""
+        value = self._get(self._UNIFIED_SIDEBAR_PINNED)
+        if isinstance(value, str):
+            # QSettings returns a one-item list as a plain string.
+            value = [value] if value else []
+        elif not isinstance(value, (list, tuple)):
+            value = list(self._UNIFIED_SIDEBAR_PINNED[1])
+        pinned = []
+        for item in value:
+            if isinstance(item, str) and item and item not in pinned:
+                pinned.append(item)
+        return pinned
+
+    @unified_sidebar_pinned.setter
+    def unified_sidebar_pinned(self, value) -> None:
+        pinned = []
+        for item in value or ():
+            if isinstance(item, str) and item and item not in pinned:
+                pinned.append(item)
+        # An empty list would read back as the default; keep a marker-free
+        # empty string instead, which the getter maps to "nothing pinned".
+        self._set(self._UNIFIED_SIDEBAR_PINNED, pinned or "")

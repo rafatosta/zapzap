@@ -1,6 +1,7 @@
 """The QWebChannel object that WhatsApp Web scripts call back into.
 
-``theme_controller.js`` reaches it as ``channel.objects.zapZapBridge``. The
+``theme_controller.js`` reaches it as ``channel.objects.zapZapBridge`` and
+shares it with ``native_navigation.js`` as ``window._zapZapBridge``. The
 slot names are part of that contract and must not change. The bridge only
 turns each call into a Qt signal; deciding what to do is the owner's job.
 """
@@ -19,6 +20,7 @@ class ZapZapBridge(QObject):
     theme_failed = pyqtSignal(str)
     quick_accounts_ready = pyqtSignal()
     quick_accounts_clicked = pyqtSignal(int, int, int, int)
+    native_navigation_changed = pyqtSignal(str)
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -47,3 +49,8 @@ class ZapZapBridge(QObject):
     def open_recent_accounts(self, x, y, width, height):
         """Report the selector button's rectangle in CSS pixels."""
         self.quick_accounts_clicked.emit(x, y, width, height)
+
+    @pyqtSlot(str)
+    def on_native_navigation_state(self, state: str):
+        """Report the native navigation state as JSON; the owner validates it."""
+        self.native_navigation_changed.emit(state)

@@ -400,6 +400,21 @@ com clipping e ausência da sidebar: nunca sobreponha conversas ou controles
 nativos. Repita em Linux X11/Wayland, Windows e macOS. O DOM sintético nos testes
 WebEngine não comprova aparência, foco ou compatibilidade com o WhatsApp remoto.
 
+## Sidebar de coluna única
+
+Com a opção ligada (padrão) e uma conta logada, a coluna do WhatsApp deve
+sumir e a do ZapZap mostrar Conversas, Chamadas, Status, Comunidades,
+Silenciar, Mais, Configurações e Perfil, com o destino atual marcado e os
+contadores do WhatsApp como selo. Clique em cada destino e no Perfil; abra o
+Mais e use Canais, Meta AI/Mídia (se existirem), Configurações do WhatsApp e
+cada ação do ZapZap; fixe e desafixe itens e reinicie o app. Inicie um
+download: o botão deve aparecer, abrir o popover e sumir 2 min depois de
+terminar. Troque de conta, abra a grade e as doações, recarregue a página e
+desligue/religue a opção sem reiniciar. Com uma conta ainda no QR code a
+coluna do WhatsApp fica e o ZapZap usa o fallback. Rode o smoke test antes:
+um `FAIL` em `native_nav_*` explica um fallback permanente. Confira temas
+claro/escuro, zoom e escala: o `offscreen` não prova aparência.
+
 ## Painel flutuante de Acesso rápido
 
 Em sessão gráfica real, habilite o painel em Aparência, mova-o pela barra de
