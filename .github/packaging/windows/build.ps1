@@ -37,7 +37,7 @@ $UiFiles = @()
 $AdditionalData = @(
     @("zapzap/po", "zapzap/po"),
     @("zapzap/assets", "zapzap/assets"),
-    @("zapzap/features/browser/web/scripts", "zapzap/features/browser/web/scripts")
+    @("zapzap/features/browser/whatsapp/scripts", "zapzap/features/browser/whatsapp/scripts")
 )
 
 Write-Host "# === Instalando dependências ==="

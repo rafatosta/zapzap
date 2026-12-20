@@ -327,6 +327,11 @@ fixture, que deve ser atualizado junto), e o resto do app é testado sem rede.
 
 ## 9. Plano incremental
 
+Estado em 20/12/2026: etapas 1 a 6 concluídas na `main`. A etapa 6 criou
+`features/browser/whatsapp/` com sessão, comandos, ponte e scripts; o perfil
+continua na `WebView`, e `clipboard_image.py`, `deeplink.py`, `open_chat.py`,
+`native_shortcuts.py` e `profile_sync.py` ainda ficam fora do pacote.
+
 Cada etapa é um commit pequeno, com a suíte passando, sem mudar chaves
 persistidas nem comportamento visível. Direto na branch que o Rafael indicar.
 

@@ -2,6 +2,7 @@
 
 Onde: `features/browser/shell/` (`BrowserController`, sidebar, grade),
 `features/browser/web/` (`WebView`, `PageController`, pop-ups, arraste),
+`features/browser/whatsapp/` (`WhatsAppSession`, comandos, ponte, scripts),
 `features/accounts/` (`User`, SQLite, `profile_sync.py`). O que toca o DOM do
 WhatsApp está em [whatsapp-boundary.md](../whatsapp-boundary.md).
 
@@ -97,7 +98,8 @@ legível, nada muda. O acesso concedido vale até o fim da sessão.
 
 `test_browser_account_lifecycle.py` (fábrica falsa de `WebView` conta
 criação, desmontagem e callbacks sem Chromium), `test_account_data_removal.py`,
-`test_web_load_and_input_routing.py`, `test_renderer_crash_backoff.py`,
+`test_web_load_and_input_routing.py`, `test_whatsapp_session.py`,
+`test_renderer_crash_backoff.py`,
 `test_proxy_auth_reload.py`, `test_external_link_lifecycle.py`,
 `test_portal_file_drop.py`, `test_send_message_to_number.py`,
 `test_deeplink.py`, `test_profile_sync.py`, `test_whatsapp_app_lock.py`,

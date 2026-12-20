@@ -55,6 +55,7 @@ packages = [
   "zapzap.features.browser",
   "zapzap.features.browser.shell",
   "zapzap.features.browser.web",
+  "zapzap.features.browser.whatsapp",
   "zapzap.features.settings",
   "zapzap.features.settings.shell",
   "zapzap.features.settings.pages",
@@ -96,7 +97,7 @@ zapzap = [
   "po/*/LC_MESSAGES/*.mo",
   "js/*",
   "extensions/*",
-  "features/browser/web/scripts/*.js",
+  "features/browser/whatsapp/scripts/*.js",
   "features/notifications/*.m",
 ]
 

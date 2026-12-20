@@ -118,10 +118,13 @@ class DownloadSettingsTests(TemporarySettingsTest):
         from PyQt6.QtWebEngineCore import QWebEngineScript
         from zapzap.features.browser.web.web_view import WebView
 
+        from zapzap.features.browser.whatsapp.session import WhatsAppSession
+
         profile = Mock()
         profile.scripts.return_value.find.return_value = []
-        owner = SimpleNamespace(profile=profile)
-        WebView._install_pdf_click_controller(owner)
+        WhatsAppSession(profile).install_pdf_click_controller(
+            DownloadSettings().pdf_click_behavior
+        )
 
         inserted = profile.scripts.return_value.insert.call_args.args[0]
         self.assertEqual(inserted.name(), "zapzap_pdf_click_controller")

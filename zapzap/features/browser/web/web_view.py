@@ -1,13 +1,11 @@
 import shutil
 import weakref
 import logging
-import json
 import time
 
-from PyQt6.QtWebChannel import QWebChannel
 from PyQt6.QtWebEngineWidgets import QWebEngineView
-from PyQt6.QtWebEngineCore import QWebEngineLoadingInfo, QWebEngineProfile, QWebEngineSettings, QWebEnginePage, QWebEngineScript
-from PyQt6.QtCore import QUrl, pyqtSignal, QTimer, QEvent, Qt, QObject, pyqtSlot, QRect
+from PyQt6.QtWebEngineCore import QWebEngineLoadingInfo, QWebEngineProfile, QWebEngineSettings, QWebEnginePage
+from PyQt6.QtCore import QUrl, pyqtSignal, QTimer, QEvent, Qt, QObject, QRect
 from PyQt6.QtNetwork import QNetworkProxy
 from PyQt6.QtWidgets import QApplication, QWidget
 from PyQt6.QtGui import QAction, QDragEnterEvent, QKeySequence
@@ -20,12 +18,11 @@ from zapzap.core.config.settings.downloads import (
 )
 from zapzap.core.environment.setup_manager import SetupManager
 from zapzap.features.browser.web.page_controller import PageController
-from zapzap.features.browser.web.page_scripts import (
-    InjectionPoint,
-    install_script,
-    install_web_channel,
-    read_script,
-    remove_scripts,
+from zapzap.features.browser.whatsapp import commands
+from zapzap.features.browser.whatsapp.session import (
+    CTRL_ARROW_FIX_SCRIPT_NAME,
+    WEBRTC_SHIELD_SCRIPT_NAME,
+    WhatsAppSession,
 )
 from zapzap.features.browser.web.portal_file_drop import PortalFileDrop
 from zapzap.features.browser.web.popup_window import InternalWebPopup
@@ -92,7 +89,6 @@ class WebView(QWebEngineView):
         "Linux Chrome": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
     }
 
-    RESIZABLE_CHAT_LIST_SCRIPT_NAME = "zapzap_resizable_chat_list"
     UNREADABLE_DROP_NOTICE_MS = 6000
     # Chromium gives up after restarting a request too often: when a proxy
     # keeps refusing the credentials and, per its source, after repeated
@@ -116,7 +112,6 @@ class WebView(QWebEngineView):
         self.notifications = NotificationService()
         self._devtools_view = None
         self._notification_sound_suppressed = False
-        self._notification_sound_script = None
         self._devtools_page = None
 
         self._last_tmp_file = None
@@ -247,24 +242,32 @@ class WebView(QWebEngineView):
         self._inject_webrtc_shield()
         self._inject_notification_sound_guard()
 
+    def _whatsapp(self):
+        """Return the WhatsApp Web session for the current profile and page.
+
+        The session is rebuilt when either changes, so tests and the
+        lifecycle can swap the profile or page without stale references.
+        """
+        page = self.whatsapp_page
+        profile = self.profile
+        if profile is None and page is not None:
+            profile = page.profile()
+        if profile is None:
+            return None
+        session = getattr(self, "_session", None)
+        if session is None or not session.matches(profile, page):
+            session = WhatsAppSession(profile, page)
+            self._session = session
+        return session
+
     def _inject_notification_sound_guard(self):
         """Register the script that can silence WhatsApp's message tone.
 
         The initial state is baked into the source so that every new document,
         including reloads, starts with the current Do Not Disturb decision.
         """
-        try:
-            js_code = read_script("notification_sound_guard.js")
-        except OSError as e:
-            logger.warning("Could not load notification_sound_guard.js: %s", e)
-            return
-
-        initial = "true" if self._notification_sound_suppressed else "false"
-        self._notification_sound_script = install_script(
-            self.profile,
-            "zapzap_notification_sound_guard",
-            f"window.__zapzapNotificationSoundInitial = {initial};\n{js_code}",
-            injection_point=InjectionPoint.DocumentCreation,
+        self._whatsapp().install_notification_sound_guard(
+            self._notification_sound_suppressed
         )
 
     def set_notification_sound_suppressed(self, suppressed: bool) -> None:
@@ -273,9 +276,11 @@ class WebView(QWebEngineView):
         if suppressed == self._notification_sound_suppressed:
             return
         self._notification_sound_suppressed = suppressed
+        if self.profile is None:
+            return
         self._inject_notification_sound_guard()
         if self.whatsapp_page is not None:
-            self.whatsapp_page.set_notification_sound_suppressed(suppressed)
+            self._whatsapp().set_notification_sound_suppressed(suppressed)
 
     def _apply_pdf_click_behavior(self):
         """Enable PDF plugin for previews or download PDF navigations."""
@@ -296,30 +301,20 @@ class WebView(QWebEngineView):
             self, "_shutting_down", False
         ):
             # Browser settings do not control WhatsApp Web's own PDF overlay.
-            mode = json.dumps(DownloadSettings().pdf_click_behavior)
-            self.whatsapp_page.runJavaScript(
-                "window.__zapzapPdfClicks?.setMode(" + mode + ")"
+            self._whatsapp().set_pdf_click_mode(
+                DownloadSettings().pdf_click_behavior
             )
 
     def _install_pdf_click_controller(self):
         """Install a document-click handler inside WhatsApp's page world."""
-        try:
-            mode = json.dumps(DownloadSettings().pdf_click_behavior)
-            install_script(
-                self.profile,
-                "zapzap_pdf_click_controller",
-                read_script(
-                    "pdf_click_controller.js",
-                    {"__ZAPZAP_PDF_CLICK_MODE__": mode},
-                ),
-            )
-        except Exception:
-            logger.exception("Failed to install PDF document click handler")
+        self._whatsapp().install_pdf_click_controller(
+            DownloadSettings().pdf_click_behavior
+        )
 
     def _install_ctrl_arrow_visual_navigation_fix(self):
         if SettingsManager.get("web/ctrl_arrow_visual_navigation_fix", True):
-            self._install_optional_script(
-                "ctrl_arrow_visual_navigation_fix",
+            self._whatsapp().install_sub_frame_fix(
+                CTRL_ARROW_FIX_SCRIPT_NAME,
                 "ctrl_arrow_visual_navigation_fix.js",
             )
 
@@ -330,38 +325,22 @@ class WebView(QWebEngineView):
         starts through Chromium's native IP handling policy.
         """
         if SettingsManager.get("privacy/webrtc_shield", False):
-            self._install_optional_script("webrtc_shield", "webrtc_shield.js")
-
-    def _install_optional_script(self, name, file_name):
-        """Register a small fix that must also run in sub-frames."""
-        try:
-            install_script(
-                self.profile,
-                name,
-                read_script(file_name),
-                injection_point=InjectionPoint.DocumentCreation,
-                runs_on_subframes=True,
+            self._whatsapp().install_sub_frame_fix(
+                WEBRTC_SHIELD_SCRIPT_NAME, "webrtc_shield.js"
             )
-        except Exception:
-            logger.exception("Error injecting %s", name)
 
     def _inject_web_theme_controller(self):
         """Injects the ZapZap WAWeb Theme Controller and its QWebChannel support."""
         try:
             self._setup_web_channel()
-            install_web_channel(self.profile)
-            install_script(
-                self.profile,
-                "zapzap_web_theme_controller",
-                read_script("theme_controller.js", {
-                    "{quick_accounts_visible}": json.dumps(self._integrated_selector_enabled),
-                    "{quick_accounts_icon}": SystemIcon.SVG_ICONS["view_grid"].format(fill_color="currentColor"),
-                    "{selector_label}": json.dumps(_("Account selector")),
-                    "{selector_activity_label}": json.dumps(_("Notifications")),
-                    "{current_color_scheme}": (
-                        ThemeManager.get_current_color_scheme().name.lower()
-                    ),
-                }),
+            self._whatsapp().install_theme_controller(
+                quick_accounts_visible=self._integrated_selector_enabled,
+                quick_accounts_icon=SystemIcon.SVG_ICONS["view_grid"].format(
+                    fill_color="currentColor"
+                ),
+                color_scheme=(
+                    ThemeManager.get_current_color_scheme().name.lower()
+                ),
             )
         except Exception:
             logger.exception(
@@ -377,58 +356,41 @@ class WebView(QWebEngineView):
                     )
 
     def _setup_web_channel(self) -> None:
-        class ZapZapBridge(QObject):
-            @pyqtSlot()
-            def on_theme_controller_injection_success(self):
-                self._webview.apply_theme(
-                    ThemeManager.get_current_theme(),
-                    ThemeManager.get_current_color_scheme()
-                )
-
-            @pyqtSlot(str, bool)
-            def on_waweb_theme_changed(self, new_theme_value: str, system_theme_mode: bool):
-                # Redundant protection against theme changes fired from the WhatsApp Web settings.
-                # Force WAWeb to always use the theme from the ZapZap settings.
-                self._webview.apply_theme(
-                    ThemeManager.get_current_theme(),
-                    ThemeManager.get_current_color_scheme()
-                )
-
-            @pyqtSlot(str)
-            def on_theme_controller_failure(self, message: str):
-                if self._webview.whatsapp_page:
-                    self._webview.whatsapp_page.on_apply_theme_result(
-                        False, message)
-                    self._webview.whatsapp_page.fall_back_to_force_dark_mode()
-
-            @pyqtSlot()
-            def on_quick_accounts_controller_ready(self):
-                self._webview._sync_integrated_selector()
-
-            @pyqtSlot(int, int, int, int)
-            def open_recent_accounts(self, x, y, width, height):
-                view = self._webview
-                if view._shutting_down or not view._integrated_selector_enabled:
-                    return
-                zoom = view.zoomFactor()
-                local = QRect(round(x * zoom), round(y * zoom),
-                              round(width * zoom), round(height * zoom)).intersected(view.rect())
-                if not local.isEmpty():
-                    view.integrated_selector_requested.emit(
-                        QRect(view.mapToGlobal(local.topLeft()), local.size())
-                    )
-
-            def __init__(self, webview):
-                super().__init__()
-                self.web_channel = QWebChannel(self)
-                self.web_channel.registerObject("zapZapBridge", self)
-                self._webview = webview
-
-        self._web_channel_bridge = ZapZapBridge(self)
-        self.whatsapp_page.setWebChannel(
-            self._web_channel_bridge.web_channel,
-            QWebEngineScript.ScriptWorldId.MainWorld
+        """Expose the bridge to the page and react to what it reports."""
+        bridge = self._whatsapp().install_bridge()
+        if self._web_channel_bridge is bridge:
+            return
+        self._web_channel_bridge = bridge
+        bridge.theme_ready.connect(self._reapply_app_theme)
+        bridge.page_theme_changed.connect(
+            lambda _theme, _system: self._reapply_app_theme()
         )
+        bridge.theme_failed.connect(self._on_theme_controller_failure)
+        bridge.quick_accounts_ready.connect(self._sync_integrated_selector)
+        bridge.quick_accounts_clicked.connect(self._on_quick_accounts_clicked)
+
+    def _reapply_app_theme(self):
+        """WhatsApp Web always follows ZapZap's theme, never its own setting."""
+        self.apply_theme(
+            ThemeManager.get_current_theme(),
+            ThemeManager.get_current_color_scheme(),
+        )
+
+    def _on_theme_controller_failure(self, message):
+        if self.whatsapp_page:
+            self.whatsapp_page.on_apply_theme_result(False, message)
+            self.whatsapp_page.fall_back_to_force_dark_mode()
+
+    def _on_quick_accounts_clicked(self, x, y, width, height):
+        if self._shutting_down or not self._integrated_selector_enabled:
+            return
+        zoom = self.zoomFactor()
+        local = QRect(round(x * zoom), round(y * zoom),
+                      round(width * zoom), round(height * zoom)).intersected(self.rect())
+        if not local.isEmpty():
+            self.integrated_selector_requested.emit(
+                QRect(self.mapToGlobal(local.topLeft()), local.size())
+            )
 
     def set_integrated_selector_state(self, enabled, has_other_unread):
         self._integrated_selector_enabled = bool(enabled)
@@ -438,10 +400,8 @@ class WebView(QWebEngineView):
     def _sync_integrated_selector(self):
         if self.whatsapp_page is None or self._shutting_down:
             return
-        state = json.dumps([self._integrated_selector_enabled, self._integrated_other_unread])
-        self.whatsapp_page.runJavaScript(
-            "window._zapZapQuickAccountsController && "
-            f"window._zapZapQuickAccountsController.setState(...{state});"
+        self._whatsapp().set_quick_accounts_state(
+            self._integrated_selector_enabled, self._integrated_other_unread
         )
 
     def set_resizable_chat_list_enabled(self, enabled: bool) -> None:
@@ -449,50 +409,19 @@ class WebView(QWebEngineView):
         if self.profile is None or self.whatsapp_page is None or self._shutting_down:
             return
         enabled = bool(enabled)
-        self._install_resizable_chat_list(enabled)
-        if enabled:
-            source = self._resizable_chat_list_source()
-            if source:
-                self.whatsapp_page.runJavaScript(source)
-        else:
-            self.whatsapp_page.runJavaScript(
-                "window._zapZapResizableChatList && "
-                "window._zapZapResizableChatList.destroy();"
-            )
+        session = self._whatsapp()
+        session.set_resizable_chat_list(enabled)
+        session.apply_resizable_chat_list_now(enabled)
 
     def compact_chat_list(self) -> None:
         """Apply the minimum width using the native list resize controller."""
         if self.profile is None or self.whatsapp_page is None or self._shutting_down:
             return
         self.set_resizable_chat_list_enabled(True)
-        self.whatsapp_page.runJavaScript(
-            "window._zapZapResizableChatList && "
-            "window._zapZapResizableChatList.compact();"
-        )
+        self._whatsapp().compact_chat_list()
 
     def _install_resizable_chat_list(self, enabled: bool) -> None:
-        remove_scripts(self.profile, self.RESIZABLE_CHAT_LIST_SCRIPT_NAME)
-        if not enabled:
-            return
-        source = self._resizable_chat_list_source()
-        if source:
-            install_script(
-                self.profile, self.RESIZABLE_CHAT_LIST_SCRIPT_NAME, source
-            )
-
-    @staticmethod
-    def _resizable_chat_list_source() -> str:
-        try:
-            return read_script("resizable_chat_list.js", {
-                "{resize_handle_label}": json.dumps(_("Chat list width")),
-                "{resize_handle_hint}": json.dumps(
-                    _("Drag or use the arrow keys to resize. Double-click or "
-                      "press Enter to restore the default width.")
-                ),
-            })
-        except OSError:
-            logger.exception("Failed to read the resizable chat list script")
-            return ""
+        self._whatsapp().set_resizable_chat_list(enabled)
 
     def configure_spellcheck(self):
         """Configura o corretor ortográfico."""
@@ -717,9 +646,9 @@ class WebView(QWebEngineView):
     def _on_title_changed(self, title):
         """Manipula mudanças no título da página."""
         with probe.scope("title_callback", self):
-            num = ''.join(filter(str.isdigit, title))
-            qtd = int(num) if num else 0
-            self.update_button_signal.emit(self.page_index, qtd)
+            self.update_button_signal.emit(
+                self.page_index, commands.unread_count_from_title(title)
+            )
 
     def _on_load_finished(self, success):
         probe.technical("page", "load-ok" if success else "load-failed")
@@ -771,160 +700,6 @@ class WebView(QWebEngineView):
         return super().event(event)
 
     @staticmethod
-    def _plain_text_paste_script(text):
-        """Insert text into the editor that owns the current DOM selection."""
-        payload = json.dumps(text)
-        return f"""
-(() => {{
-    const text = {payload};
-    const active = document.activeElement;
-    const selection = window.getSelection();
-
-    const editableAncestor = (node) => {{
-        let element = node;
-        if (element && element.nodeType !== Node.ELEMENT_NODE) {{
-            element = element.parentElement;
-        }}
-        while (element && element !== document.documentElement) {{
-            if (element.isContentEditable) return element;
-            element = element.parentElement;
-        }}
-        return null;
-    }};
-
-    const tag = active ? active.tagName : "";
-    const inputType = String((active && active.type) || "text").toLowerCase();
-    const textInput = active && (
-        tag === "TEXTAREA"
-        || (
-            tag === "INPUT"
-            && !["button", "checkbox", "file", "hidden", "image", "radio",
-                 "reset", "submit"].includes(inputType)
-        )
-    );
-
-    if (textInput) {{
-        try {{
-            active.focus({{preventScroll: true}});
-        }} catch (_error) {{
-            active.focus();
-        }}
-        const start = active.selectionStart ?? active.value.length;
-        const end = active.selectionEnd ?? start;
-        active.setRangeText(text, start, end, "end");
-        active.dispatchEvent(new InputEvent("input", {{
-            bubbles: true,
-            inputType: "insertText",
-            data: text,
-        }}));
-        return true;
-    }}
-
-    const editor = (
-        (active && active.isContentEditable ? active : null)
-        || editableAncestor(selection && selection.anchorNode)
-        || editableAncestor(selection && selection.focusNode)
-    );
-    if (!editor) return false;
-
-    let range = null;
-    if (selection && selection.rangeCount > 0) {{
-        const candidate = selection.getRangeAt(0).cloneRange();
-        const container = candidate.commonAncestorContainer;
-        const containerElement = (
-            container.nodeType === Node.ELEMENT_NODE
-                ? container
-                : container.parentElement
-        );
-        if (
-            containerElement
-            && (containerElement === editor || editor.contains(containerElement))
-        ) {{
-            range = candidate;
-        }}
-    }}
-
-    try {{
-        editor.focus({{preventScroll: true}});
-    }} catch (_error) {{
-        editor.focus();
-    }}
-
-    if (!selection) return false;
-    selection.removeAllRanges();
-    if (!range) {{
-        range = document.createRange();
-        range.selectNodeContents(editor);
-        range.collapse(false);
-    }}
-    selection.addRange(range);
-
-    // WhatsApp's composer uses a controlled (Lexical) editor. Dispatch a
-    // plain-text paste to its own handler first, so its internal state
-    // receives true paragraph breaks. A synthetic paste has no browser
-    // default action, so only count it as handled if a listener cancels it.
-    try {{
-        if (editor.hasAttribute("data-lexical-editor")) {{
-            const pasteData = new DataTransfer();
-            pasteData.setData("text/plain", text);
-            const pasteEvent = new ClipboardEvent("paste", {{
-                clipboardData: pasteData, bubbles: true, cancelable: true,
-            }});
-            editor.dispatchEvent(pasteEvent);
-            if (pasteEvent.defaultPrevented) return true;
-        }}
-    }} catch (_error) {{
-        // Older Chromium builds fall back to DOM insertion.
-    }}
-
-    try {{
-        // WhatsApp may flatten a single insertText event containing LF.
-        // Separate insertLineBreak commands preserve empty spreadsheet rows.
-        if (text.includes("\\n")) {{
-            const lines = text.split("\\n");
-            let inserted = false;
-            for (let index = 0; index < lines.length; index++) {{
-                if (index > 0) {{
-                    if (!document.execCommand("insertLineBreak", false, null)) {{
-                        return inserted;
-                    }}
-                    inserted = true;
-                }}
-                if (lines[index]) {{
-                    if (!document.execCommand("insertText", false, lines[index])) {{
-                        return inserted;
-                    }}
-                    inserted = true;
-                }}
-            }}
-            return true;
-        }}
-        if (document.execCommand("insertText", false, text)) {{
-            return true;
-        }}
-    }} catch (_error) {{
-        // Fall back to direct range insertion below.
-    }}
-
-    range = selection.getRangeAt(0);
-    range.deleteContents();
-    const node = document.createTextNode(text);
-    range.insertNode(node);
-    range.setStartAfter(node);
-    range.collapse(true);
-    selection.removeAllRanges();
-    selection.addRange(range);
-
-    editor.dispatchEvent(new InputEvent("input", {{
-        bubbles: true,
-        inputType: "insertText",
-        data: text,
-    }}));
-    return true;
-}})();
-"""
-
-    @staticmethod
     def _finish_plain_text_paste(page, inserted):
         """Use Chromium's native plain-paste action if DOM insertion failed."""
         if bool(inserted):
@@ -934,17 +709,12 @@ class WebView(QWebEngineView):
         except RuntimeError:
             pass
 
-    @staticmethod
-    def _normalize_plain_text_paste(text):
-        """Preserve sheet rows, including blank rows, across line endings."""
-        return text.replace("\r\n", "\n").replace("\r", "\n").replace("\u2029", "\n")
-
     def paste_as_plain_text(self):
         """Paste only clipboard text without changing normal Ctrl+V behavior."""
         probe.technical("clipboard", "plain-text-paste")
         clipboard = QApplication.clipboard()
         text = clipboard.text() if clipboard is not None else ""
-        text = self._normalize_plain_text_paste(text)
+        text = commands.normalize_plain_text(text)
         if clipboard is not None and hasattr(clipboard, "mimeData"):
             mime = clipboard.mimeData()
             probe.clipboard_formats(mime)
@@ -953,7 +723,7 @@ class WebView(QWebEngineView):
                 # flattened text, it explicitly represents empty TR/TD cells.
                 table_text = calc_table_as_plain_text(mime.html())
                 if table_text is not None:
-                    text = self._normalize_plain_text_paste(table_text)
+                    text = commands.normalize_plain_text(table_text)
 
         # Consume this shortcut even if the clipboard also exposes HTML/image.
         # Empty text must never fall through to an image representation.
@@ -963,7 +733,7 @@ class WebView(QWebEngineView):
         try:
             page = self.page()
             page.runJavaScript(
-                self._plain_text_paste_script(text),
+                commands.plain_text_paste(text),
                 lambda inserted, target=page: (
                     self._finish_plain_text_paste(target, inserted)
                 ),

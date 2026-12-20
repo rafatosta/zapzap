@@ -13,8 +13,9 @@ from zapzap.assets.icons.user_icon import UserIcon
 from zapzap.core.config.settings.appearance import AppearanceSettings
 from zapzap.core.i18n.translation_manager import TranslationManager
 from zapzap.features.accounts.domain.user import User
-from zapzap.features.browser.web.page_scripts import web_channel_source
+from zapzap.features.browser.whatsapp.page_scripts import web_channel_source
 from zapzap.features.browser.web.web_view import WebView
+from zapzap.features.browser.whatsapp.session import WhatsAppSession
 from zapzap.ui.components import (
     FloatingMonitoringPanel,
     IntegratedAccountSelector,
@@ -521,7 +522,7 @@ class IntegratedSelectorWebTests(QtTestCase):
         loop.exec()
         self.assertEqual(loaded, [True])
         script = (Path(__file__).parents[1] /
-                  "zapzap/features/browser/web/scripts/theme_controller.js").read_text()
+                  "zapzap/features/browser/whatsapp/scripts/theme_controller.js").read_text()
         controller = script.split("    const QuickAccountsController =", 1)[1].split(
             "    const ThemeController =", 1)[0]
         controller = controller.replace("{quick_accounts_visible}", "true").replace(
@@ -643,7 +644,7 @@ class IntegratedSelectorWebTests(QtTestCase):
         loop.exec()
         self.assertEqual(loaded, [True])
         script = (Path(__file__).parents[1] /
-                  "zapzap/features/browser/web/scripts/theme_controller.js").read_text()
+                  "zapzap/features/browser/whatsapp/scripts/theme_controller.js").read_text()
         controller = script.split("    const QuickAccountsController =", 1)[1].split(
             "    const ThemeController =", 1)[0]
         controller = controller.replace("{quick_accounts_visible}", "false").replace(
@@ -725,7 +726,7 @@ class ThemeContextDiscoveryWebTests(QtTestCase):
         loop.exec()
         self.assertEqual(self.javascript(page, "document.visibilityState"), "hidden")
         script = (Path(__file__).parents[1] /
-                  "zapzap/features/browser/web/scripts/theme_controller.js").read_text()
+                  "zapzap/features/browser/whatsapp/scripts/theme_controller.js").read_text()
         for key, value in {
             "{quick_accounts_visible}": "false",
             "{quick_accounts_icon}": "<svg></svg>",
@@ -797,6 +798,14 @@ class ThemeFallbackRecoveryWebTests(QtTestCase):
         view.load_page = Mock()
         view._sync_integrated_selector = Mock()
         view.setPage(page)
+        session = WhatsAppSession(profile, page)
+        view._whatsapp = lambda: session
+        view._web_channel_bridge = None
+        view._reapply_app_theme = lambda: WebView._reapply_app_theme(view)
+        view._on_theme_controller_failure = (
+            lambda message: WebView._on_theme_controller_failure(view, message)
+        )
+        view._on_quick_accounts_clicked = Mock()
         WebView._setup_web_channel(view)
 
         def close():
@@ -834,7 +843,7 @@ class ThemeFallbackRecoveryWebTests(QtTestCase):
         import json
         from pathlib import Path
         script = (Path(__file__).parents[1] /
-                  "zapzap/features/browser/web/scripts/theme_controller.js").read_text()
+                  "zapzap/features/browser/whatsapp/scripts/theme_controller.js").read_text()
         for key, value in {
             "{quick_accounts_visible}": "false",
             "{quick_accounts_icon}": "<svg></svg>",

@@ -397,6 +397,19 @@ releases and the AppStream metadata.
   Freedesktop backend also no longer fails when a click arrives while there
   is no main window. Cover the shared path with regression tests.
 
+- Move everything that talks to WhatsApp Web into a new package,
+  `features/browser/whatsapp/`: `WhatsAppSession` registers the injected
+  scripts on the account profile, connects the `QWebChannel` bridge and runs
+  commands in the loaded document; `commands.py` holds that JavaScript as pure
+  functions without Qt (toast, theme, message tone, PDF clicks, account
+  selector, chat list, plain-text paste, Escape, new chat, unread counter);
+  `bridge.py` turns the page's calls into Qt signals; the scripts and
+  `page_scripts.py` moved there from `features/browser/web/`. `WebView` goes
+  from 1,426 to about 1,190 lines and keeps the same public methods, so the
+  browser shell is unchanged. Packaging (setuptools, macOS spec, Windows
+  build) follows the new scripts path. Add `tests/test_whatsapp_session.py`,
+  which covers the boundary without a real page.
+
 ## [7.5.1] - 2026-10-15
 
 ### Added

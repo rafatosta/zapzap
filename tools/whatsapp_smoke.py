@@ -214,7 +214,7 @@ def run(args) -> int:
 
     import zapzap
     from zapzap.assets.icons.system_icon import SystemIcon
-    from zapzap.features.browser.web.page_scripts import install_script, read_script
+    from zapzap.features.browser.whatsapp.page_scripts import install_script, read_script
 
     QCoreApplication.setApplicationName(zapzap.__appname__)
     app = QApplication(sys.argv[:1])

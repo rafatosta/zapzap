@@ -58,7 +58,7 @@ class MacosNotificationPackagingTests(unittest.TestCase):
         self.assertEqual(analysis["pathex"], [str(root)])
         self.assertEqual(analysis["binaries"][0][1], "zapzap/features/notifications")
         self.assertEqual({destination for _, destination in analysis["datas"]}, {
-            "zapzap/po", "zapzap/assets", "zapzap/features/browser/web/scripts",
+            "zapzap/po", "zapzap/assets", "zapzap/features/browser/whatsapp/scripts",
         })
         self.assertIn("zapzap.features.settings.pages.sentinel", analysis["hiddenimports"])
         self.assertIn("zapzap.features.notifications.macos_native_notifications", analysis["hiddenimports"])

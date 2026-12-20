@@ -9,6 +9,7 @@ from PyQt6.QtCore import QEventLoop, QTimer
 from PyQt6.QtWebEngineCore import QWebEnginePage
 
 from zapzap.features.browser.web.web_view import WebView
+from zapzap.features.browser.whatsapp import commands
 
 
 WEBENGINE_TIMEOUT_MS = 15000
@@ -38,8 +39,6 @@ class FakeClipboard:
 
 
 class PageHost:
-    _normalize_plain_text_paste = staticmethod(WebView._normalize_plain_text_paste)
-    _plain_text_paste_script = staticmethod(WebView._plain_text_paste_script)
     _finish_plain_text_paste = staticmethod(WebView._finish_plain_text_paste)
 
     def __init__(self, page):
@@ -110,7 +109,7 @@ class PlainTextPasteTests(QtTestCase):
         return result[0]
 
     def test_script_finds_contenteditable_from_the_selection_not_only_active_element(self):
-        script = WebView._plain_text_paste_script("A\tB\n1\t2")
+        script = commands.plain_text_paste("A\tB\n1\t2")
 
         self.assertIn(
             "editableAncestor(selection && selection.anchorNode)",
@@ -162,7 +161,7 @@ class PlainTextPasteTests(QtTestCase):
 
         inserted = self._javascript(
             page,
-            WebView._plain_text_paste_script("A\tB\n1\t2"),
+            commands.plain_text_paste("A\tB\n1\t2"),
         )
         self.assertTrue(inserted)
         content_text, rendered_text = self._javascript(
@@ -184,10 +183,10 @@ class PlainTextPasteTests(QtTestCase):
 
     def test_calc_line_endings_and_blank_cells_are_preserved(self):
         self.assertEqual(
-            WebView._normalize_plain_text_paste("A\r\n\r\nB"),
+            commands.normalize_plain_text("A\r\n\r\nB"),
             "A\n\nB",
         )
-        script = WebView._plain_text_paste_script("A\n\nB")
+        script = commands.plain_text_paste("A\n\nB")
         self.assertIn('document.execCommand("insertLineBreak", false, null)', script)
         self.assertIn('const lines = text.split("\\n")', script)
 
@@ -200,7 +199,7 @@ class PlainTextPasteTests(QtTestCase):
         )
         self._javascript(page, 'document.getElementById("editor").focus(); true;')
         self.assertTrue(
-            self._javascript(page, WebView._plain_text_paste_script("A\n\nB"))
+            self._javascript(page, commands.plain_text_paste("A\n\nB"))
         )
         result = self._javascript(
             page, 'document.getElementById("editor").innerText'
@@ -235,7 +234,7 @@ class PlainTextPasteTests(QtTestCase):
         )
         self._javascript(page, 'document.getElementById("editor").focus(); true;')
         text = "First\n\nLast"
-        self.assertTrue(self._javascript(page, WebView._plain_text_paste_script(text)))
+        self.assertTrue(self._javascript(page, commands.plain_text_paste(text)))
         self.assertEqual(self._javascript(page, "window.received"), text)
 
     def test_calc_html_clipboard_is_used_before_flattened_text(self):

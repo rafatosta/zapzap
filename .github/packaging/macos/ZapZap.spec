@@ -26,8 +26,8 @@ a = Analysis(
     datas=[
         (str(source / "zapzap" / "po"), "zapzap/po"),
         (str(source / "zapzap" / "assets"), "zapzap/assets"),
-        (str(source / "zapzap" / "features" / "browser" / "web" / "scripts"),
-         "zapzap/features/browser/web/scripts"),
+        (str(source / "zapzap" / "features" / "browser" / "whatsapp" / "scripts"),
+         "zapzap/features/browser/whatsapp/scripts"),
     ],
     hiddenimports=collect_submodules("zapzap.features.settings.pages")
         + ["zapzap.features.notifications.macos_native_notifications"],

@@ -153,6 +153,7 @@ e na seção de testes de cada área.
 - `test_web_load_and_input_routing.py`
 - `test_webengine_diagnostics.py`
 - `test_whatsapp_app_lock.py`
+- `test_whatsapp_session.py`
 - `test_whatsapp_smoke.py`
 - `test_window_state_restore.py`
 <!-- structure-check:tests:end -->

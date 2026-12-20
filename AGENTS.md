@@ -10,7 +10,8 @@ outros documentos só quando a tarefa tocar o assunto deles (tabela abaixo).
 |---|---|
 | `zapzap/app/` | bootstrap, `SingleApplication`, janela principal |
 | `zapzap/features/browser/shell/` | registro de contas, sidebar, grade |
-| `zapzap/features/browser/web/` | `WebView`, `PageController`, scripts JS injetados (fronteira com o WhatsApp Web) |
+| `zapzap/features/browser/web/` | `WebView`, `PageController`, pop-ups, colar e arrastar |
+| `zapzap/features/browser/whatsapp/` | tudo que conversa com o WhatsApp Web: `WhatsAppSession`, comandos JS, ponte `QWebChannel`, scripts injetados |
 | `zapzap/features/<feature>/` | notificações, downloads, configurações, dicionários, tray etc. |
 | `zapzap/core/` | configuração tipada, ambiente, tema, i18n, diagnóstico |
 | `zapzap/ui/primitives/`, `zapzap/ui/components/` | controles básicos e composições visuais reutilizáveis |

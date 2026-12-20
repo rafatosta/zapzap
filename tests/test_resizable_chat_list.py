@@ -14,6 +14,7 @@ from zapzap.features.browser.shell.browser_controller import (
     BrowserController,
 )
 from zapzap.features.browser.web.web_view import WebView
+from zapzap.features.browser.whatsapp.session import RESIZABLE_CHAT_LIST_SCRIPT_NAME
 
 
 WEBENGINE_TIMEOUT_MS = 15000
@@ -128,7 +129,7 @@ class ResizableChatListTests(QtTestCase):
 
     def _installed_scripts(self):
         return self.view.profile.scripts().find(
-            WebView.RESIZABLE_CHAT_LIST_SCRIPT_NAME
+            RESIZABLE_CHAT_LIST_SCRIPT_NAME
         )
 
     def _default_column_width(self):

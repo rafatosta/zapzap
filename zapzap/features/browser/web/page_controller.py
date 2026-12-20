@@ -1,5 +1,4 @@
 from typing import cast
-import json
 import logging
 
 from PyQt6.QtWebEngineCore import QWebEnginePage
@@ -16,6 +15,7 @@ from zapzap.features.customizations.customizations_manager import Customizations
 from zapzap.core.theme.theme_manager import ThemeManager
 from zapzap.features.permissions.permissions_manager import PermissionsManager
 from zapzap.features.browser.web.deeplink import build_open_chat_script
+from zapzap.features.browser.whatsapp import commands
 from zapzap.features.browser.web.open_chat import ChatTarget, build_open_chat_url
 from zapzap.ui.typography import Typography
 
@@ -165,8 +165,7 @@ class PageController(QWebEnginePage):
 
     def close_conversation(self):
         """Simula o pressionamento da tecla 'Escape' na página."""
-        script = """document.dispatchEvent(new KeyboardEvent("keydown", {'key': 'Escape'}));"""
-        self.runJavaScript(script)
+        self.runJavaScript(commands.close_conversation())
 
     def apply_theme(
         self,
@@ -176,37 +175,7 @@ class PageController(QWebEnginePage):
         if self._force_dark_mode_fallback_active:
             self.fall_back_to_force_dark_mode()
 
-        script = f"""
-            (() => {{
-                try {{
-                    if (typeof _zapZapWAWebThemeController === 'undefined') {{
-                        // Injection is still pending.
-                        return null;
-                    }}
-
-                    if (
-                        typeof _zapZapWAWebThemeController.has_failed !== 'function' ||
-                        typeof _zapZapWAWebThemeController.is_ready !== 'function' ||
-                        typeof _zapZapWAWebThemeController.applyZapZapColorSchemeToWAWeb !== 'function' ||
-                        _zapZapWAWebThemeController.has_failed()
-                    ) {{
-                        // Controller is unavailable or failed.
-                        return false;
-                    }}
-
-                    if (!_zapZapWAWebThemeController.is_ready()) {{
-                        // Controller is still initializing.
-                        return null;
-                    }}
-
-                    _zapZapWAWebThemeController.currentColorScheme = "{current_color_scheme.name.lower()}";
-                    return _zapZapWAWebThemeController.applyZapZapColorSchemeToWAWeb();
-                }} catch (e) {{
-                    console.error("[ZapZap WAWeb Theme Controller]", e);
-                    return false;
-                }}
-            }})()
-        """
+        script = commands.apply_color_scheme(current_color_scheme.name.lower())
         self.runJavaScript(script, self.on_apply_theme_result)
 
     def on_apply_theme_result(self, result: bool | None, message: str | None = None) -> None:
@@ -271,12 +240,7 @@ class PageController(QWebEnginePage):
         # localStorage persistency values and reloading the page, since ForceDarkMode
         # only works well if WAWeb is using its own light theme.
         try:
-            self.runJavaScript(
-                f'''(() => {{
-                    localStorage["theme"] = JSON.stringify("{Qt.ColorScheme.Light.name.lower()}");
-                    localStorage["system-theme-mode"] = JSON.stringify(false);
-                }})()'''
-            )
+            self.runJavaScript(commands.force_light_theme_storage())
             # Reload WhatsApp Web page to force it to load the theme settings saved
             # in localStorage.
             cast(WebView, cast(object, self.parent())).load_page()
@@ -287,14 +251,7 @@ class PageController(QWebEnginePage):
 
     def new_chat(self):
         """Simula o atalho 'Ctrl+Alt+N' para iniciar um novo chat."""
-        script = """
-            var event = new KeyboardEvent('keydown', {
-                key: 'n', code: 'KeyN', ctrlKey: true, altKey: true,
-                bubbles: true, cancelable: true
-            });
-            document.dispatchEvent(event);
-        """
-        self.runJavaScript(script)
+        self.runJavaScript(commands.new_chat())
 
     def open_chat_by_number(self, target: ChatTarget):
         """Navigate directly to a validated unsaved-number conversation."""
@@ -364,10 +321,7 @@ class PageController(QWebEnginePage):
 
     def set_notification_sound_suppressed(self, suppressed: bool) -> None:
         """Push the state to the already loaded document's sound guard."""
-        state = "true" if suppressed else "false"
-        self.runJavaScript(
-            "window.__zapzapNotificationSound?.setSuppressed(" + state + ")"
-        )
+        self.runJavaScript(commands.set_notification_sound_suppressed(suppressed))
 
     def _on_load_finished(self, success):
         """Ações realizadas após o carregamento da página."""
@@ -403,32 +357,9 @@ class PageController(QWebEnginePage):
 
     def show_toast(self, message, duration=1000):
         """Exibe um toast na página utilizando JavaScript."""
-        script = f"""
-        (function() {{
-            var toast = document.createElement('div');
-            toast.setAttribute('role', 'status');
-            toast.style.position = 'fixed';
-            toast.style.bottom = '20px';
-            toast.style.left = '50%';
-            toast.style.transform = 'translateX(-50%)';
-            toast.style.padding = '10px 20px';
-            toast.style.backgroundColor = '#333';
-            toast.style.color = '#fff';
-            toast.style.borderRadius = '5px';
-            toast.style.fontSize = '{Typography.px(Typography.BODY)}';
-            toast.style.zIndex = '9999';
-            toast.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
-            toast.innerText = {json.dumps(message)};
-
-            document.body.appendChild(toast);
-
-            // Remove o toast após o tempo especificado
-            setTimeout(function() {{
-                toast.remove();
-            }}, {duration});
-        }})();
-        """
-        self.runJavaScript(script)
+        self.runJavaScript(
+            commands.toast(message, duration, Typography.px(Typography.BODY))
+        )
 
     def javaScriptConsoleMessage(self, level, message, line, sourceID):
         """ Ignora as mensagens do console """

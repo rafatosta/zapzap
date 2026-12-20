@@ -19,7 +19,7 @@ from zapzap.features.accounts.domain.user import User
 WEBENGINE_TIMEOUT_MS = 15000
 GUARD_JS = (
     Path(__file__).resolve().parents[1]
-    / "zapzap/features/browser/web/scripts/notification_sound_guard.js"
+    / "zapzap/features/browser/whatsapp/scripts/notification_sound_guard.js"
 )
 # Counts calls that reach the "original" play, which the guard wraps.
 SPY_JS = """

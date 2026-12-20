@@ -1,9 +1,25 @@
 # Fronteira com o WhatsApp Web
 
 Leia quando o WhatsApp Web mudar e algo quebrar, ou antes de tocar em
-`features/browser/web/` ou nos scripts injetados. Detalhes de cada recurso
-ficam na área correspondente; o plano de extrair uma `WhatsAppSession` está em
+`features/browser/web/`, `features/browser/whatsapp/` ou nos scripts injetados.
+Detalhes de cada recurso ficam na área correspondente; o plano completo está em
 [architecture-review.md](architecture-review.md#7-fronteira-com-o-whatsapp-web-proposta).
+
+## Pacote `features/browser/whatsapp/`
+
+| Módulo | Papel |
+|---|---|
+| `session.py` | `WhatsAppSession`: por conta, registra os scripts no perfil, liga a ponte e executa comandos no documento carregado. Sem estado além da ponte; a `WebView` a recria (`WebView._whatsapp()`) quando o perfil ou a página mudam |
+| `commands.py` | JavaScript executado no documento já carregado, como funções puras sem Qt (toast, tema, som, PDF, seletor, lista, colar texto, Esc, novo chat) e a leitura do contador no título |
+| `bridge.py` | `ZapZapBridge`, o objeto `zapZapBridge` do `QWebChannel`. Os nomes dos slots são contrato com `theme_controller.js`; cada chamada vira um sinal Qt que a `WebView` trata |
+| `page_scripts.py` | leitura de `scripts/*.js` com placeholders e registro de `QWebEngineScript` |
+| `scripts/` | os scripts injetados |
+
+A `WebView` continua dona do widget, do perfil (UA, cache, cookies, corretor,
+downloads, notificações), da carga e do ciclo de vida, e mantém a API pública
+que o `BrowserController` usa. Ainda fora do pacote: `clipboard_image.py`,
+`deeplink.py`, `open_chat.py`, `native_shortcuts.py` e
+`accounts/domain/profile_sync.py`, que também executam JavaScript.
 
 ## Canais
 
@@ -11,10 +27,10 @@ ficam na área correspondente; o plano de extrair uma `WhatsAppSession` está em
 |---|---|---|---|
 | Carga, retry e backoff de crash | app → página | `web_view.py`, `renderer_crash_backoff.py` | `load()`, `loadingChanged` |
 | Perfil, UA, cache, cookies, corretor | app → engine | `WebView._configure_profile` | `QWebEngineProfile` |
-| Contador de não lidas | página → app | `WebView._on_title_changed` | dígitos do `<title>` |
+| Contador de não lidas | página → app | `commands.unread_count_from_title` | dígitos do `<title>` |
 | Notificações | página → app | `NotificationService`, `account_activation.py` | `setNotificationPresenter` |
 | Som de mensagem | app → página | `notification_sound_guard.js` | script + `runJavaScript` |
-| Tema e seletor integrado de contas | ambos | `theme_controller.js`, `ZapZapBridge`, `PageController` | `QWebChannel` + módulos internos do WhatsApp |
+| Tema e seletor integrado de contas | ambos | `theme_controller.js`, `bridge.py`, `session.py`, `PageController` | `QWebChannel` + módulos internos do WhatsApp |
 | Lista de conversas redimensionável | app → página | `resizable_chat_list.js` | script + `runJavaScript` |
 | Clique em PDF | app → página | `pdf_click_controller.js` | script |
 | Downloads e permissões | página → app | `DownloadManager`, `PageController` | sinais do QtWebEngine |
@@ -43,10 +59,13 @@ o problema é do ZapZap:
 
 ## Regras
 
+- Fora de `features/browser/whatsapp/`, não escreva JavaScript para o
+  WhatsApp nem chame `runJavaScript` com código novo: acrescente uma função
+  em `commands.py` e um método em `WhatsAppSession`.
 - Registre scripts só por `page_scripts.install_script()` (e `read_script()`
   para placeholders); não monte `QWebEngineScript` à mão. `qwebchannel.js` usa
   `install_web_channel()` e precisa vir antes do script que o consome.
-- Scripts em `features/browser/web/scripts/` são ativos em runtime: o
+- Scripts em `features/browser/whatsapp/scripts/` são ativos em runtime: o
   analisador de código morto pode não ver os identificadores Python que eles
   chamam.
 - Ancore em IDs estáveis (`#side`, `#main`) e em atributos de acessibilidade,
