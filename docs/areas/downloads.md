@@ -20,6 +20,12 @@ domínio em `core/config/settings/`.
   **Na fila**.
 - O popover e a janela de histórico são criados no primeiro uso
   (`MainWindowController._downloads_menu`/`_downloads_window`).
+- Proteção contra downloads repetidos (`_authorize_repeated_download`): o Qt
+  não diz se o pedido veio de um gesto do usuário, então só um pedido a até
+  `REPEATED_DOWNLOAD_WINDOW_SECONDS` (2 s) do anterior conta como rajada e
+  consulta `downloads/whatsapp_multiple_download_permission`. Downloads
+  separados passam sempre. No diálogo, só **Permitir sempre** é gravado; Bloquear, `Esc`
+  e fechar recusam apenas o pedido atual (#1018).
 - Nomes recebidos são sanitizados e o destino final não sai da pasta
   escolhida (inclusive por link simbólico).
 

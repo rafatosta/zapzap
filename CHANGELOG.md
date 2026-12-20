@@ -258,6 +258,15 @@ releases and the AppStream metadata.
   the current request and the dialog appears again; Always allow is still
   remembered and an already saved block can still be cleared with Reset.
 
+- Let later downloads work without restarting ZapZap (#1018). The
+  repeated-download protection treated every download after the first one of
+  the session as a "multiple download", so once the prompt had been dismissed or answered with
+  Block (also the Enter/Escape default), every later download was silently
+  cancelled until restart. Only requests that follow another one within two
+  seconds now count as a burst that needs the permission; separate downloads
+  are always allowed, even with a block saved before the previous fix.
+  Update the regression tests accordingly.
+
 ### Removed
 
 - Remove code with no callers: `AddonsManager`, which looked for a
