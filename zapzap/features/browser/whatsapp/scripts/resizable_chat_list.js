@@ -189,9 +189,12 @@
         });
         newChatSource.setAttribute('data-zapzap-new-chat-source', '');
       }
-      newChatProxy.disabled = source.disabled;
+      // The proxy sits outside the observed areas, so even a write of an
+      // unchanged value would wake the layout observer and loop every frame.
+      if (newChatProxy.disabled !== source.disabled) newChatProxy.disabled = source.disabled;
       for (const attribute of ['aria-label', 'aria-disabled', 'title']) {
         const value = source.getAttribute(attribute);
+        if (newChatProxy.getAttribute(attribute) === value) continue;
         if (value === null) newChatProxy.removeAttribute(attribute);
         else newChatProxy.setAttribute(attribute, value);
       }
@@ -216,6 +219,10 @@
         });
     };
 
+    const markOnce = (node, attribute) => {
+      if (!node.hasAttribute(attribute)) node.setAttribute(attribute, '');
+    };
+
     const syncCompactRows = () => {
       if (!root.hasAttribute(compactAttribute)) { restoreRows(); return; }
       if (!chatList) return;
@@ -236,7 +243,7 @@
                !wrapper.parentElement.querySelector('[role="grid"], [role="row"], [role="listitem"]')) {
           wrapper = wrapper.parentElement;
         }
-        wrapper.setAttribute('data-zapzap-chat-list-controls', '');
+        markOnce(wrapper, 'data-zapzap-chat-list-controls');
       }
       for (const row of chatList.querySelectorAll('[role="row"], [role="listitem"]')) {
         const name = row.querySelector('span[title], [data-testid="cell-frame-title"]')?.getAttribute('title') ||
@@ -251,19 +258,21 @@
           }
         }
         if (row.title !== name) row.title = name;
-        row.setAttribute('data-zapzap-chat-list-row', '');
-        row.querySelectorAll('[data-zapzap-chat-list-unread], [data-zapzap-chat-list-unread-path]').forEach(
-          (node) => {
-            node.removeAttribute('data-zapzap-chat-list-unread');
-            node.removeAttribute('data-zapzap-chat-list-unread-path');
-          });
+        markOnce(row, 'data-zapzap-chat-list-row');
         // Native unread counters expose a numeric value and an accessible label.
         const unread = row.querySelector('[data-testid="icon-unread-count"]') ||
           [...row.querySelectorAll('span[aria-label]')].find((node) => /^\d+$/.test(node.textContent.trim()));
-        unread?.setAttribute('data-zapzap-chat-list-unread', '');
+        const unreadPath = new Set();
         for (let node = unread?.parentElement; node && node !== row; node = node.parentElement) {
-          node.setAttribute('data-zapzap-chat-list-unread-path', '');
+          unreadPath.add(node);
         }
+        row.querySelectorAll('[data-zapzap-chat-list-unread], [data-zapzap-chat-list-unread-path]').forEach(
+          (node) => {
+            if (node !== unread) node.removeAttribute('data-zapzap-chat-list-unread');
+            if (!unreadPath.has(node)) node.removeAttribute('data-zapzap-chat-list-unread-path');
+          });
+        if (unread) markOnce(unread, 'data-zapzap-chat-list-unread');
+        for (const node of unreadPath) markOnce(node, 'data-zapzap-chat-list-unread-path');
       }
     };
 

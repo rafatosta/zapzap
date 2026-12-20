@@ -11,6 +11,19 @@ This mandatory record starts after version 7.4.1. The 7.4.1 entry below is the
 historical baseline; older release summaries remain available in the GitHub
 releases and the AppStream metadata.
 
+## [7.5.4] - In development
+
+### Fixed
+
+- Stop the compact chat list from running its layout pass on every animation
+  frame. The script copied the labels of WhatsApp's new chat button onto its
+  own compact button even when they had not changed, its own mutation observer
+  saw those writes and scheduled another pass, and each pass measured the
+  layout and walked every chat row. Attributes are now written only when their
+  value changes, and the unread markers of the rows are no longer removed and
+  set again on every pass. Add a regression test that watches a settled
+  compact list for DOM writes.
+
 ## [7.5.3] - 2026-12-21
 
 ### Changed
@@ -1198,6 +1211,7 @@ releases and the AppStream metadata.
 - Improved reliability when ZapZap is closed by the operating system.
 - Included performance improvements.
 
+[7.5.4]: https://github.com/rafatosta/zapzap/compare/7.5.3...HEAD
 [7.5.3]: https://github.com/rafatosta/zapzap/compare/7.5.2...7.5.3
 [7.5.2]: https://github.com/rafatosta/zapzap/compare/7.5.1...7.5.2
 [7.5.1]: https://github.com/rafatosta/zapzap/compare/7.5...7.5.1
