@@ -56,10 +56,11 @@ Meta AI da tela inicial só se reconhece pelo `<title>` do ícone
 (`logo-meta-ai`), que o CSS não lê: um `MutationObserver` marca o bloco quando
 ele é inserido, e o callback roda antes do quadro seguinte ser pintado. Não há
 temporizadores; o observador também acompanha mudanças de texto, para um
-`<title>` preenchido depois. Se o WhatsApp mudar essa estrutura, Meta AI volta a
-aparecer; se acrescentar outra entrada com imagem na seção principal da barra,
-ela também fica oculta. A regra da barra supõe que a imagem chega junto com a
-entrada; isso não foi verificado na página real.
+`<title>` preenchido depois, e é desconectado ao desligar, para não
+acompanhar a página enquanto nada fica oculto. Se o WhatsApp mudar essa
+estrutura, Meta AI volta a aparecer; se acrescentar outra entrada com imagem
+na seção principal da barra, ela também fica oculta. A regra da barra supõe
+que a imagem chega junto com a entrada; isso não foi verificado na página real.
 
 ## Colagem
 

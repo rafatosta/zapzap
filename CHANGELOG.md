@@ -20,10 +20,11 @@ releases and the AppStream metadata.
   start screen. It applies at once to every account and to later reloads. CSS
   hides the sidebar entry from the first frame, and a MutationObserver marks
   the tile as it is inserted, so the tile is not drawn even for a frame when a
-  chat is closed; no timer is involved. Translate the new strings for Italian,
-  Brazilian Portuguese and Turkish, add regression tests that read the tile in
-  the first animation frame after it appears, and document the option and its
-  manual validation.
+  chat is closed; no timer is involved. Turning the option off disconnects
+  the observer, so nothing watches the page while it is off. Translate the new
+  strings for Italian, Brazilian Portuguese and Turkish, add regression tests
+  that read the tile in the first animation frame after it appears, and
+  document the option and its manual validation.
 
 ### Fixed
 

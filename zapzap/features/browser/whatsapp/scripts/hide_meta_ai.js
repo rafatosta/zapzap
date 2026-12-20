@@ -4,7 +4,7 @@
 // hides it from the first frame. The tile is recognizable only by the <title>
 // of its icon, which CSS cannot read, so a MutationObserver marks it as it is
 // inserted: the callback runs before the next frame is painted, so the tile is
-// never drawn. No timers.
+// never drawn. No timers, and no observer while the option is off.
 (() => {
     if (window.__zapzapHideMetaAi) {
         window.__zapzapHideMetaAi.setEnabled(true);
@@ -46,7 +46,7 @@
         }
     }
 
-    new MutationObserver((records) => {
+    const observer = new MutationObserver((records) => {
         for (const record of records) {
             if (record.type === "characterData") {
                 // An icon title filled in later; text can never hold a tile
@@ -56,12 +56,18 @@
                 record.addedNodes.forEach(scan);
             }
         }
-    }).observe(document, {childList: true, subtree: true, characterData: true});
-    document.querySelectorAll(TILE_GROUP).forEach(markTiles);
+    });
 
     window.__zapzapHideMetaAi = {
         setEnabled(on) {
             sheet.replaceSync(on ? RULES : "");
+            if (on) {
+                observer.observe(document, {childList: true, subtree: true, characterData: true});
+                document.querySelectorAll(TILE_GROUP).forEach(markTiles);
+            } else {
+                // Nothing is hidden while off, so stop watching the page.
+                observer.disconnect();
+            }
         },
     };
     window.__zapzapHideMetaAi.setEnabled(true);

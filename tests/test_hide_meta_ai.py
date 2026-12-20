@@ -242,6 +242,28 @@ class HideMetaAiTests(QtTestCase):
         self.assertEqual(scripts[0].injectionPoint(), QWebEngineScript.InjectionPoint.DocumentCreation)
         self.assertEqual(scripts[0].worldId(), QWebEngineScript.ScriptWorldId.MainWorld)
 
+    def test_turning_the_option_off_stops_watching_the_page(self):
+        self.view.set_hide_meta_ai_enabled(True)
+        self._load_shell()
+        self.view.set_hide_meta_ai_enabled(False)
+
+        # The observer would mark the tile before the next frame.
+        self._javascript(
+            "(() => { window.marked = undefined;"
+            " document.getElementById('intro').innerHTML = %s;"
+            " requestAnimationFrame(() => { window.marked ="
+            " document.getElementById('meta-tile').hasAttribute('data-zapzap-meta-ai'); });"
+            " return true; })()" % repr(TILE_GROUP).replace("\\n", " ")
+        )
+        self.assertIs(self._wait_for("window.marked === undefined ? null : window.marked"), False)
+
+        self.view.set_hide_meta_ai_enabled(True)
+        displays = self._insert_tiles_and_read_them_in_the_next_frame(
+            TILE_GROUP, "meta-tile", "mail-tile"
+        )
+        self.assertEqual(displays["meta-tile"], "none")
+        self.assertNotEqual(displays["mail-tile"], "none")
+
     def test_option_off_leaves_whatsapp_untouched(self):
         self._load_shell()
 
