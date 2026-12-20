@@ -1,6 +1,5 @@
 """Tests for the native unsaved-number conversation flow."""
 
-from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 from urllib.parse import parse_qs, urlparse
@@ -105,15 +104,6 @@ class OpenChatDomainTests(QtTestCase):
         self.assertGreaterEqual(len(REGION_CALLING_CODES), 240)
         self.assertEqual(REGION_CALLING_CODES["BR"], "55")
         self.assertEqual(REGION_CALLING_CODES["JP"], "81")
-
-    def test_old_javascript_prompt_was_removed(self):
-        source = Path(
-            "zapzap/features/browser/web/page_controller.py"
-        ).read_text(encoding="utf-8")
-
-        self.assertNotIn("window.prompt", source)
-        self.assertNotIn("var number = prompt", source)
-
 
 class SendMessageToNumberDialogTests(QtTestCase):
     def setUp(self):
@@ -235,32 +225,6 @@ class SendMessageToNumberDialogTests(QtTestCase):
         self.app.processEvents()
 
         self.assertIs(self.dialog.focusWidget(), self.dialog.number_edit)
-
-    def test_phone_labels_align_with_their_fields(self):
-        self.dialog.show()
-        self.app.processEvents()
-
-        self.assertEqual(
-            self.dialog.country_label.geometry().left(),
-            self.dialog.country_combo.geometry().left(),
-        )
-        self.assertEqual(
-            self.dialog.number_label.geometry().left(),
-            self.dialog.number_edit.geometry().left(),
-        )
-        self.assertEqual(
-            self.dialog.country_combo.geometry().top(),
-            self.dialog.number_edit.geometry().top(),
-        )
-        self.assertEqual(
-            self.dialog.country_combo.height(),
-            self.dialog.number_edit.height(),
-        )
-        self.assertGreater(
-            self.dialog.number_edit.width(),
-            self.dialog.country_combo.width(),
-        )
-
 
 class MainWindowOpenChatTests(QtTestCase):
     def test_existing_dialog_is_raised_instead_of_duplicated(self):

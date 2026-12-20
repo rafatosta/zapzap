@@ -178,18 +178,6 @@ class SettingsPageDescriptorTest(unittest.TestCase):
                 self.assertEqual(raised.exception.stage, expected_stage)
 
 
-class SettingsLazyPackagingTest(unittest.TestCase):
-    def test_pyinstaller_builds_collect_dynamic_settings_modules(self):
-        for relative_path in (
-            ".github/packaging/macos/build.sh",
-            ".github/packaging/windows/build.ps1",
-        ):
-            with self.subTest(path=relative_path):
-                source = (REPOSITORY_ROOT / relative_path).read_text()
-                self.assertIn("--collect-submodules", source)
-                self.assertIn("zapzap.features.settings.pages", source)
-
-
 class SettingsLazyLoadingTest(QtTestCase):
     EXPECTED_LABELS = [
         "Accounts",

@@ -63,5 +63,37 @@ o problema é do ZapZap:
 - Não intercepte `window.prompt` nem outros diálogos do WhatsApp; ações como
   abrir conversa por número navegam por URL.
 - Testes de JS usam DOM sintético com `setHtml`; eles provam contrato, não a
-  compatibilidade com o WhatsApp remoto. Valide em sessão real com
-  [validações manuais](manual-checks.md).
+  compatibilidade com o WhatsApp remoto. Valide em sessão real com o smoke
+  test abaixo e as [validações manuais](manual-checks.md).
+
+## Smoke test com sessão real
+
+`tools/whatsapp_smoke.py` abre o WhatsApp Web real numa janela, injeta o
+`theme_controller.js` e confere se as dependências frágeis acima ainda
+existem: `#side`, `#main`, `chatlist-header`, linhas e títulos da lista,
+filtros, contador de não lidas, formato do título, compositor Lexical,
+`msg-container`, módulos `WAWebUserPrefsGeneral`/`WAWebSettingsFBT` e a
+prontidão do controlador de tema. A sonda só conta elementos e lê booleanos:
+não devolve texto de mensagens, nomes nem números. Fica fora da suíte porque
+exige tela, internet e login; rode antes de cada release ou quando um recurso
+injetado parar de funcionar.
+
+```bash
+flatpak run --filesystem="$PWD" --command=python3 --env=PYTHONPATH="$PWD" \
+  com.rtosta.zapzap tools/whatsapp_smoke.py --wait-for-chat
+```
+
+- Sem `--account`, usa um perfil próprio (`zapzap-smoke`): na primeira vez,
+  escaneie o QR code como um novo aparelho conectado; depois a sessão fica.
+- `--account <id>` usa o perfil da conta do ZapZap. Feche o ZapZap antes: o
+  script se recusa a rodar se outra instância responder.
+- `--wait-for-chat` espera você abrir uma conversa à mão para conferir o
+  compositor e as mensagens; sem ele, essas checagens saem como `SKIP`. O
+  contador de não lidas só é conferido se o título mostrar `(N)`.
+- Saída: `OK`, `WARN` (gancho opcional ausente), `FAIL` (com o script que
+  depende dele) e `SKIP`. Código 0 sem `FAIL`, 1 com `FAIL`, 2 se a lista
+  de conversas não carregou no `--timeout`. `--json` imprime o resultado
+  para comparar entre releases.
+- Não cobre visor de mídia/PDF, painel de expressões, `message-yourself-row`
+  nem o seletor integrado de contas; confira esses na
+  [validação manual](manual-checks.md).

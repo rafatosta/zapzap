@@ -56,7 +56,8 @@ gerais de scripts e seletores frágeis:
 
 `test_resizable_chat_list.py`, `test_clipboard_image_paste.py`,
 `test_plain_text_paste.py`, `test_quick_access_integration.py`
-(`ThemeFallbackRecoveryWebTests`). Manual:
+(`ThemeFallbackRecoveryWebTests`), `test_whatsapp_smoke.py` (sonda do smoke
+test em página sintética). Manual:
 [tema](../manual-checks.md#tema-do-whatsapp),
 [lista](../manual-checks.md#lista-redimensionável-de-conversas),
 [colagem](../manual-checks.md#colagem-de-imagens).

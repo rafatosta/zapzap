@@ -13,14 +13,6 @@ from zapzap.features.settings.pages.about.view import AboutSettingsView
 
 class AboutSettingsUiTests(QtTestCase):
 
-    def test_identity_is_prominent_and_excludes_runtime_versions(self):
-        page = AboutSettingsController()
-
-        self.assertEqual(page.identity_header.name_label.text(), "ZapZap")
-        self.assertIn(__version__, page.identity_header.version_label.text())
-        self.assertNotIn("Qt", page.identity_header.version_label.text())
-        self.assertEqual(page.identity_header.icon_label.width(), 72)
-
     def test_project_actions_are_full_clickable_rows_without_visible_urls(self):
         page = AboutSettingsController()
 

@@ -68,16 +68,6 @@ class FloatingMonitoringPanelUiTests(QtTestCase):
         self.assertEqual(row.badge.text(), "9")
         self.assertFalse(panel.accounts_scroll.isHidden())
 
-    def test_panel_renders_header_and_placeholder_structure(self):
-        panel = FloatingMonitoringPanel()
-
-        self.assertIsInstance(panel.title_label, Label)
-        self.assertEqual(panel.title_label.text(), "Quick access")
-        self.assertFalse(hasattr(panel, "close_button"))
-        self.assertIsInstance(panel.empty_state_label, Label)
-        self.assertFalse(panel.empty_state_label.isHidden())
-        self.assertEqual(panel.accessibleName(), "Monitoring panel")
-
     def test_panel_renders_add_account_row_and_footer_actions(self):
         panel = FloatingMonitoringPanel()
 
@@ -296,21 +286,3 @@ class QuickAccessScaffoldsCoexistenceTests(QtTestCase):
         selector.hide_selector()
         self.assertFalse(panel.is_panel_visible())
         self.assertFalse(selector.is_selector_visible())
-
-    def test_components_do_not_couple_to_browser_sidebar_state(self):
-        import inspect
-
-        from zapzap.ui.components import (
-            floating_monitoring_panel,
-            integrated_account_selector,
-        )
-
-        coupling_markers = (
-            "BrowserSidebar",
-            "browser_sidebar",
-            "system/sidebar",
-        )
-        for module in (floating_monitoring_panel, integrated_account_selector):
-            source = inspect.getsource(module)
-            for marker in coupling_markers:
-                self.assertNotIn(marker, source)

@@ -33,7 +33,7 @@ Onde: `core/theme/` (`ThemeManager`), `ui/primitives/`, `ui/components/`,
 
 ## Testes
 
-`test_component_typography.py`, `test_check_box.py`,
+`test_check_box.py`,
 `test_segmented_control.py`, `test_shortcuts_model.py`,
 `test_translations.py`, `test_turkish_translation.py`,
 `test_indonesian_translation.py`.

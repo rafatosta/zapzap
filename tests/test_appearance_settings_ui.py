@@ -15,7 +15,6 @@ from zapzap.features.settings.pages.appearance.view import (
 )
 from zapzap.ui.components import (
     SUBSETTING_INDENT,
-    SettingsDivider,
     SettingsRestartBar,
 )
 class FakeAppearanceSettingsModel:
@@ -147,19 +146,6 @@ class AppearanceSettingsUiTests(QtTestCase):
             page.restart_bar.restart_kind,
             SettingsRestartBar.APPLICATION,
         )
-
-    def test_child_groups_have_no_dividers_and_share_the_same_indent(self):
-        page = AppearanceSettingsView()
-
-        for group in (page.tray_options_group, page.csr_options_group):
-            self.assertEqual(
-                group.layout.contentsMargins().left(),
-                SUBSETTING_INDENT,
-            )
-            self.assertFalse(any(
-                isinstance(group.layout.itemAt(index).widget(), SettingsDivider)
-                for index in range(group.layout.count())
-            ))
 
     @staticmethod
     def _resize_to_width(widget, width):

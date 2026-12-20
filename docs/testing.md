@@ -34,6 +34,8 @@ afetado; antes de entregar, a suíte e as verificações do `AGENTS.md`.
   `setUpClass`, como `test_plain_text_paste.py`.
 - `offscreen` não prova foco, cursor, bandeja, compositor, Wayland/X11 nem
   aparência: use as [validações manuais](manual-checks.md).
+- A suíte nunca abre o WhatsApp real. Antes de uma release, rode o
+  [smoke test com sessão real](whatsapp-boundary.md#smoke-test-com-sessão-real).
 
 ## Como escrever um teste
 
@@ -88,7 +90,6 @@ e na seção de testes de cada área.
 - `test_browser_page_button_ui.py`
 - `test_check_box.py`
 - `test_clipboard_image_paste.py`
-- `test_component_typography.py`
 - `test_custom_js_injection.py`
 - `test_debugging_settings_ui.py`
 - `test_deeplink.py`
@@ -151,6 +152,6 @@ e na seção de testes de cada área.
 - `test_web_load_and_input_routing.py`
 - `test_webengine_diagnostics.py`
 - `test_whatsapp_app_lock.py`
+- `test_whatsapp_smoke.py`
 - `test_window_state_restore.py`
-- `test_windows_packaging.py`
 <!-- structure-check:tests:end -->

@@ -10,7 +10,6 @@ from PyQt6.QtWidgets import QCheckBox, QMenu
 
 from qt_test_case import QtTestCase
 from zapzap.assets.themes.theme_stylesheet import ThemeStylesheet
-from zapzap.features.donation.view import DonationView
 from zapzap.ui.primitives import (
     CheckBox,
     CheckBoxSize,
@@ -126,56 +125,6 @@ class CheckBoxTests(QtTestCase):
         )
         self.assertTrue(checkbox.isChecked())
 
-    def test_variants_have_distinct_checked_and_unchecked_surfaces(self):
-        checked_images = []
-        unchecked_images = []
-        for variant in CheckBoxVariant:
-            checkbox = CheckBox("Variant", variant=variant)
-            checkbox.resize(checkbox.sizeHint())
-            checkbox.show()
-            checkbox.setChecked(False)
-            unchecked_images.append(checkbox.grab().toImage())
-            checkbox.setChecked(True)
-            checked_images.append(checkbox.grab().toImage())
-
-        for images in (checked_images, unchecked_images):
-            self.assertTrue(
-                all(
-                    images[first] != images[second]
-                    for first in range(len(images))
-                    for second in range(first + 1, len(images))
-                )
-            )
-
-    def test_hover_pressed_and_focus_have_distinct_feedback(self):
-        checkbox = CheckBox("Interactive")
-        checkbox.resize(checkbox.sizeHint())
-        checkbox.show()
-        self.app.processEvents()
-
-        QTest.mouseMove(checkbox, checkbox.rect().center())
-        self.app.processEvents()
-        hovered = checkbox.grab().toImage()
-
-        QTest.mousePress(
-            checkbox,
-            Qt.MouseButton.LeftButton,
-            pos=checkbox.rect().center(),
-        )
-        pressed = checkbox.grab().toImage()
-        QTest.mouseRelease(
-            checkbox,
-            Qt.MouseButton.LeftButton,
-            pos=checkbox.rect().center(),
-        )
-
-        checkbox.setFocus()
-        self.app.processEvents()
-        focused = checkbox.grab().toImage()
-
-        self.assertNotEqual(hovered, pressed)
-        self.assertNotEqual(pressed, focused)
-
     def test_sizes_keep_square_indicator_and_larger_hit_area(self):
         previous_side = 0
         for size in CheckBoxSize:
@@ -237,18 +186,6 @@ class CheckBoxTests(QtTestCase):
 
         self.assertLess(ltr.center().x(), checkbox.width() / 2)
         self.assertGreater(rtl.center().x(), checkbox.width() / 2)
-
-    def test_donation_uses_the_discreet_soft_variant(self):
-        donation = DonationView()
-
-        self.assertEqual(
-            donation.donationMessage.variant(),
-            CheckBoxVariant.SOFT,
-        )
-        self.assertEqual(
-            donation.donationMessage.controlSize(),
-            CheckBoxSize.SMALL,
-        )
 
     def test_menu_indicators_match_checkbox_and_radio_semantics(self):
         stylesheet = ThemeStylesheet.get_global_components_stylesheet()

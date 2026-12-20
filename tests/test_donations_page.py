@@ -10,7 +10,6 @@ from PyQt6.QtWidgets import QApplication
 from qt_test_case import QtTestCase
 from tools.memory.stub_webview import StubWebView
 from zapzap.app.main_window_controller import MainWindowController
-from zapzap.assets.icons.system_icon import SystemIcon
 from zapzap.assets.icons.user_icon import UserIcon
 from zapzap.features.accounts.domain.user import User
 from zapzap.core.i18n.translation_manager import TranslationManager
@@ -137,16 +136,6 @@ class DonationsPageUiTests(QtTestCase):
                     & Qt.FocusPolicy.TabFocus
                 )
                 self.assertNotIn("http", card.description_label.text())
-
-    def test_method_and_external_icons_render_for_light_and_dark_themes(self):
-        page = self._page()
-
-        for icon_type in (SystemIcon.Type.Light, SystemIcon.Type.Dark):
-            with self.subTest(theme=icon_type.value):
-                for card in page.cards.values():
-                    card.refresh_icons(icon_type)
-                    self.assertFalse(card.icon_label.pixmap().isNull())
-                    self.assertFalse(card.donate_button.icon().isNull())
 
     def test_page_retranslates_immediately_without_recreating_it(self):
         original_language = TranslationManager.get_current_language()

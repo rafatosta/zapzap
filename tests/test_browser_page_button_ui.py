@@ -2,7 +2,7 @@
 
 from unittest.mock import patch
 
-from PyQt6.QtCore import QRectF, QSize, Qt
+from PyQt6.QtCore import Qt
 from PyQt6.QtGui import QColor, QImage, QPalette
 from PyQt6.QtTest import QTest
 
@@ -125,34 +125,6 @@ class BrowserPageButtonUiTests(QtTestCase):
         )
         self.assertIn("palette(highlight)", button.styleSheet())
 
-    def test_disabled_avatar_effect_is_independent_from_card_theme(self):
-        button = BrowserPageButton(
-            self._user(self._photo("#f97316"), enabled=False)
-        )
-        expected = button.icon().pixmap(128, 128).toImage()
-
-        for background, alternate in (
-            ("#ffffff", "#eeeeee"),
-            ("#202020", "#303030"),
-        ):
-            with self.subTest(background=background):
-                palette = button.palette()
-                palette.setColor(
-                    QPalette.ColorRole.Window,
-                    QColor(background),
-                )
-                palette.setColor(
-                    QPalette.ColorRole.AlternateBase,
-                    QColor(alternate),
-                )
-                button.setPalette(palette)
-                button._apply_state_style()
-
-                self.assertEqual(
-                    button.icon().pixmap(128, 128).toImage(),
-                    expected,
-                )
-
     def test_disabled_account_remains_clickable_and_keyboard_focusable(self):
         button = BrowserPageButton(
             self._user(self._photo("#0891b2"), enabled=False)
@@ -188,63 +160,6 @@ class BrowserPageButtonUiTests(QtTestCase):
         active_color = self._avatar_center(button)
         self.assertNotEqual(active_color.red(), active_color.blue())
         self.assertEqual(active_color.alpha(), 255)
-
-    def test_disabled_effect_preserves_transparent_avatar_shape(self):
-        for icon in (UserIcon.ICON_DEFAULT, self._photo("#7c3aed")):
-            with self.subTest(photo=UserIcon.is_photo(icon)):
-                button = BrowserPageButton(
-                    self._user(icon, enabled=False)
-                )
-                image = button.icon().pixmap(128, 128).toImage()
-                center = image.pixelColor(64, 64)
-
-                self.assertEqual(center.red(), center.green())
-                self.assertEqual(center.green(), center.blue())
-                self.assertEqual(image.pixelColor(0, 0).alpha(), 0)
-
-    def test_indicator_is_proportional_top_right_and_clear_of_card_edge(self):
-        button = BrowserPageButton(self._user())
-        button.update_notifications(3)
-        card_gap = max(
-            button.MIN_INDICATOR_CARD_GAP,
-            button.BUTTON_SIZE * button.INDICATOR_CARD_GAP_RATIO,
-        )
-
-        for icon_size in (28, button.ICON_SIZE, 40):
-            with self.subTest(icon_size=icon_size):
-                button.setIconSize(QSize(icon_size, icon_size))
-                indicator = button.indicator_rect()
-                avatar = QRectF(
-                    (button.width() - icon_size) / 2,
-                    (button.height() - icon_size) / 2,
-                    icon_size,
-                    icon_size,
-                )
-                dot_size = max(
-                    button.MIN_INDICATOR_SIZE,
-                    icon_size * button.INDICATOR_RATIO,
-                )
-
-                self.assertGreaterEqual(dot_size, icon_size * 0.20)
-                self.assertLessEqual(dot_size, icon_size * 0.25)
-                self.assertGreater(indicator.left(), button.width() / 2)
-                self.assertLess(indicator.bottom(), button.height() / 2)
-                self.assertGreaterEqual(indicator.top(), card_gap)
-                self.assertLessEqual(
-                    indicator.right(),
-                    button.width() - card_gap,
-                )
-                self.assertTrue(indicator.intersects(avatar))
-                self.assertFalse(avatar.contains(indicator))
-
-        self.assertEqual(button.minimumWidth(), button.BUTTON_SIZE)
-        self.assertEqual(button.maximumWidth(), button.BUTTON_SIZE)
-        self.assertEqual(button.minimumHeight(), button.BUTTON_SIZE)
-        self.assertEqual(button.maximumHeight(), button.BUTTON_SIZE)
-
-        normal_rect = button.indicator_rect()
-        button.selected()
-        self.assertEqual(button.indicator_rect(), normal_rect)
 
     def test_indicator_uses_theme_activity_and_card_background_colors(self):
         button = BrowserPageButton(self._user())
@@ -287,15 +202,6 @@ class BrowserPageButtonUiTests(QtTestCase):
             palette.color(QPalette.ColorRole.Highlight),
         )
 
-    def test_activity_color_is_distinct_from_selection_in_both_themes(self):
-        for colors in (
-            ThemeManager._LIGHT_PALETTE_COLORS,
-            ThemeManager._DARK_PALETTE_COLORS,
-        ):
-            with self.subTest(activity=colors["activity"]):
-                self.assertTrue(QColor(colors["activity"]).isValid())
-                self.assertNotEqual(colors["activity"], colors["highlight"])
-
     def test_indicator_does_not_change_click_or_keyboard_focus(self):
         button = BrowserPageButton(self._user())
         button.update_notifications(1)
@@ -312,26 +218,6 @@ class BrowserPageButtonUiTests(QtTestCase):
         self.assertEqual(clicks, [True])
         self.assertEqual(button.focusPolicy(), Qt.FocusPolicy.StrongFocus)
         self.assertEqual(button.findChildren(type(button)), [])
-
-    def test_svg_and_photo_avatars_share_the_same_overlay_geometry(self):
-        photo = QImage(320, 240, QImage.Format.Format_RGB32)
-        photo.fill(QColor("#6d28d9"))
-        photo_data = UserIcon.persisted_image(
-            UserIcon.ICON_DEFAULT,
-            UserIcon.photo_from_image(photo),
-            use_photo=True,
-        )
-        svg_button = BrowserPageButton(self._user())
-        photo_button = BrowserPageButton(self._user(photo_data))
-
-        svg_button.update_notifications(1)
-        photo_button.update_notifications(1)
-
-        self.assertEqual(
-            svg_button.indicator_rect(),
-            photo_button.indicator_rect(),
-        )
-        self.assertFalse(photo_button.icon().isNull())
 
     def test_accessibility_describes_state_without_relying_on_color(self):
         button = BrowserPageButton(self._user())

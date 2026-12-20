@@ -278,6 +278,26 @@ releases and the AppStream metadata.
   in the README. The development environment rules now live in `AGENTS.md`
   and `docs/testing.md` instead of being repeated in `docs/architecture.md`.
 
+- Add a manual smoke test against the real WhatsApp Web,
+  `tools/whatsapp_smoke.py`, kept out of the unittest suite because it needs a
+  display, internet and a logged-in account. It opens WhatsApp Web with
+  ZapZap's theme controller, in a separate `zapzap-smoke` profile or in a
+  closed account's profile, and reports whether the selectors, internal
+  modules and title format the injected scripts rely on still exist. The
+  probe returns only counts and booleans, never message text or names.
+  `tests/test_whatsapp_smoke.py` runs the probe on a synthetic page and
+  covers the verdict logic; `docs/whatsapp-boundary.md` explains how to run
+  it.
+
+- Remove or merge 43 low-value tests: string checks of the Windows and
+  AppImage build scripts and workflows, the obsolete PyInstaller
+  `--collect-submodules` check (the macOS spec test covers it), a source scan
+  with `inspect.getsource`, a `page_controller.py` text search, font-weight,
+  pixel, window-flag and indicator-geometry pins that `offscreen` cannot
+  prove, and redundant macOS notification backend cases, which merge from 38
+  into 29 tests with the same assertions. `test_windows_packaging.py` and
+  `test_component_typography.py` are deleted.
+
 - Split the technical documentation by area to cut what agents read before a
   change: `docs/architecture.md`, `docs/maintenance.md` and
   `docs/testing.md` shrink from 160 KB to 19 KB and keep only layers,

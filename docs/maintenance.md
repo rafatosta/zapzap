@@ -122,6 +122,7 @@ Ferramentas em `tools/` (os subdiretórios `memory/` e
 - `flatpak_runner.py`
 - `translation_manager.py`
 - `webengine_ab.py`
+- `whatsapp_smoke.py`
 <!-- structure-check:tools:end -->
 
 Formatos mantidos:

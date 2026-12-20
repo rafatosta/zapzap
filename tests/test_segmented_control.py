@@ -9,8 +9,6 @@ from qt_test_case import QtTestCase
 from zapzap.ui.primitives import (
     SegmentOption,
     SegmentedControl,
-    SegmentedControlRadius,
-    SegmentedControlSize,
 )
 
 
@@ -183,48 +181,6 @@ class SegmentedControlTests(QtTestCase):
         control.setEnabled(False)
         self.assertEqual(control.value(), "third")
         self.assertFalse(control.segmentButton(2).isEnabled())
-
-    def test_sizes_radii_uniformity_and_long_text(self):
-        heights = []
-        widths = []
-        for size in SegmentedControlSize:
-            control = SegmentedControl(
-                (
-                    SegmentOption("short", "Short"),
-                    SegmentOption(
-                        "long",
-                        "A translated label that is substantially longer",
-                    ),
-                ),
-                size=size,
-            )
-            heights.append(control.sizeHint().height())
-            widths.append(control.sizeHint().width())
-            self.assertEqual(
-                control.segmentButton(0).minimumWidth(),
-                control.segmentButton(1).minimumWidth(),
-            )
-
-        self.assertEqual(heights, sorted(heights))
-        self.assertEqual(widths, sorted(widths))
-
-        control = SegmentedControl(self.OPTIONS, uniform=False)
-        self.assertLess(
-            control.segmentButton(0).minimumWidth(),
-            control.sizeHint().width(),
-        )
-        for radius in SegmentedControlRadius:
-            control.setRadius(radius)
-            self.assertEqual(control.radius(), radius)
-
-        control.setControlSize(SegmentedControlSize.LARGE)
-        self.assertEqual(
-            control.controlSize(),
-            SegmentedControlSize.LARGE,
-        )
-        self.assertFalse(control.uniformSegments())
-        control.setUniformSegments(True)
-        self.assertTrue(control.uniformSegments())
 
     def test_palette_rendering_and_accessibility_use_native_state(self):
         control = SegmentedControl(self.OPTIONS, value="second")

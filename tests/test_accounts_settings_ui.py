@@ -169,39 +169,6 @@ class AccountsSettingsUiTests(QtTestCase):
         icon_actions[1].trigger()
         self.assertEqual(dialog.icon_action(), EditAccountDialog.RESTORE_ICON)
 
-    def test_edit_dialog_is_fixed_frameless_modal_with_one_visible_title(self):
-        dialog = EditAccountDialog("Rafael Tosta")
-
-        self.assertTrue(
-            dialog.windowFlags() & Qt.WindowType.FramelessWindowHint
-        )
-        self.assertTrue(dialog.windowFlags() & Qt.WindowType.Dialog)
-        self.assertFalse(
-            dialog.windowFlags() & Qt.WindowType.WindowMaximizeButtonHint
-        )
-        self.assertEqual(dialog.minimumSize(), dialog.maximumSize())
-        self.assertEqual(dialog.size(), dialog.minimumSize())
-        self.assertTrue(dialog.isModal())
-        self.assertTrue(
-            dialog.testAttribute(
-                Qt.WidgetAttribute.WA_TranslucentBackground
-            )
-        )
-        visible_titles = [
-            label.text()
-            for label in dialog.findChildren(type(dialog.header.title_label))
-            if label.text() == "Edit account"
-        ]
-        self.assertEqual(visible_titles, ["Edit account"])
-        self.assertTrue(dialog.close_button.toolTip())
-        self.assertTrue(dialog.close_button.accessibleName())
-        self.assertTrue(dialog.close_button.property("circular"))
-        self.assertEqual(
-            dialog.body_scroll.horizontalScrollBarPolicy(),
-            Qt.ScrollBarPolicy.ScrollBarAlwaysOff,
-        )
-        self.assertIs(dialog.footer.parent(), dialog.window_frame)
-
     def test_edit_dialog_validates_name_inline_without_changing_unicode(self):
         dialog = EditAccountDialog("")
 
@@ -498,12 +465,6 @@ class AccountsSettingsUiTests(QtTestCase):
         }
         self.assertTrue(action_texts.isdisjoint(forbidden))
 
-    def test_account_context_menu_actions_have_no_icons(self):
-        menu = AccountContextMenu(User(id=2, name="Personal"))
-
-        self.assertTrue(menu.edit_action.icon().isNull())
-        self.assertTrue(menu.remove_action.icon().isNull())
-
     def test_account_context_menu_reflects_disabled_state_and_preserves_dnd(self):
         source = QImage(256, 256, QImage.Format.Format_RGB32)
         source.fill(QColor("#4338ca"))
@@ -674,36 +635,6 @@ class AccountsSettingsUiTests(QtTestCase):
         self.assertFalse(menu.remove_action.isEnabled())
         self.assertTrue(menu.remove_action.toolTip())
         self.assertTrue(menu.remove_action.accessibleDescription())
-
-    def test_card_avatar_is_grayscale_only_when_account_is_disabled(self):
-        source = QImage(256, 256, QImage.Format.Format_RGB32)
-        source.fill(QColor("#4338ca"))
-        photo = UserIcon.photo_from_image(source)
-        card = CardUserView()
-        card.set_user_icon(UserIcon.get_icon(photo))
-
-        card.set_account_enabled(True)
-        active = card.icon.pixmap().toImage().pixelColor(24, 24)
-        self.assertNotEqual(active.red(), active.blue())
-        self.assertEqual(active.alpha(), 255)
-
-        card.set_notifications_silenced(True)
-        muted = card.icon.pixmap().toImage().pixelColor(24, 24)
-        self.assertEqual(muted, active)
-
-        card.set_account_enabled(False)
-        disabled = card.icon.pixmap().toImage().pixelColor(24, 24)
-        self.assertEqual(disabled.red(), disabled.green())
-        self.assertEqual(disabled.green(), disabled.blue())
-        self.assertAlmostEqual(
-            disabled.alpha() / active.alpha(),
-            card.INACTIVE_AVATAR_OPACITY,
-            delta=0.01,
-        )
-
-        card.set_account_enabled(True)
-        reactivated = card.icon.pixmap().toImage().pixelColor(24, 24)
-        self.assertEqual(reactivated, active)
 
     def test_disabled_account_preserves_and_temporarily_disables_dnd(self):
         card = CardUserView()

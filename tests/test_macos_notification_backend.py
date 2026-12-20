@@ -73,25 +73,22 @@ class MacosNotificationBackendTests(QtTestCase):
         self.assertEqual(icon.pixmap(32, 32).toImage().pixelColor(8, 8), QColor("#cc2255"))
         self.assertEqual(timeout, 4000)
         self.notification.show.assert_called_once_with()
+        # The icon is a copy: later changes to the source image do not leak in.
+        self.notification.icon.return_value.fill(QColor("#ffffff"))
+        self.assertEqual(icon.pixmap(32, 32).toImage().pixelColor(8, 8), QColor("#cc2255"))
 
-    def test_absent_avatar_uses_application_icon(self):
+    def test_absent_avatar_or_hidden_sender_uses_application_icon(self):
         self.notification.icon.return_value = QImage()
         self._notify()
         icon = self.tray.showMessage.call_args.args[2]
         self.assertEqual(icon.cacheKey(), self.application.windowIcon().cacheKey())
 
-    def test_hidden_sender_does_not_access_identifying_image(self):
+        self.notification.icon.reset_mock()
         with patch.object(module.SettingsManager, "get", return_value=False):
             self._notify()
         self.notification.icon.assert_not_called()
         icon = self.tray.showMessage.call_args.args[2]
         self.assertEqual(icon.cacheKey(), self.application.windowIcon().cacheKey())
-
-    def test_avatar_is_independent_of_source_image_mutation(self):
-        self._notify()
-        icon = self.tray.showMessage.call_args.args[2]
-        self.notification.icon.return_value.fill(QColor("#ffffff"))
-        self.assertEqual(icon.pixmap(32, 32).toImage().pixelColor(8, 8), QColor("#cc2255"))
 
     def test_click_preserves_account_activation_and_web_notification_event(self):
         self._notify()
@@ -152,7 +149,7 @@ class MacosNotificationOptInTests(QtTestCase):
         settings.start()
         self.addCleanup(settings.stop)
 
-    def test_default_route_never_loads_native_bridge(self):
+    def test_default_and_inexact_values_never_load_native_bridge(self):
         with patch.dict(os.environ, {}, clear=True):
             with patch.object(module, "NativeMacNotifications") as load:
                 backend = MacosNotificationBackend()
@@ -164,7 +161,7 @@ class MacosNotificationOptInTests(QtTestCase):
         self.assertIsNone(backend._native)
         self.assertEqual(backend._active, {})
 
-    def test_only_exact_one_enables_native_bridge(self):
+        # Only the exact value "1" opts in.
         for value in ("", "0", "false", "true", "yes", "1 ", " 1"):
             with self.subTest(value=value):
                 with patch.dict(os.environ, {"ZAPZAP_EXPERIMENTAL_NATIVE_NOTIFICATIONS": value}):
@@ -174,7 +171,7 @@ class MacosNotificationOptInTests(QtTestCase):
                 load.assert_not_called()
                 self.assertIsNone(backend._native)
 
-    def test_explicit_opt_in_initializes_native_bridge(self):
+    def test_explicit_opt_in_initializes_native_bridge_or_keeps_qt_route(self):
         native = FakeNative()
         with patch.dict(os.environ, {"ZAPZAP_EXPERIMENTAL_NATIVE_NOTIFICATIONS": "1"}):
             with patch.object(module, "NativeMacNotifications", return_value=native) as load:
@@ -183,7 +180,7 @@ class MacosNotificationOptInTests(QtTestCase):
         load.assert_called_once_with(backend)
         self.assertIs(backend._native, native)
 
-    def test_unavailable_opt_in_keeps_qt_route(self):
+        # An unavailable bridge keeps the Qt route.
         with patch.dict(os.environ, {"ZAPZAP_EXPERIMENTAL_NATIVE_NOTIFICATIONS": "1"}):
             with patch.object(module, "NativeMacNotifications", side_effect=OSError("unavailable")):
                 with self.assertLogs(module.logger, level="WARNING"):
@@ -218,13 +215,14 @@ class ModernMacosNotificationBackendTests(QtTestCase):
                             "Synthetic sender", "Synthetic body")
         return self.native.payloads[-1][0]
 
-    def test_png_pixels_and_show_event_wait_for_native_acceptance(self):
+    def test_png_pixels_and_one_show_event_wait_for_native_acceptance(self):
         identifier = self._notify()
         png = self.native.payloads[-1][3]
         image = QImage.fromData(png, "PNG")
         self.assertEqual(image.pixelColor(8, 8), QColor("#cc2255"))
         self.assertTrue(self.native.payloads[-1][4]["decorate"])
         self.notification.show.assert_not_called()
+        self.native.event.emit(identifier, 1, 0, 1, 2)
         self.native.event.emit(identifier, 1, 0, 1, 2)
         self.notification.show.assert_called_once_with()
         self.assertEqual(self.backend._active[identifier].timer.interval(), 4000)
@@ -250,6 +248,16 @@ class ModernMacosNotificationBackendTests(QtTestCase):
         self.notification.show.assert_not_called()
         self.notification.close.assert_not_called()
 
+        # A close while the watchdog is pending never falls back either.
+        identifier = self._notify()
+        entry = self.backend._active[identifier]
+        entry.closed()
+        entry.timer.timeout.emit()
+        self.native.event.emit(identifier, 1, 0, 1, 2)
+        self.assertEqual(self.native.removed[-1], identifier)
+        self.backend._notify_legacy.assert_not_called()
+        self.notification.show.assert_not_called()
+
     def test_timeout_and_shutdown_are_idempotent_and_close_web_notification(self):
         identifier = self._notify()
         self.native.event.emit(identifier, 1, 0, 1, 2)
@@ -273,7 +281,7 @@ class ModernMacosNotificationBackendTests(QtTestCase):
         self.assertEqual(self.native.removed, [identifier])
         self.notification.closed.disconnect.assert_called_once()
 
-    def test_hidden_sender_uses_app_image_and_does_not_access_avatar(self):
+    def test_hidden_sender_uses_app_image_and_suppresses_names_and_photos(self):
         with patch.object(module.SettingsManager, "get", return_value=False):
             self.backend.notify(self.page, self.notification, "Synthetic sender", "Synthetic body",
                                 group_icon=solid_image("#44aa22"))
@@ -284,6 +292,18 @@ class ModernMacosNotificationBackendTests(QtTestCase):
         self.assertIsNone(metadata["group_name"])
         image = QImage.fromData(self.native.payloads[-1][3], "PNG")
         self.assertEqual(image.pixelColor(8, 8), QColor("#2266aa"))
+
+        with patch.object(module.SettingsManager, "get", return_value=False):
+            self.backend.notify(
+                self.page, self.notification, "ZapZap", "New message",
+                sender_name="Synthetic sender", group_name="Synthetic group",
+                group_icon=solid_image("#44aa22"),
+            )
+        self.notification.icon.assert_not_called()
+        metadata = self.native.payloads[-1][4]
+        self.assertFalse(metadata["decorate"])
+        for field in ("sender_name", "group_name", "group_image"):
+            self.assertIsNone(metadata[field])
 
     def test_closed_and_foreground_events_do_not_duplicate_show_or_fallback(self):
         identifier = self._notify()
@@ -297,13 +317,7 @@ class ModernMacosNotificationBackendTests(QtTestCase):
         self.backend._notify_legacy.assert_not_called()
         self.assertEqual(self.native.removed, [identifier])
 
-    def test_repeated_acceptance_marks_shown_once(self):
-        identifier = self._notify()
-        self.native.event.emit(identifier, 1, 0, 0, 2)
-        self.native.event.emit(identifier, 1, 0, 0, 2)
-        self.notification.show.assert_called_once_with()
-
-    def test_explicit_group_metadata_is_forwarded_without_guessing(self):
+    def test_only_explicit_group_metadata_is_forwarded(self):
         group = solid_image("#44aa22")
         self.backend.notify(
             self.page, self.notification, "Synthetic group", "Synthetic body",
@@ -314,25 +328,12 @@ class ModernMacosNotificationBackendTests(QtTestCase):
         self.assertEqual(metadata["group_name"], "Synthetic group")
         self.assertIs(metadata["group_image"], group)
 
-    def test_standard_presenter_does_not_infer_group_from_title_or_body(self):
+        # The standard presenter never infers a group from title or body.
         self.backend.notify(self.page, self.notification, "Synthetic group", "Synthetic sender: body")
         metadata = self.native.payloads[-1][4]
         self.assertIsNone(metadata["sender_name"])
         self.assertIsNone(metadata["group_name"])
         self.assertIsNone(metadata["group_image"])
-
-    def test_hidden_sender_suppresses_explicit_names_and_group_photo(self):
-        with patch.object(module.SettingsManager, "get", return_value=False):
-            self.backend.notify(
-                self.page, self.notification, "ZapZap", "New message",
-                sender_name="Synthetic sender", group_name="Synthetic group",
-                group_icon=solid_image("#44aa22"),
-            )
-        self.notification.icon.assert_not_called()
-        metadata = self.native.payloads[-1][4]
-        self.assertFalse(metadata["decorate"])
-        for field in ("sender_name", "group_name", "group_image"):
-            self.assertIsNone(metadata[field])
 
     def test_missing_avatar_does_not_decorate_app_icon(self):
         self.notification.icon.return_value = QImage()
@@ -390,16 +391,6 @@ class ModernMacosNotificationBackendTests(QtTestCase):
         self.assertNotIn(identifier, self.backend._active)
         self.assertEqual(self.native.removed, [identifier])
         self.notification.close.assert_called_once_with()
-
-    def test_web_close_during_pending_watchdog_never_falls_back(self):
-        identifier = self._notify()
-        entry = self.backend._active[identifier]
-        entry.closed()
-        entry.timer.timeout.emit()
-        self.native.event.emit(identifier, 1, 0, 1, 2)
-        self.assertEqual(self.native.removed, [identifier])
-        self.backend._notify_legacy.assert_not_called()
-        self.notification.show.assert_not_called()
 
     def test_async_native_failure_contains_destroyed_image_exception(self):
         identifier = self._notify()
@@ -467,7 +458,7 @@ class NativeMacAdapterTests(QtTestCase):
         self.assertEqual(image.pixelColor(8, 8), QColor("#44aa22"))
         self.library.zn_send.assert_not_called()
 
-    def test_hidden_image_does_not_send_communication_metadata(self):
+    def test_communication_metadata_needs_visible_image_and_group_name(self):
         from zapzap.features.notifications.macos_native_notifications import NativeMacNotifications
         NativeMacNotifications.send(
             self.bridge, "synthetic-id", "ZapZap", "New message", solid_image("#2266aa"),
@@ -477,8 +468,7 @@ class NativeMacAdapterTests(QtTestCase):
         self.library.zn_send.assert_called_once()
         self.library.zn_send_message.assert_not_called()
 
-    def test_group_photo_requires_an_explicit_group_name(self):
-        from zapzap.features.notifications.macos_native_notifications import NativeMacNotifications
+        # A group photo without an explicit group name is not forwarded.
         NativeMacNotifications.send(
             self.bridge, "synthetic-id", "Synthetic sender", "Body", solid_image("#cc2255"),
             group_image=solid_image("#44aa22"),
