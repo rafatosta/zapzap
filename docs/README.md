@@ -19,6 +19,7 @@ documento da área que a tarefa toca.
 | [Relatórios de problemas](reporting.md) | sanitização, fila local, publicação e auditoria de diagnóstico |
 | [Crashes do QtWebEngine](webengine-crash-investigation.md) | atribuição por sessão, probe opt-in, A/B e backtrace |
 | [Benchmark de memória](memory-benchmark.md) | cenários, métricas e comparação |
+| [Auditoria dos componentes de interface](ui-components-audit.md) | hierarquias, QSS por instância e criação de widgets (dez/2026) |
 
 ## Áreas
 
@@ -65,6 +66,7 @@ Inventário de documentos técnicos:
 - `performance-experimental.md`
 - `reporting.md`
 - `testing.md`
+- `ui-components-audit.md`
 - `webengine-crash-investigation.md`
 - `whatsapp-boundary.md`
 <!-- structure-check:docs:end -->

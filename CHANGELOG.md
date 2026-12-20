@@ -51,6 +51,10 @@ releases and the AppStream metadata.
   of the main process memory, application event filters and injected
   MutationObservers, a map of every channel between ZapZap and WhatsApp Web,
   prioritized recommendations and an incremental refactoring plan.
+- Add an audit of the UI component library (`docs/ui-components-audit.md`)
+  with widget creation and memory measurements, unnecessary container
+  widgets, per-instance style sheets, eagerly created popovers and
+  prioritized simplifications, without code changes.
 
 ### Security
 
