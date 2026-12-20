@@ -11,9 +11,13 @@ from zapzap.core.config.dictionary_store import (
 )
 from zapzap.core.config.settings.performance import PerformanceSettings
 from zapzap.core.config.settings_manager import SettingsManager
+from zapzap.core.diagnostics.runtime_environment_debug import (
+    RuntimeEnvironmentDebug,
+)
 from zapzap.core.environment.setup_manager import (
     ORIGINAL_CHROMIUM_FLAGS_MARKER,
     SetupManager,
+    update_chromium_flag,
 )
 
 
@@ -137,6 +141,112 @@ class ChromiumFlagRestartTests(ChromiumFlagCompositionTestCase):
         self.assertEqual(os.environ[ORIGINAL_CHROMIUM_FLAGS_MARKER], "")
         self.settings["performance/in_process_gpu"] = False
         self.assertNotIn("--in-process-gpu", self.apply().split())
+
+
+class JsFlagsSwitchTests(ChromiumFlagCompositionTestCase):
+
+    def js_switches(self, flags):
+        return [flag for flag in flags if flag.startswith("--js-flags")]
+
+    def test_memory_limit_alone_keeps_the_unquoted_switch(self):
+        self.js_memory_limit_mb = 1024
+        flags = self.apply()
+
+        self.assertEqual(
+            self.js_switches(flags.split()),
+            ["--js-flags=--max-old-space-size=1024"],
+        )
+
+    def test_predictable_gc_alone_keeps_the_unquoted_switch(self):
+        self.settings["performance/js_predictable_gc_schedule"] = True
+        flags = self.apply()
+
+        self.assertEqual(
+            self.js_switches(flags.split()),
+            ["--js-flags=--predictable-gc-schedule"],
+        )
+        self.assertIn("--disable-gpu", flags.split())
+
+    def test_both_options_share_one_quoted_switch(self):
+        self.js_memory_limit_mb = 1024
+        self.settings["performance/js_predictable_gc_schedule"] = True
+        flags = self.apply()
+
+        self.assertEqual(flags.count("--js-flags"), 1)
+        self.assertIn(
+            '--js-flags="--max-old-space-size=1024 '
+            '--predictable-gc-schedule"',
+            flags,
+        )
+
+    def test_user_switch_is_merged_first_into_the_single_switch(self):
+        os.environ["QTWEBENGINE_CHROMIUM_FLAGS"] = (
+            '--before --js-flags=--expose-gc --after'
+        )
+        self.settings["QTWEBENGINE_CHROMIUM_FLAGS"] = (
+            '--js-flags="--expose-gc --stack-size=900"'
+        )
+        self.js_memory_limit_mb = 512
+        self.settings["performance/js_predictable_gc_schedule"] = True
+        flags = self.apply()
+
+        self.assertEqual(flags.count("--js-flags"), 1)
+        self.assertIn(
+            '--js-flags="--expose-gc --stack-size=900 '
+            '--max-old-space-size=512 --predictable-gc-schedule"',
+            flags,
+        )
+        self.assertEqual(flags.count("--before"), 1)
+        self.assertEqual(flags.count("--after"), 1)
+
+    def test_user_switch_alone_stays_a_single_unquoted_switch(self):
+        os.environ["QTWEBENGINE_CHROMIUM_FLAGS"] = "--js-flags=--expose-gc"
+        flags = self.apply().split()
+
+        self.assertEqual(self.js_switches(flags), ["--js-flags=--expose-gc"])
+
+    def test_no_js_option_and_no_user_switch_adds_no_switch(self):
+        self.assertEqual(self.js_switches(self.apply().split()), [])
+
+    def test_quoted_switch_survives_the_flag_updates_that_follow(self):
+        self.js_memory_limit_mb = 1024
+        self.settings["performance/js_predictable_gc_schedule"] = True
+        self.settings["performance/disable_zero_copy"] = True
+        first = self.apply()
+        quoted = (
+            '--js-flags="--max-old-space-size=1024 --predictable-gc-schedule"'
+        )
+        self.assertIn(quoted, first)
+
+        self.js_memory_limit_mb = 0
+        second = self.apply()
+        self.assertNotIn("--max-old-space-size", second)
+        self.assertIn("--js-flags=--predictable-gc-schedule", second.split())
+
+    def test_update_chromium_flag_keeps_a_quoted_switch_intact(self):
+        quoted = '--js-flags="--max-old-space-size=1  --expose-gc"'
+        environment = {"QTWEBENGINE_CHROMIUM_FLAGS": f"--a {quoted} --b"}
+
+        update_chromium_flag("--c", True, environment)
+        update_chromium_flag("--a", False, environment)
+
+        self.assertEqual(
+            environment["QTWEBENGINE_CHROMIUM_FLAGS"],
+            f"{quoted} --b --c",
+        )
+
+    def test_diagnostics_report_the_quoted_switch_as_one_flag(self):
+        flags = RuntimeEnvironmentDebug._split_flags(
+            # A middle V8 flag would come out as a flag of its own if the
+            # quoted value were split on spaces.
+            '--existing --js-flags="--max-old-space-size=1024 --expose-gc '
+            '--predictable-gc-schedule" --last'
+        )
+
+        self.assertEqual(
+            flags,
+            ["--existing", "--js-flags=[removed]", "--last"],
+        )
 
 
 if __name__ == "__main__":

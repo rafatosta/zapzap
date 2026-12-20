@@ -74,6 +74,13 @@ the legacy MiB key for compatibility. At the next full restart, the selected
 numeric value becomes Chromium's `--max-old-space-size` setting; **Automatic**
 does not add a memory-limit flag.
 
+Chromium keeps only one `--js-flags` switch, so ZapZap puts every V8 flag in a
+single one: the memory limit, the predictable GC schedule and the V8 flags of
+any `--js-flags` switch you already pass, yours first. With more than one V8
+flag the value is quoted, for example
+`--js-flags="--max-old-space-size=1024 --predictable-gc-schedule"`; Qt WebEngine
+removes the quotes before passing the value on.
+
 ## Software video decoding
 
 Enable **Use software video decoding** when:
