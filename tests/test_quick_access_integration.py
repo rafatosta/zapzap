@@ -1039,3 +1039,77 @@ class ThemeControllerObserverWebTests(QtTestCase):
             true""")
         self.wait_frames()
         self.assertEqual(self.javascript(page, theme_items), 0)
+
+    def _track_selector_observers(self, page):
+        """Record the observers of the selector, which are the only ones filtering aria-selected."""
+        self.javascript(page, """(() => {
+            window.selectorObservers = new Set();
+            const observe = MutationObserver.prototype.observe;
+            const disconnect = MutationObserver.prototype.disconnect;
+            MutationObserver.prototype.observe = function (target, options) {
+                if (((options && options.attributeFilter) || []).includes('aria-selected')) {
+                    window.selectorObservers.add(this);
+                }
+                return observe.call(this, target, options);
+            };
+            MutationObserver.prototype.disconnect = function () {
+                window.selectorObservers.delete(this);
+                return disconnect.call(this);
+            };
+            return true;
+        })()""")
+
+    def test_selector_observer_is_connected_only_while_the_selector_is_enabled(self):
+        buttons = ("document.querySelectorAll("
+                   "'[data-zapzap-component=quick-accounts]').length")
+        observers = "window.selectorObservers.size"
+        controller = "window._zapZapQuickAccountsController"
+        page = self._page(
+            "<style>body {margin:0} nav {display:flex;flex-direction:column;"
+            "width:64px;height:100vh}</style><nav><button>Chats</button></nav>")
+        self._track_selector_observers(page)
+        self._boot(page, selector_visible=False)
+        # Disabled by default: nothing observes the page and no button exists.
+        self.assertEqual(self.javascript(page, observers), 0)
+        self.javascript(page, "document.body.className = 'dark'; true")
+        self.wait_frames()
+        self.assertEqual(self.javascript(page, observers), 0)
+        self.assertEqual(self.javascript(page, buttons), 0)
+        # Enabling shows the button and connects one observer, however often it is told.
+        self.javascript(page, f"{controller}.setState(true, false); true")
+        self.javascript(page, f"{controller}.setState(true, true); true")
+        self.wait_frames()
+        self.assertEqual(self.javascript(page, observers), 1)
+        self.assertEqual(self.javascript(page, buttons), 1)
+        # The button returns after WhatsApp rebuilds the rail.
+        self.javascript(page, """
+            const button = document.querySelector('[data-zapzap-component=quick-accounts]');
+            window.slot = button.parentElement;
+            button.remove();
+            true""")
+        self.wait_frames()
+        self.assertEqual(self.javascript(page, buttons), 1)
+        self.assertTrue(self.javascript(page, "document.querySelector("
+            "'[data-zapzap-component=quick-accounts]').parentElement === window.slot"))
+        # Disabling removes the button and disconnects the observer.
+        self.javascript(page, f"{controller}.setState(false, false); true")
+        self.assertEqual(self.javascript(page, observers), 0)
+        self.assertEqual(self.javascript(page, buttons), 0)
+        self.javascript(page, "document.body.className = 'light'; true")
+        self.wait_frames()
+        self.assertEqual(self.javascript(page, buttons), 0)
+        # Enabling again reconnects exactly one observer.
+        self.javascript(page, f"{controller}.setState(true, false); true")
+        self.wait_frames()
+        self.assertEqual(self.javascript(page, observers), 1)
+        self.assertEqual(self.javascript(page, buttons), 1)
+
+    def test_selector_observer_is_connected_at_start_when_the_selector_is_enabled(self):
+        page = self._page(
+            "<style>body {margin:0} nav {display:flex;flex-direction:column;"
+            "width:64px;height:100vh}</style><nav><button>Chats</button></nav>")
+        self._track_selector_observers(page)
+        self._boot(page, selector_visible=True)
+        self.assertEqual(self.javascript(page, "window.selectorObservers.size"), 1)
+        self.assertEqual(self.javascript(page, "document.querySelectorAll("
+            "'[data-zapzap-component=quick-accounts]').length"), 1)
