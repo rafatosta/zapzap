@@ -2,6 +2,15 @@
 
 Data: 19/12/2026 · Base: `main` em `b25f67b` · Só análise, nenhum código alterado.
 
+> **Estado em 20/12/2026:** etapas 1 a 5 do [plano](#9-plano-incremental)
+> concluídas na `main` (`cbbdf0e`..`33ba527`). O texto abaixo descreve a base
+> analisada; nomes como `AddonsManager` e `ExtensionRuntimeManager` já não
+> existem. Diferença do plano: a etapa 5 virou o módulo
+> `features/notifications/account_activation.py` (ponto único do clique), sem
+> `NotificationEvent`. O `print()` de `app/startup_options.py` ficou de
+> propósito (saída de linha de comando). Ainda sem uso:
+> `CustomizationsManager.get_extensions_dir()`. Próxima: etapa 6.
+
 Objetivos: (1) desempenho, (2) menos código, (3) menos contexto para IA,
 (4) fronteira clara com o WhatsApp Web, testável com um WhatsApp fake.
 

@@ -23,7 +23,8 @@ dados reais para testes destrutivos de conta, cache ou configurações.
 
 ## Antes de alterar
 
-1. Leia [a arquitetura](architecture.md) e a seção pertinente deste guia.
+1. Leia só as seções de [arquitetura](architecture.md) e deste guia que
+   tratam da área alterada.
 2. Verifique `git status --short` e preserve alterações que não sejam suas.
 3. Localize a fonte de verdade, os consumidores e os testes existentes.
 4. Registre comportamento persistido: chave, padrão, tipo e possíveis inversões
@@ -172,6 +173,14 @@ dados reais para testes destrutivos de conta, cache ou configurações.
 - Capture caminhos antes de destruir o perfil quando for necessário remover
   dados.
 - Faça o encerramento idempotente; QtWebEngine é sensível à ordem de destruição.
+- Registre scripts injetados só por `page_scripts.install_script()` (e
+  `read_script()` para placeholders); não monte `QWebEngineScript` à mão.
+  `qwebchannel.js` usa `install_web_channel()` e precisa vir antes do script
+  que o consome.
+- Não instale filtros de evento em `QApplication` por conta: use o
+  `_WebInputFilter` compartilhado. A primeira carga das contas passa por
+  `_StartupLoadPacer` (1 s entre contas criadas juntas); não a transforme em
+  suspensão de contas.
 - Injete uma fábrica falsa de `WebView` nos testes de ciclo de vida para contar
   criação, desmontagem, limpeza e callbacks sem iniciar Chromium.
 - Mantenha a grade de contas nativa e alimentada por `User`/`BrowserPageButton`;
@@ -322,6 +331,8 @@ rede que possam ser sensíveis.
 - Mantenha IDs e remoção idempotentes.
 - Fechar no WhatsApp deve fechar a notificação nativa; o encerramento retira as
   restantes.
+- O clique numa notificação chama `account_activation.activate_account`
+  com o `User.id`; backends não consultam `getWindow()` nem o navegador.
 - Preserve tokens de ativação Portal/Wayland e o caminho X11.
 - Teste pelo menos o backend alterado e as preferências de privacidade/som.
 
@@ -588,9 +599,11 @@ O comando abaixo falha se os inventários verificáveis divergirem da árvore:
 flatpak_python tests/test_documentation_structure.py -v
 ```
 
-Ele cobre pacotes declarados, módulos de teste, formatos de empacotamento e
-workflows. Alterações semânticas dentro de arquivos existentes não podem ser
-inferidas com segurança e permanecem item obrigatório da revisão.
+Ele cobre pacotes declarados, módulos de teste, documentos de `docs/`,
+arquivos de `tools/`, formatos de empacotamento, workflows, as referências
+obrigatórias do `AGENTS.md` e a versão em desenvolvimento do
+`CHANGELOG.md`. Alterações semânticas dentro de arquivos existentes não podem
+ser inferidas com segurança e permanecem item obrigatório da revisão.
 
 ## Empacotamento e release
 
@@ -619,7 +632,9 @@ substitui a validação de entrega visível, clique e remoção em uma sessão r
 shutdown contra um centro em memória. Execute-o junto aos testes Python; ele
 não lança o ZapZap nem envia uma notificação real.
 
-Ferramentas e manifestos locais mantidos em `tools/`:
+Ferramentas e manifestos locais mantidos em `tools/` (os subdiretórios
+`memory/`, benchmark de memória, e `clipboard_diagnostics/`, coleta de
+diagnóstico do clipboard sem alterá-lo, ficam fora do inventário verificado):
 
 <!-- structure-check:tools:start -->
 - `com.rtosta.zapzap.yaml`

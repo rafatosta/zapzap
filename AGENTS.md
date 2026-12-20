@@ -26,6 +26,7 @@ outros documentos só quando a tarefa tocar o assunto deles (tabela abaixo).
 | mensagem de commit | `docs/COMMIT_CONVENTION.md` |
 | índice dos documentos e regras de atualização | `docs/README.md` |
 | comunicação com o WhatsApp Web, desempenho, plano de refatoração | `docs/architecture-review.md` |
+| relatórios, crashes do WebEngine, flags de desempenho, benchmark de memória | o documento específico indicado em `docs/README.md` |
 | o que já mudou neste ciclo | só a seção `In development` de `CHANGELOG.md` |
 
 ## Regras

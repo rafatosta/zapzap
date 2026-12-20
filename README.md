@@ -32,7 +32,7 @@ ZapZap is an unofficial WhatsApp Web desktop client built with Python, PyQt6 and
 - Custom CSS and JavaScript injection, globally or per account.
 - Spell checking through QtWebEngine dictionaries.
 - Download handling with configurable download behavior.
-- Linux packages and native Windows x86_64 and ARM64 executable builds.
+- Linux packages, native Windows x86_64 and ARM64 executables and macOS DMG builds.
 
 
 ## Supported platforms
@@ -45,6 +45,7 @@ ZapZap is an unofficial WhatsApp Web desktop client built with Python, PyQt6 and
 | Linux | Snap |
 | Fedora | COPR |
 | Windows | EXE (x86_64, ARM64) |
+| macOS | DMG (x86_64, ARM64) |
 | Developers | Python Wheel (`.whl`) |
 
 ## Installation
@@ -52,7 +53,7 @@ ZapZap is an unofficial WhatsApp Web desktop client built with Python, PyQt6 and
 | Platform | Installation |
 |----------|--------------|
 | Flatpak | https://flathub.org/apps/com.rtosta.zapzap |
-| AppImage, DEB, Windows | https://github.com/rafatosta/zapzap/releases |
+| AppImage, DEB, Windows, macOS | https://github.com/rafatosta/zapzap/releases |
 | Snap | https://snapcraft.io/zapzap |
 | Fedora (COPR) | https://copr.fedorainfracloud.org/coprs/rafatosta/zapzap |
 | Python | `pip install zapzap` |

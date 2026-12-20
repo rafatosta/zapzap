@@ -38,35 +38,10 @@ evitar dependência dos caminhos Qt do host.
 
 ## Ambiente de desenvolvimento
 
-O ambiente oficial de execução e teste do ZapZap é o Flatpak instalado
-`com.rtosta.zapzap`. O editor e as ferramentas de desenvolvimento podem rodar
-no host, mas Python, PyQt6, Qt/QtWebEngine e as demais dependências do
-aplicativo pertencem ao ambiente Flatpak:
-
-```text
-Fedora host
-├── VS Code / editor
-├── Git
-├── GitHub Copilot / agentes
-├── código-fonte
-└── Flatpak com.rtosta.zapzap
-        ├── Python
-        ├── PyQt6
-        ├── Qt / QtWebEngine
-        └── demais dependências do ZapZap
-```
-
-- Não criar ambientes Python `.venv` ou `venv`.
-- Não instalar PyQt6 no Fedora host apenas para satisfazer imports ou testes.
-- Não procurar repetidamente por interpretadores Python alternativos no host.
-- O Python do Fedora host não representa o ambiente de execução do aplicativo.
-- `ModuleNotFoundError: No module named 'PyQt6'` no Python do host é esperado e
-  não deve ser tratado automaticamente como dependência ausente do projeto.
-- Para testes que dependam de PyQt6, Qt ou dependências do aplicativo,
-  utilizar o ambiente Flatpak existente, conforme os comandos em
-  [testes](testing.md#como-executar).
-- Se não for possível executar um teste dentro do Flatpak, informar a
-  limitação em vez de alterar o ambiente Python do host.
+O ambiente oficial de execução e teste é o Flatpak `com.rtosta.zapzap`: Python,
+PyQt6, Qt/QtWebEngine e as demais dependências vivem nele, não no host. As
+regras (sem `.venv`, sem PyQt6 no host) e o wrapper `flatpak_python` estão em
+`AGENTS.md` e em [testes](testing.md#como-executar).
 
 ## Relatórios de problemas
 
@@ -355,6 +330,12 @@ placeholders numa única passada e `install_script()` registra o
 `qwebchannel.js` do Qt é registrado à parte (`install_web_channel()`, em
 `DocumentCreation`), antes do controlador de tema que o usa.
 
+Há um único filtro de eventos de aplicação para todas as contas
+(`_WebInputFilter`, em `web_view.py`). Ele fica instalado só enquanto existe ao
+menos uma `WebView` registrada, descarta cedo tudo que não é `KeyPress` ou
+`NativeGesture` (salvo com a instrumentação de crash ligada) e encaminha o resto apenas à view dona do widget interno que o
+QtWebEngine usa. Não instale outro filtro em `QApplication` por conta.
+
 Quando um carregamento falha, `WebView._on_load_finished` tenta de novo em 5 s.
 A exceção é `net::ERR_TOO_MANY_RETRIES` (-375), que o Chromium devolve quando
 desiste de reiniciar a requisição, por exemplo porque o proxy recusa as
@@ -585,12 +566,9 @@ conta. `DownloadManager._choose_download_target` compartilha o seletor entre
 sugestão. "Salvar" e o modo automático sempre usam `system/download_path`.
 A preferência `downloads/remember_last_save_as_directory` (padrão `True`)
 controla a sugestão, sem persistir o diretório. Desativá-la emite um sinal do
-domínio para limpar imediatamente as WebViews vivas. O filtro de eventos de
-aplicação, único para todas as contas (`_WebInputFilter`, instalado só enquanto
-há uma `WebView` ativa), encaminha à view dona do widget as teclas e gestos
-nativos que o QtWebEngine entrega ao widget interno; ele observa
-`Esc` no conteúdo web sem consumir a tecla; `close_conversation`, fechamento
-para segundo plano e teardown também descartam o estado. Alternar contas sem
+domínio para limpar imediatamente as WebViews vivas. `Esc` no conteúdo web
+(observado sem consumir a tecla), `close_conversation`, fechamento para
+segundo plano e teardown também descartam o estado. Alternar contas sem
 destruí-las preserva suas sugestões independentes. Os seletores continuam usando
 as opções Qt/portal existentes, sem caminhos específicos de distribuição.
 
@@ -895,7 +873,7 @@ remover arquivo tem efeito imediato, enquanto a seleção só persiste em
 | `accounts` | entidade e persistência de contas |
 | `alerts` | diálogos, abertura HTTPS externa e feedback compartilhados |
 | `browser` | perfis, páginas, sidebar, scripts e navegação |
-| `customizations` | CSS, JavaScript e extensões por escopo |
+| `customizations` | arquivos CSS e JavaScript do usuário, globais ou por conta |
 | `dictionaries` | descoberta, seleção global/migração e instalação de dicionários WebEngine |
 | `donation` | lembrete, métodos oficiais e página nativa de apoio |
 | `downloads` | destino, nome seguro e diálogo de progresso |
@@ -959,7 +937,7 @@ arquitetura no nome final do artefato.
 | `docs/` | documentação técnica e contratos de manutenção |
 | `po/` | fontes gettext (`.po`, `.pot`, POTFILES e LINGUAS) |
 | `share/` | desktop entry, ícone, metadados AppStream e screenshots |
-| `tools/` | manifesto/runner Flatpak e gerenciador de traduções |
+| `tools/` | manifesto/runner Flatpak, traduções, A/B do WebEngine, benchmark de memória (`memory/`) e diagnóstico de clipboard |
 | `.github/packaging/` | scripts e arquivos de build por formato |
 | `.github/workflows/` | qualidade, builds, pré-release e publicação |
 | `pyproject.toml` | metadados, dependências, entry point e pacotes |

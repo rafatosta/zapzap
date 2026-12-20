@@ -268,6 +268,16 @@ releases and the AppStream metadata.
   the changelog and the documents that match the task. Add `CLAUDE.md`, which
   imports `AGENTS.md`, so Claude Code reads the same guide.
 
+- Bring the technical documentation in line with the refactored code: turn the
+  `docs/README.md` reading list into an on-demand index that also lists the
+  memory benchmark, describe the single application input filter in its own
+  paragraph, add the injected-script, input-filter, startup-pacing and
+  notification-click rules to the maintenance recipes, fix the
+  `customizations` description (no extensions), list every `tools/` entry,
+  mark steps 1 to 5 of the architecture review as done and list the macOS DMG
+  in the README. The development environment rules now live in `AGENTS.md`
+  and `docs/testing.md` instead of being repeated in `docs/architecture.md`.
+
 - Read and register every injected WhatsApp Web script through one helper
   module, `features/browser/web/page_scripts.py`, instead of six copies of
   the same `QWebEngineScript` setup with three ways of reading files and

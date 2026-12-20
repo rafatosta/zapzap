@@ -5,25 +5,22 @@ alteração ou atua no projeto por meio de um agente de IA. O `README.md` da rai
 continua voltado a usuários; decisões de implementação e procedimentos
 repetíveis pertencem aqui.
 
-## Leitura recomendada
+## Índice (leia sob demanda)
 
-1. [Arquitetura](architecture.md): componentes, fluxo de inicialização,
-   persistência, integrações e inventário de pacotes.
-2. [Manutenção](maintenance.md): como alterar cada área, invariantes,
-   documentação obrigatória, empacotamento e checklist de entrega.
-3. [Testes e verificações estáticas](testing.md): suíte `unittest`, isolamento
-   Qt, cobertura por módulo e comandos de validação.
-4. [Convenção de commits](COMMIT_CONVENTION.md): formato, tipos, escopos,
-   exemplos e regras para mensagens sugeridas por agentes.
-5. [Opções experimentais de desempenho](performance-experimental.md):
-   comportamento e impacto das opções de renderização.
-6. [Relatórios de problemas](reporting.md): revisão, sanitização, fila local e
-   publicação conduzida pela pessoa no GitHub.
+Não leia tudo antes de uma mudança. Comece pelo `AGENTS.md` da raiz e abra só
+o documento, e de preferência só a seção, da área que a tarefa toca.
 
-7. [Crashes do QtWebEngine](webengine-crash-investigation.md): atribuição por
-   sessão, instrumentação opt-in, A/B e captura de backtrace nativo.
-8. [Revisão da arquitetura](architecture-review.md): medições, fronteira com o
-   WhatsApp Web e plano de refatoração incremental (dez/2026).
+| Documento | Quando ler |
+|---|---|
+| [Arquitetura](architecture.md) | componentes, inicialização, persistência, integrações e inventário de pacotes |
+| [Manutenção](maintenance.md) | receita da área alterada, invariantes, empacotamento, release e checklist |
+| [Testes](testing.md) | comandos, isolamento Qt, cobertura por módulo e validações manuais |
+| [Convenção de commits](COMMIT_CONVENTION.md) | ao sugerir a mensagem de commit |
+| [Revisão da arquitetura](architecture-review.md) | fronteira com o WhatsApp Web, medições e plano de refatoração (dez/2026) |
+| [Opções experimentais de desempenho](performance-experimental.md) | flags de renderização e seu impacto |
+| [Relatórios de problemas](reporting.md) | revisão, sanitização, fila local e publicação no GitHub |
+| [Crashes do QtWebEngine](webengine-crash-investigation.md) | atribuição por sessão, instrumentação opt-in, A/B e backtrace nativo |
+| [Benchmark de memória](memory-benchmark.md) | cenários, métricas e comparação de resultados |
 
 Inventário de documentos técnicos:
 
