@@ -33,6 +33,18 @@ releases and the AppStream metadata.
   enabled and disabled-again states and the button's placement after DOM
   changes with regression tests.
 
+- Skip the unread-count update when an account's count did not change.
+  WhatsApp Web rewrites the page title much more often than the count moves,
+  and every `titleChanged` ran the whole chain: the sidebar button tooltip,
+  a new tray SVG, `accounts_changed`, which rebuilds the integrated selector,
+  sends `setState` to every page and refreshes the floating panel, even with
+  both features off. `update_account_notifications` now returns when the
+  count equals the one on the account's button, so a button that is new or was
+  reset by disabling the account, and a title reset by a reload, still
+  propagate their count. Cover repeated counts, the tray total across
+  accounts, reload, disable and enable, and a new account with regression
+  tests.
+
 ## [7.5.3] - 2026-12-21
 
 ### Changed
@@ -584,6 +596,18 @@ releases and the AppStream metadata.
   observes while the selector is enabled is unchanged. Cover the disabled,
   enabled and disabled-again states and the button's placement after DOM
   changes with regression tests.
+
+- Skip the unread-count update when an account's count did not change.
+  WhatsApp Web rewrites the page title much more often than the count moves,
+  and every `titleChanged` ran the whole chain: the sidebar button tooltip,
+  a new tray SVG, `accounts_changed`, which rebuilds the integrated selector,
+  sends `setState` to every page and refreshes the floating panel, even with
+  both features off. `update_account_notifications` now returns when the
+  count equals the one on the account's button, so a button that is new or was
+  reset by disabling the account, and a title reset by a reload, still
+  propagate their count. Cover repeated counts, the tray total across
+  accounts, reload, disable and enable, and a new account with regression
+  tests.
 
 ## [7.5.1] - 2026-10-15
 

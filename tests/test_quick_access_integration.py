@@ -1,6 +1,6 @@
 """Regression coverage for Quick Access preferences and floating actions."""
 
-from unittest.mock import patch
+from unittest.mock import Mock, call, patch
 
 from PyQt6.QtWidgets import QApplication
 from PyQt6.QtCore import pyqtSignal, QRect, QEventLoop, QTimer, QPoint, Qt
@@ -123,6 +123,31 @@ class QuickAccessAppearanceIntegrationTests(QtTestCase):
         self.assertFalse(panel._account_rows[0].isEnabled())
         window.browser.delete_page(user)
         self.assertEqual(panel._account_rows, [])
+
+    def test_repeated_unread_count_updates_tray_panel_and_selector_once(self):
+        window = self._window()
+        window.set_floating_monitoring_panel_enabled(True, persist=False)
+        browser = window.browser
+        page = browser.webview_for_user_id("first")
+        changed = Mock()
+        browser.accounts_changed.connect(changed)
+        self.counter.reset_mock()
+
+        for _ in range(3):
+            page.update_button_signal.emit(page.page_index, 6)
+        self.assertEqual(self.counter.call_args_list, [call(6)])
+        self.assertEqual(changed.call_count, 1)
+        self.assertEqual(
+            window.floating_monitoring_panel._account_rows[0].badge.text(), "6"
+        )
+
+        page.update_button_signal.emit(page.page_index, 9)
+        page.update_button_signal.emit(page.page_index, 9)
+        self.assertEqual(self.counter.call_args_list, [call(6), call(9)])
+        self.assertEqual(changed.call_count, 2)
+        self.assertEqual(
+            window.floating_monitoring_panel._account_rows[0].badge.text(), "9"
+        )
 
     def test_numeric_account_activation_restores_main_window(self):
         window = self._window()
