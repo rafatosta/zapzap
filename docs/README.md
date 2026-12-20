@@ -1,26 +1,44 @@
 # Documentação técnica do ZapZap
 
-Este diretório é o ponto de entrada para quem mantém o ZapZap, revisa uma
-alteração ou atua no projeto por meio de um agente de IA. O `README.md` da raiz
-continua voltado a usuários; decisões de implementação e procedimentos
-repetíveis pertencem aqui.
+Para quem mantém o ZapZap ou atua nele por um agente de IA; o `README.md` da
+raiz é para usuários. Comece pelo [`AGENTS.md`](../AGENTS.md) e abra só o
+documento da área que a tarefa toca.
 
-## Índice (leia sob demanda)
-
-Não leia tudo antes de uma mudança. Comece pelo `AGENTS.md` da raiz e abra só
-o documento, e de preferência só a seção, da área que a tarefa toca.
+## Documentos gerais
 
 | Documento | Quando ler |
 |---|---|
-| [Arquitetura](architecture.md) | componentes, inicialização, persistência, integrações e inventário de pacotes |
-| [Manutenção](maintenance.md) | receita da área alterada, invariantes, empacotamento, release e checklist |
-| [Testes](testing.md) | comandos, isolamento Qt, cobertura por módulo e validações manuais |
+| [Arquitetura](architecture.md) | camadas, regras de dependência, ordem do bootstrap, persistência, pacotes |
+| [Fronteira com o WhatsApp Web](whatsapp-boundary.md) | algo quebrou após mudança do WhatsApp; scripts injetados e seletores frágeis |
+| [Testes](testing.md) | comandos, isolamento Qt, CI, inventário de testes |
+| [Validações manuais](manual-checks.md) | roteiros em sessão gráfica real, por recurso |
+| [Manutenção](maintenance.md) | changelog, ciclo de versão, contrato de documentação, traduções, empacotamento e release |
 | [Convenção de commits](COMMIT_CONVENTION.md) | ao sugerir a mensagem de commit |
-| [Revisão da arquitetura](architecture-review.md) | fronteira com o WhatsApp Web, medições e plano de refatoração (dez/2026) |
-| [Opções experimentais de desempenho](performance-experimental.md) | flags de renderização e seu impacto |
-| [Relatórios de problemas](reporting.md) | revisão, sanitização, fila local e publicação no GitHub |
-| [Crashes do QtWebEngine](webengine-crash-investigation.md) | atribuição por sessão, instrumentação opt-in, A/B e backtrace nativo |
-| [Benchmark de memória](memory-benchmark.md) | cenários, métricas e comparação de resultados |
+| [Revisão da arquitetura](architecture-review.md) | medições de desempenho e plano de refatoração (dez/2026) |
+| [Opções experimentais de desempenho](performance-experimental.md) | flags de renderização e impacto |
+| [Relatórios de problemas](reporting.md) | sanitização, fila local, publicação e auditoria de diagnóstico |
+| [Crashes do QtWebEngine](webengine-crash-investigation.md) | atribuição por sessão, probe opt-in, A/B e backtrace |
+| [Benchmark de memória](memory-benchmark.md) | cenários, métricas e comparação |
+
+## Áreas
+
+Cada arquivo junta o essencial da arquitetura e da receita de uma área:
+onde fica, decisões, invariantes, armadilhas e testes.
+
+| Área | Features e pacotes |
+|---|---|
+| [Inicialização e encerramento](areas/startup.md) | `app`, `core.environment`, sinais, Flatpak, backend gráfico, autostart (`startup`) |
+| [Navegador e contas](areas/browser.md) | `browser`, `accounts`, `permissions`, `customizations`, pop-ups, arraste |
+| [Recursos no WhatsApp Web](areas/web-features.md) | tema do WhatsApp, lista redimensionável, colagem |
+| [Janela e Acesso rápido](areas/window.md) | janela principal, CSR, painel flutuante, seletor integrado, `shortcuts` |
+| [Configurações](areas/settings.md) | `settings`, `initial_setup`, domínios de `core.config.settings` |
+| [Proxy e rede](areas/network.md) | proxy global, senha, strict proxy, WebRTC Shield |
+| [Downloads](areas/downloads.md) | `downloads` |
+| [Dicionários](areas/dictionaries.md) | `dictionaries`, corretor ortográfico |
+| [Notificações e bandeja](areas/notifications.md) | `notifications`, `tray`, som, Não Perturbe, badge |
+| [Tema, componentes e traduções](areas/ui.md) | `core.theme`, `ui`, `core.i18n`, `po/` |
+| [Relatórios e diagnóstico](areas/reporting.md) | `core.reporting`, `reporting`, `core.diagnostics`, benchmark |
+| [Versão, doações e links](areas/updates-donations.md) | `core.update_checker`, `donation`, `alerts` |
 
 Inventário de documentos técnicos:
 
@@ -29,52 +47,38 @@ Inventário de documentos técnicos:
 - `README.md`
 - `architecture-review.md`
 - `architecture.md`
+- `areas/browser.md`
+- `areas/dictionaries.md`
+- `areas/downloads.md`
+- `areas/network.md`
+- `areas/notifications.md`
+- `areas/reporting.md`
+- `areas/settings.md`
+- `areas/startup.md`
+- `areas/ui.md`
+- `areas/updates-donations.md`
+- `areas/web-features.md`
+- `areas/window.md`
 - `maintenance.md`
+- `manual-checks.md`
 - `memory-benchmark.md`
 - `performance-experimental.md`
 - `reporting.md`
 - `testing.md`
 - `webengine-crash-investigation.md`
+- `whatsapp-boundary.md`
 <!-- structure-check:docs:end -->
 
 ## Fontes de verdade
 
-| Assunto | Fonte de verdade |
+| Assunto | Fonte |
 |---|---|
-| Alterações e histórico de versões | `CHANGELOG.md` |
-| Convenção e descrição de commits | `docs/COMMIT_CONVENTION.md` |
-| Pacotes distribuídos | `pyproject.toml`, seção `tool.setuptools.packages` |
-| Arquitetura e responsabilidades | `docs/architecture.md` |
-| Configurações persistidas | classes de domínio em `zapzap/core/config/settings/` |
-| Contas | `zapzap/features/accounts/domain/user.py` e banco SQLite |
+| Histórico e regra de registro | `CHANGELOG.md`, seção `In development` ([manutenção](maintenance.md#registro-obrigatório-de-mudanças)) |
+| Commits | [COMMIT_CONVENTION.md](COMMIT_CONVENTION.md) |
+| Pacotes distribuídos | `pyproject.toml`, `tool.setuptools.packages` |
+| Preferências persistidas | classes de `zapzap/core/config/settings/` |
+| Contas | `zapzap/features/accounts/domain/user.py` e SQLite |
 | Páginas de configurações | `SettingsController._pages()` |
-| Traduções-fonte | `po/*.po`, `po/zapzap.pot`, `po/POTFILES` e `po/LINGUAS` |
-| Testes automatizados | `tests/test_*.py` |
-| Builds e releases | `.github/workflows/` e `.github/packaging/` |
-
-## Regras de atualização
-
-Toda mudança ou adição ao repositório deve atualizar obrigatoriamente a seção
-numérica marcada `In development` em `CHANGELOG.md` no mesmo commit ou pull
-request. Essa seção deve corresponder a `zapzap.__version__` e acumula todo o
-trabalho do ciclo atual sem incrementar a versão a cada mudança. A exigência
-também se aplica a documentação, testes, manutenção interna, dependências,
-empacotamento e workflows; o histórico Git e as notas geradas pelo GitHub não
-substituem o registro curado.
-
-Uma alteração estrutural não está completa sem atualizar esta documentação.
-Isso inclui adicionar, remover, renomear ou mover pacotes, funcionalidades,
-páginas de configuração, testes, scripts de manutenção, integrações,
-empacotamentos ou workflows.
-
-Toda entrega que altere código ou estrutura também deve incluir uma sugestão
-de mensagem no padrão Conventional Commits. O formato, os tipos aceitos e a
-exigência de corpo para mudanças não triviais estão definidos no guia de
-[convenção de commits](COMMIT_CONVENTION.md).
-
-O teste `tests/test_documentation_structure.py` compara inventários marcados nos
-documentos com a árvore real. Ele detecta as mudanças estruturais mais objetivas
-e é executado pelo workflow de qualidade. Mudanças semânticas — por exemplo,
-transferir uma responsabilidade entre duas classes existentes — ainda exigem
-revisão humana ou do agente e atualização manual de `architecture.md` ou
-`maintenance.md`.
+| Traduções | `po/*.po`, `po/zapzap.pot`, `po/POTFILES`, `po/LINGUAS` |
+| Builds e releases | `.github/workflows/`, `.github/packaging/` |
+| O que atualizar em cada mudança | [contrato de documentação](maintenance.md#contrato-de-documentação) |

@@ -70,6 +70,21 @@ def is_later_version(candidate: str, reference: str) -> bool:
     )
 
 
+def markdown_anchor(heading: str) -> str:
+    """Build the anchor GitHub generates for one Markdown heading."""
+    text = re.sub(r"[`*_]", "", heading.strip().lower())
+    return re.sub(r"[^\w\- ]", "", text).replace(" ", "-")
+
+
+def markdown_anchors(path: Path) -> set[str]:
+    """Collect the heading anchors of one Markdown document."""
+    text = re.sub(r"^```.*?^```", "", path.read_text(encoding="utf-8"), flags=re.M | re.S)
+    return {
+        markdown_anchor(match.group(1))
+        for match in re.finditer(r"^#{1,6}\s+(.+?)\s*$", text, re.MULTILINE)
+    }
+
+
 def documented_inventory(path: Path, name: str) -> list[str]:
     """Read one sorted Markdown list delimited by structure-check markers."""
     text = path.read_text(encoding="utf-8")
@@ -127,7 +142,9 @@ class DocumentationStructureTests(unittest.TestCase):
         test_modules = {
             path.name for path in (REPOSITORY_ROOT / "tests").glob("test_*.py")
         }
-        documents = {path.name for path in DOCS_ROOT.glob("*.md")}
+        documents = {
+            path.relative_to(DOCS_ROOT).as_posix() for path in DOCS_ROOT.rglob("*.md")
+        }
         self.assert_inventory(TESTING_PATH, "tests", test_modules)
         self.assert_inventory(DOCS_INDEX_PATH, "docs", documents)
 
@@ -160,10 +177,30 @@ class DocumentationStructureTests(unittest.TestCase):
             "docs/COMMIT_CONVENTION.md",
             "docs/maintenance.md",
             "docs/testing.md",
+            "docs/areas/",
+            "docs/manual-checks.md",
+            "docs/whatsapp-boundary.md",
             "test_documentation_structure.py",
         ):
             with self.subTest(reference=required_reference):
                 self.assertIn(required_reference, guide)
+
+    def test_relative_links_between_documents_resolve(self):
+        sources = [AGENT_GUIDE_PATH, *sorted(DOCS_ROOT.rglob("*.md"))]
+        link_pattern = re.compile(r"\]\(([^)\s]+)\)")
+        for source in sources:
+            text = re.sub(
+                r"^```.*?^```", "", source.read_text(encoding="utf-8"), flags=re.M | re.S
+            )
+            for target in link_pattern.findall(text):
+                if re.match(r"[a-z]+:", target):
+                    continue
+                file_part, _, anchor = target.partition("#")
+                resolved = (source.parent / file_part).resolve() if file_part else source
+                with self.subTest(source=source.relative_to(REPOSITORY_ROOT), link=target):
+                    self.assertTrue(resolved.exists(), f"missing target {resolved}")
+                    if anchor and resolved.suffix == ".md":
+                        self.assertIn(anchor, markdown_anchors(resolved))
 
     def test_changelog_has_current_numeric_version_and_valid_release_state(self):
         changelog = CHANGELOG_PATH.read_text(encoding="utf-8")
@@ -218,7 +255,7 @@ class DocumentationStructureTests(unittest.TestCase):
         self.assertIn(comparison_link, changelog)
 
     def test_guides_require_the_versioned_development_section(self):
-        for path in (AGENT_GUIDE_PATH, DOCS_INDEX_PATH, MAINTENANCE_PATH):
+        for path in (AGENT_GUIDE_PATH, MAINTENANCE_PATH):
             with self.subTest(path=path.relative_to(REPOSITORY_ROOT)):
                 guide = path.read_text(encoding="utf-8")
                 self.assertIn("In development", guide)

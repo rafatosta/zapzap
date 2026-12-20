@@ -10,6 +10,8 @@ Data: 19/12/2026 · Base: `main` em `b25f67b` · Só análise, nenhum código al
 > `NotificationEvent`. O `print()` de `app/startup_options.py` ficou de
 > propósito (saída de linha de comando). Ainda sem uso:
 > `CustomizationsManager.get_extensions_dir()`. Próxima: etapa 6.
+> Também em 20/12: A2 e A4 da [seção 6](#6-contexto-para-ia) feitos, com a
+> documentação dividida em `docs/areas/` e `docs/whatsapp-boundary.md`.
 
 Objetivos: (1) desempenho, (2) menos código, (3) menos contexto para IA,
 (4) fronteira clara com o WhatsApp Web, testável com um WhatsApp fake.

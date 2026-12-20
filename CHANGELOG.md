@@ -278,6 +278,18 @@ releases and the AppStream metadata.
   in the README. The development environment rules now live in `AGENTS.md`
   and `docs/testing.md` instead of being repeated in `docs/architecture.md`.
 
+- Split the technical documentation by area to cut what agents read before a
+  change: `docs/architecture.md`, `docs/maintenance.md` and
+  `docs/testing.md` shrink from 160 KB to 19 KB and keep only layers,
+  bootstrap order, release rules, test commands and inventories; each area
+  now has one short file in `docs/areas/` with its decisions, invariants,
+  pitfalls and tests; `docs/whatsapp-boundary.md` lists every channel and
+  fragile WhatsApp Web selector; manual graphical checks move to
+  `docs/manual-checks.md`; per-test coverage prose and repeated rules are
+  dropped. `tests/test_documentation_structure.py` now inventories
+  `docs/areas/` and fails on broken relative links or anchors between
+  documents.
+
 - Read and register every injected WhatsApp Web script through one helper
   module, `features/browser/web/page_scripts.py`, instead of six copies of
   the same `QWebEngineScript` setup with three ways of reading files and

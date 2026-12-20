@@ -20,12 +20,14 @@ outros documentos só quando a tarefa tocar o assunto deles (tabela abaixo).
 
 | Se a tarefa envolve | Leia |
 |---|---|
-| estrutura, camadas, ciclo de vida, contas | `docs/architecture.md` (seção da área) |
-| procedimento de uma área, invariantes, empacotamento | `docs/maintenance.md` (seção da área) |
-| testes, isolamento Qt, comandos de validação | `docs/testing.md` |
+| uma área do código (contas, janela, downloads, proxy, notificações...) | o arquivo dela em `docs/areas/` (lista em `docs/README.md`) |
+| algo que quebrou no WhatsApp Web, scripts injetados, seletores | `docs/whatsapp-boundary.md` |
+| camadas, ordem do bootstrap, pacotes | `docs/architecture.md` |
+| testes, isolamento Qt, CI | `docs/testing.md` |
+| validação em sessão gráfica real | só a seção do recurso em `docs/manual-checks.md` |
+| changelog, versão, release, empacotamento, traduções | `docs/maintenance.md` |
 | mensagem de commit | `docs/COMMIT_CONVENTION.md` |
-| índice dos documentos e regras de atualização | `docs/README.md` |
-| comunicação com o WhatsApp Web, desempenho, plano de refatoração | `docs/architecture-review.md` |
+| desempenho e plano de refatoração | `docs/architecture-review.md` |
 | relatórios, crashes do WebEngine, flags de desempenho, benchmark de memória | o documento específico indicado em `docs/README.md` |
 | o que já mudou neste ciclo | só a seção `In development` de `CHANGELOG.md` |
 
@@ -42,13 +44,12 @@ outros documentos só quando a tarefa tocar o assunto deles (tabela abaixo).
 - Registre toda mudança na seção numérica marcada `In development` de
   `CHANGELOG.md`, inclusive documentação, testes, manutenção interna,
   dependências, empacotamento e workflows.
-- Mantenha `zapzap.__version__` numérica e igual à versão em desenvolvimento.
-  Ao abrir o ciclo seguinte, derive-a da última tag estável (`X.Y` vira
-  `X.Y.1`; `X.Y.Z` vira `X.Y.(Z+1)`). Saltos minor ou major exigem versão
-  informada pelo mantenedor.
+- Mantenha `zapzap.__version__` numérica e igual à versão em desenvolvimento;
+  o ciclo de versão está em `docs/maintenance.md`.
 - Mudança estrutural (pacote, feature, teste, script, workflow) atualiza no
   mesmo commit a documentação e os inventários marcados, que
-  `tests/test_documentation_structure.py` confere.
+  `tests/test_documentation_structure.py` confere. Uma invariante ou decisão
+  nova de uma área vai para o `docs/areas/` dela, num único lugar.
 - Após alterar código, sugira uma mensagem Conventional Commits
   (`tipo(escopo): descrição`), com corpo curto e testes executados em mudanças
   não triviais.
