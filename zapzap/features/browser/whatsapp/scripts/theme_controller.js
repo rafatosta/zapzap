@@ -705,17 +705,19 @@
                 this.settingsObserver.disconnect();
             }
 
-            let scheduled = false;
-            this.settingsObserver = new MutationObserver(() => {
-                if (scheduled) {
-                    return;
+            // The item is inserted with its panel, so only the added nodes need a look.
+            this.settingsObserver = new MutationObserver((records) => {
+                for (const record of records) {
+                    for (const node of record.addedNodes) {
+                        if (node.nodeType !== Node.ELEMENT_NODE) {
+                            continue;
+                        }
+                        const item = node.matches(selector) ? node : node.querySelector(selector);
+                        if (item) {
+                            item.remove();
+                        }
+                    }
                 }
-
-                scheduled = true;
-                requestAnimationFrame(() => {
-                    scheduled = false;
-                    removeItem();
-                });
             });
 
             this.settingsObserver.observe(document.body, {

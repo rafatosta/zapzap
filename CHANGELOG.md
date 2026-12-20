@@ -11,6 +11,18 @@ This mandatory record starts after version 7.4.1. The 7.4.1 entry below is the
 historical baseline; older release summaries remain available in the GitHub
 releases and the AppStream metadata.
 
+## [7.5.4] - In development
+
+### Changed
+
+- Stop searching the whole WhatsApp Web page for its own theme option on every
+  DOM change. The observer that removes that option from WhatsApp's settings
+  ran `document.querySelector` over the page on each frame with mutations,
+  although the option is almost never there. It now looks only inside the
+  nodes added in each mutation record and removes the option as soon as it is
+  inserted. Cover an option inserted alone, inside a settings panel and while
+  unrelated nodes are added with a regression test.
+
 ## [7.5.3] - 2026-12-21
 
 ### Changed
@@ -1198,6 +1210,7 @@ releases and the AppStream metadata.
 - Improved reliability when ZapZap is closed by the operating system.
 - Included performance improvements.
 
+[7.5.4]: https://github.com/rafatosta/zapzap/compare/7.5.3...HEAD
 [7.5.3]: https://github.com/rafatosta/zapzap/compare/7.5.2...7.5.3
 [7.5.2]: https://github.com/rafatosta/zapzap/compare/7.5.1...7.5.2
 [7.5.1]: https://github.com/rafatosta/zapzap/compare/7.5...7.5.1

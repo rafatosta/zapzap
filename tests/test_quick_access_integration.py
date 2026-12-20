@@ -934,3 +934,108 @@ class ThemeFallbackRecoveryWebTests(QtTestCase):
         page.apply_theme(None, Qt.ColorScheme.Dark)
         self.javascript(page, "true")
         view.load_page.assert_called_once_with()
+
+
+class ThemeControllerObserverWebTests(QtTestCase):
+    """Real WebEngine checks of the observers that theme_controller.js installs."""
+
+    javascript = IntegratedSelectorWebTests.javascript
+    wait_frames = IntegratedSelectorWebTests.wait_frames
+
+    def _page(self, html):
+        from PyQt6.QtWebEngineWidgets import QWebEngineView
+        view = QWebEngineView()
+        self.addCleanup(lambda: sip.delete(view))
+        view.resize(800, 600)
+        view.show()
+        page = view.page()
+        loop = QEventLoop()
+        loaded = []
+        page.loadFinished.connect(lambda ok: (loaded.append(ok), loop.quit()))
+        page.setHtml(html)
+        QTimer.singleShot(15000, loop.quit)
+        loop.exec()
+        self.assertEqual(loaded, [True])
+        return page
+
+    def _theme_script(self, selector_visible):
+        import json
+        from pathlib import Path
+        script = (Path(__file__).parents[1] /
+                  "zapzap/features/browser/whatsapp/scripts/theme_controller.js").read_text()
+        for key, value in {
+            "{quick_accounts_visible}": "true" if selector_visible else "false",
+            "{quick_accounts_icon}": "<svg></svg>",
+            "{selector_label}": json.dumps("Account selector"),
+            "{selector_activity_label}": json.dumps("Notifications"),
+            "{current_color_scheme}": "light",
+        }.items():
+            script = script.replace(key, value)
+        return script
+
+    def _boot(self, page, selector_visible=False):
+        """Run the controller with a synthetic WhatsApp module registry and theme context."""
+        self.javascript(page, """
+            window.require = (name) => name === 'WAWebSettingsFBT'
+                ? {themeTitle: () => 'Theme'}
+                : {getTheme: () => 'light', setTheme() {},
+                   getSystemThemeMode: () => false, setSystemThemeMode() {}};
+            document.body['__reactFiber$test'] = {memoizedProps: {value: {
+                setTheme() {}, setSystemThemeMode() {}}}};
+            true""")
+        self.javascript(page, self._theme_script(selector_visible) + ";true")
+        self.wait_frames()
+        self.assertEqual(self.javascript(page, """[
+            window._zapZapWAWebThemeController.is_ready(),
+            window._zapZapWAWebThemeController.has_failed()]"""), [True, False])
+
+    def test_theme_option_is_removed_when_whatsapp_inserts_its_settings_panel(self):
+        theme_items = "document.querySelectorAll('[aria-label=\"Theme\"]').length"
+        page = self._page(
+            "<button aria-label='Theme'></button><div id='chats'></div>")
+        self._boot(page)
+        # The option already on the page is removed when the controller installs.
+        self.assertEqual(self.javascript(page, theme_items), 0)
+        self.javascript(page, """
+            window.queries = 0;
+            const query = document.querySelector;
+            document.querySelector = function (...args) {
+                window.queries++;
+                return query.apply(this, args);
+            };
+            true""")
+        # Unrelated insertions never scan the page.
+        self.javascript(page, """
+            document.getElementById('chats').appendChild(document.createElement('div'));
+            true""")
+        self.wait_frames()
+        self.assertEqual(self.javascript(page, "window.queries"), 0)
+        # The item itself is the inserted node.
+        self.javascript(page, """
+            const item = document.createElement('button');
+            item.setAttribute('aria-label', 'Theme');
+            document.body.appendChild(item);
+            true""")
+        self.wait_frames()
+        self.assertEqual(self.javascript(page, theme_items), 0)
+        # The item is nested inside the inserted settings panel.
+        self.javascript(page, """
+            const panel = document.createElement('div');
+            panel.id = 'settings';
+            panel.innerHTML = '<section><button aria-label="Chats"></button>' +
+                '<div><button aria-label="Theme"></button></div></section>';
+            document.body.appendChild(panel);
+            true""")
+        self.wait_frames()
+        self.assertEqual(self.javascript(page, theme_items), 0)
+        self.assertEqual(self.javascript(page,
+            "document.querySelectorAll('#settings [aria-label=\"Chats\"]').length"), 1)
+        # A panel inserted a second time is handled as well.
+        self.javascript(page, """
+            document.getElementById('settings').remove();
+            const again = document.createElement('div');
+            again.innerHTML = '<button aria-label="Theme"></button>';
+            document.body.appendChild(again);
+            true""")
+        self.wait_frames()
+        self.assertEqual(self.javascript(page, theme_items), 0)
