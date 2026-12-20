@@ -267,6 +267,17 @@ releases and the AppStream metadata.
   are always allowed, even with a block saved before the previous fix.
   Update the regression tests accordingly.
 
+- Stop a second instance from opening the profile while an earlier ZapZap
+  process still holds it but no longer answers on the single-instance socket
+  (#1038). The second instance showed the QR login page and reset the quota
+  database. Each instance now takes a lock file in the data directory before
+  it creates any WebEngine profile, and exits with a message naming the other
+  process when the lock stays taken. A successor started by "Restart
+  application" waits up to 10 seconds for the old process to exit, and the
+  lock of a crashed or killed process is taken over; the lock never expires
+  by age while its process is alive. Add regression tests that run real
+  separate instances.
+
 ### Removed
 
 - Remove code with no callers: `AddonsManager`, which looked for a

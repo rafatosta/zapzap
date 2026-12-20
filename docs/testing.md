@@ -141,6 +141,7 @@ e na seção de testes de cada área.
 - `test_settings_radio_group.py`
 - `test_settings_row_accessibility.py`
 - `test_shortcuts_model.py`
+- `test_single_instance_lock.py`
 - `test_software_video_decoding.py`
 - `test_spellcheck_language_picker.py`
 - `test_system_startup_settings_ui.py`

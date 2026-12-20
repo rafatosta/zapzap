@@ -11,6 +11,15 @@ bootstrap: [arquitetura](../architecture.md#ciclo-de-vida-do-processo).
   compila o checkout e inicia o app no Flatpak. Não há outros modos.
 - `SingleApplication` impede duas instâncias sobre o mesmo perfil e coordena
   reinício só da interface e reinício completo do processo.
+- **Trava do perfil (#1038):** quando o socket local não responde, a
+  instância toma `instance.lock` (`QLockFile`) no diretório de dados antes de
+  criar qualquer perfil WebEngine; se outro processo vivo o mantém, sai com
+  código 1 e uma mensagem com o PID. Mantenha `setStaleLockTime(0)`: o
+  `flock()` do Qt já protege a trava viva no Unix, mas onde ele não vale (home
+  em NFS) o padrão de 30 s liberaria a trava de uma instância antiga e viva. A trava de um processo morto é retomada pelo PID. A espera
+  de até 10 s (`INSTANCE_LOCK_TIMEOUT_MS`) cobre o reinício completo, cujo
+  sucessor inicia antes de o processo antigo sair. Diretório de dados sem
+  escrita não impede a inicialização.
 - **TMPDIR no Flatpak:** `SetupManager.apply_flatpak_temp_dir()` define
   `TMPDIR=$XDG_RUNTIME_DIR/app/$FLATPAK_ID` antes de `SingleApplication`. O
   `/tmp` do sandbox é privado e o QtWebEngine grava ali a imagem arrastada
@@ -47,4 +56,5 @@ bootstrap: [arquitetura](../architecture.md#ciclo-de-vida-do-processo).
 `test_unix_signal_shutdown.py` (sinais reais só em subprocesso isolado; nunca
 envie `SIGTERM` ao runner), `test_flatpak_temp_dir.py`,
 `test_display_backend.py`, `test_software_video_decoding.py`,
-`test_gpu_environment.py`, `test_desktop_application_dbus.py`.
+`test_gpu_environment.py`, `test_desktop_application_dbus.py`,
+`test_single_instance_lock.py` (instâncias reais em subprocessos).
