@@ -262,6 +262,24 @@ releases and the AppStream metadata.
 
 ### Changed
 
+- Apply items 1 to 6 of `docs/ui-components-audit.md`. Disabled account
+  avatars are grayed with Qt image conversion instead of a per-pixel Python
+  loop (44 ms to 0.16 ms per avatar). Primitives and repeated settings
+  components no longer call `setStyleSheet` per instance: their rules live
+  once in `ThemeStylesheet.PRIMITIVES`, selected by dynamic properties, and
+  font sizes moved to `QFont`; `Button` no longer connects every instance to
+  `theme_changed`, and `ComboBox` no longer applies its popup rules twice.
+  Settings rows, the account card, the account menu, the update popover and
+  the sidebar use nested layouts instead of container widgets, and
+  `SettingsCard.add_subrow` indents the row instead of wrapping it. The
+  update popover, the downloads popover and the downloads window are created
+  on first use, and the floating panel and integrated selector skip building
+  rows while disabled. Feature style rules that the per-instance sheets used
+  to override now apply (red validation errors, warning boxes, the setup
+  wizard's active step, grid colors); dead rules that would change sizes or
+  button looks were removed instead. All eleven settings pages build in
+  about 280 ms instead of 500 ms, with about 100 fewer widgets.
+
 - Send diagnostics through `logging` instead of `print()` in the browser,
   accounts, autostart, Portal notifications, crash dump and signal bridge
   modules. The command line feedback of `startup_options` stays on stdout.

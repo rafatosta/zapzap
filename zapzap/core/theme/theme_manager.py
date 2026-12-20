@@ -426,4 +426,6 @@ class ThemeManager(QObject):
         qt_palette_colors = cls._get_qt_palette_colors(palette_colors)
 
         app.setPalette(cls._create_palette(qt_palette_colors))
-        app.setStyleSheet(ThemeStylesheet.get_global_components_stylesheet())
+        app.setStyleSheet(
+            ThemeStylesheet.get_global_components_stylesheet(palette_colors)
+        )

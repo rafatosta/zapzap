@@ -30,6 +30,7 @@ class SettingsPage(QScrollArea):
         super().__init__(parent)
 
         self.setObjectName("SettingsPageScroll")
+        self.setProperty("zapzap", "settings-page")
         self.setWidgetResizable(True)
 
         self.viewport_widget = QWidget()
@@ -49,13 +50,11 @@ class SettingsPage(QScrollArea):
         if description:
             self.description_label = Label(description, "description")
             self.description_label.setObjectName("SettingsPageDescription")
-            self.description_label.setWordWrap(True)
             self.content_layout.addWidget(self.description_label)
 
         self.content_layout.addSpacing(18)
 
         self.restart_bar = SettingsRestartBar(self.viewport())
-        self._apply_style()
 
     def add_section(self, section):
         """
@@ -96,23 +95,3 @@ class SettingsPage(QScrollArea):
     def resizeEvent(self, event):
         super().resizeEvent(event)
         self._position_restart_bar()
-
-    def _apply_style(self):
-        """
-        Aplica o estilo visual base da página.
-
-        Define fundo transparente para a área de rolagem e utiliza as cores
-        da paleta atual do sistema para o viewport interno.
-        """
-        self.setStyleSheet("""
-            QScrollArea#SettingsPageScroll {
-                border: 0;
-                background: transparent;
-            }
-
-            QScrollArea#SettingsPageScroll > QWidget > QWidget,
-            QWidget#SettingsPageViewport {
-                background: palette(window);
-                color: palette(text);
-            }
-        """)

@@ -123,18 +123,17 @@ class CardUserView(SettingsCard):
         self.header_layout.setHorizontalSpacing(12)
         self.header_layout.setVerticalSpacing(10)
 
-        identity = QWidget(self.header)
-        identity_layout = QHBoxLayout(identity)
+        identity_layout = QHBoxLayout()
         identity_layout.setContentsMargins(0, 0, 0, 0)
         identity_layout.setSpacing(14)
 
-        self.icon = QLabel(identity)
+        self.icon = QLabel(self.header)
         self.icon.setObjectName("AccountCardAvatar")
         self.icon.setFixedSize(self.AVATAR_SIZE, self.AVATAR_SIZE)
         self.icon.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.icon.setFocusPolicy(Qt.FocusPolicy.NoFocus)
 
-        self.name = _ElidedAccountName(identity)
+        self.name = _ElidedAccountName(self.header)
         self.name.setObjectName("AccountCardName")
 
         identity_layout.addWidget(self.icon)
@@ -160,7 +159,7 @@ class CardUserView(SettingsCard):
 
         actions_layout.addWidget(self.edit_button)
         actions_layout.addWidget(self.remove_button)
-        self.header_layout.addWidget(identity, 0, 0)
+        self.header_layout.addLayout(identity_layout, 0, 0)
         self.header_layout.addWidget(
             self.actions,
             0,
@@ -458,24 +457,23 @@ class AccountContextMenu(QFrame):
         self.avatar.setFixedSize(self.AVATAR_SIZE, self.AVATAR_SIZE)
         self.avatar.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
-        identity = QWidget(self.header)
-        identity_layout = QVBoxLayout(identity)
+        identity_layout = QVBoxLayout()
         identity_layout.setContentsMargins(0, 0, 0, 0)
         identity_layout.setSpacing(2)
 
-        self.name_label = _ElidedAccountName(identity)
+        self.name_label = _ElidedAccountName(self.header)
         self.name_label.setObjectName("AccountMenuName")
         self.name_label.setMinimumWidth(0)
         self.name_label.setFullText(
             self.user.name or _("Unnamed account")
         )
-        self.state_label = Label("", "row_description", identity)
+        self.state_label = Label("", "row_description", self.header)
         self.state_label.setObjectName("AccountMenuState")
 
         identity_layout.addWidget(self.name_label)
         identity_layout.addWidget(self.state_label)
         header_layout.addWidget(self.avatar)
-        header_layout.addWidget(identity, 1)
+        header_layout.addLayout(identity_layout, 1)
         layout.addWidget(self.header)
 
         layout.addWidget(self._divider("AccountMenuHeaderDivider"))

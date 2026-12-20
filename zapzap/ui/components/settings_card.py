@@ -12,11 +12,11 @@ class SettingsCard(QFrame):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setObjectName("SettingsCard")
+        self.setProperty("zapzap", "settings-card")
         self.layout = QVBoxLayout(self)
         self.layout.setContentsMargins(16, 10, 16, 10)
         self.layout.setSpacing(0)
         self._has_rows = False
-        self._apply_style()
 
     def add_row(self, row, divider=True):
         """Add a row, separating it from the previous one by default."""
@@ -40,20 +40,14 @@ class SettingsCard(QFrame):
         return subgroup
 
     def add_subrow(self, row):
-        """Add a single indented supporting row without a full-width divider."""
-        subgroup = SettingsSubgroup(self)
-        subgroup.add_row(row)
-        self.layout.addWidget(subgroup)
-        return subgroup
+        """Add a single indented supporting row without a full-width divider.
 
-    def _apply_style(self):
-        self.setStyleSheet("""
-            QFrame#SettingsCard {
-                background: palette(base);
-                border: 1px solid palette(mid);
-                border-radius: 14px;
-            }
-        """)
+        The indent is a contents margin on the row itself, the same one a
+        SettingsSubgroup would add, without a container frame.
+        """
+        row.setContentsMargins(SUBSETTING_INDENT, 0, 0, 4)
+        self.layout.addWidget(row)
+        return row
 
 
 class SettingsSubgroup(QFrame):
@@ -66,12 +60,6 @@ class SettingsSubgroup(QFrame):
         self.layout.setContentsMargins(SUBSETTING_INDENT, 0, 0, 4)
         self.layout.setSpacing(2)
         self._has_rows = False
-        self.setStyleSheet("""
-            QFrame#SettingsSubgroup {
-                background: transparent;
-                border: 0;
-            }
-        """)
 
     def add_row(self, row, divider=False):
         """Add a child, optionally separating equivalent sibling controls."""

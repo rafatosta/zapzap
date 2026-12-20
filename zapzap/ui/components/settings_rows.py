@@ -61,8 +61,8 @@ class _BaseRow(QWidget):
         layout.setContentsMargins(0, 12, 0, 12)
         layout.setSpacing(16)
 
-        text_col = QWidget()
-        col = QVBoxLayout(text_col)
+        # Title and description share a nested layout, not a container widget.
+        col = QVBoxLayout()
         col.setContentsMargins(0, 0, 0, 0)
         col.setSpacing(4)
 
@@ -75,10 +75,9 @@ class _BaseRow(QWidget):
         if description:
             self.description_label = Label(description, "row_description")
             self.description_label.setObjectName("SettingsRowDescription")
-            self.description_label.setWordWrap(True)
             col.addWidget(self.description_label)
 
-        layout.addWidget(text_col, 1)
+        layout.addLayout(col, 1)
 
         if control is not None:
             layout.addWidget(
@@ -117,7 +116,6 @@ class SettingsSubgroupHeader(QWidget):
         if description:
             self.description_label = Label(description, "row_description")
             self.description_label.setObjectName("SettingsSubgroupDescription")
-            self.description_label.setWordWrap(True)
             layout.addWidget(self.description_label)
 
 
@@ -136,11 +134,7 @@ class SettingsSwitchGroup(QWidget):
         self.header = SettingsSubgroupHeader(title, parent=self)
         layout.addWidget(self.header)
 
-        self.rows_container = QWidget(self)
-        self.rows_layout = QBoxLayout(
-            QBoxLayout.Direction.LeftToRight,
-            self.rows_container,
-        )
+        self.rows_layout = QBoxLayout(QBoxLayout.Direction.LeftToRight)
         self.rows_layout.setContentsMargins(0, 0, 0, 0)
         self.rows_layout.setSpacing(20)
         self.rows = tuple(rows)
@@ -148,7 +142,7 @@ class SettingsSwitchGroup(QWidget):
             row.setMaximumWidth(self.MAX_COLUMN_WIDTH)
             self.rows_layout.addWidget(row)
         self.rows_layout.addStretch(1)
-        layout.addWidget(self.rows_container)
+        layout.addLayout(self.rows_layout)
 
     def resizeEvent(self, event):
         stacked = event.size().width() < self.STACK_BREAKPOINT

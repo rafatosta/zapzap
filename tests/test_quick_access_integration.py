@@ -107,6 +107,9 @@ class QuickAccessAppearanceIntegrationTests(QtTestCase):
     def test_panel_tracks_accounts_notifications_and_edits(self):
         window = self._window()
         panel = window.floating_monitoring_panel
+        # The rows are built only while the panel is enabled or visible.
+        self.assertEqual(panel._account_rows, [])
+        window.set_floating_monitoring_panel_enabled(True, persist=False)
         self.assertEqual(panel._account_rows[0].account_id, "first")
         window.browser.update_account_notifications("first", 7)
         self.assertEqual(panel._account_rows[0].badge.text(), "7")

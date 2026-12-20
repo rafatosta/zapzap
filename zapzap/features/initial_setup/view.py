@@ -26,7 +26,6 @@ from zapzap.ui.components import SettingsSection
 from zapzap.ui.components import SettingsSelectRow
 from zapzap.ui.components import SettingsSwitchRow
 from zapzap.ui.components import NavigationItem
-from zapzap.ui.typography import Typography
 from zapzap.ui.primitives import Button
 from zapzap.ui.primitives import Label
 from zapzap.ui.primitives import LineEdit
@@ -508,9 +507,6 @@ class InitialSetupView(QDialog):
                 background: palette(window);
                 border-top-right-radius: 18px;
             }
-            QLabel#InitialSetupTitle {
-                font-size: @font-heading;
-            }
             QLabel#InitialSetupSubtitle {
                 color: palette(placeholder-text);
             }
@@ -535,7 +531,7 @@ class InitialSetupView(QDialog):
                 background: palette(alternate-base);
                 color: palette(highlight);
             }
-        """.replace("@font-heading", Typography.px(Typography.HEADING))
+        """
         self.setStyleSheet(style)
 
     def set_step(self, index: int):

@@ -12,12 +12,6 @@ from PyQt6.QtGui import (
     QPainter,
     QPainterPath,
     QPixmap,
-    qAlpha,
-    qBlue,
-    qGray,
-    qGreen,
-    qRed,
-    qRgba,
 )
 
 
@@ -245,30 +239,37 @@ class UserIcon:
             else QSize(UserIcon.PHOTO_SIZE, UserIcon.PHOTO_SIZE)
         )
         source = icon.pixmap(source_size).toImage().convertToFormat(
-            QImage.Format.Format_ARGB32
+            QImage.Format.Format_ARGB32_Premultiplied
         )
-        grayscale = QImage(source.size(), QImage.Format.Format_ARGB32)
-        grayscale.fill(Qt.GlobalColor.transparent)
 
         intensity = max(0.0, min(1.0, intensity))
         opacity = max(0.0, min(1.0, opacity))
-        for y in range(source.height()):
-            for x in range(source.width()):
-                pixel = source.pixel(x, y)
-                gray = qGray(pixel)
-                red = round(qRed(pixel) + (gray - qRed(pixel)) * intensity)
-                green = round(
-                    qGreen(pixel) + (gray - qGreen(pixel)) * intensity
-                )
-                blue = round(
-                    qBlue(pixel) + (gray - qBlue(pixel)) * intensity
-                )
-                alpha = round(qAlpha(pixel) * opacity)
-                grayscale.setPixel(
-                    x,
-                    y,
-                    qRgba(red, green, blue, alpha),
-                )
+        gray = source.convertToFormat(
+            QImage.Format.Format_ARGB32
+        ).convertToFormat(QImage.Format.Format_Grayscale8)
+
+        # Native conversion: blend the gray copy over the original, keep the
+        # original alpha and only then fade the result. A per-pixel loop in
+        # Python took ~40 ms per 256 px avatar on the UI thread.
+        masked = QImage(source.size(), QImage.Format.Format_ARGB32_Premultiplied)
+        masked.fill(Qt.GlobalColor.transparent)
+        painter = QPainter(masked)
+        painter.drawImage(0, 0, source)
+        painter.setOpacity(intensity)
+        painter.drawImage(0, 0, gray)
+        painter.setOpacity(1.0)
+        painter.setCompositionMode(
+            QPainter.CompositionMode.CompositionMode_DestinationIn
+        )
+        painter.drawImage(0, 0, source)
+        painter.end()
+
+        grayscale = QImage(source.size(), QImage.Format.Format_ARGB32_Premultiplied)
+        grayscale.fill(Qt.GlobalColor.transparent)
+        painter = QPainter(grayscale)
+        painter.setOpacity(opacity)
+        painter.drawImage(0, 0, masked)
+        painter.end()
 
         return QIcon(QPixmap.fromImage(grayscale))
 

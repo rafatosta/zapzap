@@ -568,18 +568,6 @@ class EditAccountDialog(QDialog):
                 border: 0;
                 max-width: 1px;
             }}
-            QPushButton#KeepCurrentIconButton {{
-                border: 1px solid transparent;
-                background: transparent;
-                color: palette(link);
-            }}
-            QPushButton#KeepCurrentIconButton:hover {{
-                background: palette(alternate-base);
-                border-color: palette(mid);
-            }}
-            QPushButton#KeepCurrentIconButton:focus {{
-                border: 2px solid palette(highlight);
-            }}
             QLabel#AccountNameValidationError {{
                 color: palette(bright-text);
             }}

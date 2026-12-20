@@ -360,7 +360,6 @@ class ClientSideWindow(QWidget):
             }
             QWidget#csrTitleBar QLabel {
                 color: palette(text);
-                font-size: %(title_font)s;
             }
             QPushButton#csrWindowButton {
                 background: palette(button);
@@ -397,7 +396,6 @@ class ClientSideWindow(QWidget):
             """ % {
                 "font": font_size,
                 "radius": border_radius,
-                "title_font": Typography.px(Typography.SMALL),
                 "close_background": close_background,
                 "close_text": close_text,
                 "close_hover_background": close_hover_background,

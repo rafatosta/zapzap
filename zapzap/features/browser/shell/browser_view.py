@@ -28,7 +28,6 @@ class BrowserView(QWidget):
         self.browser_sidebar = self.sidebar
         self.page_buttons_layout = self.sidebar.page_buttons_layout
         self.line = self.sidebar.line
-        self.settings_buttons_layout = self.sidebar.settings_buttons_layout
         self.layout_2 = self.sidebar.layout_2
         self.btn_new_account = self.sidebar.btn_new_account
         self.btn_new_chat_number = self.sidebar.btn_new_chat_number

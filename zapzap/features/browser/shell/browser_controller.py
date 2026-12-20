@@ -101,12 +101,14 @@ class BrowserController(BrowserView):
         self._account_context_menu = None
         self._shutting_down = False
         self._update_info = None
-        self._update_popover = UpdateAvailablePopover(self)
+        # Created only once an update is available: most sessions never
+        # need it.
+        self._update_popover = None
         self._update_popover_close_timer = QTimer(self)
         self._update_popover_close_timer.setSingleShot(True)
         self._update_popover_close_timer.setInterval(250)
         self._update_popover_close_timer.timeout.connect(
-            self._update_popover.close
+            self._close_update_popover
         )
         self.account_selector = IntegratedAccountSelector(self)
         self.account_selector.account_activation_requested.connect(self.activate_account)
@@ -149,7 +151,7 @@ class BrowserController(BrowserView):
             return
         self._shutting_down = True
         self._stop_watching_popover_clicks()
-        self._update_popover.close()
+        self._close_update_popover()
         self.account_selector.hide_selector()
         self.close_pages()
 
@@ -178,7 +180,7 @@ class BrowserController(BrowserView):
         self.grid_page_index = self.pages.indexOf(self.grid_view)
 
         self.btn_grid_view = BrowserSidebarButton(
-            parent=self.settings_buttons_layout,
+            parent=self.browser_sidebar,
         )
         self.btn_grid_view.setToolTip(_("Grid view"))
         self.btn_grid_view.clicked.connect(self.show_grid_view)
@@ -216,27 +218,38 @@ class BrowserController(BrowserView):
         self.btn_update_available.focus_entered.connect(
             self.show_update_popover
         )
-        self._update_popover.pointer_entered.connect(
-            self._cancel_update_popover_close
-        )
-        self._update_popover.pointer_exited.connect(
-            self._schedule_update_popover_close
-        )
-        self._update_popover.download_requested.connect(
-            self.parent.open_update_website
-        )
-        self._update_popover.release_notes_requested.connect(
-            self.parent.open_update_release_notes
-        )
         self.btn_open_settings.clicked.connect(
             lambda: self.parent.open_settings())
         ThemeManager.instance().theme_changed.connect(self._update_buttons)
+
+    def _ensure_update_popover(self):
+        if self._update_popover is None:
+            popover = UpdateAvailablePopover(self)
+            popover.pointer_entered.connect(self._cancel_update_popover_close)
+            popover.pointer_exited.connect(self._schedule_update_popover_close)
+            popover.download_requested.connect(self.parent.open_update_website)
+            popover.release_notes_requested.connect(
+                self.parent.open_update_release_notes
+            )
+            popover.set_update_info(self._update_info)
+            self._update_popover = popover
+        return self._update_popover
+
+    def _close_update_popover(self):
+        if self._update_popover is not None:
+            self._update_popover.close()
+
+    def _update_popover_visible(self):
+        return self._update_popover is not None and self._update_popover.isVisible()
 
     def set_update_available(self, info=None):
         """Reflect the shared update state in the passive sidebar action."""
         available = info is not None and info.available
         self._update_info = info if available else None
-        self._update_popover.set_update_info(self._update_info)
+        if available:
+            self._ensure_update_popover().set_update_info(self._update_info)
+        elif self._update_popover is not None:
+            self._update_popover.set_update_info(None)
         self.sidebar.set_update_available(
             info.latest_version if available else None
         )
@@ -244,7 +257,7 @@ class BrowserController(BrowserView):
     def show_update_popover(self, focus_actions=False):
         """Show release details beside the update tag without blocking the UI."""
         self._cancel_update_popover_close()
-        result = self._update_popover.popup_for(
+        result = self._ensure_update_popover().popup_for(
             self.btn_update_available,
             focus_actions=focus_actions,
         )
@@ -267,7 +280,7 @@ class BrowserController(BrowserView):
         self._popover_click_filter_installed = False
 
     def _schedule_update_popover_close(self):
-        if self._update_popover.isVisible():
+        if self._update_popover_visible():
             self._update_popover_close_timer.start()
 
     def _cancel_update_popover_close(self):
@@ -275,10 +288,10 @@ class BrowserController(BrowserView):
 
     def _handle_application_state_changed(self, state):
         if state != Qt.ApplicationState.ApplicationActive:
-            self._update_popover.close()
+            self._close_update_popover()
 
     def eventFilter(self, watched, event):
-        if not self._update_popover.isVisible():
+        if not self._update_popover_visible():
             # Closed by a timer, Escape or focus loss: stop filtering.
             self._stop_watching_popover_clicks()
             return False
@@ -306,7 +319,7 @@ class BrowserController(BrowserView):
             return
 
         self.btn_flatpak_help = BrowserSidebarButton(
-            parent=self.settings_buttons_layout,
+            parent=self.browser_sidebar,
         )
         self.btn_flatpak_help.setMinimumSize(40, 40)
         self.btn_flatpak_help.setMaximumSize(40, 40)
@@ -949,6 +962,7 @@ class BrowserController(BrowserView):
             self.account_selector.show_selector()
         else:
             self.account_selector.hide_selector()
+            self.account_selector.set_accounts([])
         self._refresh_integrated_selector()
 
     def _integrated_selection_changed(self, *_args):
@@ -970,8 +984,11 @@ class BrowserController(BrowserView):
             )
             for runtime in self.account_runtimes()
         ]
-        self.account_selector.set_accounts(entries)
         enabled = self.account_selector.is_selector_visible()
+        if enabled:
+            # Rows decode every avatar; build them only while the selector
+            # can be opened.
+            self.account_selector.set_accounts(entries)
         for runtime in self._active_runtimes():
             setter = getattr(runtime.page, "set_integrated_selector_state", None)
             if callable(setter):
@@ -992,7 +1009,7 @@ class BrowserController(BrowserView):
     def set_sidebar_visible(self, visible: bool, animated: bool = True):
         visible = bool(visible)
         if not visible:
-            self._update_popover.close()
+            self._close_update_popover()
         if self._sidebar_animation_group:
             self._sidebar_animation_group.stop()
             self._sidebar_animation_group = None

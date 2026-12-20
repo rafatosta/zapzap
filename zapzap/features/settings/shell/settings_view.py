@@ -46,30 +46,6 @@ class SettingsView(QWidget):
                 background: palette(window);
                 color: palette(text);
             }
-            QPushButton#SettingsQuitButton {
-                min-height: 36px;
-                border: 1px solid palette(mid);
-                border-radius: 10px;
-                padding: 8px 12px;
-                background: palette(button);
-                color: palette(button-text);
-            }
-            QPushButton#SettingsQuitButton:hover {
-                border-color: palette(highlight);
-                background: palette(alternate-base);
-            }
-            QPushButton#SettingsDonateButton {
-                min-height: 36px;
-                border: 1px solid palette(highlight);
-                border-radius: 10px;
-                padding: 8px 12px;
-                background: palette(highlight);
-                color: palette(highlighted-text);
-            }
-            QPushButton#SettingsDonateButton:hover {
-                background: palette(highlight);
-                border-color: palette(highlight);
-            }
         """)
 
     def add_navigation_item(self, label):

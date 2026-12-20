@@ -10,30 +10,10 @@ class NavigationItem(QPushButton):
     def __init__(self, text, parent=None):
         super().__init__(text, parent)
         self.setObjectName("SettingsNavButton")
+        self.setProperty("zapzap", "navigation-item")
         self._apply_font()
-        self._apply_style()
 
     def _apply_font(self):
         font = self.font()
         font.setWeight(QFont.Weight.Medium)
         self.setFont(font)
-
-    def _apply_style(self):
-        self.setStyleSheet("""
-            QPushButton#SettingsNavButton {
-                border: 0;
-                border-radius: 10px;
-                padding: 10px 12px;
-                text-align: left;
-                color: palette(text);
-                background: transparent;
-            }
-            QPushButton#SettingsNavButton:hover {
-                background: palette(alternate-base);
-                color: palette(text);
-            }
-            QPushButton#SettingsNavButton:disabled {
-                background: palette(alternate-base);
-                color: palette(highlight);
-            }
-        """)

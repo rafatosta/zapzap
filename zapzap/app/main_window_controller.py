@@ -140,18 +140,10 @@ class MainWindowController(MainWindowView):
         self.floating_monitoring_panel = FloatingMonitoringPanel()
         self.destroyed.connect(self.floating_monitoring_panel.deleteLater)
         self._setup_floating_monitoring_panel()
-        self._downloads_menu = DownloadsPopover(self)
-        self._downloads_window = DownloadsWindow(self)
+        # The downloads popover and window are built on first use.
+        self._downloads_menu_instance = None
+        self._downloads_window_instance = None
         self._downloads_menu_generation = 0
-        self._downloads_menu.interacted.connect(
-            self._cancel_auto_downloads_close
-        )
-        self._downloads_menu.show_all_requested.connect(
-            self.show_downloads_window
-        )
-        self._downloads_window.settings_requested.connect(
-            self.open_download_settings
-        )
         self._download_progress_badges = {}
         self._download_activity_rings = {}
         self._download_progress_timer = QTimer(self)
@@ -490,11 +482,19 @@ class MainWindowController(MainWindowView):
         panel.audio_toggle_requested.connect(self.toggle_audio_muted)
         panel.downloads_requested.connect(self.show_downloads_window)
         panel.settings_requested.connect(self._open_floating_settings)
+        panel.visibility_changed.connect(
+            lambda visible: visible and self._refresh_floating_accounts()
+        )
         self.browser.accounts_changed.connect(self._refresh_floating_accounts)
         self.browser.pages.currentChanged.connect(self._refresh_floating_accounts)
         self._refresh_floating_accounts()
 
     def _refresh_floating_accounts(self, *_args):
+        panel = self.floating_monitoring_panel
+        if not (getattr(self, "_floating_enabled", False) or panel.isVisible()):
+            # Rows decode every avatar; skip them while the panel is off.
+            # Showing the panel refreshes them.
+            return
         current = self.browser.pages.currentWidget()
         self.floating_monitoring_panel.set_accounts([
             FloatingAccountEntry(
@@ -534,6 +534,10 @@ class MainWindowController(MainWindowView):
         self._floating_enabled = bool(enabled)
         self._floating_dismissed = False
         self._floating_manual = False
+        if self._floating_enabled:
+            self._refresh_floating_accounts()
+        elif not self.floating_monitoring_panel.isVisible():
+            self.floating_monitoring_panel.clear_accounts()
         self.apply_floating_panel_options()
         self.actionShow_monitoring_panel.setEnabled(enabled)
         from zapzap.features.tray.sys_tray_manager import SysTrayManager
@@ -633,6 +637,31 @@ class MainWindowController(MainWindowView):
             lambda: ShortcutsController(self).exec())
 
     # === Ações de Menu ===
+    @property
+    def _downloads_menu(self):
+        if self._downloads_menu_instance is None:
+            menu = DownloadsPopover(self)
+            menu.interacted.connect(self._cancel_auto_downloads_close)
+            menu.show_all_requested.connect(self.show_downloads_window)
+            self._downloads_menu_instance = menu
+        return self._downloads_menu_instance
+
+    @property
+    def _downloads_window(self):
+        if self._downloads_window_instance is None:
+            window = DownloadsWindow(self)
+            window.settings_requested.connect(self.open_download_settings)
+            self._downloads_window_instance = window
+        return self._downloads_window_instance
+
+    def _downloads_menu_visible(self):
+        menu = self._downloads_menu_instance
+        return menu is not None and menu.isVisible()
+
+    def _close_downloads_menu(self):
+        if self._downloads_menu_instance is not None:
+            self._downloads_menu_instance.close()
+
     def show_downloads_menu(self, anchor, auto_close=False):
         """Show the compact downloads window next to its trigger."""
         self._downloads_menu_generation += 1
@@ -656,14 +685,14 @@ class MainWindowController(MainWindowView):
     def _close_auto_downloads_menu(self, generation):
         if (
             generation == self._downloads_menu_generation
-            and self._downloads_menu.isVisible()
+            and self._downloads_menu_visible()
         ):
             self._downloads_menu.close()
 
     def show_downloads_window(self):
         """Open the larger scrollable download history window."""
         self._cancel_auto_downloads_close()
-        self._downloads_menu.close()
+        self._close_downloads_menu()
         return self._downloads_window.show_window()
 
     def _downloads_anchor(self):
@@ -681,7 +710,7 @@ class MainWindowController(MainWindowView):
             )
 
     def _on_download_completed(self, _path):
-        if self._downloads_menu.isVisible():
+        if self._downloads_menu_visible():
             self._downloads_menu.refresh()
 
         count, _percent = DownloadManager.progress_summary()
@@ -788,8 +817,9 @@ class MainWindowController(MainWindowView):
         if self.app_settings:
             self.close_settings()
 
-        self._downloads_menu.close()
-        self._downloads_window.close()
+        self._close_downloads_menu()
+        if self._downloads_window_instance is not None:
+            self._downloads_window_instance.close()
         self.browser.close_conversations()
 
     def hideEvent(self, event):

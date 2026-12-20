@@ -6,6 +6,30 @@ intencional e fica: as propostas mudam como cada componente se monta, não
 trocam a biblioteca. Nenhum código foi alterado; as correções e os testes
 ficam para uma etapa única depois.
 
+## Estado
+
+Os itens 1 a 6 foram aplicados em 20/12/2026; 7 a 11 seguem pendentes.
+Depois deles, as onze páginas de Configurações são criadas em ~280 ms com
+1.084 widgets (eram ~500 ms e 1.182) e o cinza de um avatar leva 0,16 ms
+(eram 44 ms). Telas de Configurações, cartão de conta e barra lateral foram
+comparadas pixel a pixel com a versão anterior em `offscreen`: ficaram iguais,
+salvo o que está abaixo.
+
+- O cinza usa `Format_Grayscale8` (luminância do Qt), um pouco mais claro que
+  `qGray` em cores saturadas.
+- Regras de folhas de features que o QSS próprio dos primitivos anulava
+  passaram a valer: mensagens de erro em vermelho (`SendMessageError`,
+  `AccountNameValidationError`), destaque do retorno do seletor de idiomas,
+  texto vermelho nas caixas de aviso, cor do contador e do subtítulo do grid
+  e passo ativo do assistente inicial. As que mudariam tamanho ou o visual
+  dos botões (`font-size` de títulos, botões de doar e sair das
+  Configurações, "manter ícone atual") foram removidas, para manter a
+  aparência de hoje.
+- O painel flutuante continua criado na inicialização (sua posição e
+  visibilidade dependem de estado já montado); só deixou de reconstruir as
+  linhas enquanto está desligado e oculto. A barra lateral manteve o
+  `BrowserSidebarButton`, agora sem folha própria.
+
 ## Como foi medido
 
 PyQt6 6.x em venv do container, `QT_QPA_PLATFORM=offscreen`, com o

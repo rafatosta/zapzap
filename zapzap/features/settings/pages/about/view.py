@@ -106,9 +106,6 @@ class AboutActionRow(QPushButton):
         chevron = Label("›", "muted", self)
         chevron.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
         chevron.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        chevron_font = chevron.font()
-        chevron_font.setPixelSize(Typography.HEADING)
-        chevron.setFont(chevron_font)
         layout.addWidget(chevron, 0, Qt.AlignmentFlag.AlignVCenter)
 
         self.setStyleSheet(

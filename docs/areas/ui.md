@@ -11,6 +11,14 @@ Onde: `core/theme/` (`ThemeManager`), `ui/primitives/`, `ui/components/`,
 - Cores da `QPalette`, `QFont` e `Typography`; nada de cores ou pesos
   paralelos. QSS pode sobrescrever fontes: aplique `setFont()` depois de
   `setStyleSheet()`.
+- Primitivos e componentes repetidos não chamam `setStyleSheet`: suas regras
+  ficam uma vez em `ThemeStylesheet.PRIMITIVES` (QSS global, refeito a cada
+  troca de paleta) e o widget se marca com a propriedade `zapzap`
+  (`labelVariant` em `Label`, `buttonVariant` em `Button`). Tamanho e peso de
+  fonte vão no `QFont`, nunca nessas regras. Uma folha de um ancestral vence o
+  QSS global; regra de feature com `font-size` muda o tamanho de um `Label`.
+- Container que só segura um layout vira layout aninhado (`addLayout`); um
+  `QWidget` só se justifica quando é movido, escondido ou estilizado.
 - Corrija primeiro o componente central e audite os consumidores.
 - `SegmentedControl`: valor estável em `SegmentOption.value`, rótulo traduzido
   em `label`; um único foco de teclado e estados nativos de botão.
@@ -33,7 +41,8 @@ Onde: `core/theme/` (`ThemeManager`), `ui/primitives/`, `ui/components/`,
 
 ## Testes
 
-`test_check_box.py`,
+`test_check_box.py`, `test_notifications_settings_ui.py` (cor desabilitada
+do `Label` pelo QSS global),
 `test_segmented_control.py`, `test_shortcuts_model.py`,
 `test_translations.py`, `test_turkish_translation.py`,
 `test_indonesian_translation.py`.

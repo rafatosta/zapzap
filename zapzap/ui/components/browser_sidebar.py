@@ -18,50 +18,16 @@ class BrowserSidebarButton(QPushButton):
     ICON_SIZE = 20
     BORDER_RADIUS = 10
 
-    STYLE = f"""
-    QPushButton {{
-        min-width: {BUTTON_SIZE}px;
-        min-height: {BUTTON_SIZE}px;
-        border: 1px solid transparent;
-        border-radius: {BORDER_RADIUS}px;
-        padding: 0;
-        background-color: transparent;
-        color: palette(button-text);
-        qproperty-flat: true;
-        qproperty-iconSize: {ICON_SIZE}px;
-    }}
-    QPushButton:hover {{
-        background-color: palette(alternate-base);
-        border-color: palette(mid);
-    }}
-    QPushButton:pressed {{
-        background-color: palette(highlight);
-        border-color: palette(highlight);
-        color: palette(highlighted-text);
-    }}
-    QPushButton:checked {{
-        background-color: palette(alternate-base);
-        border-color: palette(highlight);
-    }}
-    QPushButton:disabled {{
-        background-color: transparent;
-        border-color: transparent;
-        color: palette(placeholder-text);
-    }}
-    """
-
     def __init__(self, object_name="", parent=None):
         super().__init__(parent)
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setText("")
+        self.setFlat(True)
         self.setMinimumSize(QSize(self.BUTTON_SIZE, self.BUTTON_SIZE))
         self.setIconSize(QSize(self.ICON_SIZE, self.ICON_SIZE))
-        self._apply_style()
+        self.setProperty("zapzap", "sidebar-button")
         if object_name:
             self.setObjectName(object_name)
-
-    def _apply_style(self):
-        self.setStyleSheet(self.STYLE)
 
 
 class UpdateIndicatorButton(BrowserSidebarButton):
@@ -115,23 +81,22 @@ class BrowserSidebar(QFrame):
         self.line.setObjectName("line")
         self.verticalLayout.addWidget(self.line)
 
-        self.settings_buttons_layout = QFrame(self)
-        self.settings_buttons_layout.setObjectName("settings_buttons_layout")
-        self.layout_2 = QVBoxLayout(self.settings_buttons_layout)
+        # Actions live in a nested layout; a container widget added nothing.
+        self.layout_2 = QVBoxLayout()
         self.layout_2.setContentsMargins(0, 0, 0, 0)
         self.layout_2.setSpacing(6)
         self.layout_2.setObjectName("layout_2")
 
         self.btn_new_account = BrowserSidebarButton(
             "btn_new_account",
-            self.settings_buttons_layout,
+            self,
         )
         self.btn_new_account.setFlat(False)
         self.layout_2.addWidget(self.btn_new_account)
 
         spacer = QSpacerItem(
-            20,
-            473,
+            0,
+            0,
             QSizePolicy.Policy.Minimum,
             QSizePolicy.Policy.Expanding,
         )
@@ -139,38 +104,38 @@ class BrowserSidebar(QFrame):
 
         self.btn_new_chat_number = BrowserSidebarButton(
             "btn_new_chat_number",
-            self.settings_buttons_layout,
+            self,
         )
         self.layout_2.addWidget(self.btn_new_chat_number)
 
         self.btn_new_chat = BrowserSidebarButton(
             "btn_new_chat",
-            self.settings_buttons_layout,
+            self,
         )
         self.layout_2.addWidget(self.btn_new_chat)
 
         self.btn_whatsapp_lock = BrowserSidebarButton(
             "btn_whatsapp_lock",
-            self.settings_buttons_layout,
+            self,
         )
         self.btn_whatsapp_lock.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.layout_2.addWidget(self.btn_whatsapp_lock)
 
         self.btn_donations = BrowserSidebarButton(
             "btn_donations",
-            self.settings_buttons_layout,
+            self,
         )
         self.btn_donations.setCheckable(True)
         self.layout_2.addWidget(self.btn_donations)
 
         self.btn_update_available = UpdateIndicatorButton(
-            self.settings_buttons_layout,
+            self,
         )
         self.btn_update_available.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.btn_update_available.setVisible(False)
         self.layout_2.addWidget(self.btn_update_available)
 
-        self.line_2 = QFrame(self.settings_buttons_layout)
+        self.line_2 = QFrame(self)
         self.line_2.setFrameShape(QFrame.Shape.HLine)
         self.line_2.setFrameShadow(QFrame.Shadow.Sunken)
         self.line_2.setObjectName("line_2")
@@ -178,23 +143,23 @@ class BrowserSidebar(QFrame):
 
         self.btn_mute = BrowserSidebarButton(
             "btn_mute",
-            self.settings_buttons_layout,
+            self,
         )
         self.layout_2.addWidget(self.btn_mute)
 
         self.btn_downloads = BrowserSidebarButton(
             "btn_downloads",
-            self.settings_buttons_layout,
+            self,
         )
         self.layout_2.addWidget(self.btn_downloads)
 
         self.btn_open_settings = BrowserSidebarButton(
             "btn_open_settings",
-            self.settings_buttons_layout,
+            self,
         )
         self.layout_2.addWidget(self.btn_open_settings)
 
-        self.verticalLayout.addWidget(self.settings_buttons_layout)
+        self.verticalLayout.addLayout(self.layout_2)
 
     def retranslate_ui(self):
         self.btn_new_account.setToolTip(_("New account"))

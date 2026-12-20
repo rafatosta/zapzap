@@ -12,7 +12,6 @@ from PyQt6.QtWidgets import QVBoxLayout
 from PyQt6.QtWidgets import QWidget
 
 from zapzap.ui.primitives import Label
-from zapzap.ui.typography import Typography
 
 
 class AccountCard(QFrame):
@@ -41,13 +40,13 @@ class AccountCard(QFrame):
         self.avatar.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(self.avatar, 1, Qt.AlignmentFlag.AlignCenter)
 
-        self.name_label = Label("", "subtitle", self)
+        self.name_label = Label("", "body", self)
         self.name_label.setObjectName("AccountCardName")
         self.name_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.name_label.setWordWrap(True)
         layout.addWidget(self.name_label)
 
-        self.unread_label = Label("", "small", self)
+        self.unread_label = Label("", "body", self)
         self.unread_label.setObjectName("AccountCardUnread")
         self.unread_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(self.unread_label)
@@ -118,12 +117,10 @@ class BrowserGridView(QWidget):
     }
     QLabel#BrowserGridTitle {
         color: palette(text);
-        font-size: @font-heading;
     }
     QLabel#BrowserGridSubtitle,
     QLabel#BrowserGridEmptyState {
         color: palette(placeholder-text);
-        font-size: @font-small;
     }
     QFrame#BrowserGridContainer {
         background: palette(base);
@@ -151,7 +148,7 @@ class BrowserGridView(QWidget):
     QFrame#AccountCard:focus {
         border: 2px solid palette(highlight);
     }
-    """.replace("@font-heading", Typography.px(Typography.HEADING)).replace("@font-small", Typography.px(Typography.SMALL))
+    """
 
     def __init__(self, parent=None):
         super().__init__(parent)

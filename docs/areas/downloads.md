@@ -18,6 +18,8 @@ domínio em `core/config/settings/`.
   novas ausentes e depois remove a antiga.
 - Fila global de seis downloads ativos para o app inteiro; o excedente fica
   **Na fila**.
+- O popover e a janela de histórico são criados no primeiro uso
+  (`MainWindowController._downloads_menu`/`_downloads_window`).
 - Nomes recebidos são sanitizados e o destino final não sai da pasta
   escolhida (inclusive por link simbólico).
 

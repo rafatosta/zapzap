@@ -17,7 +17,6 @@ class SettingsSection(QWidget):
         if description:
             desc = Label(description, "section_description")
             desc.setObjectName("SettingsSectionDescription")
-            desc.setWordWrap(True)
             self.layout.addWidget(desc)
 
     def add_card(self, card):

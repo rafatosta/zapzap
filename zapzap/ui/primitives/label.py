@@ -2,7 +2,6 @@
 
 from typing import Literal
 
-from PyQt6.QtCore import QEvent
 from PyQt6.QtGui import QFont
 from PyQt6.QtWidgets import QLabel
 
@@ -23,76 +22,44 @@ LabelVariant = Literal[
 
 
 class Label(QLabel):
-    """ZapZap label with reusable visual variants from the active Qt palette."""
+    """ZapZap label with reusable visual variants from the active Qt palette.
+
+    Size and weight live in the widget's ``QFont``; the color comes from the
+    global style sheet (``ThemeStylesheet.PRIMITIVES``) through the
+    ``labelVariant`` property, including the disabled color.
+    """
+
+    # variant: (pixel size, weight)
+    VARIANTS = {
+        "title": (Typography.TITLE, QFont.Weight.DemiBold),
+        "description": (Typography.SMALL, QFont.Weight.Normal),
+        "section_title": (Typography.SUBTITLE, QFont.Weight.DemiBold),
+        "section_description": (Typography.SMALL, QFont.Weight.Normal),
+        "row_title": (Typography.BODY, QFont.Weight.Medium),
+        "row_description": (Typography.SMALL, QFont.Weight.Normal),
+        "body": (Typography.BODY, QFont.Weight.Normal),
+        "brand": (Typography.SMALL, QFont.Weight.Normal),
+        "muted": (Typography.BODY, QFont.Weight.Normal),
+    }
+    WRAPPED_VARIANTS = frozenset({
+        "description",
+        "section_description",
+        "row_description",
+        "brand",
+    })
 
     def __init__(self, text="", variant: LabelVariant = "body", parent=None):
         super().__init__(text, parent)
+        if variant not in self.VARIANTS:
+            variant = "body"
         self.variant = variant
-        self.setWordWrap(
-            variant in {
-                "description",
-                "section_description",
-                "row_description",
-                "brand"
-            }
-        )
-        self._apply_style()
+        self.setProperty("labelVariant", variant)
+        self.setWordWrap(variant in self.WRAPPED_VARIANTS)
+        self._apply_font()
 
-    def _apply_style(self):
-        styles = {
-            "title": {
-                "style": f"color: palette(text); font-size: {Typography.px(Typography.TITLE)};",
-                "weight": QFont.Weight.DemiBold,
-            },
-            "description": {
-                "style": f"color: palette(placeholder-text); font-size: {Typography.px(Typography.SMALL)};",
-                "weight": QFont.Weight.Normal,
-            },
-            "section_title": {
-                "style": f"color: palette(text); font-size: {Typography.px(Typography.SUBTITLE)};",
-                "weight": QFont.Weight.DemiBold,
-            },
-            "section_description": {
-                "style": f"color: palette(placeholder-text); font-size: {Typography.px(Typography.SMALL)};",
-                "weight": QFont.Weight.Normal,
-            },
-            "row_title": {
-                "style": f"color: palette(text); font-size: {Typography.px(Typography.BODY)};",
-                "weight": QFont.Weight.Medium,
-            },
-            "row_description": {
-                "style": f"color: palette(placeholder-text); font-size: {Typography.px(Typography.SMALL)};",
-                "weight": QFont.Weight.Normal,
-            },
-            "body": {
-                "style": f"color: palette(text); font-size: {Typography.px(Typography.BODY)};",
-                "weight": QFont.Weight.Normal,
-            },
-            "brand": {
-                "style": f"color: palette(text); font-size: {Typography.px(Typography.SMALL)};",
-                "weight": QFont.Weight.Normal,
-            },
-            "muted": {
-                "style": f"color: palette(placeholder-text); font-size: {Typography.px(Typography.BODY)};",
-                "weight": QFont.Weight.Normal,
-            },
-        }
-
-        config = styles.get(self.variant, styles["body"])
-
-        style = config["style"]
-        if not self.isEnabled():
-            _color, separator, rest = style.partition(";")
-            style = (
-                f"color: palette(placeholder-text){separator}{rest}"
-            )
-        self.setStyleSheet(style)
-
+    def _apply_font(self):
+        size, weight = self.VARIANTS[self.variant]
         font = self.font()
-        font.setWeight(config["weight"])
+        font.setPixelSize(size)
+        font.setWeight(weight)
         self.setFont(font)
-
-    def changeEvent(self, event):
-        if event.type() == QEvent.Type.EnabledChange:
-            self._apply_style()
-        super().changeEvent(event)

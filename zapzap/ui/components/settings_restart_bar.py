@@ -19,6 +19,7 @@ class SettingsRestartBar(QFrame):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setObjectName("SettingsRestartBar")
+        self.setProperty("zapzap", "settings-restart-bar")
         self._restart_kind = None
 
         layout = QHBoxLayout(self)
@@ -31,13 +32,6 @@ class SettingsRestartBar(QFrame):
         layout.addWidget(self.restart_button)
         self.restart_button.clicked.connect(self._emit_restart)
 
-        self.setStyleSheet("""
-            QFrame#SettingsRestartBar {
-                background: palette(alternate-base);
-                border: 1px solid palette(mid);
-                border-radius: 12px;
-            }
-        """)
         self.hide()
 
     @property

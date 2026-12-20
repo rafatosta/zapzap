@@ -3,7 +3,10 @@
 import unittest
 from unittest.mock import patch
 
+from PyQt6.QtGui import QPalette
+
 from qt_test_case import QtTestCase
+from zapzap.assets.themes.theme_stylesheet import ThemeStylesheet
 from zapzap.core.config.settings.notifications import NotificationSettings
 from zapzap.core.config.settings_manager import SettingsManager
 from zapzap.features.donation.model import DonationModel
@@ -90,10 +93,22 @@ class NotificationsSettingsUiTests(QtTestCase):
             not row.isEnabled()
             for row in page.notification_content_rows
         ))
-        self.assertTrue(all(
-            "palette(placeholder-text)" in row.title_label.styleSheet()
-            for row in page.notification_content_rows
-        ))
+        # Disabled labels take the muted color from the global style sheet.
+        original_stylesheet = self.app.styleSheet()
+        self.addCleanup(self.app.setStyleSheet, original_stylesheet)
+        self.app.setStyleSheet(
+            ThemeStylesheet.get_global_components_stylesheet()
+        )
+        placeholder = self.app.palette().color(QPalette.ColorRole.PlaceholderText)
+        for row in page.notification_content_rows:
+            row.title_label.ensurePolished()
+            self.assertEqual(
+                row.title_label.palette().color(
+                    QPalette.ColorGroup.Disabled,
+                    QPalette.ColorRole.WindowText,
+                ),
+                placeholder,
+            )
         self.assertEqual(
             [
                 page.show_photo.checkbox.isChecked(),

@@ -10,7 +10,6 @@ from PyQt6.QtWidgets import (
     QHBoxLayout,
     QLabel,
     QVBoxLayout,
-    QWidget,
 )
 from PyQt6.QtGui import QColor
 
@@ -70,26 +69,24 @@ class UpdateAvailablePopover(QFrame):
         self.title_label = Label(_("Update available"), "section_title", self.surface)
         layout.addWidget(self.title_label)
 
-        details = QWidget(self.surface)
-        details_layout = QHBoxLayout(details)
+        details_layout = QHBoxLayout()
         details_layout.setContentsMargins(0, 0, 0, 0)
         details_layout.setSpacing(14)
 
-        self.icon_label = QLabel(details)
+        self.icon_label = QLabel(self.surface)
         self.icon_label.setFixedSize(58, 58)
         self.icon_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.icon_label.setPixmap(UserIcon.get_icon().pixmap(54, 54))
         self.icon_label.setAccessibleName(_("ZapZap application icon"))
         details_layout.addWidget(self.icon_label, 0, Qt.AlignmentFlag.AlignTop)
 
-        text = QWidget(details)
-        text_layout = QVBoxLayout(text)
+        text_layout = QVBoxLayout()
         text_layout.setContentsMargins(0, 0, 0, 0)
         text_layout.setSpacing(3)
-        self.app_label = Label("ZapZap", "row_title", text)
-        self.current_version_label = Label("", "row_description", text)
-        self.latest_version_label = Label("", "row_description", text)
-        self.release_date_label = Label("", "row_description", text)
+        self.app_label = Label("ZapZap", "row_title", self.surface)
+        self.current_version_label = Label("", "row_description", self.surface)
+        self.latest_version_label = Label("", "row_description", self.surface)
+        self.release_date_label = Label("", "row_description", self.surface)
         for label in (
             self.app_label,
             self.current_version_label,
@@ -97,8 +94,8 @@ class UpdateAvailablePopover(QFrame):
             self.release_date_label,
         ):
             text_layout.addWidget(label)
-        details_layout.addWidget(text, 1)
-        layout.addWidget(details)
+        details_layout.addLayout(text_layout, 1)
+        layout.addLayout(details_layout)
 
         actions = QHBoxLayout()
         actions.setContentsMargins(0, 0, 0, 0)
