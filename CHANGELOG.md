@@ -250,6 +250,14 @@ releases and the AppStream metadata.
   #1096, #1089) and recompile their catalogs, which the translation pull
   requests left out.
 
+- Stop the repeated-download dialog from saving a permanent block (#1018,
+  #1006, #992). Choosing Block, pressing Esc or closing the dialog stored a
+  permanent block, after which every later WhatsApp download was refused with
+  no dialog to undo it, so only the first download of each session worked
+  until the permission was reset in Settings. Those answers now refuse only
+  the current request and the dialog appears again; Always allow is still
+  remembered and an already saved block can still be cleared with Reset.
+
 ### Removed
 
 - Remove code with no callers: `AddonsManager`, which looked for a
