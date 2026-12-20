@@ -98,6 +98,9 @@ class WebView(QWebEngineView):
     # certificate errors. Reloading cannot help either way.
     ERR_TOO_MANY_RETRIES = -375
     PROXY_CREDENTIALS_NOTICE_MS = 10000
+    # Delays before retrying a failed load; the last one repeats. A
+    # successful load starts the sequence over.
+    LOAD_RETRY_DELAYS_MS = (5000, 10000, 20000, 40000, 60000)
 
     def __init__(self, user: User = None, page_index=None, parent=None):
         super().__init__(parent)
@@ -142,6 +145,7 @@ class WebView(QWebEngineView):
         self._reload_timer = QTimer(self)
         self._reload_timer.setSingleShot(True)
         self._reload_timer.timeout.connect(self.load_page)
+        self._failed_load_count = 0
 
         self._render_crash_reload_timer = QTimer(self)
         self._render_crash_reload_timer.setSingleShot(True)
@@ -717,10 +721,16 @@ class WebView(QWebEngineView):
         with probe.scope("load_callback", self):
             if self._shutting_down or not self.user.enable or not self.whatsapp_page:
                 return
+            if success:
+                self._failed_load_count = 0
             # A crash reload already waiting must not be cut short.
-            if not success and not self._render_crash_reload_timer.isActive():
+            elif not self._render_crash_reload_timer.isActive():
                 logger.warning("You are not connected to the Internet.")
-                self._reload_timer.start(5000)
+                delays = WebView.LOAD_RETRY_DELAYS_MS
+                self._reload_timer.start(
+                    delays[min(self._failed_load_count, len(delays) - 1)]
+                )
+                self._failed_load_count += 1
 
     def _on_loading_changed(self, info):
         """Stop retrying a load that Chromium gave up on after too many restarts."""
@@ -943,9 +953,10 @@ class WebView(QWebEngineView):
     def load_page(self):
         """Carrega a página do WhatsApp."""
         with probe.scope("load_page", self):
-            # Any other reload (F5, settings) replaces a pending crash reload,
-            # which would otherwise reload the live page later.
+            # Any other reload (F5, settings) replaces a pending crash reload
+            # or retry, which would otherwise reload the live page later.
             self._render_crash_reload_timer.stop()
+            self._reload_timer.stop()
             self._initial_load_timer.stop()
             if self._shutting_down:
                 return

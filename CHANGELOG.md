@@ -45,6 +45,15 @@ releases and the AppStream metadata.
   so `update_chromium_flag()` and the diagnostics keep the quoted switch as
   one flag. Add regression tests.
 
+- Back off the retry after a failed page load. ZapZap reloaded WhatsApp Web
+  every 5 seconds for as long as the load kept failing, so with the network
+  down or after a suspend every account kept loading and failing in a loop.
+  The delay is now 5, 10, 20, 40 and 60 seconds, then stays at 60 seconds, and
+  starts over after a successful load. Any other reload, such as F5, cancels
+  a pending retry, which would otherwise reload the working page up to a
+  minute later. A pending crash reload, a disabled account and application
+  exit are handled as before. Add regression tests.
+
 ## [7.5.3] - 2026-12-21
 
 ### Changed
@@ -469,6 +478,15 @@ releases and the AppStream metadata.
   more than one flag. Flag lists are split on spaces outside double quotes,
   so `update_chromium_flag()` and the diagnostics keep the quoted switch as
   one flag. Add regression tests.
+
+- Back off the retry after a failed page load. ZapZap reloaded WhatsApp Web
+  every 5 seconds for as long as the load kept failing, so with the network
+  down or after a suspend every account kept loading and failing in a loop.
+  The delay is now 5, 10, 20, 40 and 60 seconds, then stays at 60 seconds, and
+  starts over after a successful load. Any other reload, such as F5, cancels
+  a pending retry, which would otherwise reload the working page up to a
+  minute later. A pending crash reload, a disabled account and application
+  exit are handled as before. Add regression tests.
 
 ### Removed
 
