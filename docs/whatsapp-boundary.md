@@ -128,8 +128,23 @@ flatpak run --filesystem="$PWD" --command=python3 --env=PYTHONPATH="$PWD" \
   contador de não lidas só é conferido se o título mostrar `(N)`.
 - Saída: `OK`, `WARN` (gancho opcional ausente), `FAIL` (com o script que
   depende dele) e `SKIP`. Código 0 sem `FAIL`, 1 com `FAIL`, 2 se a lista
-  de conversas não carregou no `--timeout`. `--json` imprime o resultado
+  de conversas não carregou no `--timeout`; com `--actions`, um `FAIL` de
+  ação também dá 1. `--json` imprime o resultado
   para comparar entre releases.
+- `--actions` roda, depois das checagens, ações reversíveis na página:
+  `theme` alterna claro/escuro pelo próprio `theme_controller.js` e volta ao
+  tema do ZapZap; `navigation` abre Chamadas, Status, Comunidades, Canais e
+  Configurações pelo `open()` do `native_navigation.js` (o mesmo clique da
+  sidebar), confere que o destino ficou ativo e volta para Conversas;
+  `search` foca a busca da lista de conversas e a fecha com Escape, sem
+  digitar nada. `--actions=theme,search` escolhe grupos; sem a flag o smoke
+  continua só leitura. Cada ação devolve `OK`, `WARN`, `FAIL` ou `SKIP` com
+  um código de motivo e booleanos (por exemplo `active_not_detected` quando o
+  clique funcionou mas o item ativo não foi reconhecido, `not_restored`
+  quando a página não voltou ao estado inicial); nunca lê texto, não envia
+  nada e não mexe em dados da conta. Com uma conversa aberta, a busca fecha
+  tirando o foco, porque Escape também fecharia a conversa. Não mexa na
+  janela enquanto as ações rodam.
 - Não cobre visor de mídia/PDF, painel de expressões, `message-yourself-row`
   nem o seletor integrado de contas; confira esses na
   [validação manual](manual-checks.md).

@@ -35,6 +35,16 @@ releases and the AppStream metadata.
   tests (`tests/test_unified_sidebar.py`) and document the area, the
   WhatsApp boundary and the manual validation.
 
+- Add an optional `--actions` mode to the WhatsApp smoke test
+  (`tools/whatsapp_smoke.py`): after the read-only checks it switches the
+  theme through the theme controller, opens Calls, Status, Communities,
+  Channels and Settings through `native_navigation.js` and returns to Chats,
+  and focuses and closes the chat list search. Each action restores the
+  page, never types, sends or reads page text, and reports `OK`, `WARN`,
+  `FAIL` or `SKIP` with a reason code; `--actions=theme,navigation,search`
+  picks groups and a failed action makes the exit status 1. Document it in
+  the WhatsApp boundary guide.
+
 - Add Indonesian (`id`) interface translation catalog (`po/id.po`,
   `po/LINGUAS`, compiled `zapzap/po/id/LC_MESSAGES/zapzap.mo`) and
   regression test coverage (`tests/test_indonesian_translation.py`).
