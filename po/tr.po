@@ -5209,6 +5209,15 @@ msgstr ""
 "ZapZap bu klasördeki dosyaları okuyamıyor. WhatsApp'ın ekleme düğmesini "
 "kullanın veya Flatpak izinlerinden klasöre erişim izni verin."
 
+#: zapzap/features/settings/pages/permissions/view.py:118
+msgid ""
+"Experimental. With both switches off, calls cannot share the screen. On "
+"Linux it works only under Wayland. Changes apply after restarting ZapZap."
+msgstr ""
+"Deneysel. İki anahtar da kapalıyken aramalar ekranı paylaşamaz. Linux'ta "
+"yalnızca Wayland altında çalışır. Değişiklikler ZapZap yeniden "
+"başlatıldıktan sonra uygulanır."
+
 #~ msgid ""
 #~ "Show only chat avatars at a fixed width. Resizing is unavailable while "
 #~ "enabled."

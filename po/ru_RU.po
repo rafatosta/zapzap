@@ -5178,6 +5178,12 @@ msgid ""
 "the page."
 msgstr ""
 
+#: zapzap/features/settings/pages/permissions/view.py:118
+msgid ""
+"Experimental. With both switches off, calls cannot share the screen. On "
+"Linux it works only under Wayland. Changes apply after restarting ZapZap."
+msgstr ""
+
 #, fuzzy
 #~ msgid "No accounts yet"
 #~ msgstr "Новый аккаунт"

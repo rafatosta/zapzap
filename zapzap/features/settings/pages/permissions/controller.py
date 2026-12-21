@@ -6,6 +6,9 @@ from PyQt6.QtCore import QSignalBlocker, QUrl
 from PyQt6.QtGui import QDesktopServices
 from PyQt6.QtWidgets import QApplication
 
+from zapzap.core.config.settings.permissions import PermissionSettings
+from zapzap.ui.components import SettingsRestartBar
+
 from zapzap.features.settings.pages.permissions.model import PermissionsSettingsModel
 from zapzap.features.settings.pages.permissions.view import PermissionsSettingsView
 
@@ -21,6 +24,7 @@ class PermissionsSettingsController(PermissionsSettingsView):
     def _initialize(self):
         self._configure_ui()
         self._load_settings()
+        self._restart_baseline = self._screen_sharing_state()
         self._connect_signals()
 
     def _configure_ui(self):
@@ -44,6 +48,7 @@ class PermissionsSettingsController(PermissionsSettingsView):
                 QUrl("https://flathub.org/apps/com.github.tchx84.Flatseal")
             )
         )
+        self.restart_bar.restart_requested.connect(self._restart_required)
         self.btn_allow_all.clicked.connect(
             lambda: self._set_all_permissions(True)
         )
@@ -80,10 +85,29 @@ class PermissionsSettingsController(PermissionsSettingsView):
 
         self._update_global_permission_actions()
 
+    def _screen_sharing_state(self) -> bool:
+        # Screen capture is decided once at startup (SetupManager), so
+        # changing whether it exists at all needs a full restart.
+        return any(
+            self.permission_rows[permission_id].checkbox.isChecked()
+            for permission_id in PermissionSettings.SCREEN_SHARING_PERMISSIONS
+        )
+
+    def _update_restart_requirement(self) -> None:
+        changed = self._screen_sharing_state() != self._restart_baseline
+        self.set_restart_required(
+            SettingsRestartBar.APPLICATION if changed else None
+        )
+
+    def _restart_required(self, restart_kind):
+        QApplication.instance().restartApplication()
+
     def _update_global_permission_actions(self) -> None:
         states = [
             row.checkbox.isChecked()
             for row in self.permission_rows.values()
         ]
         self.btn_allow_all.setEnabled(not all(states))
+        if hasattr(self, "_restart_baseline"):
+            self._update_restart_requirement()
         self.btn_remove_all.setEnabled(any(states))

@@ -57,6 +57,10 @@ dentro de uma página.
   seletor integrado. `system/unified_sidebar_enabled` (padrão `True`) e
   `system/unified_sidebar_pinned` (lista de IDs; vazia é gravada como `""`
   para não voltar ao padrão) ficam em `AppearanceSettings`.
+- **Permissões:** `PermissionSettings` (`permissions/auto_grant/<id>`) é a
+  fonte; `PermissionsManager` só liga os IDs às features do WebEngine. As duas
+  de tela também decidem, no início, se a captura existe, por isso mudá-las
+  mostra a barra de reinício completo em Permissões.
 
 ## Testes
 

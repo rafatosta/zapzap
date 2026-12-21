@@ -4909,3 +4909,9 @@ msgid ""
 "ZapZap cannot read files from this folder. Use WhatsApp's attach button, or "
 "allow access to the folder in Flatpak permissions."
 msgstr ""
+
+#: zapzap/features/settings/pages/permissions/view.py:118
+msgid ""
+"Experimental. With both switches off, calls cannot share the screen. On "
+"Linux it works only under Wayland. Changes apply after restarting ZapZap."
+msgstr ""

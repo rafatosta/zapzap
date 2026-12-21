@@ -40,11 +40,14 @@ bootstrap: [arquitetura](../architecture.md#ciclo-de-vida-do-processo).
   `fallback-x11`), por isso a opção não aparece nele.
 - **Compartilhamento de tela (#848):** o Qt WebEngine deixa
   `ScreenCaptureEnabled` desligado e `getDisplayMedia()` falha antes de
-  qualquer pedido de permissão. `performance/screen_sharing` (padrão `False`)
+  qualquer pedido de permissão. As permissões `screen_contents` e
+  `screen_contents_audio` (`permissions/auto_grant/*`, padrão `False`) também
+  decidem se a captura existe: `PermissionSettings.screen_sharing_enabled()`
   é lido uma vez em `SetupManager.apply()` e a decisão fica em
   `SetupManager.screen_sharing`, que `WebView._configure_profile` copia para o
   perfil de cada conta. No Linux a captura só liga no Wayland e sempre junto
-  com `EGL_PLATFORM=surfaceless`: com o display EGL padrão do Mesa, o
+  com `EGL_PLATFORM=surfaceless` (a antiga chave `performance/screen_sharing`
+  é migrada ali: ligada, liga as duas permissões; depois é removida): com o display EGL padrão do Mesa, o
   `eglTerminate()` do capturador Wayland do WebRTC derruba o display da thread
   de GPU do QtWebEngine (mesmo processo), e parar o compartilhamento ou
   encerrar a chamada trava ou estoura a memória. Qualquer outro

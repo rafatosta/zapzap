@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from zapzap.core.config.settings_manager import SettingsManager
+from zapzap.core.config.settings.permissions import PermissionSettings
 
 
 class PermissionsManager:
@@ -18,11 +18,9 @@ class PermissionsManager:
         ("MouseLock", "mouse_lock"),
     )
 
-    _KEY_PREFIX = "permissions/auto_grant"
-
     @classmethod
     def key_for(cls, permission_id: str) -> str:
-        return f"{cls._KEY_PREFIX}/{permission_id}"
+        return PermissionSettings.key_for(permission_id)
 
     @classmethod
     def feature_key(cls, feature) -> str | None:
@@ -39,12 +37,13 @@ class PermissionsManager:
         key = cls.feature_key(feature)
         if key is None:
             return False
-        return bool(SettingsManager.get(key, False))
+        permission_id = key.removeprefix(f"{PermissionSettings.KEY_PREFIX}/")
+        return PermissionSettings.get_auto_grant(permission_id)
 
     @classmethod
     def get_auto_grant(cls, permission_id: str) -> bool:
-        return bool(SettingsManager.get(cls.key_for(permission_id), False))
+        return PermissionSettings.get_auto_grant(permission_id)
 
     @classmethod
     def set_auto_grant(cls, permission_id: str, enabled: bool) -> None:
-        SettingsManager.set(cls.key_for(permission_id), bool(enabled))
+        PermissionSettings.set_auto_grant(permission_id, enabled)

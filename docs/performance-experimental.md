@@ -79,8 +79,12 @@ compatibility workaround.
 
 ## Screen sharing
 
-**Enable screen sharing** (in **Calls**, off by default) lets WhatsApp Web
-calls share the screen. Qt WebEngine ships with screen capture turned off;
+Screen sharing is not on this page: it is controlled by **Screen sharing**
+and **Screen with audio** in **Permissions > Sharing** (both off by default).
+With either one on, ZapZap starts with screen capture on and shares without
+asking; with both off, calls cannot share the screen. This section documents
+what turning it on does to startup, since it carries the same risks as the
+options on this page. Qt WebEngine ships with screen capture turned off;
 without it, clicking "Share screen" does nothing.
 
 Turning capture on alone was not safe in testing. On Fedora KDE Plasma
@@ -91,7 +95,8 @@ killer. Started with `EGL_PLATFORM=surfaceless`, the same calls kept memory
 stable. Other GPUs and drivers are untested, and one report in #848 saw a
 blank window with `surfaceless` on an Intel and NVIDIA laptop.
 
-The option takes effect at the next start. ZapZap decides then, by platform:
+The choice takes effect at the next start (the Permissions page shows the
+restart bar). ZapZap decides then, by platform:
 
 | Platform | Startup environment | Screen capture |
 |---|---|---|
@@ -110,13 +115,19 @@ starts while the option is on, such as the browser for a link on a native
 package, inherit `EGL_PLATFORM=surfaceless` as well (inferred from the code,
 not tested); in Flatpak links open through the desktop portal instead.
 
-If the window stays blank after turning the option on, open Settings from
-the sidebar or tray and turn it off again, then restart. When Settings cannot
-be reached, quit ZapZap and set `screen_sharing=false` under `[performance]`
-in `ZapZap/ZapZap.conf` in the configuration folder (inside
-`~/.var/app/com.rtosta.zapzap/config/` on Flatpak).
+If the window stays blank after turning screen sharing on, open Settings from
+the sidebar or tray, turn both screen switches off in Permissions, then
+restart. When Settings cannot be reached, quit ZapZap and set
+`screen_contents=false` and `screen_contents_audio=false` under
+`[permissions]` (the `auto_grant` group) in `ZapZap/ZapZap.conf` in the
+configuration folder (inside `~/.var/app/com.rtosta.zapzap/config/` on
+Flatpak).
 
-Sharing still asks for the screen-sharing permission (automatic or confirmed)
-and, on Wayland, for the choice in the desktop portal. System audio is not
+During 7.5.2 development this was a separate **Enable screen sharing** switch
+in this page (`performance/screen_sharing`). At startup that key is removed;
+when it was on, both screen permissions are turned on so sharing keeps
+working.
+
+On Wayland, sharing still asks for the choice in the desktop portal. System audio is not
 shared on Linux: Qt WebEngine captures it only on Windows, as reported in #848
 (not verified here).

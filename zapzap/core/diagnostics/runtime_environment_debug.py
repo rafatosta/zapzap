@@ -13,6 +13,7 @@ from PyQt6.QtGui import QGuiApplication
 
 from zapzap import __appname__, __version__
 from zapzap.core.config.settings.performance import PerformanceSettings
+from zapzap.core.config.settings.permissions import PermissionSettings
 from zapzap.core.config.settings_manager import SettingsManager
 from zapzap.core.environment.environment_detector import EnvironmentDetector
 
@@ -335,7 +336,7 @@ class RuntimeEnvironmentDebug:
                 "auto_gpu_workaround": SettingsManager.get("performance/auto_gpu_workaround", True),
                 "software_rendering": SettingsManager.get("performance/software_rendering", False),
                 "background_throttling": SettingsManager.get("web/background_throttling", True),
-                "screen_sharing": SettingsManager.get("performance/screen_sharing", False),
+                "screen_sharing": PermissionSettings.screen_sharing_enabled(),
             },
         }
         return details

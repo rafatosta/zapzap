@@ -5045,6 +5045,12 @@ msgid ""
 "allow access to the folder in Flatpak permissions."
 msgstr ""
 
+#: zapzap/features/settings/pages/permissions/view.py:118
+msgid ""
+"Experimental. With both switches off, calls cannot share the screen. On "
+"Linux it works only under Wayland. Changes apply after restarting ZapZap."
+msgstr ""
+
 #~ msgid ""
 #~ "Show only chat avatars at a fixed width. Resizing is unavailable while "
 #~ "enabled."

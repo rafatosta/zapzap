@@ -5,7 +5,10 @@ from unittest.mock import patch
 
 from PyQt6.QtCore import Qt
 
+from PyQt6.QtWidgets import QLabel
+
 from qt_test_case import QtTestCase
+from zapzap.ui.components import SettingsRestartBar
 from zapzap.features.settings.pages.permissions.controller import (
     PermissionsSettingsController,
 )
@@ -125,6 +128,34 @@ class PermissionsSettingsUiTests(QtTestCase):
         microphone.setChecked(False)
         self.assertFalse(page.btn_remove_all.isEnabled())
 
+    def test_screen_sharing_switches_ask_for_a_full_restart(self):
+        page, _model = self._controller()
+        description = page.permission_sections["sharing"].findChild(
+            QLabel, "SettingsSectionDescription"
+        )
+        self.assertIn("calls cannot share the screen", description.text())
+
+        page.permission_rows["camera"].checkbox.click()
+        self.assertIsNone(page.restart_bar.restart_kind)
+
+        page.permission_rows["screen_contents"].checkbox.click()
+        self.assertEqual(
+            page.restart_bar.restart_kind, SettingsRestartBar.APPLICATION
+        )
+
+        # Either switch keeps capture on, so only turning both off undoes it.
+        page.permission_rows["screen_contents_audio"].checkbox.click()
+        page.permission_rows["screen_contents"].checkbox.click()
+        self.assertEqual(
+            page.restart_bar.restart_kind, SettingsRestartBar.APPLICATION
+        )
+        page.btn_remove_all.click()
+        self.assertIsNone(page.restart_bar.restart_kind)
+
+        page.btn_allow_all.click()
+        self.assertEqual(
+            page.restart_bar.restart_kind, SettingsRestartBar.APPLICATION
+        )
 
 if __name__ == "__main__":
     unittest.main()

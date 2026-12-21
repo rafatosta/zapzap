@@ -113,8 +113,15 @@ class PermissionsSettingsView(SettingsPage):
             ),
         )
 
+        descriptions = {
+            "sharing": _(
+                "Experimental. With both switches off, calls cannot share "
+                "the screen. On Linux it works only under Wayland. Changes "
+                "apply after restarting ZapZap."
+            ),
+        }
         for group_id, title, rows in groups:
-            section = SettingsSection(title)
+            section = SettingsSection(title, descriptions.get(group_id, ""))
             section.setObjectName(f"PermissionSection_{group_id}")
             card = SettingsCard()
             for permission_id, row_title, description in rows:

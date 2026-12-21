@@ -8,6 +8,7 @@ from PyQt6.QtCore import QFileInfo
 
 from zapzap.core.config.settings.appearance import AppearanceSettings
 from zapzap.core.config.settings.performance import PerformanceSettings
+from zapzap.core.config.settings.permissions import PermissionSettings
 from zapzap.core.config.settings.system import DisplayBackend, SystemSettings
 from zapzap.core.config.settings_manager import SettingsManager
 from zapzap.core.config.dictionary_store import DictionaryStore
@@ -312,7 +313,9 @@ class SetupManager:
                 environ[name] = previous
             else:
                 environ.pop(name, None)
-        if not PerformanceSettings().get_boolean_setting("screen_sharing"):
+        # The Screen sharing permissions also decide, once per start, whether
+        # capture exists at all: off means calls cannot share the screen.
+        if not PermissionSettings.screen_sharing_enabled():
             return False
         if IS_WINDOWS or IS_MAC:
             return True

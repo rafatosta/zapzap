@@ -5244,6 +5244,15 @@ msgstr ""
 "Il proxy ha rifiutato utente e password. Controllali nelle Impostazioni, "
 "poi ricarica la pagina."
 
+#: zapzap/features/settings/pages/permissions/view.py:118
+msgid ""
+"Experimental. With both switches off, calls cannot share the screen. On "
+"Linux it works only under Wayland. Changes apply after restarting ZapZap."
+msgstr ""
+"Sperimentale. Con entrambi gli interruttori disattivati, le chiamate non "
+"possono condividere lo schermo. Su Linux funziona solo con Wayland. Le "
+"modifiche si applicano dopo il riavvio di ZapZap."
+
 #, fuzzy
 #~ msgid "No accounts yet"
 #~ msgstr "Nuovo account"

@@ -5201,6 +5201,15 @@ msgstr ""
 "O ZapZap não consegue ler arquivos desta pasta. Use o botão de anexar do "
 "WhatsApp ou permita o acesso à pasta nas permissões do Flatpak."
 
+#: zapzap/features/settings/pages/permissions/view.py:118
+msgid ""
+"Experimental. With both switches off, calls cannot share the screen. On "
+"Linux it works only under Wayland. Changes apply after restarting ZapZap."
+msgstr ""
+"Experimental. Com os dois interruptores desligados, as chamadas não podem "
+"compartilhar a tela. No Linux só funciona no Wayland. As mudanças valem "
+"depois de reiniciar o ZapZap."
+
 #~ msgid ""
 #~ "Show only chat avatars at a fixed width. Resizing is unavailable while "
 #~ "enabled."

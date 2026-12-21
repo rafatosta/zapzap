@@ -13,6 +13,7 @@ from zapzap.core.config.dictionary_store import (
     DictionaryStorePreparation,
 )
 from zapzap.core.config.settings.performance import PerformanceSettings
+from zapzap.core.config.settings.permissions import PermissionSettings
 from zapzap.core.config.settings_manager import SettingsManager
 from zapzap.core.diagnostics import crash_handler
 from zapzap.core.environment.setup_manager import SetupManager
@@ -60,7 +61,12 @@ def start_session(screen_sharing, environment=WAYLAND_SESSION, platform="linux")
         patch.object(
             PerformanceSettings,
             "get_boolean_setting",
-            side_effect=lambda name: screen_sharing if name == "screen_sharing" else False,
+            return_value=False,
+        ),
+        patch.object(
+            PermissionSettings,
+            "screen_sharing_enabled",
+            return_value=screen_sharing,
         ),
     ):
         SetupManager.apply()
@@ -143,6 +149,54 @@ class ScreenSharingStartupTests(unittest.TestCase):
                 self.assertEqual(
                     start_session(True, {}, platform=platform)[:2], (True, None)
                 )
+
+
+class ScreenSharingPermissionTests(unittest.TestCase):
+    """Screen sharing follows the two Screen sharing permissions."""
+
+    def setUp(self):
+        self.store = {}
+        patches = (
+            patch.object(SettingsManager, "get", side_effect=self._get),
+            patch.object(SettingsManager, "set", side_effect=self.store.__setitem__),
+            patch.object(SettingsManager, "contains", side_effect=self.store.__contains__),
+            patch.object(SettingsManager, "remove", side_effect=lambda key: self.store.pop(key, None)),
+        )
+        for item in patches:
+            item.start()
+            self.addCleanup(item.stop)
+
+    def _get(self, key, default=None):
+        return self.store.get(key, default)
+
+    def test_off_until_one_screen_permission_is_allowed(self):
+        self.assertFalse(PermissionSettings.screen_sharing_enabled())
+        for permission_id in ("screen_contents", "screen_contents_audio"):
+            with self.subTest(permission_id=permission_id):
+                self.store.clear()
+                PermissionSettings.set_auto_grant(permission_id, True)
+                self.assertTrue(PermissionSettings.screen_sharing_enabled())
+
+    def test_old_performance_switch_on_allows_both_permissions(self):
+        self.store["performance/screen_sharing"] = True
+
+        self.assertTrue(PermissionSettings.screen_sharing_enabled())
+        self.assertEqual(
+            self.store,
+            {
+                "permissions/auto_grant/screen_contents": True,
+                "permissions/auto_grant/screen_contents_audio": True,
+            },
+        )
+
+    def test_old_performance_switch_off_keeps_permissions_as_they_were(self):
+        self.store["performance/screen_sharing"] = False
+        self.store["permissions/auto_grant/screen_contents"] = True
+
+        self.assertTrue(PermissionSettings.screen_sharing_enabled())
+        self.assertEqual(
+            self.store, {"permissions/auto_grant/screen_contents": True}
+        )
 
 
 class ScreenCaptureProfileTests(QtTestCase):
