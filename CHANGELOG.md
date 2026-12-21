@@ -156,7 +156,10 @@ releases and the AppStream metadata.
   and ZapZap exited with "already running (PID 2) but does not answer" on
   every launch. A lock that records the process's own PID is now decided by
   `flock()` alone, which a live instance in another sandbox still holds.
-  Cover both cases with regression tests.
+  The check imports `fcntl` only where it exists, so Windows, which has no
+  `flock()` and no PID namespaces, still starts and skips it; the Quality
+  workflow's Windows job had failed to import the application. Cover both
+  cases with regression tests.
 
 - Make the experimental screen sharing option find screens on Wayland when
   the session does not reach the sandbox. With the option on, Qt logged

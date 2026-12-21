@@ -5,7 +5,6 @@ QApplication. The processes share a throwaway data directory and socket
 directory, so they never touch a real profile.
 """
 
-import fcntl
 import os
 from pathlib import Path
 import signal
@@ -14,6 +13,11 @@ import sys
 import tempfile
 import time
 import unittest
+
+try:
+    import fcntl
+except ImportError:  # Windows
+    fcntl = None
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
@@ -127,6 +131,7 @@ class SingleInstanceLockTests(unittest.TestCase):
         self.assertEqual(second.returncode, 0, stderr)
         self.assertIn("STARTED", stdout)
 
+    @unittest.skipIf(fcntl is None, "flock() is POSIX-only")
     def test_own_pid_lock_held_by_live_instance_blocks(self):
         # A live instance in another sandbox can record the same PID as
         # ours; its flock() must still keep this instance out.

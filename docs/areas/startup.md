@@ -21,7 +21,8 @@ bootstrap: [arquitetura](../architecture.md#ciclo-de-vida-do-processo).
   no `flatpak build`); se a trava grava o PID do próprio processo, ela veio
   de outro sandbox, e `_discardLockFromOtherPidNamespace()` decide pelo
   `flock()`: livre, a trava é apagada; presa, a instância viva continua
-  protegida. A espera
+  protegida. `fcntl` só existe em POSIX: importe-o condicionalmente, porque
+  o Windows importa este módulo e lá a verificação é pulada. A espera
   de até 10 s (`INSTANCE_LOCK_TIMEOUT_MS`) cobre o reinício completo, cujo
   sucessor inicia antes de o processo antigo sair. Diretório de dados sem
   escrita não impede a inicialização.

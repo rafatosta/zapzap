@@ -1,9 +1,13 @@
 """Single-instance QApplication implementation."""
 
-import fcntl
 import os
 import subprocess
 import sys
+
+try:
+    import fcntl
+except ImportError:  # Windows: no flock() and no PID namespaces to undo.
+    fcntl = None
 
 from PyQt6.QtCore import (
     QLockFile,
@@ -105,6 +109,8 @@ class SingleApplication(QApplication):
         nothing; only flock(), which Qt holds for as long as the lock lives,
         can tell. Qt's own stale-lock removal makes the same flock() check.
         """
+        if fcntl is None:
+            return
         found, pid, _host, _app = lock.getLockInfo()
         if not found or pid != os.getpid():
             return
