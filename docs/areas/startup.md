@@ -47,8 +47,14 @@ bootstrap: [arquitetura](../architecture.md#ciclo-de-vida-do-processo).
   é lido uma vez em `SetupManager.apply()` e a decisão fica em
   `SetupManager.screen_sharing`, que `WebView._configure_profile` copia para o
   perfil de cada conta. No Linux a captura só liga no Wayland e sempre junto
-  com `EGL_PLATFORM=surfaceless` (a antiga chave `performance/screen_sharing`
-  é migrada ali: ligada, liga as duas permissões; depois é removida): com o display EGL padrão do Mesa, o
+  com `EGL_PLATFORM=surfaceless`. Por isso as duas permissões são opt-in:
+  "Permitir todas" não as liga (só "Remover todas" as desliga), e
+  `PermissionSettings.migrate_screen_sharing()` as desliga uma vez, marcando
+  `permissions/screen_sharing_reset`, porque até a 7.5.1 "Permitir todas" as
+  ligava sem efeito e na 7.5.2 isso passou a forçar surfaceless e deixou a
+  página em branco (Intel+NVIDIA com HDMI ligado). Só a antiga chave
+  `performance/screen_sharing` ligada conta como escolha explícita e liga as
+  duas; ela é removida. Com o display EGL padrão do Mesa, o
   `eglTerminate()` do capturador Wayland do WebRTC derruba o display da thread
   de GPU do QtWebEngine (mesmo processo), e parar o compartilhamento ou
   encerrar a chamada trava ou estoura a memória. Qualquer outro

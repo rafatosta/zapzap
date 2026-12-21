@@ -11,6 +11,22 @@ This mandatory record starts after version 7.4.1. The 7.4.1 entry below is the
 historical baseline; older release summaries remain available in the GitHub
 releases and the AppStream metadata.
 
+## [7.5.3] - In development
+
+### Fixed
+
+- Keep the page from staying blank on Wayland after "Allow all" in
+  Permissions: since 7.5.2 the two screen sharing permissions also turn on
+  screen capture at startup, which forces `EGL_PLATFORM=surfaceless`, and on
+  an Intel and NVIDIA laptop with an HDMI display connected the WebEngine
+  lost its EGL context. "Allow all" now leaves both off (screen sharing is an
+  explicit choice, explained in the section text), and both are turned off
+  once at startup (`permissions/screen_sharing_reset`), because up to 7.5.1
+  "Allow all" turned them on without effect. Only the old 7.5.2 development
+  switch `performance/screen_sharing` counts as a choice and keeps them on.
+  Catalogs updated with the new text (pt_BR, pt_PT, es, fr, it, zh_CN
+  translated). Covered by permission page and migration tests.
+
 ## [7.5.2] - 2026-12-21
 
 ### Added
@@ -1162,6 +1178,7 @@ releases and the AppStream metadata.
 - Improved reliability when ZapZap is closed by the operating system.
 - Included performance improvements.
 
+[7.5.3]: https://github.com/rafatosta/zapzap/compare/7.5.2...HEAD
 [7.5.2]: https://github.com/rafatosta/zapzap/compare/7.5.1...7.5.2
 [7.5.1]: https://github.com/rafatosta/zapzap/compare/7.5...7.5.1
 [7.5]: https://github.com/rafatosta/zapzap/compare/7.4.5...7.5

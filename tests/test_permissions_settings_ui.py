@@ -87,18 +87,28 @@ class PermissionsSettingsUiTests(QtTestCase):
 
     def test_allow_all_updates_switches_and_persists_each_change(self):
         page, model = self._controller()
+        screen = {"screen_contents", "screen_contents_audio"}
 
         self.assertFalse(page.btn_remove_all.isEnabled())
         page.btn_allow_all.click()
 
-        self.assertTrue(all(model.states.values()))
-        self.assertTrue(all(
-            row.checkbox.isChecked()
-            for row in page.permission_rows.values()
-        ))
-        self.assertEqual(len(model.changes), len(page.permission_rows))
+        # Screen sharing changes the startup graphics setup, so it stays
+        # an explicit choice and "Allow all" leaves it off.
+        for permission_id, row in page.permission_rows.items():
+            expected = permission_id not in screen
+            self.assertEqual(model.states[permission_id], expected)
+            self.assertEqual(row.checkbox.isChecked(), expected)
+        self.assertEqual(len(model.changes), len(page.permission_rows) - 2)
         self.assertFalse(page.btn_allow_all.isEnabled())
         self.assertTrue(page.btn_remove_all.isEnabled())
+
+    def test_remove_all_also_turns_screen_sharing_off(self):
+        page, model = self._controller({"screen_contents": True})
+
+        page.btn_remove_all.click()
+
+        self.assertEqual(model.changes, [("screen_contents", False)])
+        self.assertFalse(any(model.states.values()))
 
     def test_remove_all_only_persists_permissions_that_change(self):
         page, model = self._controller({
@@ -134,6 +144,7 @@ class PermissionsSettingsUiTests(QtTestCase):
             QLabel, "SettingsSectionDescription"
         )
         self.assertIn("calls cannot share the screen", description.text())
+        self.assertIn("not turned on by Allow all", description.text())
 
         page.permission_rows["camera"].checkbox.click()
         self.assertIsNone(page.restart_bar.restart_kind)
@@ -153,9 +164,7 @@ class PermissionsSettingsUiTests(QtTestCase):
         self.assertIsNone(page.restart_bar.restart_kind)
 
         page.btn_allow_all.click()
-        self.assertEqual(
-            page.restart_bar.restart_kind, SettingsRestartBar.APPLICATION
-        )
+        self.assertIsNone(page.restart_bar.restart_kind)
 
 if __name__ == "__main__":
     unittest.main()

@@ -115,9 +115,11 @@ class PermissionsSettingsView(SettingsPage):
 
         descriptions = {
             "sharing": _(
-                "Experimental. With both switches off, calls cannot share "
-                "the screen. On Linux it works only under Wayland. Changes "
-                "apply after restarting ZapZap."
+                "Experimental, and not turned on by Allow all. With both "
+                "switches off, calls cannot share the screen. On Linux it "
+                "works only under Wayland and may leave the page blank on "
+                "some graphics setups; if so, turn both off. Changes apply "
+                "after restarting ZapZap."
             ),
         }
         for group_id, title, rows in groups:

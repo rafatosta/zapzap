@@ -169,13 +169,39 @@ class ScreenSharingPermissionTests(unittest.TestCase):
     def _get(self, key, default=None):
         return self.store.get(key, default)
 
+    RESET = {"permissions/screen_sharing_reset": True}
+
     def test_off_until_one_screen_permission_is_allowed(self):
         self.assertFalse(PermissionSettings.screen_sharing_enabled())
         for permission_id in ("screen_contents", "screen_contents_audio"):
             with self.subTest(permission_id=permission_id):
                 self.store.clear()
+                self.store.update(self.RESET)
                 PermissionSettings.set_auto_grant(permission_id, True)
                 self.assertTrue(PermissionSettings.screen_sharing_enabled())
+
+    def test_permissions_inherited_from_7_5_1_are_turned_off_once(self):
+        # "Allow all" used to turn these on while capture stayed off; since
+        # they now force a surfaceless EGL at startup, they are reset once.
+        self.store["permissions/auto_grant/screen_contents"] = True
+        self.store["permissions/auto_grant/screen_contents_audio"] = True
+        self.store["permissions/auto_grant/camera"] = True
+
+        self.assertFalse(PermissionSettings.screen_sharing_enabled())
+        self.assertEqual(
+            self.store,
+            {
+                "permissions/auto_grant/screen_contents": False,
+                "permissions/auto_grant/screen_contents_audio": False,
+                "permissions/auto_grant/camera": True,
+                **self.RESET,
+            },
+        )
+
+        # A later explicit choice is kept.
+        PermissionSettings.set_auto_grant("screen_contents", True)
+        self.assertTrue(PermissionSettings.screen_sharing_enabled())
+        self.assertTrue(PermissionSettings.screen_sharing_enabled())
 
     def test_old_performance_switch_on_allows_both_permissions(self):
         self.store["performance/screen_sharing"] = True
@@ -186,16 +212,22 @@ class ScreenSharingPermissionTests(unittest.TestCase):
             {
                 "permissions/auto_grant/screen_contents": True,
                 "permissions/auto_grant/screen_contents_audio": True,
+                **self.RESET,
             },
         )
 
-    def test_old_performance_switch_off_keeps_permissions_as_they_were(self):
+    def test_old_performance_switch_off_turns_sharing_off(self):
         self.store["performance/screen_sharing"] = False
         self.store["permissions/auto_grant/screen_contents"] = True
 
-        self.assertTrue(PermissionSettings.screen_sharing_enabled())
+        self.assertFalse(PermissionSettings.screen_sharing_enabled())
         self.assertEqual(
-            self.store, {"permissions/auto_grant/screen_contents": True}
+            self.store,
+            {
+                "permissions/auto_grant/screen_contents": False,
+                "permissions/auto_grant/screen_contents_audio": False,
+                **self.RESET,
+            },
         )
 
 

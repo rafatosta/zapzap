@@ -5182,8 +5182,10 @@ msgstr ""
 
 #: zapzap/features/settings/pages/permissions/view.py:118
 msgid ""
-"Experimental. With both switches off, calls cannot share the screen. On "
-"Linux it works only under Wayland. Changes apply after restarting ZapZap."
+"Experimental, and not turned on by Allow all. With both switches off, calls "
+"cannot share the screen. On Linux it works only under Wayland and may leave "
+"the page blank on some graphics setups; if so, turn both off. Changes apply "
+"after restarting ZapZap."
 msgstr ""
 
 #: zapzap/features/browser/web/web_view.py:636

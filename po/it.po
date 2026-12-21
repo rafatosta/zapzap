@@ -5210,12 +5210,16 @@ msgstr ""
 
 #: zapzap/features/settings/pages/permissions/view.py:118
 msgid ""
-"Experimental. With both switches off, calls cannot share the screen. On "
-"Linux it works only under Wayland. Changes apply after restarting ZapZap."
+"Experimental, and not turned on by Allow all. With both switches off, calls "
+"cannot share the screen. On Linux it works only under Wayland and may leave "
+"the page blank on some graphics setups; if so, turn both off. Changes apply "
+"after restarting ZapZap."
 msgstr ""
-"Sperimentale. Con entrambi gli interruttori disattivati, le chiamate non "
-"possono condividere lo schermo. Su Linux funziona solo con Wayland. Le "
-"modifiche si applicano dopo il riavvio di ZapZap."
+"Sperimentale e non attivato da Consenti tutto. Con entrambi gli interruttori "
+"disattivati, le chiamate non possono condividere lo schermo. Su Linux funziona "
+"solo con Wayland e con alcune configurazioni grafiche può lasciare la pagina "
+"bianca; in tal caso, disattivali entrambi. Le modifiche si applicano dopo il "
+"riavvio di ZapZap."
 
 #: zapzap/features/browser/web/web_view.py:636
 msgid ""

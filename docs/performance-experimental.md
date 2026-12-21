@@ -123,10 +123,16 @@ restart. When Settings cannot be reached, quit ZapZap and set
 configuration folder (inside `~/.var/app/com.rtosta.zapzap/config/` on
 Flatpak).
 
+**Allow all** in Permissions does not turn the two screen switches on. Up to
+7.5.1 it did, without effect; in 7.5.2 that silently enabled the surfaceless
+setup and left the page blank on an Intel and NVIDIA laptop with an HDMI
+display connected. So 7.5.3 turns both off once at startup and records
+`permissions/screen_sharing_reset`; users who want sharing turn them on again.
+
 During 7.5.2 development this was a separate **Enable screen sharing** switch
-in this page (`performance/screen_sharing`). At startup that key is removed;
-when it was on, both screen permissions are turned on so sharing keeps
-working.
+in this page (`performance/screen_sharing`). That key is removed in the same
+one-time step; when it was on, both screen permissions stay on, since it was
+an explicit choice.
 
 On Wayland, sharing still asks for the choice in the desktop portal. System audio is not
 shared on Linux: Qt WebEngine captures it only on Windows, as reported in #848

@@ -74,6 +74,11 @@ class PermissionsSettingsController(PermissionsSettingsView):
 
     def _set_all_permissions(self, enabled: bool) -> None:
         for permission_id, row in self.permission_rows.items():
+            # Screen sharing changes the graphics setup of the whole app at
+            # startup, so "Allow all" never turns it on; "Remove all" does
+            # turn it off.
+            if enabled and permission_id in self._opt_in_permissions():
+                continue
             checkbox = row.checkbox
             if checkbox.isChecked() == enabled:
                 continue
@@ -102,12 +107,21 @@ class PermissionsSettingsController(PermissionsSettingsView):
     def _restart_required(self, restart_kind):
         QApplication.instance().restartApplication()
 
+    @staticmethod
+    def _opt_in_permissions() -> tuple[str, ...]:
+        return PermissionSettings.SCREEN_SHARING_PERMISSIONS
+
     def _update_global_permission_actions(self) -> None:
         states = [
             row.checkbox.isChecked()
             for row in self.permission_rows.values()
         ]
-        self.btn_allow_all.setEnabled(not all(states))
+        allow_all_states = [
+            row.checkbox.isChecked()
+            for permission_id, row in self.permission_rows.items()
+            if permission_id not in self._opt_in_permissions()
+        ]
+        self.btn_allow_all.setEnabled(not all(allow_all_states))
         if hasattr(self, "_restart_baseline"):
             self._update_restart_requirement()
         self.btn_remove_all.setEnabled(any(states))
