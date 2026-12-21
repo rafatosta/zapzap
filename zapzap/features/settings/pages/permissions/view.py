@@ -115,11 +115,11 @@ class PermissionsSettingsView(SettingsPage):
 
         descriptions = {
             "sharing": _(
-                "Experimental, and not turned on by Allow all. With both "
-                "switches off, calls cannot share the screen. On Linux it "
-                "works only under Wayland and turns GPU acceleration off "
-                "(software rendering), which may use more CPU. Changes apply "
-                "after restarting ZapZap."
+                "With both switches off, calls cannot share the screen. On "
+                "Linux it works only under Wayland, where it turns GPU "
+                "acceleration off (software rendering) and may use more CPU; "
+                "turn both off to use the GPU again. Changes apply after "
+                "restarting ZapZap."
             ),
         }
         for group_id, title, rows in groups:

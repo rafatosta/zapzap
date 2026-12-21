@@ -42,24 +42,27 @@ bootstrap: [arquitetura](../architecture.md#ciclo-de-vida-do-processo).
 - **Compartilhamento de tela (#848):** o Qt WebEngine deixa
   `ScreenCaptureEnabled` desligado e `getDisplayMedia()` falha antes de
   qualquer pedido de permissão. As permissões `screen_contents` e
-  `screen_contents_audio` (`permissions/auto_grant/*`, padrão `False`) também
+  `screen_contents_audio` (`permissions/auto_grant/*`, padrão `True` desde a
+  7.5.3; as outras permissões seguem `False`) também
   decidem se a captura existe: `PermissionSettings.screen_sharing_enabled()`
   é lido uma vez em `SetupManager.apply()` e a decisão fica em
   `SetupManager.screen_sharing`, que `WebView._configure_profile` copia para o
   perfil de cada conta. No Linux a captura só liga no Wayland e sempre junto
-  com `EGL_PLATFORM=surfaceless`. Por isso as duas permissões são opt-in:
-  "Permitir todas" não as liga (só "Remover todas" as desliga), e
-  `PermissionSettings.migrate_screen_sharing()` as desliga uma vez, marcando
-  `permissions/screen_sharing_reset`, porque até a 7.5.1 "Permitir todas" as
-  ligava sem efeito e na 7.5.2 isso passou a forçar surfaceless e deixou a
-  página em branco (Intel+NVIDIA com HDMI ligado). Com a captura ligada no
+  com `EGL_PLATFORM=surfaceless`, que na 7.5.2 deixou a página em branco
+  (Intel+NVIDIA com HDMI ligado). Decisão do mantenedor: compartilhar tela
+  vem ligado por padrão e "Permitir todas" inclui as duas, mesmo custando a
+  GPU no Wayland. `PermissionSettings.migrate_screen_sharing()` liga as duas
+  uma vez para quem já usa o app e marca
+  `permissions/screen_sharing_default_on`: até a 7.5.2 o assistente inicial
+  gravava `False`, que não distingue escolha de padrão; depois disso os
+  interruptores do usuário valem. Com a captura ligada no
   Linux/Wayland, `--disable-gpu` também entra (renderização por software,
   `SetupManager.screen_sharing_software_rendering`), marcado em
   `ZAPZAP_SCREEN_SHARING_DISABLED_GPU` para sair no reinício pelo app quando
   a captura for desligada; nessa máquina só assim a página e o compartilhamento
-  funcionaram. "Desativar GPU" não muda. Só a antiga chave
-  `performance/screen_sharing` ligada conta como escolha explícita e liga as
-  duas; ela é removida. Com o display EGL padrão do Mesa, o
+  funcionaram. "Desativar GPU" não muda. As chaves antigas
+  `performance/screen_sharing` e `permissions/screen_sharing_reset` (só de
+  desenvolvimento) são removidas na migração. Com o display EGL padrão do Mesa, o
   `eglTerminate()` do capturador Wayland do WebRTC derruba o display da thread
   de GPU do QtWebEngine (mesmo processo), e parar o compartilhamento ou
   encerrar a chamada trava ou estoura a memória. Qualquer outro

@@ -5235,15 +5235,15 @@ msgstr ""
 
 #: zapzap/features/settings/pages/permissions/view.py:118
 msgid ""
-"Experimental, and not turned on by Allow all. With both switches off, calls "
-"cannot share the screen. On Linux it works only under Wayland and turns GPU "
-"acceleration off (software rendering), which may use more CPU. Changes apply "
-"after restarting ZapZap."
+"With both switches off, calls cannot share the screen. On Linux it works "
+"only under Wayland, where it turns GPU acceleration off (software rendering) "
+"and may use more CPU; turn both off to use the GPU again. Changes apply after "
+"restarting ZapZap."
 msgstr ""
-"Experimental e não ativado por Permitir tudo. Com os dois interruptores "
-"desligados, as chamadas não podem partilhar o ecrã. No Linux só funciona em "
-"Wayland e desativa a aceleração por GPU (renderização por software), o que "
-"pode usar mais CPU. As alterações aplicam-se depois de reiniciar o ZapZap."
+"Com os dois interruptores desligados, as chamadas não podem partilhar o "
+"ecrã. No Linux só funciona em Wayland, onde desativa a aceleração por GPU "
+"(renderização por software) e pode usar mais CPU; desligue os dois para voltar "
+"a usar a GPU. As alterações aplicam-se depois de reiniciar o ZapZap."
 
 #: zapzap/features/browser/shell/unified_sidebar.py:61
 msgid "Lock WhatsApp"

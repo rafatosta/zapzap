@@ -87,18 +87,17 @@ class PermissionsSettingsUiTests(QtTestCase):
 
     def test_allow_all_updates_switches_and_persists_each_change(self):
         page, model = self._controller()
-        screen = {"screen_contents", "screen_contents_audio"}
 
         self.assertFalse(page.btn_remove_all.isEnabled())
         page.btn_allow_all.click()
 
-        # Screen sharing changes the startup graphics setup, so it stays
-        # an explicit choice and "Allow all" leaves it off.
-        for permission_id, row in page.permission_rows.items():
-            expected = permission_id not in screen
-            self.assertEqual(model.states[permission_id], expected)
-            self.assertEqual(row.checkbox.isChecked(), expected)
-        self.assertEqual(len(model.changes), len(page.permission_rows) - 2)
+        # Screen sharing included: users asked for it to work out of the box.
+        self.assertTrue(all(model.states.values()))
+        self.assertTrue(all(
+            row.checkbox.isChecked()
+            for row in page.permission_rows.values()
+        ))
+        self.assertEqual(len(model.changes), len(page.permission_rows))
         self.assertFalse(page.btn_allow_all.isEnabled())
         self.assertTrue(page.btn_remove_all.isEnabled())
 
@@ -144,7 +143,6 @@ class PermissionsSettingsUiTests(QtTestCase):
             QLabel, "SettingsSectionDescription"
         )
         self.assertIn("calls cannot share the screen", description.text())
-        self.assertIn("not turned on by Allow all", description.text())
         self.assertIn("software rendering", description.text())
 
         page.permission_rows["camera"].checkbox.click()
@@ -165,7 +163,9 @@ class PermissionsSettingsUiTests(QtTestCase):
         self.assertIsNone(page.restart_bar.restart_kind)
 
         page.btn_allow_all.click()
-        self.assertIsNone(page.restart_bar.restart_kind)
+        self.assertEqual(
+            page.restart_bar.restart_kind, SettingsRestartBar.APPLICATION
+        )
 
 if __name__ == "__main__":
     unittest.main()

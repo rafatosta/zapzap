@@ -80,7 +80,7 @@ compatibility workaround.
 ## Screen sharing
 
 Screen sharing is not on this page: it is controlled by **Screen sharing**
-and **Screen with audio** in **Permissions > Sharing** (both off by default).
+and **Screen with audio** in **Permissions > Sharing** (both on by default since 7.5.3).
 With either one on, ZapZap starts with screen capture on and shares without
 asking; with both off, calls cannot share the screen. This section documents
 what turning it on does to startup, since it carries the same risks as the
@@ -133,16 +133,17 @@ restart with sharing off gives the GPU back; a `--disable-gpu` chosen by the
 user stays. Ending a call in this mode has not been tested on the Mesa/AMD
 setup where the memory growth happened.
 
-**Allow all** in Permissions does not turn the two screen switches on, since
-they now cost GPU acceleration. Up to 7.5.1 it did, without effect; in 7.5.2
-that silently enabled the surfaceless setup. So 7.5.3 turns both off once at
-startup and records `permissions/screen_sharing_reset`; users who want sharing
-turn them on again.
+Screen sharing is one of the most requested features, so since 7.5.3 both
+switches are on by default and **Allow all** includes them, at the cost of
+GPU acceleration on Linux under Wayland. Up to 7.5.2 the first-run setup
+saved both as off, which does not tell a choice from the old default, so at
+the first 7.5.3 start both are turned on once and
+`permissions/screen_sharing_default_on` is recorded; after that the user's
+switches are kept. To get the GPU back, turn both off and restart.
 
 During 7.5.2 development this was a separate **Enable screen sharing** switch
 in this page (`performance/screen_sharing`). That key is removed in the same
-one-time step; when it was on, both screen permissions stay on, since it was
-an explicit choice.
+one-time step.
 
 On Wayland, sharing still asks for the choice in the desktop portal. System audio is not
 shared on Linux: Qt WebEngine captures it only on Windows, as reported in #848

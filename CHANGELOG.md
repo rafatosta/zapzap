@@ -13,24 +13,31 @@ releases and the AppStream metadata.
 
 ## [7.5.3] - In development
 
+### Changed
+
+- Turn screen sharing in calls on by default: **Screen sharing** and
+  **Screen with audio** in Permissions start on, and **Allow all** includes
+  them. On Linux under Wayland this means ZapZap draws without the graphics
+  card and may use more CPU; turning both switches off and restarting brings
+  the graphics card back. Existing users get both switches on once at the
+  first start of this version (`permissions/screen_sharing_default_on`),
+  because earlier first-run setups saved them off without asking; after that
+  their own choice is kept. X11, Windows and macOS keep the GPU. The section
+  text drops "Experimental" and explains the cost. Catalogs updated (pt_BR,
+  pt_PT, es, fr, it, zh_CN, id, tr and cs translated). Covered by migration
+  and permission page tests.
+
 ### Fixed
 
 - Keep the page from staying blank on Wayland when screen sharing is on:
-  since 7.5.2 the two screen sharing permissions turn on screen capture at
-  startup with `EGL_PLATFORM=surfaceless`, and on an Intel and NVIDIA laptop
-  with an HDMI display connected the WebEngine lost its EGL context. On
-  Linux/Wayland, screen sharing now also starts WebEngine with
-  `--disable-gpu` (software rendering, said in the section text), which kept
-  both the page and sharing working there; the "Disable GPU" setting is
-  unchanged and an in-app restart with sharing off gives the GPU back
-  (`ZAPZAP_SCREEN_SHARING_DISABLED_GPU` marks the flag ZapZap added). "Allow
-  all" no longer turns the two screen permissions on, and both are turned
-  off once at startup (`permissions/screen_sharing_reset`), because up to
-  7.5.1 "Allow all" turned them on without effect. Only the old 7.5.2
-  development switch `performance/screen_sharing` counts as a choice and
-  keeps them on. Catalogs updated (pt_BR, pt_PT, es, fr, it, zh_CN, id, tr
-  and cs translated). Covered by startup, permission page and migration
-  tests.
+  since 7.5.2 screen capture starts with `EGL_PLATFORM=surfaceless`, and on
+  an Intel and NVIDIA laptop with an HDMI display connected the WebEngine
+  lost its EGL context. On Linux under Wayland, screen sharing now also turns
+  GPU acceleration off (`--disable-gpu`, software rendering), which kept both
+  the page and sharing working there. The "Disable GPU" setting is
+  unchanged, and an in-app restart with sharing off gives the GPU back
+  (`ZAPZAP_SCREEN_SHARING_DISABLED_GPU` marks the flag ZapZap added). Covered
+  by startup tests.
 
 ## [7.5.2] - 2026-12-21
 

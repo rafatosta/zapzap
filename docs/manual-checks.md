@@ -485,9 +485,10 @@ teste para a chamada; `offscreen` não abre o portal. Acompanhe a memória do
 processo principal (`ps -o rss= -p <pid>` a cada 2 s) e esteja pronto para
 encerrá-lo: a falha que a proteção evita esgota a memória em segundos.
 
-1. Com **Screen sharing** e **Screen with audio** desligados em **Permissões
-   > Compartilhamento**, **Compartilhar tela** numa chamada não faz nada.
-   **Desempenho experimental** não tem mais opção de compartilhamento.
+1. Num perfil novo (ou na primeira abertura da 7.5.3), **Screen sharing** e
+   **Screen with audio** em **Permissões > Compartilhamento** já vêm ligados.
+   Desligue os dois e reinicie: **Compartilhar tela** numa chamada não faz
+   nada. **Desempenho experimental** não tem opção de compartilhamento.
 2. Ligue **Screen sharing**: a barra pede reinício completo. Reinicie. As **Informações de execução** de **Reportar um
    problema** mostram `EGL_PLATFORM=surfaceless` (Linux/Wayland) e
    `screen_sharing: true`, e `XDG_SESSION_TYPE=wayland`. A janela e as
@@ -507,5 +508,5 @@ encerrá-lo: a falha que a proteção evita esgota a memória em segundos.
 5. Desligue as duas permissões de tela e reinicie pela barra de reinício: `EGL_PLATFORM` some das
    informações de execução (ou volta ao valor anterior), `--disable-gpu` sai
    das flags (a menos que **Desativar GPU** esteja ligado) e o passo 1 vale.
-   **Permitir todas** não liga as duas permissões de tela.
+   **Permitir todas** volta a ligar as duas permissões de tela.
 6. Em X11, com a permissão ligada, `EGL_PLATFORM` não aparece e o passo 1 vale.
