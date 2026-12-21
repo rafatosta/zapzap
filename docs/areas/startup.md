@@ -16,7 +16,12 @@ bootstrap: [arquitetura](../architecture.md#ciclo-de-vida-do-processo).
   criar qualquer perfil WebEngine; se outro processo vivo o mantém, sai com
   código 1 e uma mensagem com o PID. Mantenha `setStaleLockTime(0)`: o
   `flock()` do Qt já protege a trava viva no Unix, mas onde ele não vale (home
-  em NFS) o padrão de 30 s liberaria a trava de uma instância antiga e viva. A trava de um processo morto é retomada pelo PID. A espera
+  em NFS) o padrão de 30 s liberaria a trava de uma instância antiga e viva. A trava de um processo morto é retomada pelo PID. Cada sandbox Flatpak tem
+  seu próprio espaço de PIDs e o ZapZap sempre recebe o mesmo PID baixo (2
+  no `flatpak build`); se a trava grava o PID do próprio processo, ela veio
+  de outro sandbox, e `_discardLockFromOtherPidNamespace()` decide pelo
+  `flock()`: livre, a trava é apagada; presa, a instância viva continua
+  protegida. A espera
   de até 10 s (`INSTANCE_LOCK_TIMEOUT_MS`) cobre o reinício completo, cujo
   sucessor inicia antes de o processo antigo sair. Diretório de dados sem
   escrita não impede a inicialização.

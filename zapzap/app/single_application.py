@@ -1,5 +1,6 @@
 """Single-instance QApplication implementation."""
 
+import fcntl
 import os
 import subprocess
 import sys
@@ -76,6 +77,7 @@ class SingleApplication(QApplication):
         # the default 30 s stale time would then free it. With 0, Qt only
         # takes over the lock when the process that holds it is gone.
         lock.setStaleLockTime(0)
+        self._discardLockFromOtherPidNamespace(lock)
         if lock.tryLock(self.INSTANCE_LOCK_TIMEOUT_MS):
             self._instanceLock = lock
             return
@@ -90,6 +92,39 @@ class SingleApplication(QApplication):
             file=sys.stderr,
         )
         sys.exit(1)
+
+    @staticmethod
+    def _discardLockFromOtherPidNamespace(lock):
+        """Remove a dead lock that recorded this process's own PID.
+
+        Each Flatpak sandbox has its own PID namespace, where ZapZap always
+        gets the same small PID (2 under `flatpak build`). A lock left by a
+        sandbox that died then names a PID that is alive again: this process.
+        Qt sees a live owner and never frees it. A live holder can never share
+        our PID in our namespace, so the PID came from another one and proves
+        nothing; only flock(), which Qt holds for as long as the lock lives,
+        can tell. Qt's own stale-lock removal makes the same flock() check.
+        """
+        found, pid, _host, _app = lock.getLockInfo()
+        if not found or pid != os.getpid():
+            return
+        try:
+            fd = os.open(lock.fileName(), os.O_RDWR | os.O_CLOEXEC)
+        except OSError:
+            return
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            # Held by a live instance, or no flock() on this filesystem:
+            # either way the lock stays.
+            os.close(fd)
+            return
+        try:
+            os.remove(lock.fileName())
+        except OSError:
+            pass
+        finally:
+            os.close(fd)
 
     def close(self):
         if self._inSocket:

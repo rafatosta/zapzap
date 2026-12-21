@@ -5,6 +5,7 @@ QApplication. The processes share a throwaway data directory and socket
 directory, so they never touch a real profile.
 """
 
+import fcntl
 import os
 from pathlib import Path
 import signal
@@ -18,11 +19,22 @@ import unittest
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
 
 # argv: <lock timeout ms> <seconds to run> <remove socket: 0|1>
+#       <plant a lock naming this process's own PID: 0|1>
 CHILD = """
 import os, sys
-from PyQt6.QtCore import QCoreApplication, QDir, QTimer
+from PyQt6.QtCore import (
+    QCoreApplication, QDir, QStandardPaths, QSysInfo, QTimer)
 QCoreApplication.setApplicationName("ZapZap")
 from zapzap.app.single_application import SingleApplication
+if sys.argv[4] == "1":
+    # What a dead Flatpak sandbox leaves: its PID is ours in this namespace.
+    data_dir = QStandardPaths.writableLocation(
+        QStandardPaths.StandardLocation.AppDataLocation)
+    os.makedirs(data_dir, exist_ok=True)
+    with open(os.path.join(data_dir, "instance.lock"), "w") as lock:
+        name = os.path.basename(os.readlink("/proc/self/exe"))
+        lock.write(f"{os.getpid()}\\n{name}\\n"
+                   f"{QSysInfo.machineHostName()}\\n")
 SingleApplication.INSTANCE_LOCK_TIMEOUT_MS = int(sys.argv[1])
 app = SingleApplication("zapzap-lock-test", ["zapzap"])
 if sys.argv[3] == "1":
@@ -61,10 +73,12 @@ class SingleInstanceLockTests(unittest.TestCase):
             process.communicate()
         self._dir.cleanup()
 
-    def start(self, timeout_ms=1000, seconds=60, remove_socket=False):
+    def start(self, timeout_ms=1000, seconds=60, remove_socket=False,
+              plant_own_pid_lock=False):
         process = subprocess.Popen(
             [sys.executable, "-c", CHILD,
-             str(timeout_ms), str(seconds), "1" if remove_socket else "0"],
+             str(timeout_ms), str(seconds), "1" if remove_socket else "0",
+             "1" if plant_own_pid_lock else "0"],
             env=self.env,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
@@ -104,6 +118,30 @@ class SingleInstanceLockTests(unittest.TestCase):
 
         self.assertEqual(second.returncode, 0, stderr)
         self.assertIn("STARTED", stdout)
+
+    def test_dead_lock_from_other_pid_namespace_is_taken_over(self):
+        # A Flatpak sandbox that died left its lock; its PID is now ours.
+        second = self.start(seconds=1, plant_own_pid_lock=True)
+        stdout, stderr = second.communicate(timeout=30)
+
+        self.assertEqual(second.returncode, 0, stderr)
+        self.assertIn("STARTED", stdout)
+
+    def test_own_pid_lock_held_by_live_instance_blocks(self):
+        # A live instance in another sandbox can record the same PID as
+        # ours; its flock() must still keep this instance out.
+        self.lock_path.parent.mkdir(parents=True)
+        self.lock_path.touch()
+        holder = os.open(self.lock_path, os.O_RDWR)
+        self.addCleanup(os.close, holder)
+        fcntl.flock(holder, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+        second = self.start(seconds=1, plant_own_pid_lock=True)
+        stdout, stderr = second.communicate(timeout=30)
+
+        self.assertEqual(second.returncode, 1, stderr)
+        self.assertNotIn("STARTED", stdout)
+        self.assertTrue(self.lock_path.exists())
 
     def test_successor_waits_for_exiting_instance(self):
         # Like a restart: the old instance has closed its socket and exits
