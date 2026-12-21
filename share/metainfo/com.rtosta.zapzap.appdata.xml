@@ -96,8 +96,9 @@
           after screen sharing was turned on.
         </p>
         <p>
-          Screen sharing in calls is now on by default. On Wayland, ZapZap
-          then draws without the graphics card and may use a bit more
+          Screen sharing in calls is now on by default on Wayland, and your
+          system still asks which screen or window to share. While it is on,
+          ZapZap works without the graphics card and may use a bit more
           processor. To get the graphics card back, turn off both screen
           sharing switches in Permissions and restart ZapZap.
         </p>

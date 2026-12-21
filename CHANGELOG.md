@@ -15,9 +15,6 @@ releases and the AppStream metadata.
 
 ### Changed
 
-- Prepare 7.5.3 for publication with dated release notes, a versioned
-  comparison link and a user-facing AppStream summary for Flathub.
-
 - Turn screen sharing in calls on by default: **Screen sharing** and
   **Screen with audio** in Permissions start on, and **Allow all** includes
   them. On Linux under Wayland this means ZapZap draws without the graphics
@@ -25,10 +22,18 @@ releases and the AppStream metadata.
   the graphics card back. Existing users get both switches on once at the
   first start of this version (`permissions/screen_sharing_default_on`),
   because earlier first-run setups saved them off without asking; after that
-  their own choice is kept. X11, Windows and macOS keep the GPU. The section
-  text drops "Experimental" and explains the cost. Catalogs updated (pt_BR,
-  pt_PT, es, fr, it, zh_CN, id, tr and cs translated). Covered by migration
-  and permission page tests.
+  their own choice is kept. X11, Windows and macOS keep the GPU; X11 still
+  has no screen sharing. Both switches are automatic grants, so with either
+  on ZapZap no longer asks before a call shares the screen: on Wayland the
+  system portal still asks what to share, while on Windows and macOS
+  ZapZap no longer shows its own question first. Turning both off and
+  restarting removes screen sharing entirely.
+  The section text drops "Experimental" and explains the cost. Catalogs
+  updated (pt_BR, pt_PT, es, fr, it, zh_CN, id, tr and cs translated).
+  Covered by migration and permission page tests.
+
+- Prepare 7.5.3 for publication with dated release notes, a versioned
+  comparison link and a user-facing AppStream summary for Flathub.
 
 ### Fixed
 
