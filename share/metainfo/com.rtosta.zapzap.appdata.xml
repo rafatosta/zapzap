@@ -88,6 +88,29 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="7.5.2" date="2026-12-21">
+      <description>
+        <p>
+          Version 7.5.2 brings a new single-column sidebar that puts your
+          accounts and WhatsApp's Chats, Calls and Status side by side. It is
+          on by default and can be turned off in Appearance.
+        </p>
+        <p>
+          You can now share your screen in calls on Wayland. This is
+          experimental and is turned on in Permissions. The message tone
+          follows your desktop's Do Not Disturb, and the proxy password no
+          longer has to be saved.
+        </p>
+        <p>
+          Images copied from Chrome, Brave or Vivaldi can be pasted, files can
+          be dragged into and out of ZapZap from any folder, and downloads keep
+          working without restarting. ZapZap also starts normally after it was
+          closed unexpectedly, shows contact photos in more notifications and
+          picks the spell checker for your language. Indonesian and Czech
+          translations were added and several others were completed.
+        </p>
+      </description>
+    </release>
     <release version="7.5.1" date="2026-10-15">
       <description>
         <p>
