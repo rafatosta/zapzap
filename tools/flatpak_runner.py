@@ -73,6 +73,7 @@ class FlatpakRunner:
             "--share=ipc",
             "--share=network",
             "--device=all",
+            "--filesystem=xdg-run/pipewire-0",
             "--env=QT_QPA_PLATFORM=wayland",
             self.BUILD_DIR,
             self.APP_COMMAND,

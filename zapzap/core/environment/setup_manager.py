@@ -30,10 +30,16 @@ GPU_MEMORY_BUFFER_VIDEO_FRAMES_FLAG = (
 ZERO_COPY_FLAG = "--disable-zero-copy"
 SOFTWARE_VIDEO_DECODING_FLAG = "--disable-accelerated-video-decode"
 SCREEN_SHARING_EGL_PLATFORM = "surfaceless"
-# Holds the EGL_PLATFORM that ZapZap replaced (empty when there was none): an
-# in-app restart inherits the environment, and the replacement must not outlive
-# the option.
-SCREEN_SHARING_EGL_MARKER = "ZAPZAP_PREVIOUS_EGL_PLATFORM"
+# ZAPZAP_PREVIOUS_<NAME> holds the value ZapZap replaced in <NAME> (empty when
+# there was none): an in-app restart inherits the environment, and the
+# replacement must not outlive the option.
+SCREEN_SHARING_MARKER_PREFIX = "ZAPZAP_PREVIOUS_"
+# WebRTC only picks its PipeWire (portal) capturer when both say Wayland;
+# otherwise it tries X11 and the list of screens comes back empty. `flatpak
+# build` (tools/flatpak_runner.py) passes neither XDG_SESSION_TYPE nor the
+# rest of the host session to the sandbox.
+DEFAULT_WAYLAND_DISPLAY = "wayland-0"
+SCREEN_SHARING_OVERRIDES = ("EGL_PLATFORM", "XDG_SESSION_TYPE", "WAYLAND_DISPLAY")
 
 
 def update_chromium_flag(
@@ -298,12 +304,14 @@ class SetupManager:
     @staticmethod
     def _enable_screen_sharing() -> bool:
         """Return whether this session turns on screen capture in calls."""
-        previous = environ.pop(SCREEN_SHARING_EGL_MARKER, None)
-        if previous is not None:
+        for name in SCREEN_SHARING_OVERRIDES:
+            previous = environ.pop(f"{SCREEN_SHARING_MARKER_PREFIX}{name}", None)
+            if previous is None:
+                continue
             if previous:
-                environ["EGL_PLATFORM"] = previous
+                environ[name] = previous
             else:
-                environ.pop("EGL_PLATFORM", None)
+                environ.pop(name, None)
         if not PerformanceSettings().get_boolean_setting("screen_sharing"):
             return False
         if IS_WINDOWS or IS_MAC:
@@ -315,11 +323,23 @@ class SetupManager:
         # away; a surfaceless default display avoided it (#848). Sessions can
         # carry EGL_PLATFORM=wayland without the user choosing it, so any
         # other value is replaced.
-        current = environ.get("EGL_PLATFORM")
-        if current != SCREEN_SHARING_EGL_PLATFORM:
-            environ[SCREEN_SHARING_EGL_MARKER] = current or ""
-            environ["EGL_PLATFORM"] = SCREEN_SHARING_EGL_PLATFORM
+        SetupManager._override_for_screen_sharing(
+            "EGL_PLATFORM", SCREEN_SHARING_EGL_PLATFORM)
+        # Qt runs on Wayland here, so WebRTC must see a Wayland session too
+        # (DesktopCapturer::IsRunningUnderWayland reads these two variables).
+        SetupManager._override_for_screen_sharing("XDG_SESSION_TYPE", "wayland")
+        if not environ.get("WAYLAND_DISPLAY"):
+            SetupManager._override_for_screen_sharing(
+                "WAYLAND_DISPLAY", DEFAULT_WAYLAND_DISPLAY)
         return True
+
+    @staticmethod
+    def _override_for_screen_sharing(name: str, value: str) -> None:
+        """Set one variable and remember the value it replaced, if different."""
+        current = environ.get(name)
+        if current != value:
+            environ[f"{SCREEN_SHARING_MARKER_PREFIX}{name}"] = current or ""
+            environ[name] = value
 
     @staticmethod
     def _qt_platform_is_wayland() -> bool:

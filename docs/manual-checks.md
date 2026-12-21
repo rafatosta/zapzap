@@ -489,7 +489,7 @@ encerrá-lo: a falha que a proteção evita esgota a memória em segundos.
    experimental**, **Compartilhar tela** numa chamada não faz nada, como antes.
 2. Ligue a opção e reinicie. As **Informações de execução** de **Reportar um
    problema** mostram `EGL_PLATFORM=surfaceless` (Linux/Wayland) e
-   `screen_sharing: true`. A janela e as conversas devem ser desenhadas
+   `screen_sharing: true`, e `XDG_SESSION_TYPE=wayland`. A janela e as conversas devem ser desenhadas
    normalmente; janela em branco é o defeito de `surfaceless` relatado em GPU
    híbrida Intel+NVIDIA.
 3. Numa chamada de vídeo na janela separada, clique em **Compartilhar tela**:
@@ -497,6 +497,9 @@ encerrá-lo: a falha que a proteção evita esgota a memória em segundos.
    lado a vê. Com **Compartilhamento de tela** desligado em **Permissões**, o
    ZapZap pergunta antes do portal (o Qt às vezes não repete o pedido logo
    após uma autorização; regra não verificada).
+   O log não pode trazer "Screen capturing is not available" nem
+   `shared_x_display.cc ... Unable to open display` (sinal de que o WebRTC
+   tentou X11 em vez do PipeWire).
 4. Pare, compartilhe de novo e encerre a chamada: a janela da chamada segue
    desenhada, o ZapZap não fecha e a memória fica estável por um minuto.
 5. Desligue a opção e reinicie pela barra de reinício: `EGL_PLATFORM` some das

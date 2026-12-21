@@ -111,6 +111,32 @@ class ScreenSharingStartupTests(unittest.TestCase):
         self.assertEqual(start_session(True, inherited)[:2], (True, "surfaceless"))
         self.assertEqual(start_session(False, inherited)[:2], (False, None))
 
+    def test_option_on_wayland_tells_webrtc_it_runs_on_wayland(self):
+        # `flatpak build` drops XDG_SESSION_TYPE: WebRTC then tried X11 and
+        # Qt logged "Screen capturing is not available".
+        _decision, _egl, environment = start_session(
+            True, {"QT_QPA_PLATFORM": "wayland"}
+        )
+        self.assertEqual(environment.get("XDG_SESSION_TYPE"), "wayland")
+        self.assertEqual(environment.get("WAYLAND_DISPLAY"), "wayland-0")
+
+        # Without the option, an in-app restart gives the session back.
+        environment = start_session(False, environment)[2]
+        self.assertNotIn("XDG_SESSION_TYPE", environment)
+        self.assertNotIn("WAYLAND_DISPLAY", environment)
+
+    def test_existing_wayland_session_variables_are_kept(self):
+        environment = start_session(
+            True, {**WAYLAND_SESSION, "WAYLAND_DISPLAY": "wayland-1"}
+        )[2]
+        self.assertEqual(environment.get("WAYLAND_DISPLAY"), "wayland-1")
+        self.assertNotIn("ZAPZAP_PREVIOUS_WAYLAND_DISPLAY", environment)
+        self.assertNotIn("ZAPZAP_PREVIOUS_XDG_SESSION_TYPE", environment)
+
+    def test_option_off_keeps_session_variables_untouched(self):
+        environment = start_session(False, {"QT_QPA_PLATFORM": "wayland"})[2]
+        self.assertNotIn("XDG_SESSION_TYPE", environment)
+
     def test_option_on_windows_and_macos_needs_no_egl_platform(self):
         for platform in ("windows", "mac"):
             with self.subTest(platform=platform):

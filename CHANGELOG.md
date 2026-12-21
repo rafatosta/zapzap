@@ -126,6 +126,18 @@ releases and the AppStream metadata.
 
 ### Fixed
 
+- Make the experimental screen sharing option find screens on Wayland when
+  the session does not reach the sandbox. With the option on, Qt logged
+  "Screen capturing is not available" and WebRTC tried X11
+  (`Unable to open display`): its PipeWire capturer needs
+  `XDG_SESSION_TYPE=wayland` and `WAYLAND_DISPLAY`, and `flatpak build`
+  (used by `tools/flatpak_runner.py`) passes no `XDG_SESSION_TYPE`. When the
+  option is on and Qt runs on Wayland, ZapZap now sets both (keeping values
+  already there) and gives the previous ones back once the option is off,
+  like `EGL_PLATFORM`. The development runner also exposes the PipeWire
+  socket, as the Flatpak manifest does. Covered by regression tests; the
+  manual check now looks for these log lines.
+
 - Give Downloads and the update action different icons: the sidebar's
   Downloads button reused the update arrow, and the floating panel's
   Downloads button showed an upload arrow. Downloads now uses a tray with a

@@ -45,7 +45,15 @@ bootstrap: [arquitetura](../architecture.md#ciclo-de-vida-do-processo).
   encerrar a chamada trava ou estoura a memória. Qualquer outro
   `EGL_PLATFORM` é substituído; o anterior fica em
   `ZAPZAP_PREVIOUS_EGL_PLATFORM` e volta no início seguinte com a opção
-  desligada, inclusive após reinício pelo app (que herda o ambiente). X11
+  desligada, inclusive após reinício pelo app (que herda o ambiente). O
+  WebRTC só usa o capturador PipeWire (portal) se `XDG_SESSION_TYPE=wayland`
+  e `WAYLAND_DISPLAY` estiverem definidos; senão tenta X11 e o Qt registra
+  "Screen capturing is not available". O `flatpak build` do
+  `tools/flatpak_runner.py` não repassa `XDG_SESSION_TYPE`, então, com a
+  opção ligada e o Qt no Wayland, os dois são definidos (`wayland` e
+  `wayland-0` se faltarem) com o mesmo marcador `ZAPZAP_PREVIOUS_<nome>`. O
+  Qt WebEngine do BaseApp 6.11 já vem com `webengine_webrtc_pipewire` e o
+  Chromium 140 não precisa de `--enable-features=WebRTCPipeWireCapturer`. X11
   mantém a captura desligada (não medido); Windows e macOS só ligam o
   atributo. Nunca ligue o atributo sem essa decisão de início. Detalhes e
   recuperação: [desempenho experimental](../performance-experimental.md#screen-sharing).
