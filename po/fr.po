@@ -4976,10 +4976,6 @@ msgstr "Par numéro de téléphone"
 msgid "Ctrl+M"
 msgstr "Ctrl+M"
 
-#: zapzap/ui/components/main_window.py:180
-msgid "Ctrl+Shift+/, Ctrl+?"
-msgstr "Ctrl+Shift+/, Ctrl+?"
-
 #: zapzap/ui/components/send_message_to_number_dialog.py:71
 #: zapzap/ui/components/send_message_to_number_dialog.py:122
 msgid "Send message to number"
@@ -5219,58 +5215,38 @@ msgstr "ZapZap {latest} est disponible. Version actuelle : {current}."
 
 #: zapzap/features/settings/pages/network_privacy/view.py:62
 msgid "Remember password"
-msgstr ""
+msgstr "Mémoriser le mot de passe"
 
 #: zapzap/features/settings/pages/network_privacy/view.py:63
 msgid "Save the password so ZapZap does not ask for it at startup."
 msgstr ""
+"Enregistrer le mot de passe pour que ZapZap ne le demande pas au démarrage."
 
 #: zapzap/app/proxy_password_prompt.py:15
 msgid "Enter proxy password"
-msgstr ""
+msgstr "Saisir le mot de passe du proxy"
 
 #: zapzap/app/proxy_password_prompt.py:17
 #, python-brace-format
 msgid "Enter the proxy password for {user} on {server}."
-msgstr ""
+msgstr "Saisissez le mot de passe du proxy pour {user} sur {server}."
 
 #: zapzap/app/proxy_password_prompt.py:23
 msgid "Skip"
-msgstr ""
+msgstr "Ignorer"
 
 #: zapzap/features/browser/web/web_view.py:636
 msgid ""
 "ZapZap cannot read files from this folder. Use WhatsApp's attach button, or "
 "allow access to the folder in Flatpak permissions."
 msgstr ""
+"ZapZap ne peut pas lire les fichiers de ce dossier. Utilisez le bouton de "
+"pièce jointe de WhatsApp ou autorisez l'accès au dossier dans les "
+"permissions Flatpak."
 
 #: zapzap/features/settings/pages/performance_experimental/view.py:304
 msgid "Calls"
-msgstr ""
-
-#: zapzap/features/settings/pages/performance_experimental/view.py:305
-msgid "Options for calls."
-msgstr ""
-
-#: zapzap/features/settings/pages/performance_experimental/view.py:309
-msgid "Enable screen sharing"
-msgstr ""
-
-#: zapzap/features/settings/pages/performance_experimental/view.py:311
-msgid ""
-"Lets calls share your screen. Experimental; may cause rendering problems on "
-"some systems."
-msgstr ""
-
-#: zapzap/features/settings/pages/performance_experimental/controller.py:219
-msgid ""
-"Turns on screen capture in Qt WebEngine.\n"
-"On Linux it works only on Wayland, where ZapZap also starts\n"
-"with EGL_PLATFORM=surfaceless to avoid running out of memory\n"
-"when a call ends.\n"
-"\n"
-"Restart required."
-msgstr ""
+msgstr "Appels"
 
 #: zapzap/features/browser/web/web_view.py:741
 msgid ""
@@ -5285,181 +5261,66 @@ msgid ""
 "Experimental. With both switches off, calls cannot share the screen. On "
 "Linux it works only under Wayland. Changes apply after restarting ZapZap."
 msgstr ""
+"Expérimental. Avec les deux interrupteurs désactivés, les appels ne peuvent "
+"pas partager l'écran. Sous Linux, cela ne fonctionne que sous Wayland. Les "
+"modifications s'appliquent après le redémarrage de ZapZap."
 
-#, fuzzy
-#~ msgid "No accounts yet"
-#~ msgstr "Nouveau compte"
+#: zapzap/features/browser/shell/unified_sidebar.py:61
+msgid "Lock WhatsApp"
+msgstr "Verrouiller WhatsApp"
 
-#, fuzzy
-#~ msgid "Compact account navigation integrated into WhatsApp Web"
-#~ msgstr "Afficher la navigation du compte dans le shell du navigateur."
+#: zapzap/features/browser/shell/unified_sidebar.py:265
+msgid "WhatsApp"
+msgstr "WhatsApp"
 
-#, fuzzy
-#~ msgid "Always visible"
-#~ msgstr "Toujours autoriser"
+#: zapzap/features/browser/shell/unified_sidebar.py:284
+msgid "Pin to the sidebar"
+msgstr "Épingler dans la barre latérale"
 
-#, fuzzy
-#~ msgid "Accounts and quick actions"
-#~ msgstr "Actions du compte"
+#: zapzap/features/settings/pages/appearance/view.py:53
+msgid "Single-column sidebar"
+msgstr "Barre latérale à une colonne"
 
-#, fuzzy
-#~ msgid "Current account"
-#~ msgstr "Compte actuel : {}"
+#: zapzap/features/settings/pages/appearance/view.py:55
+msgid ""
+"Show WhatsApp's Chats, Calls, Status and Communities in the ZapZap sidebar "
+"and hide WhatsApp's own column. If WhatsApp Web changes and a destination is "
+"not found, both columns stay visible."
+msgstr ""
+"Affiche les Discussions, Appels, Statuts et Communautés de WhatsApp dans la "
+"barre latérale de ZapZap et masque la colonne de WhatsApp. Si WhatsApp Web "
+"change et qu'une destination est introuvable, les deux colonnes restent "
+"visibles."
 
-#, fuzzy, python-brace-format
-#~ msgid "Unread messages: {count}"
-#~ msgstr "Compteur non lu"
+#: zapzap/ui/components/browser_sidebar.py:43
+msgid "Chats"
+msgstr "Discussions"
 
-#~ msgid "Search accounts..."
-#~ msgstr "Rechercher des comptes..."
+#: zapzap/ui/components/browser_sidebar.py:46
+msgid "Communities"
+msgstr "Communautés"
 
-#~ msgid "Quick actions"
-#~ msgstr "Actions rapides"
+#: zapzap/ui/components/browser_sidebar.py:47
+msgid "Channels"
+msgstr "Chaînes"
 
-#, fuzzy
-#~ msgid "Show when hiding the sidebar"
-#~ msgstr "Afficher la barre latérale"
+#: zapzap/ui/components/browser_sidebar.py:48
+msgid "Meta AI"
+msgstr "Meta AI"
 
-#~ msgid "Run natively on Wayland"
-#~ msgstr "Exécuter nativement sur Wayland"
+#: zapzap/ui/components/browser_sidebar.py:49
+msgid "Media"
+msgstr "Médias"
 
-#~ msgid "Requires restart"
-#~ msgstr "Nécessite un redémarrage"
+#: zapzap/ui/components/browser_sidebar.py:50
+msgid "WhatsApp settings"
+msgstr "Paramètres de WhatsApp"
 
-#~ msgid "Wayland changes require restart"
-#~ msgstr "Les modifications Wayland nécessitent un redémarrage"
+#: zapzap/ui/components/browser_sidebar.py:51
+msgid "WhatsApp profile"
+msgstr "Profil WhatsApp"
 
-#~ msgid "Debugging"
-#~ msgstr "Débogage"
-
-#~ msgid "Diagnostics, logs, runtime information, and maintenance tools."
-#~ msgstr ""
-#~ "Diagnostics, journaux, informations d'exécution et outils de maintenance."
-
-#~ msgid "Diagnostics"
-#~ msgstr "Diagnostic"
-
-#~ msgid "Crash reports"
-#~ msgstr "Rapports d'erreur"
-
-#~ msgid "Logs and crash reports"
-#~ msgstr "Journaux et rapports d'erreur"
-
-#~ msgid "Manage files used to diagnose errors."
-#~ msgstr "Gérer les fichiers utilisés pour diagnostiquer les erreurs."
-
-#~ msgid "Note: changing dictionaries may require restarting the browser "
-#~ msgstr ""
-#~ "Remarque : la modification des dictionnaires peut nécessiter le "
-#~ "redémarrage du navigateur"
-
-#~ msgid "Unavailable"
-#~ msgstr "Indisponible"
-
-#~ msgid "Unapplied changes"
-#~ msgstr "Modifications non appliquées"
-
-#~ msgid "Apply changes before changing scope?"
-#~ msgstr "Appliquer les modifications avant de modifier la portée ?"
-
-#~ msgid "You can apply or discard the changes made to this scope."
-#~ msgstr ""
-#~ "Vous pouvez appliquer ou annuler les modifications apportées à cette "
-#~ "étendue."
-
-#~ msgid "Choose where these settings will be applied."
-#~ msgstr "Choisissez où ces paramètres seront appliqués."
-
-#~ msgid "Settings for this account override the all-accounts default."
-#~ msgstr ""
-#~ "Les paramètres de ce compte remplacent ceux par défaut de tous les "
-#~ "comptes."
-
-#~ msgid "Reduces IP address exposure through WebRTC."
-#~ msgstr "Réduit l’exposition des adresses IP via WebRTC."
-
-#~ msgid "Global setting"
-#~ msgstr "Paramètre global"
-
-#~ msgid "Donation"
-#~ msgstr "Don"
-
-#~ msgid "❤ Make a donation"
-#~ msgstr "❤ Faites un don"
-
-#~ msgid "Support the project"
-#~ msgstr "Soutenir le projet"
-
-#~ msgid "Help sustain ZapZap development."
-#~ msgstr "Aidez à soutenir le développement de ZapZap."
-
-#~ msgid ""
-#~ "Invalid number! Please enter at least 9 digits, including the country "
-#~ "code."
-#~ msgstr ""
-#~ "Numéro invalide !Veuillez saisir au moins 9 chiffres, y compris le code "
-#~ "du pays."
-
-#~ msgid "Disable"
-#~ msgstr "Désactiver"
-
-#~ msgid "Confirm exclusion"
-#~ msgstr "Confirmer l'exclusion"
-
-#~ msgid "Are you sure you want to delete this item?"
-#~ msgstr "Êtes-vous sûr de vouloir supprimer cet élément ?"
-
-#~ msgid "Keep running in the background"
-#~ msgstr "Continuez à courir en arrière-plan"
-
-#~ msgid "Hide the main window instead of quitting when it is closed."
-#~ msgstr ""
-#~ "Masquez la fenêtre principale au lieu de quitter lorsqu'elle est fermée."
-
-#~ msgid "Confirm before closing the window"
-#~ msgstr "Confirmez avant de fermer la fenêtre"
-
-#~ msgid "Ask for confirmation before closing ZapZap."
-#~ msgstr "Demandez confirmation avant de fermer ZapZap."
-
-#~ msgid ""
-#~ "No compiled dictionaries were found. You can configure dictionaries later "
-#~ "in Settings."
-#~ msgstr ""
-#~ "Aucun dictionnaire compilé n'a été trouvé.Vous pourrez configurer les "
-#~ "dictionnaires ultérieurement dans Paramètres."
-
-#~ msgid "Screen contents"
-#~ msgstr "Contenu de l'écran"
-
-#~ msgid "WebRTC shield"
-#~ msgstr "Bouclier WebRTC"
-
-#~ msgid "Reduce WebRTC IP exposure."
-#~ msgstr "Réduisez l’exposition IP WebRTC."
-
-#~ msgid "Automatically open PDFs and images"
-#~ msgstr "Ouvrir automatiquement les PDF et les images"
-
-#~ msgid ""
-#~ "Open completed PDF and image downloads with the system default "
-#~ "application."
-#~ msgstr ""
-#~ "Ouvrir les téléchargements PDF et image terminés avec l'application par "
-#~ "défaut du système."
-
-#~ msgid "{site} wants to download multiple files."
-#~ msgstr "{site} souhaite télécharger plusieurs fichiers."
-
-#~ msgid "Automatic download site permissions"
-#~ msgstr "Autorisations de téléchargement automatique des sites"
-
-#~ msgid ""
-#~ "Clear remembered allow or block decisions for sites that request multiple "
-#~ "downloads."
-#~ msgstr ""
-#~ "Effacer les décisions mémorisées d’autorisation ou de blocage pour les "
-#~ "sites demandant plusieurs téléchargements."
-
-#~ msgid "This site"
-#~ msgstr "Ce site"
+#: zapzap/ui/components/browser_sidebar.py:112
+#, python-brace-format
+msgid "{label}: {count} unread"
+msgstr "{label} : {count} non lus"

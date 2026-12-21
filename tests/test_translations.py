@@ -118,8 +118,8 @@ class TranslationCatalogTests(unittest.TestCase):
         self.assertEqual(catalog.gettext("Version {version}"), "版本 {version}")
         self.assertEqual(catalog.gettext("Download behavior"), "下载行为")
         self.assertEqual(
-            catalog.gettext("{site} wants to download multiple files."),
-            "{site} 请求下载多个文件。",
+            catalog.gettext("{label}: {count} unread"),
+            "{label}：{count} 条未读",
         )
 
     def test_english_and_existing_catalog_fallbacks_remain_available(self):
@@ -142,8 +142,8 @@ class TranslationCatalogTests(unittest.TestCase):
     def test_zh_cn_catalog_is_complete_and_preserves_placeholders(self):
         entries = parse_po_entries(PO_FILE)
         message_ids = {entry["msgid"] for entry in entries}
-        self.assertIn("Search accounts...", message_ids)
-        self.assertIn("Quick actions", message_ids)
+        self.assertIn("Quick access", message_ids)
+        self.assertIn("Account selector", message_ids)
 
         for entry in entries:
             self.assertNotIn("fuzzy", entry["flags"], entry["msgid"])
@@ -153,6 +153,37 @@ class TranslationCatalogTests(unittest.TestCase):
                 continue
             if "python-brace-format" in entry["flags"]:
                 self.assertEqual(placeholders(entry["msgid"]), placeholders(entry["msgstr"]["0"]))
+
+
+class CatalogOrphanTests(unittest.TestCase):
+    """Catalogs keep only strings the application still uses."""
+
+    @staticmethod
+    def code_literals():
+        literals = set()
+        for path in (REPOSITORY_ROOT / "zapzap").rglob("*.py"):
+            tree = ast.parse(path.read_text(encoding="utf-8"))
+            literals.update(
+                node.value
+                for node in ast.walk(tree)
+                if isinstance(node, ast.Constant) and isinstance(node.value, str)
+            )
+        return literals
+
+    def test_no_catalog_keeps_strings_removed_from_the_code(self):
+        # String literals, not only _() calls: f-strings and dynamic lookups
+        # such as _(label) use translated texts that xgettext cannot see.
+        literals = self.code_literals()
+        catalogs = sorted((REPOSITORY_ROOT / "po").glob("*.po"))
+        catalogs.append(REPOSITORY_ROOT / "po" / "zapzap.pot")
+        for catalog in catalogs:
+            with self.subTest(catalog=catalog.name):
+                orphans = sorted(
+                    entry["msgid"]
+                    for entry in parse_po_entries(catalog)
+                    if entry["msgid"] and entry["msgid"] not in literals
+                )
+                self.assertEqual(orphans, [])
 
 
 if __name__ == "__main__":

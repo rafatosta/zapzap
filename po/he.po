@@ -4786,10 +4786,6 @@ msgstr "לפי מספר טלפון"
 msgid "Ctrl+M"
 msgstr "Ctrl+M"
 
-#: zapzap/ui/components/main_window.py:180
-msgid "Ctrl+Shift+/, Ctrl+?"
-msgstr "Ctrl+Shift+/, Ctrl+?"
-
 #: zapzap/ui/components/send_message_to_number_dialog.py:71
 #: zapzap/ui/components/send_message_to_number_dialog.py:122
 msgid "Send message to number"
@@ -5036,30 +5032,6 @@ msgstr ""
 msgid "Calls"
 msgstr ""
 
-#: zapzap/features/settings/pages/performance_experimental/view.py:305
-msgid "Options for calls."
-msgstr ""
-
-#: zapzap/features/settings/pages/performance_experimental/view.py:309
-msgid "Enable screen sharing"
-msgstr ""
-
-#: zapzap/features/settings/pages/performance_experimental/view.py:311
-msgid ""
-"Lets calls share your screen. Experimental; may cause rendering problems on "
-"some systems."
-msgstr ""
-
-#: zapzap/features/settings/pages/performance_experimental/controller.py:219
-msgid ""
-"Turns on screen capture in Qt WebEngine.\n"
-"On Linux it works only on Wayland, where ZapZap also starts\n"
-"with EGL_PLATFORM=surfaceless to avoid running out of memory\n"
-"when a call ends.\n"
-"\n"
-"Restart required."
-msgstr ""
-
 #: zapzap/features/settings/pages/network_privacy/view.py:62
 msgid "Remember password"
 msgstr ""
@@ -5093,302 +5065,64 @@ msgid ""
 "Linux it works only under Wayland. Changes apply after restarting ZapZap."
 msgstr ""
 
-#, fuzzy
-#~ msgid "No accounts yet"
-#~ msgstr "חשבון חדש"
-
-#, fuzzy
-#~ msgid "Compact account navigation integrated into WhatsApp Web"
-#~ msgstr "הצג ניווט בחשבון במעטפת הדפדפן."
-
-#, fuzzy
-#~ msgid "Always visible"
-#~ msgstr "אפשר תמיד"
-
-#, fuzzy
-#~ msgid "Accounts and quick actions"
-#~ msgstr "פעולות בחשבון"
-
-#, fuzzy
-#~ msgid "Current account"
-#~ msgstr "חשבון נוכחי: {}"
-
-#, fuzzy, python-brace-format
-#~ msgid "Unread messages: {count}"
-#~ msgstr "מונה שלא נקרא"
-
 #: zapzap/features/browser/web/web_view.py:636
 msgid ""
 "ZapZap cannot read files from this folder. Use WhatsApp's attach button, or "
 "allow access to the folder in Flatpak permissions."
 msgstr ""
 
-#~ msgid "Search accounts..."
-#~ msgstr "חיפוש חשבונות..."
-
-#~ msgid "Quick actions"
-#~ msgstr "פעולות מהירות"
-
-#, fuzzy
-#~ msgid "Show when hiding the sidebar"
-#~ msgstr "הצגת סרגל צד"
-
-#~ msgid "Run natively on Wayland"
-#~ msgstr "הפעל באופן מקורי ב-Wayland"
-
-#~ msgid "Requires restart"
-#~ msgstr "דורש הפעלה מחדש"
-
-#~ msgid "Wayland changes require restart"
-#~ msgstr "שינויים ב-Wayland דורשים הפעלה מחדש"
-
-#~ msgid "Debugging"
-#~ msgstr "איתור באגים"
-
-#~ msgid "Diagnostics, logs, runtime information, and maintenance tools."
-#~ msgstr "אבחון, יומנים, מידע על זמן ריצה וכלי תחזוקה."
-
-#~ msgid "Diagnostics"
-#~ msgstr "אבחון"
-
-#~ msgid "Crash reports"
-#~ msgstr "דוחות קריסה"
-
-#~ msgid "Logs and crash reports"
-#~ msgstr "יומנים ודוחות קריסה"
-
-#~ msgid "Manage files used to diagnose errors."
-#~ msgstr "נהל קבצים המשמשים לאבחון שגיאות."
-
-#~ msgid "Note: changing dictionaries may require restarting the browser "
-#~ msgstr "הערה: שינוי מילונים עשוי לדרוש הפעלה מחדש של הדפדפן"
-
-#~ msgid "Unavailable"
-#~ msgstr "לא זמין"
-
-#~ msgid "Unapplied changes"
-#~ msgstr "שינויים שלא יושמו"
-
-#~ msgid "Apply changes before changing scope?"
-#~ msgstr "להחיל שינויים לפני שינוי היקף?"
-
-#~ msgid "You can apply or discard the changes made to this scope."
-#~ msgstr "אתה יכול להחיל או למחוק את השינויים שנעשו בהיקף זה."
-
-#~ msgid "Choose where these settings will be applied."
-#~ msgstr "בחר היכן יחולו הגדרות אלה."
-
-#~ msgid "Settings for this account override the all-accounts default."
-#~ msgstr "ההגדרות עבור חשבון זה עוקפות את ברירת המחדל של כל החשבונות."
-
-#~ msgid "Reduces IP address exposure through WebRTC."
-#~ msgstr "מפחית את החשיפה לכתובת IP באמצעות WebRTC."
-
-#~ msgid "Global setting"
-#~ msgstr "הגדרה גלובלית"
-
-#~ msgid "Donation"
-#~ msgstr "תרומה"
-
-#~ msgid "❤ Make a donation"
-#~ msgstr "❤ תרום תרומה"
-
-#~ msgid "Support the project"
-#~ msgstr "תמכו בפרויקט"
-
-#~ msgid "Help sustain ZapZap development."
-#~ msgstr "עזור לקיים את הפיתוח של ZapZap."
-
-#~ msgid ""
-#~ "Invalid number! Please enter at least 9 digits, including the country "
-#~ "code."
-#~ msgstr "מספר לא חוקי!אנא הזן לפחות 9 ספרות, כולל קידומת המדינה."
-
-#~ msgid "Disable"
-#~ msgstr "כיבוי"
-
-#~ msgid "Confirm exclusion"
-#~ msgstr "אישור החרגה"
-
-#~ msgid "Are you sure you want to delete this item?"
-#~ msgstr "למחוק את הפריט?"
-
-#~ msgid "Keep running in the background"
-#~ msgstr "המשיכו לרוץ ברקע"
-
-#~ msgid "Hide the main window instead of quitting when it is closed."
-#~ msgstr "הסתר את החלון הראשי במקום לצאת כשהוא סגור."
-
-#~ msgid "Confirm before closing the window"
-#~ msgstr "אשר לפני סגירת החלון"
-
-#~ msgid "Ask for confirmation before closing ZapZap."
-#~ msgstr "בקש אישור לפני סגירת ZapZap."
-
-#~ msgid ""
-#~ "No compiled dictionaries were found. You can configure dictionaries later "
-#~ "in Settings."
-#~ msgstr "לא נמצאו מילונים מלוקטים.תוכל להגדיר מילונים מאוחר יותר בהגדרות."
-
-#~ msgid "Screen contents"
-#~ msgstr "תוכן מסך"
-
-#~ msgid "WebRTC shield"
-#~ msgstr "מגן WebRTC"
-
-#~ msgid "Reduce WebRTC IP exposure."
-#~ msgstr "צמצם את חשיפת ה-IP של WebRTC."
-
-#~ msgid "Don't use a platform-native file dialog"
-#~ msgstr "לא להשתמש בחלונית קבצים שטבעית לפלטפורמה"
-
-#~ msgid "Wayland window system"
-#~ msgstr "מערכת החלונות Wayland"
-
-#~ msgid "Report issue"
-#~ msgstr "דיווח על תקלה"
-
-#~ msgid "Dialog"
-#~ msgstr "חלונית"
-
-#~ msgid "Use Flatseal to change this mode of execution"
-#~ msgstr "יש להשתמש ב־Flateal כדי לשנות את מצב ההפעלה הזה"
-
-#~ msgid "General"
-#~ msgstr "כללי"
-
-#~ msgid "Click to generate new colors for the icon"
-#~ msgstr "לחיצה תייצר צבעים חדשים לסמל"
-
-#~ msgid "Temporarily disable"
-#~ msgstr "כיבוי זמני"
-
-#~ msgid "Silences the notifications"
-#~ msgstr "השתקת ההתראות"
-
-#~ msgid "Delete permanently"
-#~ msgstr "מחיקה לצמיתות"
-
-#~ msgid "Enter the user name"
-#~ msgstr "נא למלא את שם המשתמש"
-
-#~ msgid "Style"
-#~ msgstr "סגנון"
-
-#~ msgid "Adaptive"
-#~ msgstr "מסתגל"
-
-#~ msgid "Scale"
-#~ msgstr "קנה מידה"
-
-#~ msgid "100 %"
-#~ msgstr "100 %"
-
-#~ msgid "125 %"
-#~ msgstr "125 %"
-
-#~ msgid "150 %"
-#~ msgstr "150 %"
-
-#~ msgid "175 %"
-#~ msgstr "175 %"
-
-#~ msgid "200 %"
-#~ msgstr "200 %"
-
-#~ msgid "Note: The change of scale will only have effect until restarting."
-#~ msgstr "לתשומת ליבך: שינוי קנה המידה יחול רק לאחר הפעלה מחדש."
-
-#~ msgid "Download Directory"
-#~ msgstr "תיקיית הורדות"
-
-#~ msgid "Set new folder for downloads"
-#~ msgstr "הגדרת תיקייה חדשה להורדות"
-
-#~ msgid "Define default folder for downloads"
-#~ msgstr "תיקיית ברירת מחדל להורדות"
-
-#~ msgid "Spellchecker"
-#~ msgstr "בודק איות"
-
-#~ msgid "Directory"
-#~ msgstr "תיקייה"
-
-#~ msgid "Note: Required restart."
-#~ msgstr "לתשומך ליבך: יש להפעיל מחדש."
-
-#~ msgid "Behavior"
-#~ msgstr "התנהגות"
-
-#~ msgid "Network"
-#~ msgstr "רשת"
-
-#~ msgid "Description"
-#~ msgstr "תיאור"
-
-#~ msgid "Work area notifications"
-#~ msgstr "התראות אזור עבודה"
-
-#~ msgid "Hide donation notification"
-#~ msgstr "הסתרת התראת תרומה"
-
-#~ msgid "0 MB"
-#~ msgstr "0 מ״ב"
-
-#~ msgid "50 MB"
-#~ msgstr "50 מ״ב"
-
-#~ msgid "100 MB"
-#~ msgstr "100 מ״ב"
-
-#~ msgid "Disable GPU hardware acceleration"
-#~ msgstr "גיבוי האצת חומרת מעבד גרפי"
-
-#~ msgid "Run everything in a single process"
-#~ msgstr "להריץ הכול בתהליך בודד"
-
-#~ msgid "SETTINGS"
-#~ msgstr "הגדרות"
-
-#~ msgid "TOOLS"
-#~ msgstr "כלים"
-
-#~ msgid "Performance"
-#~ msgstr "ביצועים"
-
-#~ msgid "HELP"
-#~ msgstr "עזרה"
-
-#~ msgid "Welcome to"
-#~ msgstr "ברוך בואך אל"
-
-#~ msgid "Learn more"
-#~ msgstr "מידע נוסף"
-
-#~ msgid "Cache Behavior"
-#~ msgstr "התנהגות מטמון"
-
-#~ msgid "QWebEngine Behavior"
-#~ msgstr "התנהגות QWebEngine"
-
-#~ msgid "Automatically open PDFs and images"
-#~ msgstr "פתח קובצי PDF ותמונות באופן אוטומטי"
-
-#~ msgid ""
-#~ "Open completed PDF and image downloads with the system default "
-#~ "application."
-#~ msgstr "פתח הורדות PDF ותמונות שהושלמו באמצעות יישום ברירת המחדל של המערכת."
-
-#~ msgid "{site} wants to download multiple files."
-#~ msgstr "{site} רוצה להוריד קבצים מרובים."
-
-#~ msgid "Automatic download site permissions"
-#~ msgstr "הרשאות אתר להורדות אוטומטיות"
-
-#~ msgid ""
-#~ "Clear remembered allow or block decisions for sites that request multiple "
-#~ "downloads."
-#~ msgstr "נקה החלטות שמורות של אישור או חסימה לאתרים שמבקשים הורדות מרובות."
-
-#~ msgid "This site"
-#~ msgstr "אתר זה"
+#: zapzap/features/browser/shell/unified_sidebar.py:61
+msgid "Lock WhatsApp"
+msgstr ""
+
+#: zapzap/features/browser/shell/unified_sidebar.py:265
+msgid "WhatsApp"
+msgstr ""
+
+#: zapzap/features/browser/shell/unified_sidebar.py:284
+msgid "Pin to the sidebar"
+msgstr ""
+
+#: zapzap/features/settings/pages/appearance/view.py:53
+msgid "Single-column sidebar"
+msgstr ""
+
+#: zapzap/features/settings/pages/appearance/view.py:55
+msgid ""
+"Show WhatsApp's Chats, Calls, Status and Communities in the ZapZap sidebar "
+"and hide WhatsApp's own column. If WhatsApp Web changes and a destination is "
+"not found, both columns stay visible."
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:43
+msgid "Chats"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:46
+msgid "Communities"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:47
+msgid "Channels"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:48
+msgid "Meta AI"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:49
+msgid "Media"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:50
+msgid "WhatsApp settings"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:51
+msgid "WhatsApp profile"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:112
+#, python-brace-format
+msgid "{label}: {count} unread"
+msgstr ""

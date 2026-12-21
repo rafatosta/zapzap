@@ -4905,10 +4905,6 @@ msgstr "Nach Telefonnummer"
 msgid "Ctrl+M"
 msgstr "Ctrl+M"
 
-#: zapzap/ui/components/main_window.py:180
-msgid "Ctrl+Shift+/, Ctrl+?"
-msgstr "Ctrl+Shift+/, Ctrl+?"
-
 #: zapzap/ui/components/send_message_to_number_dialog.py:71
 #: zapzap/ui/components/send_message_to_number_dialog.py:122
 msgid "Send message to number"
@@ -5157,30 +5153,6 @@ msgstr ""
 msgid "Calls"
 msgstr ""
 
-#: zapzap/features/settings/pages/performance_experimental/view.py:305
-msgid "Options for calls."
-msgstr ""
-
-#: zapzap/features/settings/pages/performance_experimental/view.py:309
-msgid "Enable screen sharing"
-msgstr ""
-
-#: zapzap/features/settings/pages/performance_experimental/view.py:311
-msgid ""
-"Lets calls share your screen. Experimental; may cause rendering problems on "
-"some systems."
-msgstr ""
-
-#: zapzap/features/settings/pages/performance_experimental/controller.py:219
-msgid ""
-"Turns on screen capture in Qt WebEngine.\n"
-"On Linux it works only on Wayland, where ZapZap also starts\n"
-"with EGL_PLATFORM=surfaceless to avoid running out of memory\n"
-"when a call ends.\n"
-"\n"
-"Restart required."
-msgstr ""
-
 #: zapzap/features/settings/pages/network_privacy/view.py:62
 msgid "Remember password"
 msgstr ""
@@ -5214,322 +5186,64 @@ msgid ""
 "Linux it works only under Wayland. Changes apply after restarting ZapZap."
 msgstr ""
 
-#, fuzzy
-#~ msgid "No accounts yet"
-#~ msgstr "Neues Konto"
-
-#, fuzzy
-#~ msgid "Compact account navigation integrated into WhatsApp Web"
-#~ msgstr "Kontonavigation in der Browser-Shell anzeigen."
-
-#, fuzzy
-#~ msgid "Always visible"
-#~ msgstr "Immer zulassen"
-
-#, fuzzy
-#~ msgid "Accounts and quick actions"
-#~ msgstr "Kontoaktionen"
-
-#, fuzzy
-#~ msgid "Current account"
-#~ msgstr "Aktuelles Konto: {}"
-
-#, fuzzy, python-brace-format
-#~ msgid "Unread messages: {count}"
-#~ msgstr "Ungelesen-Zähler"
-
 #: zapzap/features/browser/web/web_view.py:636
 msgid ""
 "ZapZap cannot read files from this folder. Use WhatsApp's attach button, or "
 "allow access to the folder in Flatpak permissions."
 msgstr ""
 
-#~ msgid "Search accounts..."
-#~ msgstr "Konten durchsuchen..."
-
-#~ msgid "Quick actions"
-#~ msgstr "Schnellaktionen"
-
-#, fuzzy
-#~ msgid "Show when hiding the sidebar"
-#~ msgstr "Seitenleiste anzeigen"
-
-#~ msgid "Run natively on Wayland"
-#~ msgstr "Nativ ausführen auf Wayland"
-
-#~ msgid "Requires restart"
-#~ msgstr "Erfordert einen Neustart"
-
-#~ msgid "Wayland changes require restart"
-#~ msgstr "Wayland Änderungen erfordern einen Neustart"
-
-#~ msgid "Debugging"
-#~ msgstr "Debuggen"
-
-#~ msgid "Diagnostics, logs, runtime information, and maintenance tools."
-#~ msgstr "Diagnose, Protokolle, Laufzeitinformationen und Wartungstools."
-
-#~ msgid "Diagnostics"
-#~ msgstr "Diagnose"
-
-#~ msgid "Crash reports"
-#~ msgstr "Absturzberichte"
-
-#~ msgid "Logs and crash reports"
-#~ msgstr "Protokolle und Absturzberichte"
-
-#~ msgid "Manage files used to diagnose errors."
-#~ msgstr "Verwalten Sie Dateien, die zur Fehlerdiagnose verwendet werden."
-
-#~ msgid "Note: changing dictionaries may require restarting the browser "
-#~ msgstr ""
-#~ "Hinweis: Um Wörterbücher zu ändern, ist möglicherweise ein Neustart des "
-#~ "Browsers erforderlich"
-
-#~ msgid "Unavailable"
-#~ msgstr "Nicht verfügbar"
-
-#~ msgid "Unapplied changes"
-#~ msgstr "Nicht angewendete Änderungen"
-
-#~ msgid "Apply changes before changing scope?"
-#~ msgstr "Änderungen anwenden, bevor der Umfang geändert wird?"
-
-#~ msgid "You can apply or discard the changes made to this scope."
-#~ msgstr ""
-#~ "Sie können die an diesem Bereich vorgenommenen Änderungen übernehmen oder "
-#~ "verwerfen."
-
-#~ msgid "Choose where these settings will be applied."
-#~ msgstr "Wählen Sie aus, wo diese Einstellungen angewendet werden sollen."
-
-#~ msgid "Settings for this account override the all-accounts default."
-#~ msgstr ""
-#~ "Die Einstellungen für dieses Konto überschreiben die "
-#~ "Standardeinstellungen für alle Konten."
-
-#~ msgid "Reduces IP address exposure through WebRTC."
-#~ msgstr "Reduziert die Gefährdung von IP-Adressen durch WebRTC."
-
-#~ msgid "Global setting"
-#~ msgstr "Globale Einstellung"
-
-#~ msgid "Donation"
-#~ msgstr "Spende"
-
-#~ msgid "❤ Make a donation"
-#~ msgstr "❤ Spenden Sie"
-
-#~ msgid "Support the project"
-#~ msgstr "Unterstützen Sie das Projekt"
-
-#~ msgid "Help sustain ZapZap development."
-#~ msgstr "Helfen Sie mit, die Entwicklung von ZapZap aufrechtzuerhalten."
-
-#~ msgid ""
-#~ "Invalid number! Please enter at least 9 digits, including the country "
-#~ "code."
-#~ msgstr ""
-#~ "Ungültige Nummer!Bitte geben Sie mindestens 9 Ziffern ein, einschließlich "
-#~ "der Landesvorwahl."
-
-#~ msgid "Disable"
-#~ msgstr "Deaktivieren"
-
-#~ msgid "Confirm exclusion"
-#~ msgstr "Ausschluss bestätigen"
-
-#~ msgid "Are you sure you want to delete this item?"
-#~ msgstr "Sind Sie sicher, dass Sie dieses Element löschen möchten?"
-
-#~ msgid "Keep running in the background"
-#~ msgstr "Laufen Sie weiter im Hintergrund"
-
-#~ msgid "Hide the main window instead of quitting when it is closed."
-#~ msgstr ""
-#~ "Blenden Sie das Hauptfenster aus, anstatt es zu verlassen, wenn es "
-#~ "geschlossen wird."
-
-#~ msgid "Confirm before closing the window"
-#~ msgstr "Bestätigen Sie, bevor Sie das Fenster schließen"
-
-#~ msgid "Ask for confirmation before closing ZapZap."
-#~ msgstr "Bitten Sie um eine Bestätigung, bevor Sie ZapZap schließen."
-
-#~ msgid ""
-#~ "No compiled dictionaries were found. You can configure dictionaries later "
-#~ "in Settings."
-#~ msgstr ""
-#~ "Es wurden keine kompilierten Wörterbücher gefunden.Sie können "
-#~ "Wörterbücher später in den Einstellungen konfigurieren."
-
-#~ msgid "Screen contents"
-#~ msgstr "Bildschirminhalte"
-
-#~ msgid "WebRTC shield"
-#~ msgstr "WebRTC Schild"
-
-#~ msgid "Reduce WebRTC IP exposure."
-#~ msgstr "Reduzieren Sie die IP-Gefährdung um WebRTC."
-
-#~ msgid "Don't use a platform-native file dialog"
-#~ msgstr "Nicht den Plattformspezifischen Dateidialog nutzen"
-
-#~ msgid "Wayland window system"
-#~ msgstr "Wayland-Fenstersystem"
-
-#~ msgid "Report issue"
-#~ msgstr "Problem melden"
-
-#~ msgid "Dialog"
-#~ msgstr "Dialog"
-
-#~ msgid "Use Flatseal to change this mode of execution"
-#~ msgstr "Nutze Flatseal um den Ausführungsmodus zu ändern"
-
-#~ msgid "General"
-#~ msgstr "Allgemein"
-
-#~ msgid "Click to generate new colors for the icon"
-#~ msgstr "Klicken, um neue Farben für das Symbol zu generieren"
-
-#~ msgid "Temporarily disable"
-#~ msgstr "Vorübergehend deaktivieren"
-
-#~ msgid "Silences the notifications"
-#~ msgstr "Benachrichtigungen stummschalten"
-
-#~ msgid "Delete permanently"
-#~ msgstr "Dauerhaft löschen"
-
-#~ msgid "Enter the user name"
-#~ msgstr "Benutzernamen eingeben"
-
-#~ msgid "Style"
-#~ msgstr "Stil"
-
-#~ msgid "Adaptive"
-#~ msgstr "Adaptiv"
-
-#~ msgid "Scale"
-#~ msgstr "Skalierung"
-
-#~ msgid "100 %"
-#~ msgstr "100 %"
-
-#~ msgid "125 %"
-#~ msgstr "125 %"
-
-#~ msgid "150 %"
-#~ msgstr "150 %"
-
-#~ msgid "175 %"
-#~ msgstr "175 %"
-
-#~ msgid "200 %"
-#~ msgstr "200 %"
-
-#~ msgid "Note: The change of scale will only have effect until restarting."
-#~ msgstr "Hinweis: Die Skalierung ändert sich nur bis zum Neustart."
-
-#~ msgid "Download Directory"
-#~ msgstr "Download-Verzeichnis"
-
-#~ msgid "Set new folder for downloads"
-#~ msgstr "Neuen Ordner für Downloads festlegen"
-
-#~ msgid "Define default folder for downloads"
-#~ msgstr "Standard-Download-Ordner festlegen"
-
-#~ msgid "Spellchecker"
-#~ msgstr "Rechtschreibprüfung"
-
-#~ msgid "Directory"
-#~ msgstr "Verzeichnis"
-
-#~ msgid "Note: Required restart."
-#~ msgstr "Hinweis: Neustart erforderlich."
-
-#~ msgid "Behavior"
-#~ msgstr "Verhalten"
-
-#~ msgid "Network"
-#~ msgstr "Netzwerk"
-
-#~ msgid "Description"
-#~ msgstr "Beschreibung"
-
-#~ msgid "Work area notifications"
-#~ msgstr "Benachrichtigungen im Arbeitsbereich"
-
-#~ msgid "Hide donation notification"
-#~ msgstr "Spendenmeldung verbergen"
-
-#~ msgid "0 MB"
-#~ msgstr "0 MB"
-
-#~ msgid "50 MB"
-#~ msgstr "50 MB"
-
-#~ msgid "100 MB"
-#~ msgstr "100 MB"
-
-#~ msgid "Disable GPU hardware acceleration"
-#~ msgstr "GPU-Hardwarebeschleunigung deaktivieren"
-
-#~ msgid "Run everything in a single process"
-#~ msgstr "Alles in einem einzigen Prozess ausführen"
-
-#~ msgid "SETTINGS"
-#~ msgstr "EINSTELLUNGEN"
-
-#~ msgid "TOOLS"
-#~ msgstr "WERKZEUGE"
-
-#~ msgid "Performance"
-#~ msgstr "Leistung"
-
-#~ msgid "HELP"
-#~ msgstr "HILFE"
-
-#~ msgid "Welcome to"
-#~ msgstr "Willkommen zu"
-
-#~ msgid "Learn more"
-#~ msgstr "Mehr erfahren"
-
+#: zapzap/features/browser/shell/unified_sidebar.py:61
+msgid "Lock WhatsApp"
+msgstr ""
+
+#: zapzap/features/browser/shell/unified_sidebar.py:265
+msgid "WhatsApp"
+msgstr ""
+
+#: zapzap/features/browser/shell/unified_sidebar.py:284
+msgid "Pin to the sidebar"
+msgstr ""
+
+#: zapzap/features/settings/pages/appearance/view.py:53
+msgid "Single-column sidebar"
+msgstr ""
+
+#: zapzap/features/settings/pages/appearance/view.py:55
+msgid ""
+"Show WhatsApp's Chats, Calls, Status and Communities in the ZapZap sidebar "
+"and hide WhatsApp's own column. If WhatsApp Web changes and a destination is "
+"not found, both columns stay visible."
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:43
+msgid "Chats"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:46
+msgid "Communities"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:47
+msgid "Channels"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:48
+msgid "Meta AI"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:49
+msgid "Media"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:50
+msgid "WhatsApp settings"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:51
+msgid "WhatsApp profile"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:112
 #, python-brace-format
-#~ msgid "Version {id} ({version_type}) - {package}"
-#~ msgstr "Version {id} ({version_type}) - {package}"
-
-#~ msgid "Cache Behavior"
-#~ msgstr "Cache-Verhalten"
-
-#~ msgid "QWebEngine Behavior"
-#~ msgstr "QWebEngine-Verhalten"
-
-#~ msgid "Automatically open PDFs and images"
-#~ msgstr "PDFs und Bilder automatisch öffnen"
-
-#~ msgid ""
-#~ "Open completed PDF and image downloads with the system default "
-#~ "application."
-#~ msgstr ""
-#~ "Abgeschlossene PDF- und Bild-Downloads mit der Standardanwendung des "
-#~ "Systems öffnen."
-
-#~ msgid "{site} wants to download multiple files."
-#~ msgstr "{site} möchte mehrere Dateien herunterladen."
-
-#~ msgid "Automatic download site permissions"
-#~ msgstr "Website-Berechtigungen für automatische Downloads"
-
-#~ msgid ""
-#~ "Clear remembered allow or block decisions for sites that request multiple "
-#~ "downloads."
-#~ msgstr ""
-#~ "Gespeicherte Zulassungs- oder Blockierungsentscheidungen für Websites "
-#~ "löschen, die mehrere Downloads anfordern."
-
-#~ msgid "This site"
-#~ msgstr "Diese Website"
+msgid "{label}: {count} unread"
+msgstr ""

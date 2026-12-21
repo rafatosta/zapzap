@@ -85,6 +85,14 @@ msgfmt --check --check-format --statistics -o /tmp/zapzap.mo po/pt_BR.po
 
 Preserve placeholders, URLs e atalhos e gere os `.mo` distribuídos.
 
+Os catálogos guardam só textos que ainda existem no código:
+`test_translations.CatalogOrphanTests` falha com qualquer `msgid` ativo que
+não seja literal de string em `zapzap/`. A conferência é por literal, não por
+`xgettext`, porque textos em f-string (`f"{_('English')} - ..."`) e buscas
+dinâmicas (`_(label)`) não são extraídos e continuam em uso. Ao remover uma
+opção, apague as entradas dela de todos os `.po` e do `.pot` em vez de deixar
+o `msgmerge` acumulá-las como `#~`.
+
 ## Empacotamento e release
 
 `pyproject.toml` define metadados, dependências, entry point e pacotes;

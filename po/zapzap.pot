@@ -4611,10 +4611,6 @@ msgstr ""
 msgid "Ctrl+M"
 msgstr ""
 
-#: zapzap/ui/components/main_window.py:180
-msgid "Ctrl+Shift+/, Ctrl+?"
-msgstr ""
-
 #: zapzap/ui/components/send_message_to_number_dialog.py:71
 #: zapzap/ui/components/send_message_to_number_dialog.py:122
 msgid "Send message to number"
@@ -4853,30 +4849,6 @@ msgstr ""
 msgid "Calls"
 msgstr ""
 
-#: zapzap/features/settings/pages/performance_experimental/view.py:305
-msgid "Options for calls."
-msgstr ""
-
-#: zapzap/features/settings/pages/performance_experimental/view.py:309
-msgid "Enable screen sharing"
-msgstr ""
-
-#: zapzap/features/settings/pages/performance_experimental/view.py:311
-msgid ""
-"Lets calls share your screen. Experimental; may cause rendering problems on "
-"some systems."
-msgstr ""
-
-#: zapzap/features/settings/pages/performance_experimental/controller.py:219
-msgid ""
-"Turns on screen capture in Qt WebEngine.\n"
-"On Linux it works only on Wayland, where ZapZap also starts\n"
-"with EGL_PLATFORM=surfaceless to avoid running out of memory\n"
-"when a call ends.\n"
-"\n"
-"Restart required."
-msgstr ""
-
 #: zapzap/features/settings/pages/network_privacy/view.py:62
 msgid "Remember password"
 msgstr ""
@@ -4914,4 +4886,60 @@ msgstr ""
 msgid ""
 "Experimental. With both switches off, calls cannot share the screen. On "
 "Linux it works only under Wayland. Changes apply after restarting ZapZap."
+msgstr ""
+
+#: zapzap/features/browser/shell/unified_sidebar.py:61
+msgid "Lock WhatsApp"
+msgstr ""
+
+#: zapzap/features/browser/shell/unified_sidebar.py:265
+msgid "WhatsApp"
+msgstr ""
+
+#: zapzap/features/browser/shell/unified_sidebar.py:284
+msgid "Pin to the sidebar"
+msgstr ""
+
+#: zapzap/features/settings/pages/appearance/view.py:53
+msgid "Single-column sidebar"
+msgstr ""
+
+#: zapzap/features/settings/pages/appearance/view.py:55
+msgid ""
+"Show WhatsApp's Chats, Calls, Status and Communities in the ZapZap sidebar "
+"and hide WhatsApp's own column. If WhatsApp Web changes and a destination is "
+"not found, both columns stay visible."
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:43
+msgid "Chats"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:46
+msgid "Communities"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:47
+msgid "Channels"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:48
+msgid "Meta AI"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:49
+msgid "Media"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:50
+msgid "WhatsApp settings"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:51
+msgid "WhatsApp profile"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:112
+#, python-brace-format
+msgid "{label}: {count} unread"
 msgstr ""

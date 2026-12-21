@@ -4842,10 +4842,6 @@ msgstr "Prema broju telefona"
 msgid "Ctrl+M"
 msgstr "Ctrl+M"
 
-#: zapzap/ui/components/main_window.py:180
-msgid "Ctrl+Shift+/, Ctrl+?"
-msgstr "Ctrl+Shift+/, Ctrl+?"
-
 #: zapzap/ui/components/send_message_to_number_dialog.py:71
 #: zapzap/ui/components/send_message_to_number_dialog.py:122
 msgid "Send message to number"
@@ -5092,30 +5088,6 @@ msgstr ""
 msgid "Calls"
 msgstr ""
 
-#: zapzap/features/settings/pages/performance_experimental/view.py:305
-msgid "Options for calls."
-msgstr ""
-
-#: zapzap/features/settings/pages/performance_experimental/view.py:309
-msgid "Enable screen sharing"
-msgstr ""
-
-#: zapzap/features/settings/pages/performance_experimental/view.py:311
-msgid ""
-"Lets calls share your screen. Experimental; may cause rendering problems on "
-"some systems."
-msgstr ""
-
-#: zapzap/features/settings/pages/performance_experimental/controller.py:219
-msgid ""
-"Turns on screen capture in Qt WebEngine.\n"
-"On Linux it works only on Wayland, where ZapZap also starts\n"
-"with EGL_PLATFORM=surfaceless to avoid running out of memory\n"
-"when a call ends.\n"
-"\n"
-"Restart required."
-msgstr ""
-
 #: zapzap/features/settings/pages/network_privacy/view.py:62
 msgid "Remember password"
 msgstr ""
@@ -5149,309 +5121,64 @@ msgid ""
 "Linux it works only under Wayland. Changes apply after restarting ZapZap."
 msgstr ""
 
-#, fuzzy
-#~ msgid "No accounts yet"
-#~ msgstr "Novi nalog"
-
-#, fuzzy
-#~ msgid "Compact account navigation integrated into WhatsApp Web"
-#~ msgstr "Prikaži navigaciju računa u ljusci pretraživača."
-
-#, fuzzy
-#~ msgid "Always visible"
-#~ msgstr "Uvijek dozvoli"
-
-#, fuzzy
-#~ msgid "Accounts and quick actions"
-#~ msgstr "Radnje na računu"
-
-#, fuzzy
-#~ msgid "Current account"
-#~ msgstr "Trenutni račun: {}"
-
-#, fuzzy, python-brace-format
-#~ msgid "Unread messages: {count}"
-#~ msgstr "Nepročitani brojač"
-
 #: zapzap/features/browser/web/web_view.py:636
 msgid ""
 "ZapZap cannot read files from this folder. Use WhatsApp's attach button, or "
 "allow access to the folder in Flatpak permissions."
 msgstr ""
 
-#~ msgid "Search accounts..."
-#~ msgstr "Pretraži račune..."
-
-#~ msgid "Quick actions"
-#~ msgstr "Brze radnje"
-
-#, fuzzy
-#~ msgid "Show when hiding the sidebar"
-#~ msgstr "Prikaži bočnu traku"
-
-#~ msgid "Run natively on Wayland"
-#~ msgstr "Pokreni izvorno na Wayland"
-
-#~ msgid "Requires restart"
-#~ msgstr "Zahtijeva ponovno pokretanje"
-
-#~ msgid "Wayland changes require restart"
-#~ msgstr "Wayland promjene zahtijevaju ponovno pokretanje"
-
-#~ msgid "Debugging"
-#~ msgstr "Otklanjanje grešaka"
-
-#~ msgid "Diagnostics, logs, runtime information, and maintenance tools."
-#~ msgstr ""
-#~ "Dijagnostika, zapisnici, informacije o vremenu izvođenja i alati za "
-#~ "održavanje."
-
-#~ msgid "Diagnostics"
-#~ msgstr "Dijagnostika"
-
-#~ msgid "Crash reports"
-#~ msgstr "Izvještaji o padu"
-
-#~ msgid "Logs and crash reports"
-#~ msgstr "Dnevnici i izvještaji o padu"
-
-#~ msgid "Manage files used to diagnose errors."
-#~ msgstr ""
-#~ "Upravljajte datotekama koje se koriste za dijagnosticiranje grešaka."
-
-#~ msgid "Note: changing dictionaries may require restarting the browser "
-#~ msgstr ""
-#~ "Napomena: promjena rječnika može zahtijevati ponovno pokretanje "
-#~ "pretraživača"
-
-#~ msgid "Unavailable"
-#~ msgstr "Nedostupno"
-
-#~ msgid "Unapplied changes"
-#~ msgstr "Neprimijenjene promjene"
-
-#~ msgid "Apply changes before changing scope?"
-#~ msgstr "Primijeniti promjene prije promjene opsega?"
-
-#~ msgid "You can apply or discard the changes made to this scope."
-#~ msgstr "Možete primijeniti ili odbaciti promjene napravljene u ovom opsegu."
-
-#~ msgid "Choose where these settings will be applied."
-#~ msgstr "Odaberite gdje će se ove postavke primijeniti."
-
-#~ msgid "Settings for this account override the all-accounts default."
-#~ msgstr "Postavke za ovaj račun poništavaju zadane postavke za sve račune."
-
-#~ msgid "Reduces IP address exposure through WebRTC."
-#~ msgstr "Smanjuje izloženost IP adrese kroz WebRTC."
-
-#~ msgid "Global setting"
-#~ msgstr "Globalno podešavanje"
-
-#~ msgid "Donation"
-#~ msgstr "Donacija"
-
-#~ msgid "❤ Make a donation"
-#~ msgstr "❤ Donirajte"
-
-#~ msgid "Support the project"
-#~ msgstr "Podržite projekat"
-
-#~ msgid "Help sustain ZapZap development."
-#~ msgstr "Pomozite u održavanju razvoja ZapZap."
-
-#~ msgid ""
-#~ "Invalid number! Please enter at least 9 digits, including the country "
-#~ "code."
-#~ msgstr ""
-#~ "Nevažeći broj!Unesite najmanje 9 cifara, uključujući pozivni broj zemlje."
-
-#~ msgid "Disable"
-#~ msgstr "Onemogući"
-
-#~ msgid "Confirm exclusion"
-#~ msgstr "Potvrdi brisanje"
-
-#~ msgid "Are you sure you want to delete this item?"
-#~ msgstr "Da li ste sigurni da želite izbrisati ovu stavku?"
-
-#~ msgid "Keep running in the background"
-#~ msgstr "Nastavite raditi u pozadini"
-
-#~ msgid "Hide the main window instead of quitting when it is closed."
-#~ msgstr "Sakrijte glavni prozor umjesto da ga zatvorite kada je zatvoren."
-
-#~ msgid "Confirm before closing the window"
-#~ msgstr "Potvrdite prije zatvaranja prozora"
-
-#~ msgid "Ask for confirmation before closing ZapZap."
-#~ msgstr "Zatražite potvrdu prije zatvaranja ZapZap."
-
-#~ msgid ""
-#~ "No compiled dictionaries were found. You can configure dictionaries later "
-#~ "in Settings."
-#~ msgstr ""
-#~ "Nisu pronađeni sastavljeni rječnici.Rečnike možete konfigurisati kasnije "
-#~ "u Postavkama."
-
-#~ msgid "Screen contents"
-#~ msgstr "Sadržaj ekrana"
-
-#~ msgid "WebRTC shield"
-#~ msgstr "WebRTC štit"
-
-#~ msgid "Reduce WebRTC IP exposure."
-#~ msgstr "Smanjite WebRTC IP izloženost."
-
-#~ msgid "Wayland window system"
-#~ msgstr "Wayland sistem prozora"
-
-#~ msgid "Report issue"
-#~ msgstr "Prijavi problem"
-
-#~ msgid "Dialog"
-#~ msgstr "Dijalog"
-
-#~ msgid "General"
-#~ msgstr "Opšte"
-
-#~ msgid "Click to generate new colors for the icon"
-#~ msgstr "Kliknite da generišete nove boje za ikonu"
-
-#~ msgid "Temporarily disable"
-#~ msgstr "Privremeno onemogući"
-
-#~ msgid "Silences the notifications"
-#~ msgstr "Utišava obavještenja"
-
-#~ msgid "Delete permanently"
-#~ msgstr "Trajno izbriši"
-
-#~ msgid "Enter the user name"
-#~ msgstr "Unesite korisničko ime"
-
-#~ msgid "Style"
-#~ msgstr "Stil"
-
-#~ msgid "Adaptive"
-#~ msgstr "Prilagodljiv"
-
-#~ msgid "Scale"
-#~ msgstr "Skaliranje"
-
-#~ msgid "100 %"
-#~ msgstr "100 %"
-
-#~ msgid "125 %"
-#~ msgstr "125 %"
-
-#~ msgid "150 %"
-#~ msgstr "150 %"
-
-#~ msgid "175 %"
-#~ msgstr "175 %"
-
-#~ msgid "200 %"
-#~ msgstr "200 %"
-
-#~ msgid "Note: The change of scale will only have effect until restarting."
-#~ msgstr ""
-#~ "Napomena: Promjena skaliranja će važiti samo do ponovnog pokretanja."
-
-#~ msgid "Download Directory"
-#~ msgstr "Direktorij za preuzimanje"
-
-#~ msgid "Set new folder for downloads"
-#~ msgstr "Postavi novu mapu za preuzimanja"
-
-#~ msgid "Define default folder for downloads"
-#~ msgstr "Definiši podrazumijevanu mapu za preuzimanja"
-
-#~ msgid "Spellchecker"
-#~ msgstr "Provjera pravopisa"
-
-#~ msgid "Directory"
-#~ msgstr "Direktorij"
-
-#~ msgid "Note: Required restart."
-#~ msgstr "Napomena: Potrebno je ponovno pokretanje."
-
-#~ msgid "Behavior"
-#~ msgstr "Ponašanje"
-
-#~ msgid "Network"
-#~ msgstr "Mreža"
-
-#~ msgid "Description"
-#~ msgstr "Opis"
-
-#~ msgid "Work area notifications"
-#~ msgstr "Obavještenja u radnom prostoru"
-
-#~ msgid "Hide donation notification"
-#~ msgstr "Sakrij obavijest o donaciji"
-
-#~ msgid "0 MB"
-#~ msgstr "0 MB"
-
-#~ msgid "50 MB"
-#~ msgstr "50 MB"
-
-#~ msgid "100 MB"
-#~ msgstr "100 MB"
-
-#~ msgid "Disable GPU hardware acceleration"
-#~ msgstr "Onemogući hardversku akceleraciju GPU-a"
-
-#~ msgid "Run everything in a single process"
-#~ msgstr "Pokreni sve u jednom procesu"
-
-#~ msgid "SETTINGS"
-#~ msgstr "POSTAVKE"
-
-#~ msgid "TOOLS"
-#~ msgstr "ALATI"
-
-#~ msgid "Performance"
-#~ msgstr "Performanse"
-
-#~ msgid "HELP"
-#~ msgstr "POMOĆ"
-
-#~ msgid "Welcome to"
-#~ msgstr "Dobro došli na"
-
-#~ msgid "Learn more"
-#~ msgstr "Saznajte više"
-
-#~ msgid "Cache Behavior"
-#~ msgstr "Ponašanje keša"
-
-#~ msgid "QWebEngine Behavior"
-#~ msgstr "Ponašanje QWebEngine-a"
-
-#~ msgid "Automatically open PDFs and images"
-#~ msgstr "Automatski otvaraj PDF-ove i slike"
-
-#~ msgid ""
-#~ "Open completed PDF and image downloads with the system default "
-#~ "application."
-#~ msgstr ""
-#~ "Otvori završena preuzimanja PDF-ova i slika zadanom sistemskom "
-#~ "aplikacijom."
-
-#~ msgid "{site} wants to download multiple files."
-#~ msgstr "{site} želi preuzeti više datoteka."
-
-#~ msgid "Automatic download site permissions"
-#~ msgstr "Dozvole za automatska preuzimanja sa stranica"
-
-#~ msgid ""
-#~ "Clear remembered allow or block decisions for sites that request multiple "
-#~ "downloads."
-#~ msgstr ""
-#~ "Obriši zapamćene odluke dozvole ili blokiranja za stranice koje traže "
-#~ "više preuzimanja."
-
-#~ msgid "This site"
-#~ msgstr "Ova stranica"
+#: zapzap/features/browser/shell/unified_sidebar.py:61
+msgid "Lock WhatsApp"
+msgstr ""
+
+#: zapzap/features/browser/shell/unified_sidebar.py:265
+msgid "WhatsApp"
+msgstr ""
+
+#: zapzap/features/browser/shell/unified_sidebar.py:284
+msgid "Pin to the sidebar"
+msgstr ""
+
+#: zapzap/features/settings/pages/appearance/view.py:53
+msgid "Single-column sidebar"
+msgstr ""
+
+#: zapzap/features/settings/pages/appearance/view.py:55
+msgid ""
+"Show WhatsApp's Chats, Calls, Status and Communities in the ZapZap sidebar "
+"and hide WhatsApp's own column. If WhatsApp Web changes and a destination is "
+"not found, both columns stay visible."
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:43
+msgid "Chats"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:46
+msgid "Communities"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:47
+msgid "Channels"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:48
+msgid "Meta AI"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:49
+msgid "Media"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:50
+msgid "WhatsApp settings"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:51
+msgid "WhatsApp profile"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:112
+#, python-brace-format
+msgid "{label}: {count} unread"
+msgstr ""

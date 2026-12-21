@@ -4896,10 +4896,6 @@ msgstr "Telefon numarasıyla"
 msgid "Ctrl+M"
 msgstr "Ctrl+M"
 
-#: zapzap/ui/components/main_window.py:180
-msgid "Ctrl+Shift+/, Ctrl+?"
-msgstr "Ctrl+Shift+/, Ctrl+?"
-
 #: zapzap/ui/components/send_message_to_number_dialog.py:71
 #: zapzap/ui/components/send_message_to_number_dialog.py:122
 msgid "Send message to number"
@@ -5140,38 +5136,6 @@ msgstr "ZapZap {latest} kullanılabilir. Mevcut sürüm: {current}."
 msgid "Calls"
 msgstr "Aramalar"
 
-#: zapzap/features/settings/pages/performance_experimental/view.py:305
-msgid "Options for calls."
-msgstr "Aramalar için seçenekler."
-
-#: zapzap/features/settings/pages/performance_experimental/view.py:309
-msgid "Enable screen sharing"
-msgstr "Ekran paylaşımını etkinleştir"
-
-#: zapzap/features/settings/pages/performance_experimental/view.py:311
-msgid ""
-"Lets calls share your screen. Experimental; may cause rendering problems on "
-"some systems."
-msgstr ""
-"Aramalarda ekranınızı paylaşmanıza olanak tanır. Deneysel; bazı sistemlerde "
-"görüntüleme sorunlarına yol açabilir."
-
-#: zapzap/features/settings/pages/performance_experimental/controller.py:219
-msgid ""
-"Turns on screen capture in Qt WebEngine.\n"
-"On Linux it works only on Wayland, where ZapZap also starts\n"
-"with EGL_PLATFORM=surfaceless to avoid running out of memory\n"
-"when a call ends.\n"
-"\n"
-"Restart required."
-msgstr ""
-"Qt WebEngine'de ekran yakalamayı açar.\n"
-"Linux'ta yalnızca Wayland'de çalışır; orada ZapZap, bir arama\n"
-"bittiğinde belleğin tükenmesini önlemek için ayrıca\n"
-"EGL_PLATFORM=surfaceless ile başlar.\n"
-"\n"
-"Yeniden başlatma gerekli."
-
 #: zapzap/features/settings/pages/network_privacy/view.py:62
 msgid "Remember password"
 msgstr "Şifreyi hatırla"
@@ -5218,326 +5182,61 @@ msgstr ""
 "yalnızca Wayland altında çalışır. Değişiklikler ZapZap yeniden "
 "başlatıldıktan sonra uygulanır."
 
-#~ msgid ""
-#~ "Show only chat avatars at a fixed width. Resizing is unavailable while "
-#~ "enabled."
-#~ msgstr ""
-#~ "Yalnızca sohbet avatarlarını sabit genişlikte göster. "
-#~ "Etkinleştirildiğinde yeniden boyutlandırma kullanılamaz."
+#: zapzap/features/browser/shell/unified_sidebar.py:61
+msgid "Lock WhatsApp"
+msgstr "WhatsApp'ı kilitle"
 
-#~ msgid "Show a permanent floating panel for account monitoring."
-#~ msgstr "Hesap izleme için kalıcı bir kayan panel göster."
+#: zapzap/features/browser/shell/unified_sidebar.py:265
+msgid "WhatsApp"
+msgstr "WhatsApp"
 
-#~ msgid "No accounts yet"
-#~ msgstr "Henüz hesap yok"
+#: zapzap/features/browser/shell/unified_sidebar.py:284
+msgid "Pin to the sidebar"
+msgstr "Kenar çubuğuna sabitle"
 
-#~ msgid "Compact account navigation integrated into WhatsApp Web"
-#~ msgstr "WhatsApp Web'e entegre kompakt hesap gezinmesi"
+#: zapzap/features/settings/pages/appearance/view.py:53
+msgid "Single-column sidebar"
+msgstr "Tek sütunlu kenar çubuğu"
 
-#~ msgid "Monitoring"
-#~ msgstr "İzleme"
+#: zapzap/features/settings/pages/appearance/view.py:55
+msgid ""
+"Show WhatsApp's Chats, Calls, Status and Communities in the ZapZap sidebar "
+"and hide WhatsApp's own column. If WhatsApp Web changes and a destination is "
+"not found, both columns stay visible."
+msgstr ""
+"WhatsApp'ın Sohbetler, Aramalar, Durum ve Topluluklar bölümlerini ZapZap "
+"kenar çubuğunda gösterir ve WhatsApp'ın kendi sütununu gizler. WhatsApp Web "
+"değişir ve bir hedef bulunamazsa iki sütun da görünür kalır."
 
-#~ msgid "Integrated in WhatsApp"
-#~ msgstr "WhatsApp'ta tümleşik"
+#: zapzap/ui/components/browser_sidebar.py:43
+msgid "Chats"
+msgstr "Sohbetler"
 
-#~ msgid "Floating ZapZap button"
-#~ msgstr "Yüzen ZapZap düğmesi"
+#: zapzap/ui/components/browser_sidebar.py:46
+msgid "Communities"
+msgstr "Topluluklar"
 
-#~ msgid "Control how the Quick Access panel is displayed."
-#~ msgstr "Hızlı Erişim panelinin nasıl görüntüleneceğini belirleyin."
+#: zapzap/ui/components/browser_sidebar.py:47
+msgid "Channels"
+msgstr "Kanallar"
 
-#~ msgid "Enable Quick Access"
-#~ msgstr "Hızlı Erişimi etkinleştir"
+#: zapzap/ui/components/browser_sidebar.py:48
+msgid "Meta AI"
+msgstr "Meta AI"
 
-#~ msgid "Allows you to use the Quick Access panel."
-#~ msgstr "Hızlı Erişim panelini kullanmanızı sağlar."
+#: zapzap/ui/components/browser_sidebar.py:49
+msgid "Media"
+msgstr "Medya"
 
-#~ msgid "Display mode"
-#~ msgstr "Görüntüleme modu"
+#: zapzap/ui/components/browser_sidebar.py:50
+msgid "WhatsApp settings"
+msgstr "WhatsApp ayarları"
 
-#~ msgid "When needed"
-#~ msgstr "Gerektiğinde"
+#: zapzap/ui/components/browser_sidebar.py:51
+msgid "WhatsApp profile"
+msgstr "WhatsApp profili"
 
-#~ msgid "When ZapZap is hidden"
-#~ msgstr "ZapZap gizlendiğinde"
-
-#~ msgid "Always visible"
-#~ msgstr "Her zaman görünür"
-
-#~ msgid "Accounts and quick actions"
-#~ msgstr "Hesaplar ve hızlı işlemler"
-
-#~ msgid "Current account"
-#~ msgstr "Geçerli hesap"
-
+#: zapzap/ui/components/browser_sidebar.py:112
 #, python-brace-format
-#~ msgid "Unread messages: {count}"
-#~ msgstr "Okunmamış mesaj: {count}"
-
-#~ msgid "Search accounts..."
-#~ msgstr "Hesapları ara..."
-
-#~ msgid "Quick actions"
-#~ msgstr "Hızlı işlemler"
-
-#~ msgid "Show when hiding the sidebar"
-#~ msgstr "Kenar çubuğu gizlendiğinde göster"
-
-#~ msgid "Show Quick Access automatically when the sidebar is hidden."
-#~ msgstr "Kenar çubuğu gizlendiğinde Hızlı Erişimi otomatik olarak göster."
-
-#~ msgid "Run natively on Wayland"
-#~ msgstr "Wayland üzerinde yerel olarak çalıştırın"
-
-#~ msgid "Requires restart"
-#~ msgstr "Yeniden başlatma gerektirir"
-
-#~ msgid "Wayland changes require restart"
-#~ msgstr "Wayland değişiklikleri için yeniden başlatma gerekir"
-
-#~ msgid "Debugging"
-#~ msgstr "Hata ayıklama"
-
-#~ msgid "Diagnostics, logs, runtime information, and maintenance tools."
-#~ msgstr "Teşhisler, günlükler, çalışma zamanı bilgileri ve bakım araçları."
-
-#~ msgid "Diagnostics"
-#~ msgstr "Teşhisler"
-
-#~ msgid "Crash reports"
-#~ msgstr "Çökme raporları"
-
-#~ msgid "Logs and crash reports"
-#~ msgstr "Kayıtlar ve çökme raporları"
-
-#~ msgid "Manage files used to diagnose errors."
-#~ msgstr "Hataları teşhis etmek için kullanılan dosyaları yönetin."
-
-#~ msgid "Note: changing dictionaries may require restarting the browser "
-#~ msgstr ""
-#~ "Not: Sözlükleri değiştirmek tarayıcının yeniden başlatılmasını "
-#~ "gerektirebilir"
-
-#~ msgid "Unavailable"
-#~ msgstr "Kullanılamıyor"
-
-#~ msgid "Unapplied changes"
-#~ msgstr "Uygulanmamış değişiklikler"
-
-#~ msgid "Apply changes before changing scope?"
-#~ msgstr "Kapsamı değiştirmeden önce değişiklikleri uygula mı?"
-
-#~ msgid "You can apply or discard the changes made to this scope."
-#~ msgstr ""
-#~ "Bu kapsamda yapılan değişiklikleri uygulayabilir veya iptal edebilirsiniz."
-
-#~ msgid "Choose where these settings will be applied."
-#~ msgstr "Bu ayarların nerede uygulanacağını seçin."
-
-#~ msgid "Settings for this account override the all-accounts default."
-#~ msgstr "Bu hesap için ayarlar, tüm hesapların varsayılanını geçersiz kılar."
-
-#~ msgid "Reduces IP address exposure through WebRTC."
-#~ msgstr "WebRTC üzerinden IP adresi maruziyetini azaltır."
-
-#~ msgid "Global setting"
-#~ msgstr "Küresel ayar"
-
-#~ msgid "Donation"
-#~ msgstr "Bağış"
-
-#~ msgid "❤ Make a donation"
-#~ msgstr "❤ Bağış yapın"
-
-#~ msgid "Support the project"
-#~ msgstr "Projeyi destekle"
-
-#~ msgid "Help sustain ZapZap development."
-#~ msgstr "ZapZap gelişimini desteklemeye yardımcı olun."
-
-#~ msgid ""
-#~ "Invalid number! Please enter at least 9 digits, including the country "
-#~ "code."
-#~ msgstr "Geçersiz numara! Lütfen ülke kodu dahil en az 9 hane girin."
-
-#~ msgid "Disable"
-#~ msgstr "devre dışı bırak"
-
-#~ msgid "Confirm exclusion"
-#~ msgstr "Çıkarmayı onayla"
-
-#~ msgid "Are you sure you want to delete this item?"
-#~ msgstr "Bu öğeyi silmek istediğinizden emin misiniz?"
-
-#~ msgid "Keep running in the background"
-#~ msgstr "Arka planda çalışmaya devam et"
-
-#~ msgid "Hide the main window instead of quitting when it is closed."
-#~ msgstr "Kapatıldığında ana pencereyi kapatmak yerine gizle."
-
-#~ msgid "Confirm before closing the window"
-#~ msgstr "Pencereyi kapatmadan önce onayla"
-
-#~ msgid "Ask for confirmation before closing ZapZap."
-#~ msgstr "ZapZap kapatılmadan önce onay isteyin."
-
-#~ msgid ""
-#~ "No compiled dictionaries were found. You can configure dictionaries later "
-#~ "in Settings."
-#~ msgstr ""
-#~ "Derlenmiş sözlük bulunamadı. Sözlükleri daha sonra Ayarlar'da "
-#~ "yapılandırabilirsiniz."
-
-#~ msgid "Screen contents"
-#~ msgstr "Ekran içerikleri"
-
-#~ msgid "WebRTC shield"
-#~ msgstr "WebRTC kalkanı"
-
-#~ msgid "Reduce WebRTC IP exposure."
-#~ msgstr "WebRTC IP maruziyetini azalt."
-
-#~ msgid "Wayland window system"
-#~ msgstr "Wayland pencere sistemi"
-
-#~ msgid "Report issue"
-#~ msgstr "Sorun bildir"
-
-#~ msgid "Dialog"
-#~ msgstr "Diyalog"
-
-#~ msgid "Use Flatseal to change this mode of execution"
-#~ msgstr "Bu çalıştırma modunu değiştirmek için Flatseal kullanın"
-
-#~ msgid "General"
-#~ msgstr "Genel"
-
-#~ msgid "Click to generate new colors for the icon"
-#~ msgstr "Simgeye yeni renkler oluşturmak için tıkla"
-
-#~ msgid "Temporarily disable"
-#~ msgstr "Geçici olarak devre dışı bırak"
-
-#~ msgid "Silences the notifications"
-#~ msgstr "Bildirimleri sessize alır"
-
-#~ msgid "Delete permanently"
-#~ msgstr "Kalıcı olarak sil"
-
-#~ msgid "Enter the user name"
-#~ msgstr "Kullanıcı adı girin"
-
-#~ msgid "Style"
-#~ msgstr "Stil"
-
-#~ msgid "Adaptive"
-#~ msgstr "Adaptif"
-
-#~ msgid "Scale"
-#~ msgstr "Ölçeklendirme"
-
-#~ msgid "100 %"
-#~ msgstr "100 %"
-
-#~ msgid "125 %"
-#~ msgstr "125 %"
-
-#~ msgid "150 %"
-#~ msgstr "150 %"
-
-#~ msgid "175 %"
-#~ msgstr "175 %"
-
-#~ msgid "200 %"
-#~ msgstr "200 %"
-
-#~ msgid "Note: The change of scale will only have effect until restarting."
-#~ msgstr ""
-#~ "Not: Ölçeklendirmede yapılan değişiklik yalnızca yeniden başlatmaya kadar "
-#~ "geçerli olacaktır."
-
-#~ msgid "Download Directory"
-#~ msgstr "İndirme Dizini"
-
-#~ msgid "Set new folder for downloads"
-#~ msgstr "İndirilenler için yeni klasör belirle"
-
-#~ msgid "Define default folder for downloads"
-#~ msgstr "İndirilenler için yeni klasör tanımla"
-
-#~ msgid "Spellchecker"
-#~ msgstr "Yazım denetimi"
-
-#~ msgid "Directory"
-#~ msgstr "Dizin"
-
-#~ msgid "Note: Required restart."
-#~ msgstr "Not: Yeniden başlatma gerekli"
-
-#~ msgid "Behavior"
-#~ msgstr "Davranış"
-
-#~ msgid "Network"
-#~ msgstr "Ağ"
-
-#~ msgid "Description"
-#~ msgstr "Açıklama"
-
-#~ msgid "Work area notifications"
-#~ msgstr "Çalışma alanı bildirimleri"
-
-#~ msgid "Hide donation notification"
-#~ msgstr "Bağış bildirimini gizle"
-
-#~ msgid "Disable GPU hardware acceleration"
-#~ msgstr "GPU donanım hızlandırmasını devre dışı bırak"
-
-#~ msgid "Run everything in a single process"
-#~ msgstr "Her şeyi tek işlemde çalıştır"
-
-#~ msgid "SETTINGS"
-#~ msgstr "AYARLAR"
-
-#~ msgid "TOOLS"
-#~ msgstr "ARAÇLAR"
-
-#~ msgid "Performance"
-#~ msgstr "Performans"
-
-#~ msgid "HELP"
-#~ msgstr "YARDIM"
-
-#~ msgid "Learn more"
-#~ msgstr "Daha fazla bilgi"
-
-#~ msgid "Cache Behavior"
-#~ msgstr "Önbellek Davranışı"
-
-#~ msgid "QWebEngine Behavior"
-#~ msgstr "QWebEngine Davranışı"
-
-#~ msgid "Automatically open PDFs and images"
-#~ msgstr "PDF'leri ve görselleri otomatik aç"
-
-#~ msgid ""
-#~ "Open completed PDF and image downloads with the system default "
-#~ "application."
-#~ msgstr ""
-#~ "Tamamlanan PDF ve görsel indirmelerini sistemin varsayılan uygulamasıyla "
-#~ "aç."
-
-#~ msgid "{site} wants to download multiple files."
-#~ msgstr "{site} birden fazla dosya indirmek istiyor."
-
-#~ msgid "Automatic download site permissions"
-#~ msgstr "Otomatik indirme site izinleri"
-
-#~ msgid ""
-#~ "Clear remembered allow or block decisions for sites that request multiple "
-#~ "downloads."
-#~ msgstr ""
-#~ "Birden fazla indirme isteyen siteler için hatırlanan izin verme veya "
-#~ "engelleme kararlarını temizle."
-
-#~ msgid "This site"
-#~ msgstr "Bu site"
+msgid "{label}: {count} unread"
+msgstr "{label}: {count} okunmamış"

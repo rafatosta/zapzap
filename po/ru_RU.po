@@ -4876,10 +4876,6 @@ msgstr "По номеру телефона"
 msgid "Ctrl+M"
 msgstr "Ctrl+M"
 
-#: zapzap/ui/components/main_window.py:180
-msgid "Ctrl+Shift+/, Ctrl+?"
-msgstr "Ctrl+Shift+/, Ctrl+?"
-
 #: zapzap/ui/components/send_message_to_number_dialog.py:71
 #: zapzap/ui/components/send_message_to_number_dialog.py:122
 msgid "Send message to number"
@@ -5127,30 +5123,6 @@ msgstr ""
 msgid "Calls"
 msgstr ""
 
-#: zapzap/features/settings/pages/performance_experimental/view.py:305
-msgid "Options for calls."
-msgstr ""
-
-#: zapzap/features/settings/pages/performance_experimental/view.py:309
-msgid "Enable screen sharing"
-msgstr ""
-
-#: zapzap/features/settings/pages/performance_experimental/view.py:311
-msgid ""
-"Lets calls share your screen. Experimental; may cause rendering problems on "
-"some systems."
-msgstr ""
-
-#: zapzap/features/settings/pages/performance_experimental/controller.py:219
-msgid ""
-"Turns on screen capture in Qt WebEngine.\n"
-"On Linux it works only on Wayland, where ZapZap also starts\n"
-"with EGL_PLATFORM=surfaceless to avoid running out of memory\n"
-"when a call ends.\n"
-"\n"
-"Restart required."
-msgstr ""
-
 #: zapzap/features/settings/pages/network_privacy/view.py:62
 msgid "Remember password"
 msgstr ""
@@ -5184,312 +5156,64 @@ msgid ""
 "Linux it works only under Wayland. Changes apply after restarting ZapZap."
 msgstr ""
 
-#, fuzzy
-#~ msgid "No accounts yet"
-#~ msgstr "Новый аккаунт"
-
-#, fuzzy
-#~ msgid "Compact account navigation integrated into WhatsApp Web"
-#~ msgstr "Показать навигацию по аккаунту в оболочке браузера."
-
-#, fuzzy
-#~ msgid "Always visible"
-#~ msgstr "Всегда разрешать"
-
-#, fuzzy
-#~ msgid "Accounts and quick actions"
-#~ msgstr "Действия с учётной записью"
-
-#, fuzzy
-#~ msgid "Current account"
-#~ msgstr "Текущая учетная запись: {}"
-
-#, fuzzy, python-brace-format
-#~ msgid "Unread messages: {count}"
-#~ msgstr "Счетчик непрочитанного"
-
 #: zapzap/features/browser/web/web_view.py:636
 msgid ""
 "ZapZap cannot read files from this folder. Use WhatsApp's attach button, or "
 "allow access to the folder in Flatpak permissions."
 msgstr ""
 
-#~ msgid "Search accounts..."
-#~ msgstr "Поиск аккаунтов..."
-
-#~ msgid "Quick actions"
-#~ msgstr "Быстрые действия"
-
-#, fuzzy
-#~ msgid "Show when hiding the sidebar"
-#~ msgstr "Показать боковую панель"
-
-#~ msgid "Run natively on Wayland"
-#~ msgstr "Запускать нативно на Wayland"
-
-#~ msgid "Requires restart"
-#~ msgstr "Требуется перезапуск"
-
-#~ msgid "Wayland changes require restart"
-#~ msgstr "Изменения Wayland требуют перезапуска"
-
-#~ msgid "Debugging"
-#~ msgstr "Отладка"
-
-#~ msgid "Diagnostics, logs, runtime information, and maintenance tools."
-#~ msgstr ""
-#~ "Диагностика, журналы, информация о работе и инструменты обслуживания."
-
-#~ msgid "Diagnostics"
-#~ msgstr "Диагностика"
-
-#~ msgid "Crash reports"
-#~ msgstr "Отчеты о сбоях"
-
-#~ msgid "Logs and crash reports"
-#~ msgstr "Журналы и отчеты о сбоях"
-
-#~ msgid "Manage files used to diagnose errors."
-#~ msgstr "Управление файлами, используемыми для диагностики ошибок."
-
-#~ msgid "Note: changing dictionaries may require restarting the browser "
-#~ msgstr "Примечание: смена словарей может потребовать перезапуска браузера"
-
-#~ msgid "Unavailable"
-#~ msgstr "Недоступно"
-
-#~ msgid "Unapplied changes"
-#~ msgstr "Неприменённые изменения"
-
-#~ msgid "Apply changes before changing scope?"
-#~ msgstr "Применить изменения перед изменением области?"
-
-#~ msgid "You can apply or discard the changes made to this scope."
-#~ msgstr ""
-#~ "Вы можете применить или отменить внесённые изменения в этой области."
-
-#~ msgid "Choose where these settings will be applied."
-#~ msgstr "Выберите, где эти настройки будут применены."
-
-#~ msgid "Settings for this account override the all-accounts default."
-#~ msgstr ""
-#~ "Настройки для этой учетной записи превосходят настройки по умолчанию для "
-#~ "всех учетных записей."
-
-#~ msgid "Reduces IP address exposure through WebRTC."
-#~ msgstr "Сокращает раскрытие IP-адреса через WebRTC."
-
-#~ msgid "Global setting"
-#~ msgstr "Глобальная настройка"
-
-#~ msgid "Donation"
-#~ msgstr "Пожертвования"
-
-#~ msgid "❤ Make a donation"
-#~ msgstr "❤ Сделать пожертвование"
-
-#~ msgid "Support the project"
-#~ msgstr "Поддержать проект"
-
-#~ msgid "Help sustain ZapZap development."
-#~ msgstr "Помогите поддерживать разработку ZapZap."
-
-#~ msgid ""
-#~ "Invalid number! Please enter at least 9 digits, including the country "
-#~ "code."
-#~ msgstr ""
-#~ "Недопустимый номер! Пожалуйста, введите не менее 9 цифр, включая код "
-#~ "страны."
-
-#~ msgid "Disable"
-#~ msgstr "Отключить"
-
-#~ msgid "Confirm exclusion"
-#~ msgstr "Подтвердить исключение"
-
-#~ msgid "Are you sure you want to delete this item?"
-#~ msgstr "Вы уверены, что хотите удалить этот элемент?"
-
-#~ msgid "Keep running in the background"
-#~ msgstr "Продолжать работу в фоновом режиме"
-
-#~ msgid "Hide the main window instead of quitting when it is closed."
-#~ msgstr "Скрывать главное окно вместо выхода при его закрытии."
-
-#~ msgid "Confirm before closing the window"
-#~ msgstr "Подтверждать перед закрытием окна"
-
-#~ msgid "Ask for confirmation before closing ZapZap."
-#~ msgstr "Запрашивать подтверждение перед закрытием ZapZap."
-
-#~ msgid ""
-#~ "No compiled dictionaries were found. You can configure dictionaries later "
-#~ "in Settings."
-#~ msgstr ""
-#~ "Не найдено скомпилированных словарей. Вы можете настроить словари позже в "
-#~ "Настройках."
-
-#~ msgid "Screen contents"
-#~ msgstr "Содержимое экрана"
-
-#~ msgid "WebRTC shield"
-#~ msgstr "Щит WebRTC"
-
-#~ msgid "Reduce WebRTC IP exposure."
-#~ msgstr "Сократить раскрытие IP через WebRTC."
-
-#~ msgid "Don't use a platform-native file dialog"
-#~ msgstr "Не использовать нативное диалоговое окно для файлов"
-
-#~ msgid "Wayland window system"
-#~ msgstr "Оконная система Wayland"
-
-#~ msgid "Report issue"
-#~ msgstr "Сообщить о проблеме"
-
-#~ msgid "Dialog"
-#~ msgstr "Диалог"
-
-#~ msgid "Use Flatseal to change this mode of execution"
-#~ msgstr "Используйте Flatseal, чтобы изменить этот способ выполнения"
-
-#~ msgid "General"
-#~ msgstr "Общие сведения"
-
-#~ msgid "Click to generate new colors for the icon"
-#~ msgstr "Нажмите, чтобы создать новые цвета для иконки"
-
-#~ msgid "Temporarily disable"
-#~ msgstr "Временно отключить"
-
-#~ msgid "Silences the notifications"
-#~ msgstr "Отключить уведомления"
-
-#~ msgid "Delete permanently"
-#~ msgstr "Удалить окончательно"
-
-#~ msgid "Enter the user name"
-#~ msgstr "Введите имя пользователя"
-
-#~ msgid "Style"
-#~ msgstr "Стиль"
-
-#~ msgid "Adaptive"
-#~ msgstr "Адаптивный"
-
-#~ msgid "Scale"
-#~ msgstr "Масштаб"
-
-#~ msgid "100 %"
-#~ msgstr "100 %"
-
-#~ msgid "125 %"
-#~ msgstr "125 %"
-
-#~ msgid "150 %"
-#~ msgstr "150 %"
-
-#~ msgid "175 %"
-#~ msgstr "175 %"
-
-#~ msgid "200 %"
-#~ msgstr "200 %"
-
-#~ msgid "Note: The change of scale will only have effect until restarting."
-#~ msgstr ""
-#~ "Примечание: Изменение масштаба будет действовать только до перезапуска."
-
-#~ msgid "Download Directory"
-#~ msgstr "Каталог загрузки"
-
-#~ msgid "Set new folder for downloads"
-#~ msgstr "Установить новую папку для загрузок"
-
-#~ msgid "Define default folder for downloads"
-#~ msgstr "Определите папку по умолчанию для загрузок"
-
-#~ msgid "Spellchecker"
-#~ msgstr "Проверка орфографии"
-
-#~ msgid "Directory"
-#~ msgstr "Каталог"
-
-#~ msgid "Note: Required restart."
-#~ msgstr "Примечание: Требуется перезапуск."
-
-#~ msgid "Behavior"
-#~ msgstr "Поведение"
-
-#~ msgid "Network"
-#~ msgstr "Сетевые настройки"
-
-#~ msgid "Description"
-#~ msgstr "Описание"
-
-#~ msgid "Work area notifications"
-#~ msgstr "Уведомления в рабочей области"
-
-#~ msgid "0 MB"
-#~ msgstr "0 МБ"
-
-#~ msgid "50 MB"
-#~ msgstr "50 МБ"
-
-#~ msgid "100 MB"
-#~ msgstr "100 МБ"
-
-#~ msgid "Disable GPU hardware acceleration"
-#~ msgstr "Отключить аппаратное ускорение GPU"
-
-#~ msgid "Run everything in a single process"
-#~ msgstr "Запускать все в одном процессе"
-
-#~ msgid "SETTINGS"
-#~ msgstr "НАСТРОЙКИ"
-
-#~ msgid "TOOLS"
-#~ msgstr "ИНСТРУМЕНТЫ"
-
-#~ msgid "Performance"
-#~ msgstr "Производительность"
-
-#~ msgid "HELP"
-#~ msgstr "СПРАВКА"
-
-#~ msgid "Welcome to"
-#~ msgstr "Добро пожаловать в"
-
-#~ msgid "Learn more"
-#~ msgstr "Изучить больше"
-
-#~ msgid "Cache Behavior"
-#~ msgstr "Поведение кэша"
-
-#~ msgid "QWebEngine Behavior"
-#~ msgstr "Поведение QWebEngine"
-
-#~ msgid "Automatically open PDFs and images"
-#~ msgstr "Автоматически открывать PDF и изображения"
-
-#~ msgid ""
-#~ "Open completed PDF and image downloads with the system default "
-#~ "application."
-#~ msgstr ""
-#~ "Открывать завершённые загрузки PDF и изображений в приложении системы по "
-#~ "умолчанию."
-
-#~ msgid "{site} wants to download multiple files."
-#~ msgstr "{site} хочет скачать несколько файлов."
-
-#~ msgid "Automatic download site permissions"
-#~ msgstr "Разрешения сайтов на автоматические загрузки"
-
-#~ msgid ""
-#~ "Clear remembered allow or block decisions for sites that request multiple "
-#~ "downloads."
-#~ msgstr ""
-#~ "Очистить сохранённые решения о разрешении или блокировке сайтов, "
-#~ "запрашивающих несколько загрузок."
-
-#~ msgid "This site"
-#~ msgstr "Этот сайт"
+#: zapzap/features/browser/shell/unified_sidebar.py:61
+msgid "Lock WhatsApp"
+msgstr ""
+
+#: zapzap/features/browser/shell/unified_sidebar.py:265
+msgid "WhatsApp"
+msgstr ""
+
+#: zapzap/features/browser/shell/unified_sidebar.py:284
+msgid "Pin to the sidebar"
+msgstr ""
+
+#: zapzap/features/settings/pages/appearance/view.py:53
+msgid "Single-column sidebar"
+msgstr ""
+
+#: zapzap/features/settings/pages/appearance/view.py:55
+msgid ""
+"Show WhatsApp's Chats, Calls, Status and Communities in the ZapZap sidebar "
+"and hide WhatsApp's own column. If WhatsApp Web changes and a destination is "
+"not found, both columns stay visible."
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:43
+msgid "Chats"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:46
+msgid "Communities"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:47
+msgid "Channels"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:48
+msgid "Meta AI"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:49
+msgid "Media"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:50
+msgid "WhatsApp settings"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:51
+msgid "WhatsApp profile"
+msgstr ""
+
+#: zapzap/ui/components/browser_sidebar.py:112
+#, python-brace-format
+msgid "{label}: {count} unread"
+msgstr ""

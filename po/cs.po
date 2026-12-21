@@ -4553,10 +4553,6 @@ msgstr "Podle telefonního čísla"
 msgid "Ctrl+M"
 msgstr "Ctrl+M"
 
-#: zapzap/ui/components/main_window.py:180
-msgid "Ctrl+Shift+/, Ctrl+?"
-msgstr "Ctrl+Shift+/, Ctrl+?"
-
 #: zapzap/ui/components/send_message_to_number_dialog.py:71
 #: zapzap/ui/components/send_message_to_number_dialog.py:122
 msgid "Send message to number"
@@ -4844,3 +4840,112 @@ msgstr "Režim jednoho procesu podporuje pouze jeden účet. Chcete-li přidat d
 #: zapzap/features/settings/pages/notifications/view.py:78
 msgid "Silence WhatsApp's message tone while the desktop's Do Not Disturb mode is on."
 msgstr "Ztlumit zvuk upozornění na zprávy WhatsApp, když je na počítači zapnutý režim Nerušit."
+
+#: zapzap/app/proxy_password_prompt.py:15
+msgid "Enter proxy password"
+msgstr "Zadejte heslo k proxy"
+
+#: zapzap/app/proxy_password_prompt.py:17
+#, python-brace-format
+msgid "Enter the proxy password for {user} on {server}."
+msgstr "Zadejte heslo k proxy pro {user} na {server}."
+
+#: zapzap/app/proxy_password_prompt.py:23
+msgid "Skip"
+msgstr "Přeskočit"
+
+#: zapzap/features/browser/shell/unified_sidebar.py:61
+msgid "Lock WhatsApp"
+msgstr "Zamknout WhatsApp"
+
+#: zapzap/features/browser/shell/unified_sidebar.py:265
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#: zapzap/features/browser/shell/unified_sidebar.py:284
+msgid "Pin to the sidebar"
+msgstr "Připnout na postranní panel"
+
+#: zapzap/features/browser/web/web_view.py:590
+msgid ""
+"ZapZap cannot read files from this folder. Use WhatsApp's attach button, or "
+"allow access to the folder in Flatpak permissions."
+msgstr ""
+"ZapZap nemůže číst soubory z této složky. Použijte tlačítko pro přiložení ve "
+"WhatsAppu nebo povolte přístup ke složce v oprávněních Flatpaku."
+
+#: zapzap/features/browser/web/web_view.py:741
+msgid ""
+"The proxy refused the user and password. Check them in Settings, then reload "
+"the page."
+msgstr ""
+"Proxy odmítla uživatele a heslo. Zkontrolujte je v Nastavení a poté stránku "
+"znovu načtěte."
+
+#: zapzap/features/settings/pages/appearance/view.py:53
+msgid "Single-column sidebar"
+msgstr "Jednosloupcový postranní panel"
+
+#: zapzap/features/settings/pages/appearance/view.py:55
+msgid ""
+"Show WhatsApp's Chats, Calls, Status and Communities in the ZapZap sidebar "
+"and hide WhatsApp's own column. If WhatsApp Web changes and a destination is "
+"not found, both columns stay visible."
+msgstr ""
+"Zobrazí Chaty, Hovory, Status a Komunity WhatsAppu v postranním panelu "
+"ZapZap a skryje vlastní sloupec WhatsAppu. Pokud se WhatsApp Web změní a "
+"některý cíl nebude nalezen, zůstanou viditelné oba sloupce."
+
+#: zapzap/features/settings/pages/network_privacy/view.py:62
+msgid "Remember password"
+msgstr "Zapamatovat heslo"
+
+#: zapzap/features/settings/pages/network_privacy/view.py:63
+msgid "Save the password so ZapZap does not ask for it at startup."
+msgstr "Uložit heslo, aby se ZapZap při spuštění neptal."
+
+#: zapzap/features/settings/pages/permissions/view.py:118
+msgid ""
+"Experimental. With both switches off, calls cannot share the screen. On "
+"Linux it works only under Wayland. Changes apply after restarting ZapZap."
+msgstr ""
+"Experimentální. Když jsou oba přepínače vypnuté, hovory nemohou sdílet "
+"obrazovku. V Linuxu funguje jen pod Waylandem. Změny se projeví po restartu "
+"ZapZap."
+
+#: zapzap/ui/components/browser_sidebar.py:43
+msgid "Chats"
+msgstr "Chaty"
+
+#: zapzap/ui/components/browser_sidebar.py:44
+msgid "Calls"
+msgstr "Hovory"
+
+#: zapzap/ui/components/browser_sidebar.py:46
+msgid "Communities"
+msgstr "Komunity"
+
+#: zapzap/ui/components/browser_sidebar.py:47
+msgid "Channels"
+msgstr "Kanály"
+
+#: zapzap/ui/components/browser_sidebar.py:48
+msgid "Meta AI"
+msgstr "Meta AI"
+
+#: zapzap/ui/components/browser_sidebar.py:49
+msgid "Media"
+msgstr "Média"
+
+#: zapzap/ui/components/browser_sidebar.py:50
+msgid "WhatsApp settings"
+msgstr "Nastavení WhatsAppu"
+
+#: zapzap/ui/components/browser_sidebar.py:51
+msgid "WhatsApp profile"
+msgstr "Profil WhatsAppu"
+
+#: zapzap/ui/components/browser_sidebar.py:112
+#, python-brace-format
+msgid "{label}: {count} unread"
+msgstr "{label}: {count} nepřečtených"

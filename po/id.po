@@ -4573,10 +4573,6 @@ msgstr "Lewat nomor telepon"
 msgid "Ctrl+M"
 msgstr "Ctrl+M"
 
-#: zapzap/ui/components/main_window.py:180
-msgid "Ctrl+Shift+/, Ctrl+?"
-msgstr "Ctrl+Shift+/, Ctrl+?"
-
 #: zapzap/ui/components/send_message_to_number_dialog.py:71
 #: zapzap/ui/components/send_message_to_number_dialog.py:122
 msgid "Send message to number"
@@ -4810,3 +4806,112 @@ msgstr "Dirilis pada {date}"
 #, python-brace-format
 msgid "ZapZap {latest} is available. Current version: {current}."
 msgstr "ZapZap {latest} tersedia. Versi saat ini: {current}."
+
+#: zapzap/app/proxy_password_prompt.py:15
+msgid "Enter proxy password"
+msgstr "Masukkan kata sandi proxy"
+
+#: zapzap/app/proxy_password_prompt.py:17
+#, python-brace-format
+msgid "Enter the proxy password for {user} on {server}."
+msgstr "Masukkan kata sandi proxy untuk {user} di {server}."
+
+#: zapzap/app/proxy_password_prompt.py:23
+msgid "Skip"
+msgstr "Lewati"
+
+#: zapzap/features/browser/shell/unified_sidebar.py:61
+msgid "Lock WhatsApp"
+msgstr "Kunci WhatsApp"
+
+#: zapzap/features/browser/shell/unified_sidebar.py:265
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+#: zapzap/features/browser/shell/unified_sidebar.py:284
+msgid "Pin to the sidebar"
+msgstr "Sematkan ke bilah samping"
+
+#: zapzap/features/browser/web/web_view.py:590
+msgid ""
+"ZapZap cannot read files from this folder. Use WhatsApp's attach button, or "
+"allow access to the folder in Flatpak permissions."
+msgstr ""
+"ZapZap tidak dapat membaca file dari folder ini. Gunakan tombol lampiran "
+"WhatsApp, atau izinkan akses ke folder di izin Flatpak."
+
+#: zapzap/features/browser/web/web_view.py:741
+msgid ""
+"The proxy refused the user and password. Check them in Settings, then reload "
+"the page."
+msgstr ""
+"Proxy menolak pengguna dan kata sandi. Periksa di Pengaturan, lalu muat "
+"ulang halaman."
+
+#: zapzap/features/settings/pages/appearance/view.py:53
+msgid "Single-column sidebar"
+msgstr "Bilah samping satu kolom"
+
+#: zapzap/features/settings/pages/appearance/view.py:55
+msgid ""
+"Show WhatsApp's Chats, Calls, Status and Communities in the ZapZap sidebar "
+"and hide WhatsApp's own column. If WhatsApp Web changes and a destination is "
+"not found, both columns stay visible."
+msgstr ""
+"Menampilkan Chat, Panggilan, Status, dan Komunitas WhatsApp di bilah samping "
+"ZapZap dan menyembunyikan kolom WhatsApp sendiri. Jika WhatsApp Web berubah "
+"dan suatu tujuan tidak ditemukan, kedua kolom tetap terlihat."
+
+#: zapzap/features/settings/pages/network_privacy/view.py:62
+msgid "Remember password"
+msgstr "Ingat kata sandi"
+
+#: zapzap/features/settings/pages/network_privacy/view.py:63
+msgid "Save the password so ZapZap does not ask for it at startup."
+msgstr "Simpan kata sandi agar ZapZap tidak memintanya saat dimulai."
+
+#: zapzap/features/settings/pages/permissions/view.py:118
+msgid ""
+"Experimental. With both switches off, calls cannot share the screen. On "
+"Linux it works only under Wayland. Changes apply after restarting ZapZap."
+msgstr ""
+"Eksperimental. Jika kedua sakelar mati, panggilan tidak dapat membagikan "
+"layar. Di Linux hanya berfungsi di Wayland. Perubahan berlaku setelah ZapZap "
+"dimulai ulang."
+
+#: zapzap/ui/components/browser_sidebar.py:43
+msgid "Chats"
+msgstr "Chat"
+
+#: zapzap/ui/components/browser_sidebar.py:44
+msgid "Calls"
+msgstr "Panggilan"
+
+#: zapzap/ui/components/browser_sidebar.py:46
+msgid "Communities"
+msgstr "Komunitas"
+
+#: zapzap/ui/components/browser_sidebar.py:47
+msgid "Channels"
+msgstr "Saluran"
+
+#: zapzap/ui/components/browser_sidebar.py:48
+msgid "Meta AI"
+msgstr "Meta AI"
+
+#: zapzap/ui/components/browser_sidebar.py:49
+msgid "Media"
+msgstr "Media"
+
+#: zapzap/ui/components/browser_sidebar.py:50
+msgid "WhatsApp settings"
+msgstr "Setelan WhatsApp"
+
+#: zapzap/ui/components/browser_sidebar.py:51
+msgid "WhatsApp profile"
+msgstr "Profil WhatsApp"
+
+#: zapzap/ui/components/browser_sidebar.py:112
+#, python-brace-format
+msgid "{label}: {count} unread"
+msgstr "{label}: {count} belum dibaca"

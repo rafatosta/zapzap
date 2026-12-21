@@ -4946,10 +4946,6 @@ msgstr "Por número de telefone"
 msgid "Ctrl+M"
 msgstr "Ctrl+M"
 
-#: zapzap/ui/components/main_window.py:180
-msgid "Ctrl+Shift+/, Ctrl+?"
-msgstr "Ctrl+Shift+/, Ctrl+?"
-
 #: zapzap/ui/components/send_message_to_number_dialog.py:71
 #: zapzap/ui/components/send_message_to_number_dialog.py:122
 msgid "Send message to number"
@@ -5198,58 +5194,36 @@ msgstr "O ZapZap {latest} está disponível. Versão atual: {current}."
 
 #: zapzap/features/settings/pages/network_privacy/view.py:62
 msgid "Remember password"
-msgstr ""
+msgstr "Lembrar palavra-passe"
 
 #: zapzap/features/settings/pages/network_privacy/view.py:63
 msgid "Save the password so ZapZap does not ask for it at startup."
-msgstr ""
+msgstr "Guardar a palavra-passe para o ZapZap não a pedir ao iniciar."
 
 #: zapzap/app/proxy_password_prompt.py:15
 msgid "Enter proxy password"
-msgstr ""
+msgstr "Introduzir a palavra-passe do proxy"
 
 #: zapzap/app/proxy_password_prompt.py:17
 #, python-brace-format
 msgid "Enter the proxy password for {user} on {server}."
-msgstr ""
+msgstr "Introduza a palavra-passe do proxy para {user} em {server}."
 
 #: zapzap/app/proxy_password_prompt.py:23
 msgid "Skip"
-msgstr ""
+msgstr "Ignorar"
 
 #: zapzap/features/browser/web/web_view.py:636
 msgid ""
 "ZapZap cannot read files from this folder. Use WhatsApp's attach button, or "
 "allow access to the folder in Flatpak permissions."
 msgstr ""
+"O ZapZap não consegue ler ficheiros desta pasta. Use o botão de anexar do "
+"WhatsApp ou permita o acesso à pasta nas permissões do Flatpak."
 
 #: zapzap/features/settings/pages/performance_experimental/view.py:304
 msgid "Calls"
-msgstr ""
-
-#: zapzap/features/settings/pages/performance_experimental/view.py:305
-msgid "Options for calls."
-msgstr ""
-
-#: zapzap/features/settings/pages/performance_experimental/view.py:309
-msgid "Enable screen sharing"
-msgstr ""
-
-#: zapzap/features/settings/pages/performance_experimental/view.py:311
-msgid ""
-"Lets calls share your screen. Experimental; may cause rendering problems on "
-"some systems."
-msgstr ""
-
-#: zapzap/features/settings/pages/performance_experimental/controller.py:219
-msgid ""
-"Turns on screen capture in Qt WebEngine.\n"
-"On Linux it works only on Wayland, where ZapZap also starts\n"
-"with EGL_PLATFORM=surfaceless to avoid running out of memory\n"
-"when a call ends.\n"
-"\n"
-"Restart required."
-msgstr ""
+msgstr "Chamadas"
 
 #: zapzap/features/browser/web/web_view.py:741
 msgid ""
@@ -5264,476 +5238,65 @@ msgid ""
 "Experimental. With both switches off, calls cannot share the screen. On "
 "Linux it works only under Wayland. Changes apply after restarting ZapZap."
 msgstr ""
+"Experimental. Com os dois interruptores desligados, as chamadas não podem "
+"partilhar o ecrã. No Linux só funciona em Wayland. As alterações aplicam-se "
+"depois de reiniciar o ZapZap."
 
-#~ msgid ""
-#~ "Show only chat avatars at a fixed width. Resizing is unavailable while "
-#~ "enabled."
-#~ msgstr ""
-#~ "Mostre apenas os avatares das conversas com largura fixa. O "
-#~ "redimensionamento fica indisponível enquanto ativado."
+#: zapzap/features/browser/shell/unified_sidebar.py:61
+msgid "Lock WhatsApp"
+msgstr "Bloquear o WhatsApp"
 
-#, fuzzy
-#~ msgid "No accounts yet"
-#~ msgstr "Nova conta"
+#: zapzap/features/browser/shell/unified_sidebar.py:265
+msgid "WhatsApp"
+msgstr "WhatsApp"
 
-#, fuzzy
-#~ msgid "Compact account navigation integrated into WhatsApp Web"
-#~ msgstr "Mostrar navegação da conta na interface do navegador."
+#: zapzap/features/browser/shell/unified_sidebar.py:284
+msgid "Pin to the sidebar"
+msgstr "Afixar na barra lateral"
 
-#~ msgid "Floating ZapZap button"
-#~ msgstr "Botão flutuante do ZapZap"
+#: zapzap/features/settings/pages/appearance/view.py:53
+msgid "Single-column sidebar"
+msgstr "Barra lateral de coluna única"
 
-#~ msgid "Control how the Quick Access panel is displayed."
-#~ msgstr "Controle como o painel de acesso rápido é apresentado."
+#: zapzap/features/settings/pages/appearance/view.py:55
+msgid ""
+"Show WhatsApp's Chats, Calls, Status and Communities in the ZapZap sidebar "
+"and hide WhatsApp's own column. If WhatsApp Web changes and a destination is "
+"not found, both columns stay visible."
+msgstr ""
+"Mostra as Conversas, Chamadas, Estado e Comunidades do WhatsApp na barra "
+"lateral do ZapZap e oculta a coluna do próprio WhatsApp. Se o WhatsApp Web "
+"mudar e um destino não for encontrado, as duas colunas continuam visíveis."
 
-#~ msgid "Enable Quick Access"
-#~ msgstr "Ativar o acesso rápido"
+#: zapzap/ui/components/browser_sidebar.py:43
+msgid "Chats"
+msgstr "Conversas"
 
-#~ msgid "Allows you to use the Quick Access panel."
-#~ msgstr "Permite utilizar o painel de acesso rápido."
+#: zapzap/ui/components/browser_sidebar.py:46
+msgid "Communities"
+msgstr "Comunidades"
 
-#~ msgid "Display mode"
-#~ msgstr "Modo de exibição"
+#: zapzap/ui/components/browser_sidebar.py:47
+msgid "Channels"
+msgstr "Canais"
 
-#~ msgid "When needed"
-#~ msgstr "Quando necessário"
+#: zapzap/ui/components/browser_sidebar.py:48
+msgid "Meta AI"
+msgstr "Meta AI"
 
-#~ msgid "When ZapZap is hidden"
-#~ msgstr "Quando o ZapZap estiver oculto"
+#: zapzap/ui/components/browser_sidebar.py:49
+msgid "Media"
+msgstr "Multimédia"
 
-#~ msgid "Always visible"
-#~ msgstr "Sempre visível"
+#: zapzap/ui/components/browser_sidebar.py:50
+msgid "WhatsApp settings"
+msgstr "Definições do WhatsApp"
 
-#, fuzzy
-#~ msgid "Accounts and quick actions"
-#~ msgstr "Ações da conta"
+#: zapzap/ui/components/browser_sidebar.py:51
+msgid "WhatsApp profile"
+msgstr "Perfil do WhatsApp"
 
-#, fuzzy
-#~ msgid "Current account"
-#~ msgstr "Conta atual: {}"
-
-#, fuzzy, python-brace-format
-#~ msgid "Unread messages: {count}"
-#~ msgstr "Contador de não lidos"
-
-#~ msgid "Search accounts..."
-#~ msgstr "Pesquisar contas..."
-
-#~ msgid "Quick actions"
-#~ msgstr "Ações rápidas"
-
-#~ msgid "Close WhatsApp window?"
-#~ msgstr "Fechar a janela do WhatsApp?"
-
-#~ msgid ""
-#~ "Closing this window may not end an active call. To ensure the call ends, use WhatsApp's End call button before closing.\n"
-#~ "\n"
-#~ "Close the window anyway?"
-#~ msgstr ""
-#~ "Fechar esta janela poderá não terminar uma chamada ativa. Para garantir que a chamada termina, utilize o botão Terminar chamada do WhatsApp antes de fechar.\n"
-#~ "\n"
-#~ "Fechar a janela mesmo assim?"
-
-#~ msgid "Run natively on Wayland"
-#~ msgstr "Executar nativamente em Wayland"
-
-#~ msgid "Requires restart"
-#~ msgstr "Requer reinício"
-
-#~ msgid "Wayland changes require restart"
-#~ msgstr "As alterações de Wayland requerem reinício"
-
-#~ msgid "Debugging"
-#~ msgstr "Depuração"
-
-#~ msgid "Diagnostics, logs, runtime information, and maintenance tools."
-#~ msgstr ""
-#~ "Diagnósticos, registos, informações de tempo de execução e ferramentas de "
-#~ "manutenção."
-
-#~ msgid "Diagnostics"
-#~ msgstr "Diagnósticos"
-
-#~ msgid "Crash reports"
-#~ msgstr "Relatórios de falhas"
-
-#~ msgid "Logs and crash reports"
-#~ msgstr "Registos e relatórios de falhas"
-
-#~ msgid "Manage files used to diagnose errors."
-#~ msgstr "Gerir ficheiros usados para diagnosticar erros."
-
-#~ msgid "Note: changing dictionaries may require restarting the browser "
-#~ msgstr "Nota: mudar os dicionários pode requerer reiniciar o navegador"
-
-#~ msgid "Unavailable"
-#~ msgstr "Indisponível"
-
-#~ msgid "Unapplied changes"
-#~ msgstr "Alterações não aplicadas"
-
-#~ msgid "Apply changes before changing scope?"
-#~ msgstr "Aplicar alterações antes de alterar o âmbito?"
-
-#~ msgid "You can apply or discard the changes made to this scope."
-#~ msgstr "Pode aplicar ou descartar as alterações feitas a este âmbito."
-
-#~ msgid "Choose where these settings will be applied."
-#~ msgstr "Escolha onde estas definições serão aplicadas."
-
-#~ msgid "Settings for this account override the all-accounts default."
-#~ msgstr "As definições desta conta substituem o padrão de todas as contas."
-
-#~ msgid "Reduces IP address exposure through WebRTC."
-#~ msgstr "Reduz a exposição do endereço IP através de WebRTC."
-
-#~ msgid "Global setting"
-#~ msgstr "Definição global"
-
-#~ msgid "Donation"
-#~ msgstr "Donativo"
-
-#~ msgid "❤ Make a donation"
-#~ msgstr "❤ Fazer uma doação"
-
-#~ msgid "Support the project"
-#~ msgstr "Apoiar o projeto"
-
-#~ msgid "Help sustain ZapZap development."
-#~ msgstr "Ajudar a sustentar o desenvolvimento de ZapZap."
-
-#~ msgid ""
-#~ "Invalid number! Please enter at least 9 digits, including the country code."
-#~ msgstr ""
-#~ "Número inválido! Insira pelo menos 9 dígitos, íncluindo o código do país, "
-#~ "por favor."
-
-#~ msgid "Disable"
-#~ msgstr "Desativar"
-
-#~ msgid "Confirm exclusion"
-#~ msgstr "Confirmar exclusão"
-
-#~ msgid "Are you sure you want to delete this item?"
-#~ msgstr "Tem a certeza de que pretente eliminar este item?"
-
-#~ msgid "Keep running in the background"
-#~ msgstr "Continuar a correr em segundo plano"
-
-#~ msgid "Hide the main window instead of quitting when it is closed."
-#~ msgstr "Ocultar a janela principal em vez de sair quando esta for fechada."
-
-#~ msgid "Confirm before closing the window"
-#~ msgstr "Confirmar antes de fechar a janela"
-
-#~ msgid "Ask for confirmation before closing ZapZap."
-#~ msgstr "Solicitar confirmação antes de fechar ZapZap."
-
-#~ msgid ""
-#~ "No compiled dictionaries were found. You can configure dictionaries later in"
-#~ " Settings."
-#~ msgstr ""
-#~ "Nenhum dicionário compilado foi encontrado. Pode configurar os dicionários "
-#~ "mais tarde em Definições."
-
-#~ msgid "Screen contents"
-#~ msgstr "Conteúdos do ecrã"
-
-#~ msgid "WebRTC shield"
-#~ msgstr "WebRTC escudo"
-
-#~ msgid "Reduce WebRTC IP exposure."
-#~ msgstr "Reduz a exposição do IP de WebRTC."
-
-#~ msgid "Don't use a platform-native file dialog"
-#~ msgstr "Não usar um dialogo de ficheiros nativo da plataforma"
-
-#~ msgid "Wayland window system"
-#~ msgstr "Sistema de janelas Wayland"
-
+#: zapzap/ui/components/browser_sidebar.py:112
 #, python-brace-format
-#~ msgid ""
-#~ "Crash reports are stored in this folder. You can open the directory or clean old files.\n"
-#~ "{details}"
-#~ msgstr ""
-#~ "Os registos de falhas são guardados nesta pasta. Pode abrir a mesma ou limpar ficheiros antigos.\n"
-#~ "{details}"
-
-#~ msgid ""
-#~ "This will delete your current settings file (.config) and requires restart. "
-#~ "Continue?"
-#~ msgstr ""
-#~ "Isto vai eliminar o seu ficheiro de definições atual (.config) e será "
-#~ "necessário reiniciar a aplicação.Deseja continuar?"
-
-#~ msgid "Report issue"
-#~ msgstr "Reportar problemas"
-
-#~ msgid ""
-#~ "When inherit is disabled, account customizations are appended after global "
-#~ "settings."
-#~ msgstr ""
-#~ "Quando o herdar estiver desativado, quaisquer personalizações da conta serão"
-#~ " adicionadas depois das definições globais."
-
-#~ msgid "Enable custom CSS"
-#~ msgstr "Ativar CSS personalizado"
-
-#~ msgid ""
-#~ "⚠ Custom JavaScript runs with full page privileges. Use trusted code only."
-#~ msgstr ""
-#~ "⚠ O JavaScript personalizado executa com privilégios totais da página. Só "
-#~ "utilize código de fontes seguras."
-
-#~ msgid "Global"
-#~ msgstr "Global"
-
-#~ msgid "Dialog"
-#~ msgstr "Diálogo"
-
-#~ msgid "Quick setup for your preferred environment"
-#~ msgstr "Configuração rápida para o seu ambiente preferido"
-
-#, python-brace-format
-#~ msgid ""
-#~ "Let's configure ZapZap in a few steps.\n"
-#~ "\n"
-#~ "1) Accounts and navigation\n"
-#~ "2) General preferences\n"
-#~ "3) Notification preferences\n"
-#~ "4) Optional sandbox guidance (Flatpak only)\n"
-#~ "\n"
-#~ "Environment: {}"
-#~ msgstr ""
-#~ "Vamos configurar o ZapZap em alguns passos.\n"
-#~ "\n"
-#~ "1) Contas e navegação\n"
-#~ "2) Preferências gerais\n"
-#~ "3) Preferências de notificações\n"
-#~ "4) Orientação opcional de sandbox (apenas Flatpak)\n"
-#~ "\n"
-#~ "Ambiente: {}"
-
-#~ msgid "Personalize your experience · General"
-#~ msgstr "Personalize a sua experiência · Geral"
-
-#~ msgid "Use Flatseal to change this mode of execution"
-#~ msgstr "Use o Flatseal para alterar este modo de execução"
-
-#~ msgid "Personalize your experience · Notifications"
-#~ msgstr "Personalize a sua experiência · Notificações"
-
-#~ msgid "Flatpak sandbox permissions"
-#~ msgstr "Permissões da sandbox Flatpak"
-
-#~ msgid ""
-#~ "If opening files, drag-and-drop or uploads fail, this is usually caused by "
-#~ "sandbox permissions."
-#~ msgstr ""
-#~ "Se abrir ficheiros, arrastar e largar ou fazer uploads falharem, isto "
-#~ "normalmente é causado por falta de permissões do flatpak."
-
-#~ msgid ""
-#~ "Your preferences were saved. You can review and change them at any time in "
-#~ "Settings."
-#~ msgstr ""
-#~ "As suas preferências foram guardadas. Pode revê-las e alterá-las em qualquer"
-#~ " altura nas Definições."
-
-#, python-brace-format
-#~ msgid "Step {}/{}"
-#~ msgstr "Passo {}/{}"
-
-#~ msgid "General"
-#~ msgstr "Geral"
-
-#~ msgid "Click to generate new colors for the icon"
-#~ msgstr "Clique para gerar cores novas para o ícone"
-
-#~ msgid "Temporarily disable"
-#~ msgstr "Desativar temporariamente"
-
-#~ msgid "Silences the notifications"
-#~ msgstr "Silencia as notificações"
-
-#~ msgid "Delete permanently"
-#~ msgstr "Eliminar permanentemente"
-
-#~ msgid "Enter the user name"
-#~ msgstr "Inserir o nome do utilizador"
-
-#~ msgid "Style"
-#~ msgstr "Estilo"
-
-#~ msgid "Adaptive"
-#~ msgstr "Adaptativo"
-
-#~ msgid "Scale"
-#~ msgstr "Escala"
-
-#~ msgid "100 %"
-#~ msgstr "100 %"
-
-#~ msgid "125 %"
-#~ msgstr "125 %"
-
-#~ msgid "150 %"
-#~ msgstr "150 %"
-
-#~ msgid "175 %"
-#~ msgstr "175 %"
-
-#~ msgid "200 %"
-#~ msgstr "200 %"
-
-#~ msgid "Note: The change of scale will only have effect until restarting."
-#~ msgstr ""
-#~ "Nota: A alteração da escala só vai ter efeito após reiniciar a aplicação."
-
-#~ msgid "background: palette(base);"
-#~ msgstr "fundo: palette(base);"
-
-#~ msgid "color: #c77800;"
-#~ msgstr "cor: #c77800;"
-
-#~ msgid "Download Directory"
-#~ msgstr "Pasta de transferẽncias"
-
-#~ msgid "Set new folder for downloads"
-#~ msgstr "Escolher uma pasta nova para transferências"
-
-#~ msgid "Define default folder for downloads"
-#~ msgstr "Definir uma pasta predefinida para transferências"
-
-#~ msgid "Spellchecker"
-#~ msgstr "Corretor ortográfico"
-
-#~ msgid "Directory"
-#~ msgstr "Diretória"
-
-#~ msgid "Note: Required restart."
-#~ msgstr "Nota: É necessário reiniciar a aplicação"
-
-#~ msgid "Behavior"
-#~ msgstr "Comportamento"
-
-#~ msgid "Network"
-#~ msgstr "Rede"
-
-#~ msgid "Description"
-#~ msgstr "Descrição"
-
-#~ msgid "Prevents websites from discovering your network address using WebRTC."
-#~ msgstr ""
-#~ "Previne páginas de web que usam WebRTC que descubram o seu endereço de rede"
-
-#~ msgid "Prevent WebRTC IP leak (Mask local IPs)"
-#~ msgstr "Previne fugas de IP com o WebRTC (Ocultar IPs locais)"
-
-#~ msgid "Work area notifications"
-#~ msgstr "Notificações da área de trabalho"
-
-#~ msgid "Hide donation notification"
-#~ msgstr "Esconder a notificação de doação"
-
-#~ msgid ""
-#~ "To change the notification sound, go to WhatsApp settings using the ⚙ (cog) "
-#~ "button in the main WhatsApp interface."
-#~ msgstr ""
-#~ "Para alterar o som de notificações, vá a definições do WhatsApp e clique no "
-#~ "botão ⚙ (roda dentada) na interface principal do WhatsApp."
-
-#~ msgid "Cache and Storage"
-#~ msgstr "Cache e armazenamento"
-
-#~ msgid "0 MB"
-#~ msgstr "0 MB"
-
-#~ msgid "50 MB"
-#~ msgstr "50 MB"
-
-#~ msgid "100 MB"
-#~ msgstr "100 MB"
-
-#~ msgid "Use GPU in the same process"
-#~ msgstr "Usar a GPU no mesmo processo"
-
-#~ msgid "Disable GPU hardware acceleration"
-#~ msgstr "Desativar a acelaração hardware da GPU"
-
-#~ msgid "Run everything in a single process"
-#~ msgstr "Executar tudo num único processo"
-
-#~ msgid "Minimum (256 MB)"
-#~ msgstr "Mínimo (256 MB)"
-
-#~ msgid "Default (1024 MB)"
-#~ msgstr "Padrão (1024 MB)"
-
-#~ msgid "Maximum (4096 MB)"
-#~ msgstr "Máximo (4096 MB)"
-
-#~ msgid "Allow background optimizations"
-#~ msgstr "Permitir otimizações de fundo"
-
-#~ msgid "SETTINGS"
-#~ msgstr "DEFINIÇÕES"
-
-#~ msgid "TOOLS"
-#~ msgstr "FERRAMENTAS"
-
-#~ msgid "Performance"
-#~ msgstr "Desempenho"
-
-#~ msgid "HELP"
-#~ msgstr "AJUDA"
-
-#~ msgid "Welcome to"
-#~ msgstr "Bem Vindo a"
-
-#~ msgid "Learn more"
-#~ msgstr "Saber mais"
-
-#~ msgid ""
-#~ "Crash reports are stored in this folder. You can open the directory or clean"
-#~ " old files."
-#~ msgstr ""
-#~ "Os registos de erros são guardados nesta pasta. Pode abrir a mesma ou limpar"
-#~ " ficheiros antigos."
-
-#~ msgid "Open ZapZap website after setup"
-#~ msgstr "Abrir o site do ZapZap após a configuração"
-
-#~ msgid "Cache Behavior"
-#~ msgstr "Comportamento do cache"
-
-#~ msgid "QWebEngine Behavior"
-#~ msgstr "Comportamento do QWebEngine"
-
-#~ msgid "Creating temporary directory:"
-#~ msgstr "A criar um diretório temporário:"
-
-#~ msgid "Automatically open PDFs and images"
-#~ msgstr "Abrir PDFs e imagens automaticamente"
-
-#~ msgid ""
-#~ "Open completed PDF and image downloads with the system default application."
-#~ msgstr ""
-#~ "Abrir transferências concluídas de PDF e imagens com a aplicação predefinida"
-#~ " do sistema."
-
-#~ msgid "{site} wants to download multiple files."
-#~ msgstr "{site} pretende transferir vários ficheiros."
-
-#~ msgid "Automatic download site permissions"
-#~ msgstr "Permissões de sites para transferências automáticas"
-
-#~ msgid ""
-#~ "Clear remembered allow or block decisions for sites that request multiple "
-#~ "downloads."
-#~ msgstr ""
-#~ "Limpar decisões memorizadas de permitir ou bloquear sites que pedem várias "
-#~ "transferências."
-
-#~ msgid "This site"
-#~ msgstr "Este site"
+msgid "{label}: {count} unread"
+msgstr "{label}: {count} por ler"

@@ -134,6 +134,21 @@ releases and the AppStream metadata.
 
 ### Fixed
 
+- Clean up the translation catalogs. Remove from `po/zapzap.pot` and every
+  `.po` the strings the app no longer uses (the old Performance experimental
+  screen sharing switch, its Calls section and tooltip, and the
+  `Ctrl+Shift+/, Ctrl+?` label) and the obsolete `#~` entries that `msgmerge`
+  had piled up (from 1 in Czech and Indonesian to over 200 in Brazilian
+  Portuguese); strings still used through f-strings or `_(label)` stay. Add
+  the 13 strings of the single-column sidebar that were missing from the
+  template and the catalogs, and the 9 proxy, Flatpak and screen sharing
+  strings missing from Czech and Indonesian. Translate the missing strings
+  for Brazilian and European Portuguese, Spanish, French, Italian, Turkish,
+  Czech, Indonesian and Simplified Chinese (which now has no empty or fuzzy
+  entry) and recompile every `.mo`. A new test fails when a catalog keeps a
+  string that is not in the code, and the Chinese catalog test now checks
+  strings that still exist.
+
 - Start again after a Flatpak instance died without releasing its profile
   lock. Every sandbox has its own PID namespace where ZapZap always gets the
   same PID (2 under `flatpak build`), so the dead instance's
