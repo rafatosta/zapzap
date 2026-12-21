@@ -123,11 +123,21 @@ restart. When Settings cannot be reached, quit ZapZap and set
 configuration folder (inside `~/.var/app/com.rtosta.zapzap/config/` on
 Flatpak).
 
-**Allow all** in Permissions does not turn the two screen switches on. Up to
-7.5.1 it did, without effect; in 7.5.2 that silently enabled the surfaceless
-setup and left the page blank on an Intel and NVIDIA laptop with an HDMI
-display connected. So 7.5.3 turns both off once at startup and records
-`permissions/screen_sharing_reset`; users who want sharing turn them on again.
+On Linux under Wayland, screen sharing also adds `--disable-gpu`, as if
+**Disable GPU** were on, without changing that switch. In 7.5.2 the
+surfaceless setup alone left the page blank on an Intel and NVIDIA laptop
+with an HDMI display connected; with the GPU off, both the page and sharing
+worked there. Rendering then runs in software and uses more CPU. The flag
+added this way is marked in `ZAPZAP_SCREEN_SHARING_DISABLED_GPU`, so an in-app
+restart with sharing off gives the GPU back; a `--disable-gpu` chosen by the
+user stays. Ending a call in this mode has not been tested on the Mesa/AMD
+setup where the memory growth happened.
+
+**Allow all** in Permissions does not turn the two screen switches on, since
+they now cost GPU acceleration. Up to 7.5.1 it did, without effect; in 7.5.2
+that silently enabled the surfaceless setup. So 7.5.3 turns both off once at
+startup and records `permissions/screen_sharing_reset`; users who want sharing
+turn them on again.
 
 During 7.5.2 development this was a separate **Enable screen sharing** switch
 in this page (`performance/screen_sharing`). That key is removed in the same

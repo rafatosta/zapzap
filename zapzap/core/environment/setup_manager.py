@@ -41,6 +41,13 @@ SCREEN_SHARING_MARKER_PREFIX = "ZAPZAP_PREVIOUS_"
 # rest of the host session to the sandbox.
 DEFAULT_WAYLAND_DISPLAY = "wayland-0"
 SCREEN_SHARING_OVERRIDES = ("EGL_PLATFORM", "XDG_SESSION_TYPE", "WAYLAND_DISPLAY")
+# Screen sharing on Linux also turns GPU acceleration off: with the surfaceless
+# EGL platform the page stayed blank on an Intel + NVIDIA laptop with an HDMI
+# display connected, and software rendering kept both the page and sharing
+# working there. The marker says ZapZap added the flag, so an in-app restart
+# with sharing off gives the GPU back.
+DISABLE_GPU_FLAG = "--disable-gpu"
+SCREEN_SHARING_GPU_MARKER = "ZAPZAP_SCREEN_SHARING_DISABLED_GPU"
 
 
 def update_chromium_flag(
@@ -120,6 +127,8 @@ class SetupManager:
     # Decided once at startup: on Linux screen capture must come with the EGL
     # platform set by _enable_screen_sharing(), which only applies at start.
     screen_sharing = False
+    # Whether this start runs WebEngine without GPU because of screen sharing.
+    screen_sharing_software_rendering = False
 
     @staticmethod
     def apply():
@@ -182,7 +191,10 @@ class SetupManager:
                 flags.append(flag)
 
         if existing_flags:
-            flags.extend(existing_flags.split())
+            inherited = existing_flags.split()
+            if environ.pop(SCREEN_SHARING_GPU_MARKER, None):
+                inherited = [f for f in inherited if f != DISABLE_GPU_FLAG]
+            flags.extend(inherited)
 
         if settings_flags:
             flags.extend(settings_flags.split())
@@ -203,7 +215,14 @@ class SetupManager:
         # GPU / Renderização
         # --------------------------------------------------
         if SettingsManager.get("performance/disable_gpu", False):
-            add_flag("--disable-gpu")
+            add_flag(DISABLE_GPU_FLAG)
+
+        if (
+            SetupManager.screen_sharing_software_rendering
+            and DISABLE_GPU_FLAG not in flags
+        ):
+            add_flag(DISABLE_GPU_FLAG)
+            environ[SCREEN_SHARING_GPU_MARKER] = "1"
 
         if SettingsManager.get("performance/auto_gpu_workaround", True):
             has_render_node_override = any(
@@ -313,6 +332,7 @@ class SetupManager:
                 environ[name] = previous
             else:
                 environ.pop(name, None)
+        SetupManager.screen_sharing_software_rendering = False
         # The Screen sharing permissions also decide, once per start, whether
         # capture exists at all: off means calls cannot share the screen.
         if not PermissionSettings.screen_sharing_enabled():
@@ -334,6 +354,7 @@ class SetupManager:
         if not environ.get("WAYLAND_DISPLAY"):
             SetupManager._override_for_screen_sharing(
                 "WAYLAND_DISPLAY", DEFAULT_WAYLAND_DISPLAY)
+        SetupManager.screen_sharing_software_rendering = True
         return True
 
     @staticmethod

@@ -52,7 +52,12 @@ bootstrap: [arquitetura](../architecture.md#ciclo-de-vida-do-processo).
   `PermissionSettings.migrate_screen_sharing()` as desliga uma vez, marcando
   `permissions/screen_sharing_reset`, porque até a 7.5.1 "Permitir todas" as
   ligava sem efeito e na 7.5.2 isso passou a forçar surfaceless e deixou a
-  página em branco (Intel+NVIDIA com HDMI ligado). Só a antiga chave
+  página em branco (Intel+NVIDIA com HDMI ligado). Com a captura ligada no
+  Linux/Wayland, `--disable-gpu` também entra (renderização por software,
+  `SetupManager.screen_sharing_software_rendering`), marcado em
+  `ZAPZAP_SCREEN_SHARING_DISABLED_GPU` para sair no reinício pelo app quando
+  a captura for desligada; nessa máquina só assim a página e o compartilhamento
+  funcionaram. "Desativar GPU" não muda. Só a antiga chave
   `performance/screen_sharing` ligada conta como escolha explícita e liga as
   duas; ela é removida. Com o display EGL padrão do Mesa, o
   `eglTerminate()` do capturador Wayland do WebRTC derruba o display da thread

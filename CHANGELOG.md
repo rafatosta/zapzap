@@ -15,17 +15,22 @@ releases and the AppStream metadata.
 
 ### Fixed
 
-- Keep the page from staying blank on Wayland after "Allow all" in
-  Permissions: since 7.5.2 the two screen sharing permissions also turn on
-  screen capture at startup, which forces `EGL_PLATFORM=surfaceless`, and on
-  an Intel and NVIDIA laptop with an HDMI display connected the WebEngine
-  lost its EGL context. "Allow all" now leaves both off (screen sharing is an
-  explicit choice, explained in the section text), and both are turned off
-  once at startup (`permissions/screen_sharing_reset`), because up to 7.5.1
-  "Allow all" turned them on without effect. Only the old 7.5.2 development
-  switch `performance/screen_sharing` counts as a choice and keeps them on.
-  Catalogs updated with the new text (pt_BR, pt_PT, es, fr, it, zh_CN
-  translated). Covered by permission page and migration tests.
+- Keep the page from staying blank on Wayland when screen sharing is on:
+  since 7.5.2 the two screen sharing permissions turn on screen capture at
+  startup with `EGL_PLATFORM=surfaceless`, and on an Intel and NVIDIA laptop
+  with an HDMI display connected the WebEngine lost its EGL context. On
+  Linux/Wayland, screen sharing now also starts WebEngine with
+  `--disable-gpu` (software rendering, said in the section text), which kept
+  both the page and sharing working there; the "Disable GPU" setting is
+  unchanged and an in-app restart with sharing off gives the GPU back
+  (`ZAPZAP_SCREEN_SHARING_DISABLED_GPU` marks the flag ZapZap added). "Allow
+  all" no longer turns the two screen permissions on, and both are turned
+  off once at startup (`permissions/screen_sharing_reset`), because up to
+  7.5.1 "Allow all" turned them on without effect. Only the old 7.5.2
+  development switch `performance/screen_sharing` counts as a choice and
+  keeps them on. Catalogs updated (pt_BR, pt_PT, es, fr, it, zh_CN, id, tr
+  and cs translated). Covered by startup, permission page and migration
+  tests.
 
 ## [7.5.2] - 2026-12-21
 

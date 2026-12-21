@@ -145,6 +145,7 @@ class PermissionsSettingsUiTests(QtTestCase):
         )
         self.assertIn("calls cannot share the screen", description.text())
         self.assertIn("not turned on by Allow all", description.text())
+        self.assertIn("software rendering", description.text())
 
         page.permission_rows["camera"].checkbox.click()
         self.assertIsNone(page.restart_bar.restart_kind)

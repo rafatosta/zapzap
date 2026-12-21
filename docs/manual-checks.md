@@ -493,7 +493,9 @@ encerrá-lo: a falha que a proteção evita esgota a memória em segundos.
    `screen_sharing: true`, e `XDG_SESSION_TYPE=wayland`. A janela e as
    conversas devem ser desenhadas
    normalmente; janela em branco é o defeito de `surfaceless` relatado em GPU
-   híbrida Intel+NVIDIA.
+   híbrida Intel+NVIDIA. No Linux/Wayland `QTWEBENGINE_CHROMIUM_FLAGS` traz
+   `--disable-gpu` mesmo com **Desativar GPU** desligado; se puder, repita com
+   um monitor HDMI conectado (o caso que deixava a página em branco).
 3. Numa chamada de vídeo na janela separada, clique em **Compartilhar tela**:
    o portal abre um único diálogo; escolha uma tela e confirme que o outro
    lado a vê, sem pergunta do ZapZap antes do portal.
@@ -503,5 +505,7 @@ encerrá-lo: a falha que a proteção evita esgota a memória em segundos.
 4. Pare, compartilhe de novo e encerre a chamada: a janela da chamada segue
    desenhada, o ZapZap não fecha e a memória fica estável por um minuto.
 5. Desligue as duas permissões de tela e reinicie pela barra de reinício: `EGL_PLATFORM` some das
-   informações de execução (ou volta ao valor anterior) e o passo 1 vale.
+   informações de execução (ou volta ao valor anterior), `--disable-gpu` sai
+   das flags (a menos que **Desativar GPU** esteja ligado) e o passo 1 vale.
+   **Permitir todas** não liga as duas permissões de tela.
 6. Em X11, com a permissão ligada, `EGL_PLATFORM` não aparece e o passo 1 vale.

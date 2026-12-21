@@ -77,10 +77,15 @@ def start_session(screen_sharing, environment=WAYLAND_SESSION, platform="linux")
         )
 
 
+def chromium_flags(environment):
+    return environment.get("QTWEBENGINE_CHROMIUM_FLAGS", "").split()
+
+
 class ScreenSharingStartupTests(unittest.TestCase):
 
     def tearDown(self):
         SetupManager.screen_sharing = False
+        SetupManager.screen_sharing_software_rendering = False
 
     def test_option_off_keeps_capture_and_egl_platform_untouched(self):
         self.assertEqual(start_session(False)[:2], (False, None))
@@ -149,6 +154,49 @@ class ScreenSharingStartupTests(unittest.TestCase):
                 self.assertEqual(
                     start_session(True, {}, platform=platform)[:2], (True, None)
                 )
+
+    def test_option_on_wayland_turns_gpu_acceleration_off(self):
+        # Surfaceless EGL left the page blank on Intel + NVIDIA with HDMI;
+        # software rendering kept the page and sharing working there.
+        environment = start_session(True)[2]
+        self.assertIn("--disable-gpu", chromium_flags(environment))
+        self.assertTrue(SetupManager.screen_sharing_software_rendering)
+
+    def test_option_off_keeps_gpu_acceleration(self):
+        environment = start_session(False)[2]
+        self.assertNotIn("--disable-gpu", chromium_flags(environment))
+        self.assertFalse(SetupManager.screen_sharing_software_rendering)
+
+    def test_restart_without_the_option_gives_the_gpu_back(self):
+        inherited = start_session(True)[2]
+        self.assertIn("--disable-gpu", chromium_flags(inherited))
+
+        again = start_session(True, inherited)[2]
+        self.assertEqual(chromium_flags(again).count("--disable-gpu"), 1)
+
+        environment = start_session(False, inherited)[2]
+        self.assertNotIn("--disable-gpu", chromium_flags(environment))
+        self.assertNotIn("ZAPZAP_SCREEN_SHARING_DISABLED_GPU", environment)
+
+    def test_disable_gpu_chosen_by_the_user_is_kept(self):
+        environment = start_session(
+            True,
+            {**WAYLAND_SESSION, "QTWEBENGINE_CHROMIUM_FLAGS": "--disable-gpu"},
+        )[2]
+        self.assertNotIn("ZAPZAP_SCREEN_SHARING_DISABLED_GPU", environment)
+        environment = start_session(False, environment)[2]
+        self.assertIn("--disable-gpu", chromium_flags(environment))
+
+    def test_gpu_stays_on_for_x11_windows_and_macos(self):
+        cases = (
+            ("x11", X11_SESSION, "linux"),
+            ("windows", {}, "windows"),
+            ("mac", {}, "mac"),
+        )
+        for name, environment, platform in cases:
+            with self.subTest(name):
+                environment = start_session(True, environment, platform)[2]
+                self.assertNotIn("--disable-gpu", chromium_flags(environment))
 
 
 class ScreenSharingPermissionTests(unittest.TestCase):

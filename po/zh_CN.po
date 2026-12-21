@@ -5002,10 +5002,10 @@ msgstr "ZapZap 无法读取此文件夹中的文件。请使用 WhatsApp 的附�
 #: zapzap/features/settings/pages/permissions/view.py:118
 msgid ""
 "Experimental, and not turned on by Allow all. With both switches off, calls "
-"cannot share the screen. On Linux it works only under Wayland and may leave "
-"the page blank on some graphics setups; if so, turn both off. Changes apply "
+"cannot share the screen. On Linux it works only under Wayland and turns GPU "
+"acceleration off (software rendering), which may use more CPU. Changes apply "
 "after restarting ZapZap."
-msgstr "实验性功能，“全部允许”不会开启它。两个开关都关闭时，通话无法共享屏幕。在 Linux 上仅在 Wayland 下可用，且在某些显卡配置下可能导致页面空白；如遇此情况，请关闭两个开关。更改在重启 ZapZap 后生效。"
+msgstr "实验性功能，“全部允许”不会开启它。两个开关都关闭时，通话无法共享屏幕。在 Linux 上仅在 Wayland 下可用，并会关闭 GPU 加速（软件渲染），可能占用更多 CPU。更改在重启 ZapZap 后生效。"
 
 #: zapzap/features/browser/shell/unified_sidebar.py:61
 msgid "Lock WhatsApp"

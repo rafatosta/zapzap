@@ -117,8 +117,8 @@ class PermissionsSettingsView(SettingsPage):
             "sharing": _(
                 "Experimental, and not turned on by Allow all. With both "
                 "switches off, calls cannot share the screen. On Linux it "
-                "works only under Wayland and may leave the page blank on "
-                "some graphics setups; if so, turn both off. Changes apply "
+                "works only under Wayland and turns GPU acceleration off "
+                "(software rendering), which may use more CPU. Changes apply "
                 "after restarting ZapZap."
             ),
         }
