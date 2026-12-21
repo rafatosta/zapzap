@@ -88,6 +88,21 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="7.5.3" date="2026-12-21">
+      <description>
+        <p>
+          Version 7.5.3 fixes the WhatsApp page that stayed blank and never
+          loaded on some computers with a TV or monitor connected by HDMI
+          after screen sharing was turned on.
+        </p>
+        <p>
+          Screen sharing in calls is now on by default. On Wayland, ZapZap
+          then draws without the graphics card and may use a bit more
+          processor. To get the graphics card back, turn off both screen
+          sharing switches in Permissions and restart ZapZap.
+        </p>
+      </description>
+    </release>
     <release version="7.5.2" date="2026-12-21">
       <description>
         <p>
