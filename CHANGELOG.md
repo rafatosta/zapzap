@@ -11,6 +11,15 @@ This mandatory record starts after version 7.4.1. The 7.4.1 entry below is the
 historical baseline; older release summaries remain available in the GitHub
 releases and the AppStream metadata.
 
+## [7.5.4] - In development
+
+### Fixed
+
+- Flush pending `QSettings` writes through `SettingsManager.sync()` before
+  spawning a restarted ZapZap process and during shutdown so recent preference
+  changes (such as tray icon theme and window state) are written to disk before
+  the next instance reads them. Covered by settings persistence tests.
+
 ## [7.5.3] - 2026-12-21
 
 ### Changed
@@ -1198,6 +1207,7 @@ releases and the AppStream metadata.
 - Improved reliability when ZapZap is closed by the operating system.
 - Included performance improvements.
 
+[7.5.4]: https://github.com/rafatosta/zapzap/compare/7.5.3...HEAD
 [7.5.3]: https://github.com/rafatosta/zapzap/compare/7.5.2...7.5.3
 [7.5.2]: https://github.com/rafatosta/zapzap/compare/7.5.1...7.5.2
 [7.5.1]: https://github.com/rafatosta/zapzap/compare/7.5...7.5.1

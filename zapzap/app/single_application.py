@@ -21,6 +21,8 @@ from PyQt6.QtCore import (
 from PyQt6.QtNetwork import QLocalServer, QLocalSocket
 from PyQt6.QtWidgets import QApplication
 
+from zapzap.core.config.settings_manager import SettingsManager
+
 
 class SingleApplication(QApplication):
     RESTART_MESSAGE = "zapzap://restart"
@@ -237,6 +239,7 @@ class SingleApplication(QApplication):
 
         self.shutdownInterface()
         self.close()
+        SettingsManager.sync()
 
         restart_args = [arg for arg in sys.argv if arg != self.RESTART_MESSAGE]
         if self._start_detached_process([sys.executable, *restart_args]):

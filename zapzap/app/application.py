@@ -199,6 +199,7 @@ def main():
         app.aboutToQuit.connect(desktop_application_dbus.stop)
     app.aboutToQuit.connect(ThemeManager.stop)
     app.aboutToQuit.connect(app.shutdownInterface)
+    app.aboutToQuit.connect(SettingsManager.sync)
     if unix_signal_bridge is not None:
         app.aboutToQuit.connect(unix_signal_bridge.close)
 
@@ -215,6 +216,7 @@ def main():
     NotificationService.shutdown()
     ThemeManager.stop()
     app.shutdownInterface()
+    SettingsManager.sync()
     if unix_signal_bridge is not None:
         unix_signal_bridge.close()
 
