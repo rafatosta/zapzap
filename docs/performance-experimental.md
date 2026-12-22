@@ -77,6 +77,14 @@ disable all GPU acceleration. Software decoding can increase CPU usage and
 battery consumption, so leave the option disabled unless it is needed as a
 compatibility workaround.
 
+## Force GBM
+
+**Force GBM** starts QtWebEngine with `QTWEBENGINE_FORCE_USE_GBM=1`, a known
+workaround for typing lag on NVIDIA under Wayland. ZapZap sets it only in a
+Wayland session, including when Qt itself runs through XWayland. On X11 the
+switch stays saved but has no effect, because forcing GBM there crashed the
+WebEngine GPU process at startup (#1061). A value set outside ZapZap is kept.
+
 ## Screen sharing
 
 Screen sharing is not on this page: it is controlled by **Screen sharing**
