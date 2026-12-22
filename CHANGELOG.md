@@ -11,6 +11,40 @@ This mandatory record starts after version 7.4.1. The 7.4.1 entry below is the
 historical baseline; older release summaries remain available in the GitHub
 releases and the AppStream metadata.
 
+## [7.5.4] - In development
+
+### Changed
+
+- Stop searching the whole WhatsApp Web page for its own theme option on every
+  DOM change. The observer that removes that option from WhatsApp's settings
+  ran `document.querySelector` over the page on each frame with mutations,
+  although the option is almost never there. It now looks only inside the
+  nodes added in each mutation record and removes the option as soon as it is
+  inserted. Cover an option inserted alone, inside a settings panel and while
+  unrelated nodes are added with a regression test.
+
+- Connect the integrated account selector's page observer only while the
+  selector is enabled. The observer watches `document.documentElement` and
+  every class, style and `aria-*` change in the page, and it was created in
+  every account even though the selector is off by default and the callback
+  returned at once; Blink still built a mutation record for each change. The
+  state sent with `setState` now connects or disconnects it, and what it
+  observes while the selector is enabled is unchanged. Cover the disabled,
+  enabled and disabled-again states and the button's placement after DOM
+  changes with regression tests.
+
+- Skip the unread-count update when an account's count did not change.
+  WhatsApp Web rewrites the page title much more often than the count moves,
+  and every `titleChanged` ran the whole chain: the sidebar button tooltip,
+  a new tray SVG, `accounts_changed`, which rebuilds the integrated selector,
+  sends `setState` to every page and refreshes the floating panel, even with
+  both features off. `update_account_notifications` now returns when the
+  count equals the one on the account's button, so a button that is new or was
+  reset by disabling the account, and a title reset by a reload, still
+  propagate their count. Cover repeated counts, the tray total across
+  accounts, reload, disable and enable, and a new account with regression
+  tests.
+
 ## [7.5.3] - 2026-12-21
 
 ### Changed
@@ -552,6 +586,28 @@ releases and the AppStream metadata.
   browser shell is unchanged. Packaging (setuptools, macOS spec, Windows
   build) follows the new scripts path. Add `tests/test_whatsapp_session.py`,
   which covers the boundary without a real page.
+
+- Connect the integrated account selector's page observer only while the
+  selector is enabled. The observer watches `document.documentElement` and
+  every class, style and `aria-*` change in the page, and it was created in
+  every account even though the selector is off by default and the callback
+  returned at once; Blink still built a mutation record for each change. The
+  state sent with `setState` now connects or disconnects it, and what it
+  observes while the selector is enabled is unchanged. Cover the disabled,
+  enabled and disabled-again states and the button's placement after DOM
+  changes with regression tests.
+
+- Skip the unread-count update when an account's count did not change.
+  WhatsApp Web rewrites the page title much more often than the count moves,
+  and every `titleChanged` ran the whole chain: the sidebar button tooltip,
+  a new tray SVG, `accounts_changed`, which rebuilds the integrated selector,
+  sends `setState` to every page and refreshes the floating panel, even with
+  both features off. `update_account_notifications` now returns when the
+  count equals the one on the account's button, so a button that is new or was
+  reset by disabling the account, and a title reset by a reload, still
+  propagate their count. Cover repeated counts, the tray total across
+  accounts, reload, disable and enable, and a new account with regression
+  tests.
 
 ## [7.5.1] - 2026-10-15
 
@@ -1198,6 +1254,7 @@ releases and the AppStream metadata.
 - Improved reliability when ZapZap is closed by the operating system.
 - Included performance improvements.
 
+[7.5.4]: https://github.com/rafatosta/zapzap/compare/7.5.3...HEAD
 [7.5.3]: https://github.com/rafatosta/zapzap/compare/7.5.2...7.5.3
 [7.5.2]: https://github.com/rafatosta/zapzap/compare/7.5.1...7.5.2
 [7.5.1]: https://github.com/rafatosta/zapzap/compare/7.5...7.5.1

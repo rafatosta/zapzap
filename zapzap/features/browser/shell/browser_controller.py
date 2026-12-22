@@ -952,9 +952,15 @@ class BrowserController(BrowserView):
     def update_account_notifications(self, user_id, number_notifications):
         """Update unread state through the stable account identifier."""
         runtime = self._accounts.get(user_id)
-        if runtime is not None:
-            runtime.button.update_notifications(number_notifications)
-            self._update_total_notifications()
+        if runtime is None:
+            return
+        # WhatsApp rewrites the title far more often than the count changes.
+        # The button holds the count last sent to the tray and the selector;
+        # a new button, or one reset when its account is disabled, holds 0.
+        if runtime.button.number_notifications == number_notifications:
+            return
+        runtime.button.update_notifications(number_notifications)
+        self._update_total_notifications()
 
     def _update_total_notifications(self):
         """Atualiza o total de notificações no SysTrayManager."""

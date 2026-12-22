@@ -1,7 +1,7 @@
 """Regression tests for the browser's account runtime registry."""
 
 from types import SimpleNamespace
-from unittest.mock import Mock, patch
+from unittest.mock import Mock, call, patch
 
 from PyQt6.QtWidgets import QMenu
 
@@ -270,6 +270,97 @@ class BrowserAccountLifecycleTest(QtTestCase):
         replacement.page.update_button_signal.emit(replacement.position, 2)
 
         replacement.button.update_notifications.assert_called_once_with(2)
+
+    def test_repeated_unread_count_runs_the_downstream_update_once(self):
+        runtime = self._add(self._user("repeat", True))
+        page = runtime.page
+        total = self.controller._update_total_notifications
+
+        for _ in range(3):
+            page.update_button_signal.emit(runtime.position, 4)
+        runtime.button.update_notifications.assert_called_once_with(4)
+        total.assert_called_once_with()
+
+        page.update_button_signal.emit(runtime.position, 5)
+        page.update_button_signal.emit(runtime.position, 5)
+        page.update_button_signal.emit(runtime.position, 0)
+        page.update_button_signal.emit(runtime.position, 0)
+        self.assertEqual(
+            [call.args for call in runtime.button.update_notifications.call_args_list],
+            [(4,), (5,), (0,)],
+        )
+        self.assertEqual(total.call_count, 3)
+
+    def test_unchanged_count_of_one_account_does_not_hide_another_account(self):
+        first = self._add(self._user("first", True))
+        second = self._add(self._user("second", True))
+        total = self.controller._update_total_notifications
+
+        first.page.update_button_signal.emit(first.position, 2)
+        first.page.update_button_signal.emit(first.position, 2)
+        second.page.update_button_signal.emit(second.position, 2)
+
+        first.button.update_notifications.assert_called_once_with(2)
+        second.button.update_notifications.assert_called_once_with(2)
+        self.assertEqual(total.call_count, 2)
+
+    def test_tray_total_follows_reload_reset_and_account_changes(self):
+        self.controller._update_total_notifications = (
+            BrowserController._update_total_notifications.__get__(
+                self.controller
+            )
+        )
+        first_user = self._user("first", True)
+        first = self._add(first_user)
+        second_user = self._user("second", True)
+        second = self._add(second_user)
+        self.controller.accounts_changed.callbacks.clear()
+        changed = Mock()
+        self.controller.accounts_changed.connect(changed)
+
+        with patch(
+            "zapzap.features.browser.shell.browser_controller.SysTrayManager"
+        ) as tray:
+            first.page.update_button_signal.emit(first.position, 4)
+            first.page.update_button_signal.emit(first.position, 4)
+            second.page.update_button_signal.emit(second.position, 3)
+            second.page.update_button_signal.emit(second.position, 3)
+            tray.set_number_notifications.assert_has_calls(
+                [call(4), call(7)]
+            )
+            self.assertEqual(tray.set_number_notifications.call_count, 2)
+            self.assertEqual(changed.call_count, 2)
+
+            # A reload resets the title, so the same count is reported again.
+            first.page.update_button_signal.emit(first.position, 0)
+            first.page.update_button_signal.emit(first.position, 4)
+            self.assertEqual(
+                tray.set_number_notifications.call_args_list[-2:],
+                [call(3), call(7)],
+            )
+
+            # Disabling resets the button, so the re-enabled page reports 4.
+            first_user.enable = False
+            self.controller.disable_page(first_user)
+            self.assertEqual(first.button.number_notifications, 0)
+            self.assertEqual(
+                tray.set_number_notifications.call_args_list[-1], call(3)
+            )
+            first_user.enable = True
+            self.controller.disable_page(first_user)
+            first.page.update_button_signal.emit(first.position, 4)
+            self.assertEqual(first.button.number_notifications, 4)
+            self.assertEqual(
+                tray.set_number_notifications.call_args_list[-1], call(7)
+            )
+
+            # A new account starts at zero and its first count is applied.
+            third = self._add(self._user("third", True))
+            third.page.update_button_signal.emit(third.position, 0)
+            third.page.update_button_signal.emit(third.position, 1)
+            self.assertEqual(
+                tray.set_number_notifications.call_args_list[-1], call(8)
+            )
 
     def test_activation_uses_stable_id_and_rejects_removed_account(self):
         runtime = self._add(self._user("target", True))
