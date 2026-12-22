@@ -11,6 +11,24 @@ This mandatory record starts after version 7.4.1. The 7.4.1 entry below is the
 historical baseline; older release summaries remain available in the GitHub
 releases and the AppStream metadata.
 
+## [7.5.4] - In development
+
+### Fixed
+
+- Make the fullscreen button of videos work. Qt WebEngine ships with
+  fullscreen support turned off and ZapZap did not answer the page's
+  fullscreen requests, so the button of a video in a chat did nothing. Each
+  account's profile now turns it on. In the account view, the page moves into
+  a fullscreen window of its own and returns afterwards, so the account
+  sidebar and the title bar stay out of the way; a call in WhatsApp's separate
+  window goes full screen itself. Esc or F11 leaves fullscreen, as a short
+  notice says, and so does closing the fullscreen window; if the page does not
+  answer within a second, ZapZap leaves on its own. `WebView.page()` keeps
+  returning the account's page meanwhile, because Qt would otherwise hand out
+  a new page on the default profile. Translate the notice for Italian,
+  Brazilian Portuguese and Turkish, add regression tests and document the
+  manual validation.
+
 ## [7.5.3] - 2026-12-21
 
 ### Changed
@@ -1198,6 +1216,7 @@ releases and the AppStream metadata.
 - Improved reliability when ZapZap is closed by the operating system.
 - Included performance improvements.
 
+[7.5.4]: https://github.com/rafatosta/zapzap/compare/7.5.3...HEAD
 [7.5.3]: https://github.com/rafatosta/zapzap/compare/7.5.2...7.5.3
 [7.5.2]: https://github.com/rafatosta/zapzap/compare/7.5.1...7.5.2
 [7.5.1]: https://github.com/rafatosta/zapzap/compare/7.5...7.5.1

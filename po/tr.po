@@ -4104,6 +4104,10 @@ msgstr "Etkinleştir"
 msgid "Not now"
 msgstr "Şimdi değil"
 
+#: zapzap/features/browser/web/full_screen.py:37
+msgid "Press Esc to exit full screen"
+msgstr "Tam ekrandan çıkmak için Esc tuşuna basın"
+
 #: zapzap/features/browser/web/popup_window.py:65
 msgid "Manual close unavailable"
 msgstr "Elle kapatma kullanılamıyor"

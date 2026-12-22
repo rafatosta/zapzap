@@ -3986,6 +3986,10 @@ msgstr "تفعيل"
 msgid "Not now"
 msgstr "ليس الآن"
 
+#: zapzap/features/browser/web/full_screen.py:37
+msgid "Press Esc to exit full screen"
+msgstr ""
+
 #: zapzap/features/browser/web/popup_window.py:65
 #, fuzzy
 msgid "Manual close unavailable"

@@ -3912,6 +3912,10 @@ msgid ""
 "Allow?"
 msgstr "WhatsApp Web žádá o přístup k položce: {}.\n\nPovolit?"
 
+#: zapzap/features/browser/web/full_screen.py:37
+msgid "Press Esc to exit full screen"
+msgstr "Stisknutím Esc opustíte režim celé obrazovky"
+
 #: zapzap/features/browser/web/popup_window.py:65
 msgid "Manual close unavailable"
 msgstr "Ruční zavření není možné"
