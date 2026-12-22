@@ -243,6 +243,13 @@ def destroy_resizable_chat_list() -> str:
     )
 
 
+def disable_hide_meta_ai() -> str:
+    return (
+        "window.__zapzapHideMetaAi && "
+        "window.__zapzapHideMetaAi.setEnabled(false);"
+    )
+
+
 def compact_chat_list() -> str:
     return (
         "window._zapZapResizableChatList && "

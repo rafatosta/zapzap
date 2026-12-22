@@ -40,6 +40,28 @@ gerais de scripts e seletores frágeis:
   chave legada `system/compact_chat_list_enabled` é ignorada, sem apagar nem
   converter.
 
+## Ocultar Meta AI
+
+`system/hide_meta_ai_enabled` (Aparência, `False` por padrão) controla o
+`hide_meta_ai.js`. Ligado, `WhatsAppSession` registra o script no perfil da conta em
+`DocumentCreation`, antes de o WhatsApp desenhar qualquer coisa, e o executa na
+página já aberta; ao desligar, remove o script e chama
+`window.__zapzapHideMetaAi.setEnabled(false)`. A alteração chega a todas as
+contas ativas por `BrowserController.set_hide_meta_ai_enabled`. As regras ficam
+numa folha de estilo construída (`adoptedStyleSheets`), fora da árvore React,
+que é esvaziada ao desligar. A entrada de Meta AI na barra é o único botão de
+`navbar-primary-section` com uma imagem em vez de ícone, então o CSS a oculta
+desde o primeiro quadro, junto com o `<hr>` logo antes dela. O bloco de
+Meta AI da tela inicial só se reconhece pelo `<title>` do ícone
+(`logo-meta-ai`), que o CSS não lê: um `MutationObserver` marca o bloco quando
+ele é inserido, e o callback roda antes do quadro seguinte ser pintado. Não há
+temporizadores; o observador também acompanha mudanças de texto, para um
+`<title>` preenchido depois, e é desconectado ao desligar, para não
+acompanhar a página enquanto nada fica oculto. Se o WhatsApp mudar essa
+estrutura, Meta AI volta a aparecer; se acrescentar outra entrada com imagem
+na seção principal da barra, ela também fica oculta. A regra da barra supõe
+que a imagem chega junto com a entrada; isso não foi verificado na página real.
+
 ## Colagem
 
 - **Imagem:** o ZapZap nunca escreve no clipboard global. A antiga
@@ -54,10 +76,12 @@ gerais de scripts e seletores frágeis:
 
 ## Testes
 
-`test_resizable_chat_list.py`, `test_clipboard_image_paste.py`,
+`test_resizable_chat_list.py`, `test_hide_meta_ai.py`,
+`test_clipboard_image_paste.py`,
 `test_plain_text_paste.py`, `test_quick_access_integration.py`
 (`ThemeFallbackRecoveryWebTests`), `test_whatsapp_smoke.py` (sonda do smoke
 test em página sintética). Manual:
 [tema](../manual-checks.md#tema-do-whatsapp),
 [lista](../manual-checks.md#lista-redimensionável-de-conversas),
+[Ocultar Meta AI](../manual-checks.md#ocultar-meta-ai),
 [colagem](../manual-checks.md#colagem-de-imagens).

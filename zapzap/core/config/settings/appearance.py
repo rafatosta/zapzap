@@ -49,6 +49,7 @@ class AppearanceSettings(BaseSettings):
     _UNIFIED_SIDEBAR_ENABLED = ("system/unified_sidebar_enabled", True)
     # Stable item IDs (never labels) pinned to the single-column sidebar.
     _UNIFIED_SIDEBAR_PINNED = ("system/unified_sidebar_pinned", ["communities"])
+    _HIDE_META_AI_ENABLED = ("system/hide_meta_ai_enabled", False)
 
     _FLOATING_MODE = ("system/floating_monitoring_panel_mode", "always")
     _FLOATING_ON_TOP = ("system/floating_monitoring_panel_on_top", False)
@@ -311,3 +312,12 @@ class AppearanceSettings(BaseSettings):
         # An empty list would read back as the default; keep a marker-free
         # empty string instead, which the getter maps to "nothing pinned".
         self._set(self._UNIFIED_SIDEBAR_PINNED, pinned or "")
+
+    @property
+    def hide_meta_ai_enabled(self) -> bool:
+        """Whether WhatsApp Web's Meta AI entry and start-screen tile are hidden."""
+        return self._get_bool(self._HIDE_META_AI_ENABLED)
+
+    @hide_meta_ai_enabled.setter
+    def hide_meta_ai_enabled(self, value: bool) -> None:
+        self._set_bool(self._HIDE_META_AI_ENABLED, value)

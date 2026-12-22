@@ -35,6 +35,7 @@ SOUND_GUARD_SCRIPT_NAME = "zapzap_notification_sound_guard"
 PDF_CLICK_SCRIPT_NAME = "zapzap_pdf_click_controller"
 THEME_CONTROLLER_SCRIPT_NAME = "zapzap_web_theme_controller"
 RESIZABLE_CHAT_LIST_SCRIPT_NAME = "zapzap_resizable_chat_list"
+HIDE_META_AI_SCRIPT_NAME = "zapzap_hide_meta_ai"
 NATIVE_NAVIGATION_SCRIPT_NAME = "zapzap_native_navigation"
 CTRL_ARROW_FIX_SCRIPT_NAME = "ctrl_arrow_visual_navigation_fix"
 WEBRTC_SHIELD_SCRIPT_NAME = "webrtc_shield"
@@ -139,6 +140,29 @@ class WhatsAppSession:
         if source:
             install_script(self.profile, RESIZABLE_CHAT_LIST_SCRIPT_NAME, source)
 
+    def set_hide_meta_ai(self, enabled: bool) -> None:
+        """Register or remove the Meta AI hiding script for the next documents."""
+        remove_scripts(self.profile, HIDE_META_AI_SCRIPT_NAME)
+        if not enabled:
+            return
+        source = self.hide_meta_ai_source()
+        if source:
+            # Before WhatsApp draws anything, so Meta AI never shows up first.
+            install_script(
+                self.profile,
+                HIDE_META_AI_SCRIPT_NAME,
+                source,
+                injection_point=InjectionPoint.DocumentCreation,
+            )
+
+    @staticmethod
+    def hide_meta_ai_source() -> str:
+        try:
+            return read_script("hide_meta_ai.js")
+        except OSError:
+            logger.exception("Failed to read the Meta AI hiding script")
+            return ""
+
     def set_native_navigation(self, enabled: bool) -> None:
         """Register the native navigation controller for the next documents.
 
@@ -203,6 +227,15 @@ class WhatsAppSession:
 
     def compact_chat_list(self) -> None:
         self.run(commands.compact_chat_list())
+
+    def apply_hide_meta_ai_now(self, enabled: bool) -> None:
+        """Start or stop hiding Meta AI in the loaded document."""
+        if enabled:
+            source = self.hide_meta_ai_source()
+            if source:
+                self.run(source)
+        else:
+            self.run(commands.disable_hide_meta_ai())
 
     def apply_native_navigation_now(self, enabled: bool) -> None:
         """Start or stop the native navigation controller in the loaded page."""
