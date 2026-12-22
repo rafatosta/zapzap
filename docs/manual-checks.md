@@ -276,7 +276,8 @@ Use um proxy HTTP de teste que exija usuário e senha e registre as tentativas.
    a cada 5 s.
 3. Corrija a senha, aplique e recarregue: o WhatsApp Web carrega.
 4. Desligue o proxy de teste sem mudar as configurações e recarregue: a página
-   volta a tentar a cada 5 s, como em qualquer falha de rede.
+   volta a tentar com esperas crescentes (5, 10, 20, 40 e 60 s), como em
+   qualquer falha de rede.
 
 ## Bandeja do sistema
 

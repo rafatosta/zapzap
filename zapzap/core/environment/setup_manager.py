@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import re
 from collections.abc import Callable, Mapping, MutableMapping
 from os import environ
 
@@ -44,10 +45,40 @@ SCREEN_SHARING_OVERRIDES = ("EGL_PLATFORM", "XDG_SESSION_TYPE", "WAYLAND_DISPLAY
 # Screen sharing on Linux also turns GPU acceleration off: with the surfaceless
 # EGL platform the page stayed blank on an Intel + NVIDIA laptop with an HDMI
 # display connected, and software rendering kept both the page and sharing
-# working there. The marker says ZapZap added the flag, so an in-app restart
-# with sharing off gives the GPU back.
+# working there. An in-app restart composes the flags from the original
+# value, so turning sharing off gives the GPU back.
 DISABLE_GPU_FLAG = "--disable-gpu"
-SCREEN_SHARING_GPU_MARKER = "ZAPZAP_SCREEN_SHARING_DISABLED_GPU"
+
+# The in-app restart starts a child that inherits the composed flags. The
+# value ZapZap was started with is kept here so each start composes from it
+# instead of treating the previous process's flags as the user's own.
+ORIGINAL_CHROMIUM_FLAGS_MARKER = "ZAPZAP_ORIGINAL_CHROMIUM_FLAGS"
+JS_FLAGS_PREFIX = "--js-flags="
+
+
+def split_chromium_flags(text: str) -> list[str]:
+    """Split QTWEBENGINE_CHROMIUM_FLAGS on spaces outside double quotes."""
+    return re.findall(r'(?:[^\s"]|"[^"]*"|")+', text)
+
+
+def v8_flags_of(switch: str) -> list[str]:
+    """Return the V8 flags carried by one `--js-flags=` switch."""
+    value = switch[len(JS_FLAGS_PREFIX):]
+    if len(value) >= 2 and value[0] == value[-1] == '"':
+        value = value[1:-1]
+    return value.split()
+
+
+def js_flags_switch(v8_flags: list[str]) -> str:
+    """Build the single `--js-flags` switch for the given V8 flags.
+
+    Chromium keeps only the last `--js-flags` switch, so every V8 flag must
+    share one. Qt WebEngine strips the quotes and passes the value on whole.
+    """
+    value = " ".join(v8_flags)
+    if len(v8_flags) > 1:
+        return f'{JS_FLAGS_PREFIX}"{value}"'
+    return JS_FLAGS_PREFIX + value
 
 
 def update_chromium_flag(
@@ -59,7 +90,7 @@ def update_chromium_flag(
     current_flags = environment.get("QTWEBENGINE_CHROMIUM_FLAGS", "")
     if not isinstance(current_flags, str):
         current_flags = ""
-    flags = current_flags.split()
+    flags = split_chromium_flags(current_flags)
     matching_indexes = [
         index for index, value in enumerate(flags) if value == flag
     ]
@@ -177,12 +208,16 @@ class SetupManager:
         # --------------------------------------------------
         # Flags do Chromium (Qt WebEngine)
         # --------------------------------------------------
-        existing_flags = environ.get("QTWEBENGINE_CHROMIUM_FLAGS", "")
+        existing_flags = environ.get(
+            ORIGINAL_CHROMIUM_FLAGS_MARKER,
+            environ.get("QTWEBENGINE_CHROMIUM_FLAGS", ""),
+        )
         settings_flags = SettingsManager.get("QTWEBENGINE_CHROMIUM_FLAGS", "")
         if not isinstance(existing_flags, str):
             existing_flags = ""
         if not isinstance(settings_flags, str):
             settings_flags = ""
+        environ[ORIGINAL_CHROMIUM_FLAGS_MARKER] = existing_flags
 
         flags = []
 
@@ -191,13 +226,24 @@ class SetupManager:
                 flags.append(flag)
 
         if existing_flags:
-            inherited = existing_flags.split()
-            if environ.pop(SCREEN_SHARING_GPU_MARKER, None):
-                inherited = [f for f in inherited if f != DISABLE_GPU_FLAG]
-            flags.extend(inherited)
+            flags.extend(split_chromium_flags(existing_flags))
 
         if settings_flags:
-            flags.extend(settings_flags.split())
+            flags.extend(split_chromium_flags(settings_flags))
+
+        # Only one --js-flags switch reaches V8: collect the V8 flags of the
+        # user's switches (user's first) and emit a single switch below.
+        v8_flags: list[str] = []
+
+        def add_v8_flag(flag: str):
+            if flag not in v8_flags:
+                v8_flags.append(flag)
+
+        for flag in flags:
+            if flag.startswith(JS_FLAGS_PREFIX):
+                for v8_flag in v8_flags_of(flag):
+                    add_v8_flag(v8_flag)
+        flags = [f for f in flags if not f.startswith(JS_FLAGS_PREFIX)]
 
         # --------------------------------------------------
         # Workarounds (Input Lag)
@@ -222,7 +268,6 @@ class SetupManager:
             and DISABLE_GPU_FLAG not in flags
         ):
             add_flag(DISABLE_GPU_FLAG)
-            environ[SCREEN_SHARING_GPU_MARKER] = "1"
 
         if SettingsManager.get("performance/auto_gpu_workaround", True):
             has_render_node_override = any(
@@ -258,11 +303,14 @@ class SetupManager:
         # --------------------------------------------------
         js_mem = PerformanceSettings().js_memory_limit_mb
         if js_mem:
-            add_flag(f"--js-flags=--max-old-space-size={js_mem}")
+            add_v8_flag(f"--max-old-space-size={js_mem}")
 
         if SettingsManager.get("performance/js_predictable_gc_schedule", False):
-            add_flag("--js-flags=--predictable-gc-schedule")
+            add_v8_flag("--predictable-gc-schedule")
             add_flag("--disable-gpu")
+
+        if v8_flags:
+            add_flag(js_flags_switch(v8_flags))
 
         # --------------------------------------------------
         # Background / timers

@@ -38,6 +38,20 @@ add `--disable-gpu`, set `QT_OPENGL=software`, or change the Chromium process
 model. Existing unrelated Chromium flags and ZapZap's mandatory flags remain
 in place.
 
+## How the Chromium flags are composed
+
+At every start ZapZap builds `QTWEBENGINE_CHROMIUM_FLAGS` from the flags it was
+started with, the hidden `QTWEBENGINE_CHROMIUM_FLAGS` setting and the options
+above. It keeps the value it was started with in `ZAPZAP_ORIGINAL_CHROMIUM_FLAGS`
+(empty when there was none). The restart bar starts a new process that inherits
+the environment of the old one, and that new process composes from the saved
+value, not from the flags the previous process built. Turning an option off and
+restarting from the bar therefore removes its flag without a cold start. This
+covers only the Chromium flags: the environment variables that some options
+set (`QT_OPENGL=software` for **Force software rendering**,
+`QTWEBENGINE_FORCE_USE_GBM`, `QT_ACCESSIBILITY`) are still inherited by the
+new process and go away only at a cold start.
+
 ## HTTP cache size
 
 The cache size is expressed in MiB because Qt receives a byte count calculated
@@ -59,6 +73,13 @@ The JavaScript memory selector stores its current stable index and synchronizes
 the legacy MiB key for compatibility. At the next full restart, the selected
 numeric value becomes Chromium's `--max-old-space-size` setting; **Automatic**
 does not add a memory-limit flag.
+
+Chromium keeps only one `--js-flags` switch, so ZapZap puts every V8 flag in a
+single one: the memory limit, the predictable GC schedule and the V8 flags of
+any `--js-flags` switch you already pass, yours first. With more than one V8
+flag the value is quoted, for example
+`--js-flags="--max-old-space-size=1024 --predictable-gc-schedule"`; Qt WebEngine
+removes the quotes before passing the value on.
 
 ## Software video decoding
 
@@ -127,10 +148,9 @@ On Linux under Wayland, screen sharing also adds `--disable-gpu`, as if
 **Disable GPU** were on, without changing that switch. In 7.5.2 the
 surfaceless setup alone left the page blank on an Intel and NVIDIA laptop
 with an HDMI display connected; with the GPU off, both the page and sharing
-worked there. Rendering then runs in software and uses more CPU. The flag
-added this way is marked in `ZAPZAP_SCREEN_SHARING_DISABLED_GPU`, so an in-app
-restart with sharing off gives the GPU back; a `--disable-gpu` chosen by the
-user stays. Ending a call in this mode has not been tested on the Mesa/AMD
+worked there. Rendering then runs in software and uses more CPU. An in-app
+restart composes the flags from the value ZapZap was started with, so turning
+sharing off gives the GPU back; a `--disable-gpu` chosen by the user stays. Ending a call in this mode has not been tested on the Mesa/AMD
 setup where the memory growth happened.
 
 Screen sharing is one of the most requested features, so since 7.5.3 both

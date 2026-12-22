@@ -57,9 +57,9 @@ bootstrap: [arquitetura](../architecture.md#ciclo-de-vida-do-processo).
   gravava `False`, que não distingue escolha de padrão; depois disso os
   interruptores do usuário valem. Com a captura ligada no
   Linux/Wayland, `--disable-gpu` também entra (renderização por software,
-  `SetupManager.screen_sharing_software_rendering`), marcado em
-  `ZAPZAP_SCREEN_SHARING_DISABLED_GPU` para sair no reinício pelo app quando
-  a captura for desligada; nessa máquina só assim a página e o compartilhamento
+  `SetupManager.screen_sharing_software_rendering`), que sai no reinício pelo
+  app quando a captura for desligada (as flags voltam do valor original, ver
+  abaixo); nessa máquina só assim a página e o compartilhamento
   funcionaram. "Desativar GPU" não muda. As chaves antigas
   `performance/screen_sharing` e `permissions/screen_sharing_reset` (só de
   desenvolvimento) são removidas na migração. Com o display EGL padrão do Mesa, o
@@ -95,6 +95,12 @@ bootstrap: [arquitetura](../architecture.md#ciclo-de-vida-do-processo).
   `main()` encerra pelo caminho normal quando o loop começa.
 - Destrua páginas WebEngine antes do `QApplication` e de forma idempotente;
   a ordem de destruição causa crashes nativos.
+- O reinício completo é um novo processo que herda o ambiente do anterior, onde
+  `QTWEBENGINE_CHROMIUM_FLAGS` já contém as flags montadas por `SetupManager`.
+  Para que desligar uma opção remova a flag, `SetupManager.apply()` guarda em
+  `ZAPZAP_ORIGINAL_CHROMIUM_FLAGS` o valor com que o ZapZap foi iniciado (vazio
+  se não havia) e, quando essa variável existe, monta as flags a partir dela em
+  vez do valor herdado.
 - A consulta de atualização começa depois do event loop, no máximo uma por
   execução, e pertence ao `QApplication` (sobrevive a reinício da interface).
 
@@ -105,4 +111,4 @@ envie `SIGTERM` ao runner), `test_flatpak_temp_dir.py`,
 `test_display_backend.py`, `test_software_video_decoding.py`,
 `test_gpu_environment.py`, `test_desktop_application_dbus.py`,
 `test_single_instance_lock.py` (instâncias reais em subprocessos),
-`test_screen_sharing.py`.
+`test_screen_sharing.py`, `test_chromium_flag_composition.py`.

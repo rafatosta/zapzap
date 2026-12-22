@@ -249,6 +249,50 @@ class ResizableChatListTests(QtTestCase):
             "document.querySelectorAll('[data-zapzap-new-chat-source], [data-zapzap-component=compact-new-chat]').length"
         ), 0)
 
+    def _wait(self, milliseconds):
+        loop = QEventLoop()
+        QTimer.singleShot(milliseconds, loop.quit)
+        loop.exec()
+
+    def test_compact_mode_settles_without_rewriting_the_dom_every_frame(self):
+        self._javascript("""
+          document.querySelector('.navigation').innerHTML =
+            '<button id="chats">Chats</button>';
+          document.getElementById('side').innerHTML =
+            '<header><button id="new-chat" aria-label="Nova conversa" ' +
+            'aria-disabled="false" title="Nova conversa"><svg>' +
+            '<title>wds-ic-new-chat-filled</title></svg></button></header>' +
+            '<div role="grid"><div role="row" id="alice"><img alt="Alice">' +
+            '<span title="Alice">Alice</span><div><span ' +
+            'data-testid="icon-unread-count">3</span></div></div></div>';
+        """)
+        self.view.set_resizable_chat_list_enabled(True)
+        self.view.compact_chat_list()
+        self.assertTrue(self._javascript(
+            "!!document.querySelector('[data-zapzap-component=compact-new-chat]')"
+        ))
+        self._wait(300)
+        self._javascript("""
+          window.settledWrites = [];
+          window.settledFrames = 0;
+          new MutationObserver((records) => {
+            for (const record of records) {
+              if (record.target.classList?.contains('zapzap-chat-list-resize-handle')) continue;
+              window.settledWrites.push(record.target.id || record.target.tagName);
+            }
+          }).observe(document.body, { attributes: true, subtree: true });
+          const countFrame = () => {
+            window.settledFrames++;
+            requestAnimationFrame(countFrame);
+          };
+          requestAnimationFrame(countFrame);
+        """)
+        self._wait(500)
+        frames = self._javascript("window.settledFrames")
+        writes = self._javascript("window.settledWrites")
+        self.assertGreaterEqual(frames, 3)
+        self.assertEqual(writes, [])
+
     def test_compact_action_saves_minimum_without_locking_the_list(self):
         self._save_width(500)
         self.view.compact_chat_list()

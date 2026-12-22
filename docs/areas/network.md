@@ -21,7 +21,7 @@ Onde: `ProxyManager` e domínio em `core/config/settings/`,
   Leia a senha só por `ProxyManager.password()`.
 - Com **Skip**, o QtWebEngine responde aos desafios com credenciais vazias e o
   Chromium repete até `ERR_TOO_MANY_RETRIES` (~32 `CONNECT` por carga num
-  teste local). É o mesmo comportamento de senha errada; o retry de 5 s da
+  teste local). É o mesmo comportamento de senha errada; o retry da
   `WebView` não se aplica a esse erro (ver [navegador](browser.md)).
 - **Strict proxy:** `privacy/strict_proxy` acrescenta a política Chromium
   `disable_non_proxied_udp` só com proxy explícito `HttpProxy` ou
