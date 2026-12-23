@@ -48,7 +48,10 @@ gerais de scripts e seletores frágeis:
   decide pela lista de formatos (`hasText()` também é verdadeiro para URLs de
   "Copiar imagem"): sem texto real e sem arquivos locais, os bytes originais
   viram `File` num paste sintético, com fallback por drop em `#main`; o resto
-  segue a colagem nativa.
+  segue a colagem nativa. Quando a imagem fica com o `KeyPress`, o
+  `ShortcutOverride` da mesma tecla também não chega ao QtWebEngine: ele
+  guardaria um comando "Paste" e o enviaria com a próxima tecla, colando a
+  imagem de novo.
 - **Sem formatação:** Ctrl+Shift+V (Cmd+Shift+V) insere só o texto no editor
   focado; Ctrl+V não muda.
 

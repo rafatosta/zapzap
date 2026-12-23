@@ -44,8 +44,10 @@ User (SQLite) -> registro desativado (botão, page=None)
   Limpar uma conta nunca ativada resolve caminhos sem criar `WebView`.
 - Um único filtro de eventos de aplicação para todas as contas
   (`_WebInputFilter`), instalado só enquanto existe uma `WebView`; ele descarta
-  cedo o que não é `KeyPress`/`NativeGesture`. Não instale outro filtro em
-  `QApplication` por conta: cada um custa em todo evento do app.
+  cedo os tipos fora de `_ROUTED_TYPES`, que lista todo tipo tratado em
+  `WebView.eventFilter`; um tipo ausente nunca chega à view (#1111). Não
+  instale outro filtro em `QApplication` por conta: cada um custa em todo
+  evento do app.
 - Falha de carga tenta de novo em 5 s, exceto `net::ERR_TOO_MANY_RETRIES`
   (-375), que chega em `loadingChanged` depois de `loadFinished(False)`: o
   timer para e, com proxy configurado, um toast aponta para as configurações.
