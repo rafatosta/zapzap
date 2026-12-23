@@ -175,9 +175,10 @@ class WebView(QWebEngineView):
 
         self._setup_page()
 
-        # Native gestures, Escape and Paste are delivered directly to the
-        # internal WebEngine render widget. One application-level filter,
-        # shared by every account, routes them to the owning view.
+        # Native gestures, Escape and Paste (with its ShortcutOverride) are
+        # delivered directly to the internal WebEngine render widget. One
+        # application-level filter, shared by every account, routes them to
+        # the owning view.
         if not self._gesture_filter_installed:
             _WEB_INPUT_FILTER.register(self)
             self._gesture_filter_installed = True
@@ -1202,7 +1203,12 @@ class _WebInputFilter(QObject):
     owns the target widget.
     """
 
-    _ROUTED_TYPES = frozenset((QEvent.Type.KeyPress, QEvent.Type.NativeGesture))
+    # Every event type WebView.eventFilter acts on: any other never reaches it.
+    _ROUTED_TYPES = frozenset((
+        QEvent.Type.KeyPress,
+        QEvent.Type.ShortcutOverride,
+        QEvent.Type.NativeGesture,
+    ))
 
     def __init__(self):
         super().__init__()

@@ -159,7 +159,8 @@ sensíveis.
 
 1. Use **Copiar imagem** em Chrome/Chromium, Brave ou Vivaldi e cole com
    **Ctrl+V** em uma conversa de teste; a prévia de anexo do WhatsApp deve
-   abrir com a imagem uma única vez. Repita pelo item **Colar** do menu de
+   abrir com a imagem uma única vez, e a tecla seguinte (uma letra da legenda
+   ou Enter) não deve colá-la de novo. Repita pelo item **Colar** do menu de
    contexto e com uma captura de tela copiada pela ferramenta do compositor.
 2. Copie um arquivo de imagem no gerenciador de arquivos e cole; o
    comportamento nativo deve continuar anexando o arquivo.
