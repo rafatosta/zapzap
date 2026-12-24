@@ -202,9 +202,12 @@ class SetupManager:
         # --------------------------------------------------
         # Workarounds (Input Lag)
         # --------------------------------------------------
-        if SettingsManager.get("performance/force_gbm", False):
+        if (
+            SettingsManager.get("performance/force_gbm", False)
+            and SetupManager._is_wayland_session()
+        ):
             environ["QTWEBENGINE_FORCE_USE_GBM"] = "1"
-            
+
         if SettingsManager.get("performance/disable_accessibility", False):
             environ["QT_LINUX_ACCESSIBILITY_ALWAYS_ON"] = "0"
             environ["QT_ACCESSIBILITY"] = "0"
@@ -372,6 +375,15 @@ class SetupManager:
         if platform:
             return platform.split(";")[0].strip().startswith("wayland")
         return bool(environ.get("WAYLAND_DISPLAY"))
+
+    @staticmethod
+    def _is_wayland_session() -> bool:
+        """Return whether the desktop session is Wayland, even if Qt uses XWayland."""
+        return (
+            bool(environ.get("WAYLAND_DISPLAY"))
+            or environ.get("XDG_SESSION_TYPE", "").lower() == "wayland"
+            or SetupManager._qt_platform_is_wayland()
+        )
 
     @staticmethod
     def apply_qt_scale_factor_rounding_policy():

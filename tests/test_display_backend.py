@@ -9,6 +9,10 @@ from unittest.mock import patch
 
 from PyQt6.QtCore import QSettings
 
+from zapzap.core.config.dictionary_store import (
+    DictionaryStore,
+    DictionaryStorePreparation,
+)
 from zapzap.core.config.settings.system import DisplayBackend, SystemSettings
 from zapzap.core.config.settings_manager import SettingsManager
 from zapzap.core.environment.setup_manager import SetupManager
@@ -175,6 +179,66 @@ class DisplayBackendSelectionTests(TemporarySettingsTest):
                     ),
                 ):
                     self.assertIsNone(SetupManager.get_qt_platform())
+
+
+class ForceGbmTests(TemporarySettingsTest):
+
+    def _forced_gbm(self, environment, enabled=True):
+        """Run the startup setup and return QTWEBENGINE_FORCE_USE_GBM."""
+        SettingsManager.set("performance/force_gbm", enabled)
+        with (
+            patch.dict(os.environ, environment, clear=True),
+            patch.object(sys, "argv", ["zapzap"]),
+            patch.object(
+                DictionaryStore,
+                "prepare",
+                return_value=DictionaryStorePreparation("/tmp/dictionaries"),
+            ),
+            patch("zapzap.core.environment.setup_manager.IS_WINDOWS", False),
+            patch("zapzap.core.environment.setup_manager.IS_MAC", False),
+        ):
+            SetupManager.apply()
+            return os.environ.get("QTWEBENGINE_FORCE_USE_GBM")
+
+    def setUp(self):
+        super().setUp()
+        self.addCleanup(setattr, SetupManager, "screen_sharing", False)
+        self.addCleanup(
+            setattr, SetupManager, "screen_sharing_software_rendering", False
+        )
+
+    def test_x11_session_ignores_the_option(self):
+        # Forced GBM crashed the WebEngine GPU process on X11 + NVIDIA (#1061).
+        self.assertIsNone(
+            self._forced_gbm({"XDG_SESSION_TYPE": "x11", "DISPLAY": ":0"})
+        )
+
+    def test_wayland_session_applies_the_option(self):
+        environment = {
+            "XDG_SESSION_TYPE": "wayland",
+            "WAYLAND_DISPLAY": "wayland-0",
+        }
+        self.assertEqual(self._forced_gbm(environment), "1")
+        self.assertIsNone(self._forced_gbm(environment, enabled=False))
+
+    def test_xwayland_in_a_wayland_session_applies_the_option(self):
+        # A compositor started from a TTY reports "tty" as the session type.
+        for session in (
+            {"XDG_SESSION_TYPE": "wayland"},
+            {"XDG_SESSION_TYPE": "tty", "WAYLAND_DISPLAY": "wayland-1"},
+        ):
+            with self.subTest(session=session):
+                self.assertEqual(
+                    self._forced_gbm({**session, "QT_QPA_PLATFORM": "xcb"}), "1"
+                )
+
+    def test_value_set_by_the_user_is_kept_on_x11(self):
+        self.assertEqual(
+            self._forced_gbm(
+                {"XDG_SESSION_TYPE": "x11", "QTWEBENGINE_FORCE_USE_GBM": "1"}
+            ),
+            "1",
+        )
 
 
 if __name__ == "__main__":
