@@ -1,11 +1,13 @@
 """Regression tests for the browser's account runtime registry."""
 
 from types import SimpleNamespace
-from unittest.mock import Mock, patch
+from unittest.mock import Mock, call, patch
 
 from PyQt6.QtWidgets import QMenu
 
 from qt_test_case import QtTestCase
+# Import QtWebEngineWidgets before QtTestCase creates QApplication.
+from zapzap.features.browser.web import web_view as _web_view  # noqa: F401
 from zapzap.features.browser.shell.browser_controller import (
     AccountLifecycle,
     AccountRuntime,
@@ -141,6 +143,17 @@ class BrowserAccountLifecycleTest(QtTestCase):
         )
         _load_users = BrowserController._load_users
         add_new_user = BrowserController.add_new_user
+        account_selector = BrowserController.account_selector
+        account_runtimes = BrowserController.account_runtimes
+        set_integrated_account_selector_enabled = (
+            BrowserController.set_integrated_account_selector_enabled
+        )
+        _push_integrated_selector_disabled = (
+            BrowserController._push_integrated_selector_disabled
+        )
+        _refresh_integrated_selector = (
+            BrowserController._refresh_integrated_selector
+        )
 
     def setUp(self):
         self.factory = FakeWebViewFactory()
@@ -271,6 +284,97 @@ class BrowserAccountLifecycleTest(QtTestCase):
 
         replacement.button.update_notifications.assert_called_once_with(2)
 
+    def test_repeated_unread_count_runs_the_downstream_update_once(self):
+        runtime = self._add(self._user("repeat", True))
+        page = runtime.page
+        total = self.controller._update_total_notifications
+
+        for _ in range(3):
+            page.update_button_signal.emit(runtime.position, 4)
+        runtime.button.update_notifications.assert_called_once_with(4)
+        total.assert_called_once_with()
+
+        page.update_button_signal.emit(runtime.position, 5)
+        page.update_button_signal.emit(runtime.position, 5)
+        page.update_button_signal.emit(runtime.position, 0)
+        page.update_button_signal.emit(runtime.position, 0)
+        self.assertEqual(
+            [call.args for call in runtime.button.update_notifications.call_args_list],
+            [(4,), (5,), (0,)],
+        )
+        self.assertEqual(total.call_count, 3)
+
+    def test_unchanged_count_of_one_account_does_not_hide_another_account(self):
+        first = self._add(self._user("first", True))
+        second = self._add(self._user("second", True))
+        total = self.controller._update_total_notifications
+
+        first.page.update_button_signal.emit(first.position, 2)
+        first.page.update_button_signal.emit(first.position, 2)
+        second.page.update_button_signal.emit(second.position, 2)
+
+        first.button.update_notifications.assert_called_once_with(2)
+        second.button.update_notifications.assert_called_once_with(2)
+        self.assertEqual(total.call_count, 2)
+
+    def test_tray_total_follows_reload_reset_and_account_changes(self):
+        self.controller._update_total_notifications = (
+            BrowserController._update_total_notifications.__get__(
+                self.controller
+            )
+        )
+        first_user = self._user("first", True)
+        first = self._add(first_user)
+        second_user = self._user("second", True)
+        second = self._add(second_user)
+        self.controller.accounts_changed.callbacks.clear()
+        changed = Mock()
+        self.controller.accounts_changed.connect(changed)
+
+        with patch(
+            "zapzap.features.browser.shell.browser_controller.SysTrayManager"
+        ) as tray:
+            first.page.update_button_signal.emit(first.position, 4)
+            first.page.update_button_signal.emit(first.position, 4)
+            second.page.update_button_signal.emit(second.position, 3)
+            second.page.update_button_signal.emit(second.position, 3)
+            tray.set_number_notifications.assert_has_calls(
+                [call(4), call(7)]
+            )
+            self.assertEqual(tray.set_number_notifications.call_count, 2)
+            self.assertEqual(changed.call_count, 2)
+
+            # A reload resets the title, so the same count is reported again.
+            first.page.update_button_signal.emit(first.position, 0)
+            first.page.update_button_signal.emit(first.position, 4)
+            self.assertEqual(
+                tray.set_number_notifications.call_args_list[-2:],
+                [call(3), call(7)],
+            )
+
+            # Disabling resets the button, so the re-enabled page reports 4.
+            first_user.enable = False
+            self.controller.disable_page(first_user)
+            self.assertEqual(first.button.number_notifications, 0)
+            self.assertEqual(
+                tray.set_number_notifications.call_args_list[-1], call(3)
+            )
+            first_user.enable = True
+            self.controller.disable_page(first_user)
+            first.page.update_button_signal.emit(first.position, 4)
+            self.assertEqual(first.button.number_notifications, 4)
+            self.assertEqual(
+                tray.set_number_notifications.call_args_list[-1], call(7)
+            )
+
+            # A new account starts at zero and its first count is applied.
+            third = self._add(self._user("third", True))
+            third.page.update_button_signal.emit(third.position, 0)
+            third.page.update_button_signal.emit(third.position, 1)
+            self.assertEqual(
+                tray.set_number_notifications.call_args_list[-1], call(8)
+            )
+
     def test_activation_uses_stable_id_and_rejects_removed_account(self):
         runtime = self._add(self._user("target", True))
         self.controller.switch_to_page = Mock(return_value=True)
@@ -334,6 +438,65 @@ class BrowserAccountLifecycleTest(QtTestCase):
         self.controller.switch_to_page.assert_called_once_with(
             remaining.page, remaining.button
         )
+
+    def test_disabled_selector_refresh_does_not_build_entries_or_scan(self):
+        self.controller._integrated_account_selector_enabled = False
+        with (
+            patch(
+                "zapzap.features.browser.shell.browser_controller."
+                "FloatingAccountEntry"
+            ) as entry,
+            patch.object(
+                self.controller,
+                "account_runtimes",
+                side_effect=AssertionError("must not read accounts"),
+            ),
+            patch.object(
+                self.controller,
+                "_active_runtimes",
+                side_effect=AssertionError("must not scan pages"),
+            ),
+        ):
+            BrowserController._refresh_integrated_selector(self.controller)
+        entry.assert_not_called()
+
+    def test_disabled_selector_state_is_pushed_once_on_transition(self):
+        self.controller._account_selector = None
+        runtime = self._add(self._user("messages", True))
+        runtime.page.set_integrated_selector_state = Mock()
+
+        self.controller.set_integrated_account_selector_enabled(False)
+        BrowserController._refresh_integrated_selector(self.controller)
+
+        runtime.page.set_integrated_selector_state.assert_called_once_with(
+            False, False
+        )
+
+    def test_enabled_selector_reports_other_unread_states(self):
+        first = self._add(self._user("first", True))
+        second = self._add(self._user("second", True))
+        first.button.number_notifications = 2
+        second.button.number_notifications = 1
+        first.page.set_integrated_selector_state = Mock()
+        second.page.set_integrated_selector_state = Mock()
+        self.controller._integrated_account_selector_enabled = True
+        self.controller._account_selector = SimpleNamespace(
+            set_accounts=Mock(),
+            is_selector_visible=lambda: True,
+            hide=Mock(),
+            popup_for=Mock(),
+        )
+
+        BrowserController._refresh_integrated_selector(self.controller)
+        first.page.set_integrated_selector_state.assert_called_once_with(True, True)
+        second.page.set_integrated_selector_state.assert_called_once_with(True, True)
+
+        second.button.number_notifications = 0
+        first.page.set_integrated_selector_state.reset_mock()
+        second.page.set_integrated_selector_state.reset_mock()
+        BrowserController._refresh_integrated_selector(self.controller)
+        first.page.set_integrated_selector_state.assert_called_once_with(True, False)
+        second.page.set_integrated_selector_state.assert_called_once_with(True, True)
 
     def test_first_enabled_account_is_selected_from_stable_registry_order(self):
         self._add(self._user("disabled", False))

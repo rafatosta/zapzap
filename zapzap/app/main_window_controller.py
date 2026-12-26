@@ -137,8 +137,9 @@ class MainWindowController(MainWindowView):
         )
         self._dnd_monitor.start()
         self._sync_notification_sound()
-        self.floating_monitoring_panel = FloatingMonitoringPanel()
-        self.destroyed.connect(self.floating_monitoring_panel.deleteLater)
+        # The floating panel is built on first use (or when enabled).
+        self._floating_panel = None
+        self._floating_enabled = False
         self._setup_floating_monitoring_panel()
         # The downloads popover and window are built on first use.
         self._downloads_menu_instance = None
@@ -254,7 +255,7 @@ class MainWindowController(MainWindowView):
         ]
         icon = SystemIcon.get_icon(icon_name, icon_theme)
 
-        panel = getattr(self, "floating_monitoring_panel", None)
+        panel = getattr(self, "_floating_panel", None)
         if panel is not None:
             panel.update_action_icons(icon_theme, muted)
         button = self.browser.btn_mute
@@ -458,7 +459,6 @@ class MainWindowController(MainWindowView):
             self._appearance_settings.browser_sidebar_visible = visible
 
     def _setup_floating_monitoring_panel(self):
-        panel = self.floating_monitoring_panel
         self._floating_dismissed = False
         self._floating_manual = False
         self._floating_stopped = False
@@ -469,15 +469,27 @@ class MainWindowController(MainWindowView):
             self._sync_floating_visibility
         )
         self.installEventFilter(self)
+        self.actionShow_monitoring_panel.triggered.connect(self.show_floating_panel)
+        self.browser.accounts_changed.connect(self._refresh_floating_accounts)
+        self.browser.pages.currentChanged.connect(self._refresh_floating_accounts)
+
+    @property
+    def floating_monitoring_panel(self):
+        return self._ensure_floating_monitoring_panel()
+
+    def _ensure_floating_monitoring_panel(self):
+        panel = self._floating_panel
+        if panel is None:
+            panel = self._create_floating_monitoring_panel()
+        return panel
+
+    def _create_floating_monitoring_panel(self):
+        panel = FloatingMonitoringPanel()
+        self._floating_panel = panel
+        self.destroyed.connect(panel.deleteLater)
         panel.dismissed.connect(self._dismiss_floating_panel)
         panel.position_changed.connect(self._remember_floating_position)
         panel.unlock_requested.connect(self._unlock_floating_position)
-        self.actionShow_monitoring_panel.triggered.connect(self.show_floating_panel)
-        self.apply_floating_panel_options()
-        if self._appearance_settings.floating_panel_remember_position:
-            panel.place_on_screen(self._appearance_settings.floating_panel_position)
-        else:
-            panel.place_on_screen()
         panel.account_activation_requested.connect(self._activate_floating_account)
         panel.add_account_requested.connect(self._add_floating_account)
         panel.audio_toggle_requested.connect(self.toggle_audio_muted)
@@ -486,18 +498,24 @@ class MainWindowController(MainWindowView):
         panel.visibility_changed.connect(
             lambda visible: visible and self._refresh_floating_accounts()
         )
-        self.browser.accounts_changed.connect(self._refresh_floating_accounts)
-        self.browser.pages.currentChanged.connect(self._refresh_floating_accounts)
+        self.apply_floating_panel_options()
+        if self._appearance_settings.floating_panel_remember_position:
+            panel.place_on_screen(self._appearance_settings.floating_panel_position)
+        else:
+            panel.place_on_screen()
         self._refresh_floating_accounts()
+        return panel
 
     def _refresh_floating_accounts(self, *_args):
-        panel = self.floating_monitoring_panel
+        panel = self._floating_panel
+        if panel is None:
+            return
         if not (getattr(self, "_floating_enabled", False) or panel.isVisible()):
             # Rows decode every avatar; skip them while the panel is off.
             # Showing the panel refreshes them.
             return
         current = self.browser.pages.currentWidget()
-        self.floating_monitoring_panel.set_accounts([
+        panel.set_accounts([
             FloatingAccountEntry(
                 account_id=runtime.user.id,
                 name=runtime.user.name or _("Account {}").format(runtime.position),
@@ -536,9 +554,14 @@ class MainWindowController(MainWindowView):
         self._floating_dismissed = False
         self._floating_manual = False
         if self._floating_enabled:
-            self._refresh_floating_accounts()
-        elif not self.floating_monitoring_panel.isVisible():
-            self.floating_monitoring_panel.clear_accounts()
+            panel_existed = self._floating_panel is not None
+            self._ensure_floating_monitoring_panel()
+            if panel_existed:
+                self._refresh_floating_accounts()
+        else:
+            panel = self._floating_panel
+            if panel is not None and not panel.isVisible():
+                panel.clear_accounts()
         self.apply_floating_panel_options()
         self.actionShow_monitoring_panel.setEnabled(enabled)
         from zapzap.features.tray.sys_tray_manager import SysTrayManager
@@ -552,8 +575,16 @@ class MainWindowController(MainWindowView):
             self._sync_floating_visibility()
 
     def apply_floating_panel_options(self, reset_visibility=False):
+        panel = self._floating_panel
+        if panel is None:
+            if not getattr(self, "_floating_enabled", False):
+                if reset_visibility:
+                    self._floating_dismissed = False
+                    self._floating_manual = False
+                return
+            panel = self._ensure_floating_monitoring_panel()
         settings = self._appearance_settings
-        self.floating_monitoring_panel.set_window_options(
+        panel.set_window_options(
             settings.floating_panel_on_top, settings.floating_panel_lock_position
         )
         if reset_visibility:
@@ -592,7 +623,10 @@ class MainWindowController(MainWindowView):
             return
         self._floating_dismissed = False
         self._floating_manual = True
-        self.floating_monitoring_panel.show_panel()
+        panel = self._floating_panel
+        if panel is None:
+            panel = self._ensure_floating_monitoring_panel()
+        panel.show_panel()
 
     def _sync_floating_visibility(self):
         if self._floating_stopped:
@@ -611,7 +645,9 @@ class MainWindowController(MainWindowView):
             and (self._floating_manual or mode == "always"
                  or (mode == "when_hidden" and unavailable))
         )
-        panel = self.floating_monitoring_panel
+        panel = self._floating_panel
+        if panel is None:
+            return
         if visible and not panel.isVisible():
             panel.show_panel()
         elif not visible and panel.isVisible():
@@ -627,7 +663,9 @@ class MainWindowController(MainWindowView):
     def shutdown_floating_panel(self):
         self._floating_stopped = True
         self._floating_visibility_timer.stop()
-        panel = self.floating_monitoring_panel
+        panel = self._floating_panel
+        if panel is None:
+            return
         if panel.isVisible() and panel.supports_positioning():
             self._remember_floating_position(panel.pos())
         panel.hide_panel()
