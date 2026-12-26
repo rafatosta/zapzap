@@ -5243,3 +5243,15 @@ msgstr "WhatsApp profili"
 #, python-brace-format
 msgid "{label}: {count} unread"
 msgstr "{label}: {count} okunmamış"
+
+#: zapzap/features/browser/web/video_player.py:153
+msgid "Play"
+msgstr "Oynat"
+
+#: zapzap/features/browser/web/video_player.py:105
+msgid "Loading video…"
+msgstr "Video yükleniyor…"
+
+#: zapzap/features/browser/web/video_player.py:230
+msgid "The video could not be played."
+msgstr "Video oynatılamadı."

@@ -215,6 +215,34 @@ class SystemIcon:
             </svg>
             """
         ),
+        "play": (
+            """
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 256 256">
+                <path d="M80 44L212 128L80 212Z" fill="{fill_color}"/>
+            </svg>
+            """
+        ),
+        "pause": (
+            """
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 256 256">
+                <path d="M64 48H108V208H64ZM148 48H192V208H148Z" fill="{fill_color}"/>
+            </svg>
+            """
+        ),
+        "full_screen": (
+            """
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 256 256">
+                <path d="M96 48H48V96M160 48H208V96M208 160V208H160M96 208H48V160" fill="none" stroke="{fill_color}" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            """
+        ),
+        "close": (
+            """
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 256 256">
+                <path d="M64 64L192 192M192 64L64 192" fill="none" stroke="{fill_color}" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            """
+        ),
         "more": (
             """
             <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="{fill_color}" viewBox="0 0 256 256">

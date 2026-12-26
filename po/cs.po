@@ -4952,3 +4952,15 @@ msgstr "Profil WhatsAppu"
 #, python-brace-format
 msgid "{label}: {count} unread"
 msgstr "{label}: {count} nepřečtených"
+
+#: zapzap/features/browser/web/video_player.py:153
+msgid "Play"
+msgstr "Přehrát"
+
+#: zapzap/features/browser/web/video_player.py:105
+msgid "Loading video…"
+msgstr "Načítání videa…"
+
+#: zapzap/features/browser/web/video_player.py:230
+msgid "The video could not be played."
+msgstr "Video se nepodařilo přehrát."
