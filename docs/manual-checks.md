@@ -510,3 +510,16 @@ encerrá-lo: a falha que a proteção evita esgota a memória em segundos.
    das flags (a menos que **Desativar GPU** esteja ligado) e o passo 1 vale.
    **Permitir todas** volta a ligar as duas permissões de tela.
 6. Em X11, com a permissão ligada, `EGL_PLATFORM` não aparece e o passo 1 vale.
+
+## Vídeos sem codec no motor
+
+Use o executável do Windows (ou outro PyQt6 das wheels) e uma conversa com um
+vídeo recebido.
+
+1. Abra o vídeo: o player do ZapZap cobre a página, com imagem e som.
+2. Teste pausa, arrastar a barra, mudo, tela cheia (`Esc` volta) e fechar; a
+   conversa continua aberta.
+3. Clique no tamanho que o WhatsApp mostra no lugar do botão: o vídeo reabre.
+4. **Salvar** grava um MP4 que abre em outro player.
+5. Troque de conta durante o vídeo: ele pausa. Ligue o mudo global: ele silencia.
+6. No Flatpak ou AppImage, o visor do próprio WhatsApp continua sendo usado.

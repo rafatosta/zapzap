@@ -11,6 +11,21 @@ This mandatory record starts after version 7.4.1. The 7.4.1 entry below is the
 historical baseline; older release summaries remain available in the GitHub
 releases and the AppStream metadata.
 
+## [7.5.4] - In development
+
+### Fixed
+
+- Play chat videos where Qt WebEngine has no H.264/AAC decoder, as in the
+  Windows executable: opening one failed and WhatsApp then offered only a size
+  label that did nothing. When the engine rejects a video the user opened,
+  ZapZap now plays it in its own player over the page, with seek, mute,
+  fullscreen and save. It uses the FFmpeg that Qt Multimedia already brings
+  with PyQt6, keeps the video in memory and follows the global mute. Engines
+  that can decode the video, and PyQt6 packages without Qt Multimedia, behave
+  as before. Sending videos and GIFs that play by themselves are unchanged
+  (#861). Translate the new strings for eleven languages, add regression tests
+  and document the manual validation.
+
 ## [7.5.3] - 2026-12-21
 
 ### Changed
@@ -1198,6 +1213,7 @@ releases and the AppStream metadata.
 - Improved reliability when ZapZap is closed by the operating system.
 - Included performance improvements.
 
+[7.5.4]: https://github.com/rafatosta/zapzap/compare/7.5.3...HEAD
 [7.5.3]: https://github.com/rafatosta/zapzap/compare/7.5.2...7.5.3
 [7.5.2]: https://github.com/rafatosta/zapzap/compare/7.5.1...7.5.2
 [7.5.1]: https://github.com/rafatosta/zapzap/compare/7.5...7.5.1

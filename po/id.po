@@ -4919,3 +4919,15 @@ msgstr "Profil WhatsApp"
 #, python-brace-format
 msgid "{label}: {count} unread"
 msgstr "{label}: {count} belum dibaca"
+
+#: zapzap/features/browser/web/video_player.py:153
+msgid "Play"
+msgstr "Putar"
+
+#: zapzap/features/browser/web/video_player.py:105
+msgid "Loading video…"
+msgstr "Memuat video…"
+
+#: zapzap/features/browser/web/video_player.py:230
+msgid "The video could not be played."
+msgstr "Video tidak dapat diputar."

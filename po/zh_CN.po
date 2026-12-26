@@ -5064,3 +5064,15 @@ msgstr "WhatsApp 个人资料"
 #, python-brace-format
 msgid "{label}: {count} unread"
 msgstr "{label}：{count} 条未读"
+
+#: zapzap/features/browser/web/video_player.py:153
+msgid "Play"
+msgstr "播放"
+
+#: zapzap/features/browser/web/video_player.py:105
+msgid "Loading video…"
+msgstr "正在加载视频…"
+
+#: zapzap/features/browser/web/video_player.py:230
+msgid "The video could not be played."
+msgstr "无法播放该视频。"

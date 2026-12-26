@@ -38,6 +38,7 @@ RESIZABLE_CHAT_LIST_SCRIPT_NAME = "zapzap_resizable_chat_list"
 NATIVE_NAVIGATION_SCRIPT_NAME = "zapzap_native_navigation"
 CTRL_ARROW_FIX_SCRIPT_NAME = "ctrl_arrow_visual_navigation_fix"
 WEBRTC_SHIELD_SCRIPT_NAME = "webrtc_shield"
+VIDEO_FALLBACK_SCRIPT_NAME = "zapzap_video_fallback"
 
 
 class WhatsAppSession:
@@ -80,6 +81,18 @@ class WhatsAppSession:
             )
         except Exception:
             logger.exception("Failed to install PDF document click handler")
+
+    def install_video_fallback(self) -> None:
+        """Send videos the engine cannot decode to ZapZap's own player."""
+        try:
+            install_script(
+                self.profile,
+                VIDEO_FALLBACK_SCRIPT_NAME,
+                read_script("video_fallback.js"),
+                injection_point=InjectionPoint.DocumentCreation,
+            )
+        except Exception:
+            logger.exception("Failed to install the video fallback")
 
     def install_sub_frame_fix(self, name: str, file_name: str) -> None:
         """Register a small fix that must also run in sub-frames."""
