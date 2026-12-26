@@ -15,6 +15,8 @@ releases and the AppStream metadata.
 
 ### Changed
 
+- Load optional startup and Settings services on demand. Build diagnostic details on expansion and test import isolation.
+
 - Stop searching the whole WhatsApp Web page for its own theme option on every
   DOM change. The observer that removes that option from WhatsApp's settings
   ran `document.querySelector` over the page on each frame with mutations,
