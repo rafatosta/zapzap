@@ -19,6 +19,14 @@ from tools.memory.benchmark_memory import (
     build_parser,
     imported_webengine_modules,
 )
+from tools.memory.benchmark_webengine import (
+    SYNTHETIC_BASE_URL,
+    build_parser as build_webengine_parser,
+    build_synthetic_html,
+    parse_accounts as parse_webengine_accounts,
+    summarize_runs,
+    write_reports as write_webengine_reports,
+)
 from tools.memory.compare_memory_results import (
     compare_reports,
     main as compare_main,
@@ -27,8 +35,13 @@ from tools.memory.memory_metrics import (
     BYTE_METRICS,
     SCHEMA_VERSION,
     add_deltas,
+    aggregate_process_tree,
     aggregate_runs,
     calculate_uss,
+    classify_process_type,
+    collect_process_tree,
+    parse_proc_cmdline,
+    parse_proc_status,
     parse_smaps_rollup,
     write_reports,
 )
@@ -78,6 +91,210 @@ class ProcMemoryMetricsTest(unittest.TestCase):
 
     def test_uss_is_unavailable_when_proc_has_no_private_fields(self):
         self.assertIsNone(calculate_uss({"Rss": 1024}))
+
+    def test_proc_status_parser_extracts_name_ppid_and_rss(self):
+        parsed = parse_proc_status(
+            "Name:\tQtWebEngineProc\n"
+            "State:\tS (sleeping)\n"
+            "Pid:\t42\n"
+            "PPid:\t7\n"
+            "VmRSS:\t  1234 kB\n"
+            "VmSize:\t 9999 kB\n"
+        )
+
+        self.assertEqual(parsed["name"], "QtWebEngineProc")
+        self.assertEqual(parsed["pid"], 42)
+        self.assertEqual(parsed["ppid"], 7)
+        self.assertEqual(parsed["vm_rss_bytes"], 1234 * 1024)
+        self.assertEqual(parsed["vm_size_bytes"], 9999 * 1024)
+
+    def test_cmdline_parser_handles_nul_and_space_separated_forms(self):
+        self.assertEqual(
+            parse_proc_cmdline(b"python3\0worker.py\0--flag\0"),
+            ["python3", "worker.py", "--flag"],
+        )
+        self.assertEqual(
+            parse_proc_cmdline(
+                b"/usr/lib/qt6/QtWebEngineProcess --type=renderer --no-sandbox"
+            ),
+            [
+                "/usr/lib/qt6/QtWebEngineProcess",
+                "--type=renderer",
+                "--no-sandbox",
+            ],
+        )
+
+    def test_process_type_classifier_recognizes_chromium_roles(self):
+        self.assertEqual(
+            classify_process_type(["python3", "tool.py"], 10, 10), "main"
+        )
+        self.assertEqual(
+            classify_process_type(
+                ["QtWebEngineProcess", "--type=gpu-process"], 11, 10
+            ),
+            "gpu",
+        )
+        self.assertEqual(
+            classify_process_type(
+                ["QtWebEngineProcess --type=zygote --no-sandbox"], 12, 10
+            ),
+            "zygote",
+        )
+        self.assertEqual(
+            classify_process_type(
+                ["QtWebEngineProcess", "--type=renderer"], 13, 10
+            ),
+            "renderer",
+        )
+        self.assertEqual(
+            classify_process_type(
+                ["QtWebEngineProcess", "--type=utility"], 14, 10
+            ),
+            "utility",
+        )
+        self.assertEqual(
+            classify_process_type(
+                ["QtWebEngineProcess", "--type=broker"], 15, 10
+            ),
+            "other",
+        )
+
+    def test_process_tree_aggregation_sums_by_type_and_total(self):
+        result = aggregate_process_tree([
+            {
+                "type": "main",
+                "rss_bytes": 100,
+                "pss_bytes": 50,
+                "uss_bytes": 40,
+            },
+            {
+                "type": "renderer",
+                "rss_bytes": 200,
+                "pss_bytes": 100,
+                "uss_bytes": 80,
+            },
+            {
+                "type": "renderer",
+                "rss_bytes": 60,
+                "pss_bytes": 30,
+                "uss_bytes": 20,
+            },
+            {
+                "type": "mystery",
+                "rss_bytes": 10,
+                "pss_bytes": 5,
+                "uss_bytes": 1,
+            },
+        ])
+
+        self.assertEqual(result["by_type"]["renderer"]["process_count"], 2)
+        self.assertEqual(result["by_type"]["renderer"]["rss_bytes"], 260)
+        self.assertEqual(result["by_type"]["renderer"]["pss_bytes"], 130)
+        self.assertEqual(result["by_type"]["renderer"]["uss_bytes"], 100)
+        self.assertEqual(result["by_type"]["other"]["process_count"], 1)
+        self.assertEqual(result["by_type"]["other"]["pss_bytes"], 5)
+        self.assertEqual(result["by_type"]["gpu"]["process_count"], 0)
+        self.assertEqual(result["totals"]["process_count"], 4)
+        self.assertEqual(result["totals"]["rss_bytes"], 370)
+        self.assertEqual(result["totals"]["pss_bytes"], 185)
+        self.assertEqual(result["totals"]["uss_bytes"], 141)
+
+    def test_incomplete_renderer_metric_does_not_become_a_partial_total(self):
+        result = aggregate_process_tree([
+            {"type": "renderer", "rss_bytes": 100, "pss_bytes": 50},
+            {"type": "renderer", "rss_bytes": 200, "pss_bytes": None},
+        ])
+        for group in (result["by_type"]["renderer"], result["totals"]):
+            self.assertEqual(group["rss_bytes"], 300)
+            self.assertIsNone(group["pss_bytes"])
+            self.assertIsNone(group["uss_bytes"])
+
+    def test_collect_process_tree_reads_fake_procfs_and_excludes_outsiders(
+        self,
+    ):
+        with tempfile.TemporaryDirectory() as directory:
+            proc_root = Path(directory)
+            self._write_fake_process(
+                proc_root, 100, 1, "python3",
+                b"python3\x00tool.py\x00",
+                rss_kib=1000, pss_kib=500, private_kib=(100, 200, 0),
+            )
+            self._write_fake_process(
+                proc_root, 200, 100, "QtWebEngineProc",
+                b"/usr/lib/qt6/QtWebEngineProcess\x00--type=zygote\x00",
+                rss_kib=400, pss_kib=200, private_kib=(50, 50, 0),
+            )
+            self._write_fake_process(
+                proc_root, 300, 200, "QtWebEngineProc",
+                b"/usr/lib/qt6/QtWebEngineProcess --type=renderer "
+                b"--no-sandbox",
+                rss_kib=300, pss_kib=150, private_kib=(20, 80, 0),
+            )
+            self._write_fake_process(
+                proc_root, 400, 300, "QtWebEngineProc",
+                b"/usr/lib/qt6/QtWebEngineProcess\x00--type=utility\x00",
+                rss_kib=100, pss_kib=None,
+            )
+            self._write_fake_process(
+                proc_root, 500, 300, "QtWebEngineProc",
+                b"/usr/lib/qt6/QtWebEngineProcess\x00--type=gpu-process\x00",
+                rss_kib=200, pss_kib=100, private_kib=(10, 30, 0),
+            )
+            self._write_fake_process(
+                proc_root, 999, 1, "QtWebEngineProc",
+                b"/usr/lib/qt6/QtWebEngineProcess\x00--type=renderer\x00",
+                rss_kib=999, pss_kib=999,
+            )
+
+            tree = collect_process_tree(100, proc_root)
+
+        self.assertIsNotNone(tree)
+        self.assertEqual(
+            [process["pid"] for process in tree["processes"]],
+            [100, 500, 200, 300, 400],
+        )
+        self.assertEqual(
+            [process["type"] for process in tree["processes"]],
+            ["main", "gpu", "zygote", "renderer", "utility"],
+        )
+        self.assertEqual(tree["totals"]["process_count"], 5)
+        self.assertEqual(tree["totals"]["rss_bytes"], 2000 * 1024)
+        self.assertIsNone(tree["totals"]["pss_bytes"])
+        self.assertIsNone(tree["totals"]["uss_bytes"])
+        self.assertIsNone(tree["by_type"]["utility"]["pss_bytes"])
+        self.assertEqual(tree["by_type"]["main"]["pss_bytes"], 500 * 1024)
+
+    def test_collect_process_tree_returns_none_without_procfs(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.assertIsNone(
+                collect_process_tree(100, root / "missing")
+            )
+            self.assertIsNone(collect_process_tree(100, root))
+
+    @staticmethod
+    def _write_fake_process(
+        proc_root, pid, ppid, name, cmdline, *,
+        rss_kib, pss_kib, private_kib=None,
+    ):
+        directory = proc_root / str(pid)
+        directory.mkdir(parents=True)
+        (directory / "status").write_text(
+            f"Name:\t{name}\nPid:\t{pid}\nPPid:\t{ppid}\n"
+            f"VmRSS:\t{rss_kib} kB\n",
+            encoding="utf-8",
+        )
+        (directory / "cmdline").write_bytes(cmdline)
+        if pss_kib is not None:
+            clean, dirty, hugetlb = private_kib or (0, 0, 0)
+            (directory / "smaps_rollup").write_text(
+                f"Rss: {rss_kib} kB\n"
+                f"Pss: {pss_kib} kB\n"
+                f"Private_Clean: {clean} kB\n"
+                f"Private_Dirty: {dirty} kB\n"
+                f"Private_Hugetlb: {hugetlb} kB\n",
+                encoding="utf-8",
+            )
 
 
 class MemoryReportTest(unittest.TestCase):
@@ -143,6 +360,143 @@ class MemoryReportTest(unittest.TestCase):
 
         self.assertEqual(informational_exit, 0)
         self.assertEqual(guarded_exit, 2)
+
+
+class WebEngineBenchmarkTest(unittest.TestCase):
+    def test_parser_defaults_and_account_parsing(self):
+        args = build_webengine_parser().parse_args([])
+
+        self.assertEqual(args.accounts, [1, 3, 5])
+        self.assertEqual(args.repeat, 5)
+        self.assertEqual(args.output_dir, Path("memory-results"))
+        self.assertGreater(args.timeout, 0)
+        self.assertEqual(parse_webengine_accounts("5,1,3,1"), [1, 3, 5])
+
+    def test_synthetic_html_has_whatsapp_like_layout_counts(self):
+        html = build_synthetic_html()
+
+        self.assertIn('id="side"', html)
+        self.assertIn('id="main"', html)
+        self.assertEqual(html.count('class="chat-row'), 300)
+        self.assertEqual(html.count('class="message-row'), 500)
+        self.assertEqual(SYNTHETIC_BASE_URL, "http://localhost/")
+
+    def test_parent_module_import_does_not_load_pyqt6(self):
+        environment = os.environ.copy()
+        result = subprocess.run(
+            [
+                sys.executable,
+                "-c",
+                "import sys; "
+                "import tools.memory.benchmark_webengine; "
+                "loaded = sorted(name for name in sys.modules "
+                "if name.startswith('PyQt6')); "
+                "assert not loaded, loaded; "
+                "print('stdlib-only')",
+            ],
+            cwd=REPOSITORY_ROOT,
+            env=environment,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(result.stdout.strip(), "stdlib-only")
+
+    def test_summarize_runs_reports_mean_median_and_type_breakdown(self):
+        def scenario(pss):
+            return {
+                "name": "accounts_1",
+                "metrics": {
+                    "rss_bytes": pss + 10,
+                    "pss_bytes": pss,
+                    "uss_bytes": pss - 10,
+                    "process_count": 4,
+                    "load_elapsed_ms": 100.0,
+                    "elapsed_ms": 1000.0,
+                },
+                "by_type": {
+                    "main": {
+                        "process_count": 1,
+                        "rss_bytes": pss // 2 + 10,
+                        "pss_bytes": pss // 2,
+                        "uss_bytes": pss // 2 - 10,
+                    },
+                    "renderer": {
+                        "process_count": 1,
+                        "rss_bytes": pss // 2,
+                        "pss_bytes": pss // 2,
+                        "uss_bytes": pss // 2,
+                    },
+                },
+            }
+
+        summary = summarize_runs([
+            {"repeat": 1, "scenarios": [scenario(100)]},
+            {"repeat": 2, "scenarios": [scenario(120)]},
+        ])
+
+        self.assertEqual(len(summary), 1)
+        self.assertEqual(summary[0]["name"], "accounts_1")
+        pss = summary[0]["metrics"]["pss_bytes"]
+        self.assertEqual(pss["count"], 2)
+        self.assertEqual(pss["mean"], 110)
+        self.assertEqual(pss["median"], 110)
+        self.assertEqual(
+            summary[0]["metrics"]["process_count"]["median"], 4
+        )
+        main_pss = summary[0]["by_type"]["main"]["pss_bytes"]
+        self.assertEqual(main_pss["median"], 55)
+        self.assertIsNone(
+            summary[0]["by_type"]["gpu"]["pss_bytes"]
+        )
+
+    def test_webengine_reports_handle_proc_unavailable_and_write_files(self):
+        scenario = {
+            "name": "accounts_1",
+            "accounts": 1,
+            "proc_available": False,
+            "processes": None,
+            "by_type": None,
+            "totals": {
+                "process_count": None,
+                "rss_bytes": None,
+                "pss_bytes": None,
+                "uss_bytes": None,
+            },
+            "metrics": {
+                "rss_bytes": None,
+                "pss_bytes": None,
+                "uss_bytes": None,
+                "process_count": None,
+                "load_elapsed_ms": 50.0,
+                "elapsed_ms": 60.0,
+            },
+        }
+        runs = [{"repeat": 1, "scenarios": [scenario]}]
+        report = {
+            "schema_version": SCHEMA_VERSION,
+            "metadata": {
+                "accounts": [1],
+                "repeat": 1,
+                "timeout_seconds": 60.0,
+                "settle_ms": 1000,
+            },
+            "runs": runs,
+            "summary": summarize_runs(runs),
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            paths = write_webengine_reports(report, Path(directory))
+            loaded = json.loads(
+                Path(paths["json"]).read_text(encoding="utf-8")
+            )
+            markdown = Path(paths["markdown"]).read_text(encoding="utf-8")
+
+        self.assertTrue(paths["json"].endswith("benchmark_webengine.json"))
+        self.assertTrue(paths["markdown"].endswith("benchmark_webengine.md"))
+        self.assertEqual(loaded, report)
+        self.assertIn("# ZapZap QtWebEngine memory benchmark", markdown)
+        self.assertIn("## PSS by process type", markdown)
+        self.assertIn("| accounts_1 | n/a |", markdown)
 
 
 class WebEngineIsolationTest(unittest.TestCase):
