@@ -33,6 +33,12 @@ Onde: `app/main_window_controller.py`, `app/window_lifecycle.py`,
   numérico, nome, avatar, não lidas, seleção, habilitação) e é atualizado por
   `accounts_changed` e `pages.currentChanged` só enquanto está ligado ou
   visível; mostrar o painel reconstrói as linhas.
+- O painel é criado sob demanda: com a preferência desligada (padrão), a
+  inicialização não cria a janela nem seus widgets; a propriedade
+  `floating_monitoring_panel` cria na primeira leitura e
+  `set_floating_monitoring_panel_enabled(True)` cria e mostra. Sinais são
+  conectados uma vez; `shutdown_floating_panel()` não cria um painel que nunca
+  existiu.
 - Modos persistidos: `always` (padrão), `when_hidden`, `on_demand`. Fechar ou
   `Esc` dispensa até a próxima transição real de visibilidade da principal ou
   um pedido explícito (Exibir, bandeja, Aparência); atualizações de dados ou
@@ -58,6 +64,8 @@ Onde: `app/main_window_controller.py`, `app/window_lifecycle.py`,
   do botão, limitado ao monitor. Com a opção desligada ele não guarda linhas.
 - O popover de atualização só é criado quando há versão nova
   (`BrowserController._ensure_update_popover`).
+- O seletor integrado é criado no primeiro uso. Desligado, não monta linhas
+  nem percorre contas a cada atualização.
 - O clique envia só a geometria CSS pela ponte WebChannel; a `WebView` aplica
   o zoom e converte para coordenadas globais. O estado é ressincronizado após
   cada recarga.

@@ -6,6 +6,8 @@ from unittest.mock import Mock, call, patch
 from PyQt6.QtWidgets import QMenu
 
 from qt_test_case import QtTestCase
+# Import QtWebEngineWidgets before QtTestCase creates QApplication.
+from zapzap.features.browser.web import web_view as _web_view  # noqa: F401
 from zapzap.features.browser.shell.browser_controller import (
     AccountLifecycle,
     AccountRuntime,
@@ -141,6 +143,17 @@ class BrowserAccountLifecycleTest(QtTestCase):
         )
         _load_users = BrowserController._load_users
         add_new_user = BrowserController.add_new_user
+        account_selector = BrowserController.account_selector
+        account_runtimes = BrowserController.account_runtimes
+        set_integrated_account_selector_enabled = (
+            BrowserController.set_integrated_account_selector_enabled
+        )
+        _push_integrated_selector_disabled = (
+            BrowserController._push_integrated_selector_disabled
+        )
+        _refresh_integrated_selector = (
+            BrowserController._refresh_integrated_selector
+        )
 
     def setUp(self):
         self.factory = FakeWebViewFactory()
@@ -425,6 +438,65 @@ class BrowserAccountLifecycleTest(QtTestCase):
         self.controller.switch_to_page.assert_called_once_with(
             remaining.page, remaining.button
         )
+
+    def test_disabled_selector_refresh_does_not_build_entries_or_scan(self):
+        self.controller._integrated_account_selector_enabled = False
+        with (
+            patch(
+                "zapzap.features.browser.shell.browser_controller."
+                "FloatingAccountEntry"
+            ) as entry,
+            patch.object(
+                self.controller,
+                "account_runtimes",
+                side_effect=AssertionError("must not read accounts"),
+            ),
+            patch.object(
+                self.controller,
+                "_active_runtimes",
+                side_effect=AssertionError("must not scan pages"),
+            ),
+        ):
+            BrowserController._refresh_integrated_selector(self.controller)
+        entry.assert_not_called()
+
+    def test_disabled_selector_state_is_pushed_once_on_transition(self):
+        self.controller._account_selector = None
+        runtime = self._add(self._user("messages", True))
+        runtime.page.set_integrated_selector_state = Mock()
+
+        self.controller.set_integrated_account_selector_enabled(False)
+        BrowserController._refresh_integrated_selector(self.controller)
+
+        runtime.page.set_integrated_selector_state.assert_called_once_with(
+            False, False
+        )
+
+    def test_enabled_selector_reports_other_unread_states(self):
+        first = self._add(self._user("first", True))
+        second = self._add(self._user("second", True))
+        first.button.number_notifications = 2
+        second.button.number_notifications = 1
+        first.page.set_integrated_selector_state = Mock()
+        second.page.set_integrated_selector_state = Mock()
+        self.controller._integrated_account_selector_enabled = True
+        self.controller._account_selector = SimpleNamespace(
+            set_accounts=Mock(),
+            is_selector_visible=lambda: True,
+            hide=Mock(),
+            popup_for=Mock(),
+        )
+
+        BrowserController._refresh_integrated_selector(self.controller)
+        first.page.set_integrated_selector_state.assert_called_once_with(True, True)
+        second.page.set_integrated_selector_state.assert_called_once_with(True, True)
+
+        second.button.number_notifications = 0
+        first.page.set_integrated_selector_state.reset_mock()
+        second.page.set_integrated_selector_state.reset_mock()
+        BrowserController._refresh_integrated_selector(self.controller)
+        first.page.set_integrated_selector_state.assert_called_once_with(True, False)
+        second.page.set_integrated_selector_state.assert_called_once_with(True, True)
 
     def test_first_enabled_account_is_selected_from_stable_registry_order(self):
         self._add(self._user("disabled", False))
