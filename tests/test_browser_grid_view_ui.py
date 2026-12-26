@@ -40,3 +40,37 @@ class BrowserGridViewUiTests(QtTestCase):
         )
 
         callback.assert_called_once_with("account-id")
+
+    def test_card_reuses_avatar_pixmap_until_icon_or_size_changes(self):
+        user = User(name="Rafael", icon=UserIcon.ICON_DEFAULT)
+        button = BrowserPageButton(user)
+        card = AccountCard(user, button)
+        card.resize(260, 280)
+        card.show()
+
+        first_pixmap = card._avatar_pixmap
+        first_key = card._avatar_cache_key
+        card.update_from_button()
+        card.update_from_button()
+        self.assertIs(card._avatar_pixmap, first_pixmap)
+        self.assertEqual(card._avatar_cache_key, first_key)
+
+        button.update_notifications(5)
+        self.assertIs(card._avatar_pixmap, first_pixmap)
+        self.assertEqual(card.unread_label.text(), "5")
+
+        card.resize(360, 280)
+        self.assertIsNot(card._avatar_pixmap, first_pixmap)
+        self.assertEqual(card.avatar.width(), 112)
+        self.assertEqual(card.avatar.height(), 112)
+
+    def test_user_icon_caches_by_arguments(self):
+        UserIcon.get_icon.cache_clear()
+        self.addCleanup(UserIcon.get_icon.cache_clear)
+
+        first = UserIcon.get_icon(UserIcon.ICON_DEFAULT)
+        second = UserIcon.get_icon(UserIcon.ICON_DEFAULT)
+        numbered = UserIcon.get_icon(UserIcon.ICON_DEFAULT, qtd=1)
+
+        self.assertIs(first, second)
+        self.assertIsNot(first, numbered)

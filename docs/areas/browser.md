@@ -108,3 +108,8 @@ criação, desmontagem e callbacks sem Chromium), `test_account_data_removal.py`
 `test_qt_parameter_fallbacks.py`. Manual:
 [arraste no Flatpak](../manual-checks.md#arquivos-arrastados-no-flatpak),
 [bloqueio](../manual-checks.md#bloqueio-do-whatsapp-web).
+
+## Scripts compartilhados
+
+`page_scripts` mantém em memória os arquivos JS, `qwebchannel.js` e os padrões
+de substituição. Cada conta aplica seus próprios valores ao texto original.

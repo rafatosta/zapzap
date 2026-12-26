@@ -1,5 +1,6 @@
 
 from enum import Enum
+from functools import lru_cache
 from PyQt6.QtGui import QImage, QPixmap, QIcon
 from PyQt6.QtCore import QSize
 
@@ -53,6 +54,7 @@ class TrayIcon:
 """
 
     @staticmethod
+    @lru_cache(maxsize=128)
     def getIcon(theme=Type.Default, qtd=0) -> QIcon:
         """
         theme: default, symbolic_light, symbolic_dark

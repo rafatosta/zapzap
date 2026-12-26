@@ -1,6 +1,7 @@
 from PyQt6.QtGui import QImage, QPixmap, QIcon
 from PyQt6.QtCore import QSize
 from enum import Enum
+from functools import lru_cache
 
 
 class SystemIcon:
@@ -225,6 +226,7 @@ class SystemIcon:
     }
 
     @staticmethod
+    @lru_cache(maxsize=128)
     def get_icon(icon_name: str, theme: Type = Type.Light) -> QIcon:
         """Retorna um QIcon baseado no nome do ícone e no tema."""
         if icon_name not in SystemIcon.SVG_ICONS:

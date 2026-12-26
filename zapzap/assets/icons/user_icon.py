@@ -3,6 +3,7 @@ import binascii
 import json
 import random
 from enum import Enum
+from functools import lru_cache
 
 from PyQt6.QtCore import QBuffer, QIODevice, QSize, Qt
 from PyQt6.QtGui import (
@@ -202,6 +203,7 @@ class UserIcon:
         return f'rgb({random.randint(0, 255)}, {random.randint(0, 255)}, {random.randint(0, 255)})'
 
     @staticmethod
+    @lru_cache(maxsize=64)
     def get_icon(icon_data: str = ICON_DEFAULT, icon_type=Type.Default, qtd: int = 0) -> QIcon:
         """Build an account icon from its persisted SVG or embedded photo."""
         profile = UserIcon._profile(icon_data)

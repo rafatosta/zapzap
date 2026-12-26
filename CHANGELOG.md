@@ -15,6 +15,8 @@ releases and the AppStream metadata.
 
 ### Changed
 
+- Cache rendered icons, avatar pixmaps and script sources. Test cache keys and per-account substitutions.
+
 - Stop searching the whole WhatsApp Web page for its own theme option on every
   DOM change. The observer that removes that option from WhatsApp's settings
   ran `document.querySelector` over the page on each frame with mutations,
