@@ -58,9 +58,10 @@ o problema é do ZapZap:
   `msg-container`, `expressions-panel`, `message-yourself-row`, e prefixos de
   documento/mídia/download em `pdf_click_controller.js`), `data-icon` e
   `data-lexical-editor`;
-- `/stream/video?key=<id da mensagem>` com respostas `Range`, `[data-id]` das
-  mensagens e o rótulo de tamanho que substitui o botão de um vídeo que falhou
-  (`video_fallback.js`);
+- `/stream/video?key=<id da mensagem>` com respostas `Range`, `[data-id]`,
+  `[data-testid="video-content"]` e a propriedade `msg` (`id`, `type`, `ack`,
+  `isGif`, `isViewOnce`, `mediaData.mediaStage`) dos componentes React de um
+  vídeo (`video_fallback.js`);
 - URLs de `static.whatsapp.net` (avatar) e o formato do título (contador);
 - coluna de navegação à esquerda: `[data-navbar-item]` (ou geometria da
   coluna) e nomes de `data-icon` dos destinos em `native_navigation.js`

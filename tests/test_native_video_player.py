@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import Mock, patch
 
 from PyQt6 import sip
-from PyQt6.QtCore import QCoreApplication, QEvent, QEventLoop, QPoint, Qt, QTimer, QUrl
+from PyQt6.QtCore import QCoreApplication, QEvent, QEventLoop, QPoint, QRectF, QSizeF, QTimer, QUrl, Qt
 from PyQt6.QtTest import QTest
 from PyQt6.QtWebEngineCore import (
     QWebEnginePage,
@@ -244,6 +244,20 @@ class VideoPlayerTests(QtTestCase):
         self.assertGreater(max(center.red(), center.green(), center.blue()), 60)
         self.assertGreaterEqual(self.player.media.duration(), 900)
 
+    def test_small_videos_keep_their_size_except_in_full_screen(self):
+        surface = self.player.surface
+        self.player.play_data(SAMPLE_MP4)
+        self.assertTrue(wait_until(lambda: surface.picture_rect().width() == 64))
+        rect = surface.picture_rect()
+        self.assertEqual(rect.height(), 48)
+        self.assertEqual(rect.center(), QRectF(surface.rect()).center())
+
+        surface.fill = True
+        self.assertGreater(surface.picture_rect().width(), 400)
+        surface.fill = False
+        surface.resize(32, 100)
+        self.assertEqual(surface.picture_rect().size(), QSizeF(32, 24))
+
     def test_broken_video_shows_an_error_but_can_still_be_saved(self):
         self.player.play_data(b"\0\0\0\x18ftypisom" + b"\0" * 64)
 
@@ -304,7 +318,11 @@ PAGE = """
 <script>
   const bytes = Uint8Array.from(atob(%s), c => c.charCodeAt(0));
   window.requests = [];
+  window.pageClicks = window.pageErrors = 0;
   window.fetch = async (url, options) => {
+    window.lastUrl = url;
+    if (window.hang && url.endsWith(window.hang)) return new Promise((_, reject) =>
+      options.signal.addEventListener("abort", () => reject(new Error("aborted"))));
     const start = Number(/bytes=(\\d+)-/.exec(options.headers.Range)[1]);
     const end = Math.min(bytes.length, start + 1500);
     window.requests.push(start);
@@ -314,8 +332,22 @@ PAGE = """
   window.play = (key, parent, loop) => {
     const video = document.createElement("video");
     video.loop = loop;
+    video.onerror = () => window.pageErrors++;
     video.src = "/stream/video?key=" + key;
     parent.appendChild(video);
+  };
+  window.message = (name, values) => {
+    const row = document.querySelector("[data-id]");
+    row.dataset.id = name;
+    row.innerHTML = '<div data-testid="video-content" style="height:100px"></div>';
+    const media = row.firstChild;
+    media.innerHTML = (values.button ? '<button style="width:100px;height:100px"></button>' : "583 kB") +
+      (values.selecting ? '<div role="checkbox"></div>' : "");
+    media.onclick = () => window.pageClicks++;
+    const {stage, fromMe, ...rest} = values;
+    const id = {fromMe, toString: () => "false_1@c.us_" + name};
+    media.__reactFiber$test = {memoizedProps: {}, return: {
+      memoizedProps: {msg: {...rest, id, mediaData: {mediaStage: stage}}}, return: null}};
   };
 </script></body>
 """
@@ -415,21 +447,70 @@ class VideoFallbackPageTests(QtTestCase):
         QTest.qWait(200)
         started.assert_not_called()
 
-    def test_the_size_badge_of_a_failed_video_opens_it_again(self):
+    def message(self, name, **values):
+        """Put a chat video, as WhatsApp's components describe it, on the page."""
+        values = {"type": "video", "stage": "ERROR_UNSUPPORTED", "ack": 1,
+                  "fromMe": False, **values}
+        self.run_js(f"message({json.dumps(name)}, {json.dumps(values)}); 1")
+
+    def test_videos_open_one_after_another_without_whatsapp_playing_them(self):
+        """WhatsApp gives up on videos that failed its background test."""
+        for name, stage in (("ONE", "INIT"), ("TWO", "NEED_POKE"),
+                            ("ONE", "ERROR_UNSUPPORTED")):
+            self.message(name, stage=stage, button=stage != "INIT")
+            self.click(50)
+            self.assertTrue(wait_until(lambda: self.ready))
+            self.assertEqual(self.ready.pop(), SAMPLE_MP4)
+            self.assertEqual(
+                self.run_js("lastUrl"),
+                f"https://web.whatsapp.com/stream/video?key=false_1@c.us_{name}",
+            )
+            self.view._video_player.close_player()
+        self.assertEqual(self.run_js("pageClicks"), 0)
+
+    def test_clicks_that_do_not_play_a_video_stay_with_whatsapp(self):
         started = Mock()
         self.bridge.video_started.connect(started)
-        self.play("false_1@c.us_ABC")
-        self.assertTrue(wait_until(lambda: self.run_js(
-            "Boolean(document.querySelector('video').error)"
-        )))
-        self.run_js(
-            "document.querySelector('[data-id]').innerHTML = '<div>583 kB</div>'; 1"
-        )
-        self.click(5)
+        cases = ({"type": "image"}, {"isGif": True}, {"isViewOnce": True},
+                 {"stage": "ERROR_MISSING"}, {"fromMe": True, "ack": 0},
+                 {"selecting": True}, {"button": True, "stage": "INIT"})
+        for count, values in enumerate(cases, 1):
+            self.message("ONE", **values)
+            self.click(50)
+            self.assertTrue(
+                wait_until(lambda: self.run_js("pageClicks") == count), values
+            )
+        QTest.qWait(200)
+        started.assert_not_called()
 
+    def test_whatsapp_does_not_see_the_failure_of_a_video_zapzap_plays(self):
+        self.click(50)
+        self.play("false_1@c.us_ABC")
+        self.assertTrue(wait_until(lambda: self.ready))
+        self.assertEqual(self.run_js("pageErrors"), 0)
+
+    def test_whatsapp_gets_the_next_click_on_a_video_that_did_not_arrive(self):
+        self.run_js("window.fetch = async () => new Response('', {status: 404}); 1")
+        failed = Mock()
+        self.bridge.video_failed.connect(failed)
+        self.message("ONE")
+        self.click(50)
+        self.assertTrue(wait_until(lambda: failed.called))
+        self.view._video_player.close_player()
+        self.assertEqual(self.run_js("pageClicks"), 0)
+        self.click(50)
+        self.assertTrue(wait_until(lambda: self.run_js("pageClicks") == 1))
+
+    def test_a_new_video_replaces_one_that_never_answers(self):
+        self.run_js("window.hang = 'ONE'; 1")
+        self.message("ONE")
+        self.click(50)
+        self.assertTrue(wait_until(lambda: self.view._video_player is not None))
+        self.view._video_player.close_player()
+        self.message("TWO")
+        self.click(50)
         self.assertTrue(wait_until(lambda: self.ready))
         self.assertEqual(self.ready, [SAMPLE_MP4])
-        started.assert_called_once_with()
 
 
 class VideoFallbackInstallTests(QtTestCase):

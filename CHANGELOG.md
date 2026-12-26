@@ -17,12 +17,12 @@ releases and the AppStream metadata.
 
 - Play chat videos where Qt WebEngine has no H.264/AAC decoder, as in the
   Windows executable: opening one failed and WhatsApp then offered only a size
-  label that did nothing. When the engine rejects a video the user opened,
-  ZapZap now plays it in its own player over the page, with seek, mute,
-  fullscreen and save. It uses the FFmpeg that Qt Multimedia already brings
-  with PyQt6, keeps the video in memory and follows the global mute. Engines
-  that can decode the video, and PyQt6 packages without Qt Multimedia, behave
-  as before. Sending videos and GIFs that play by themselves are unchanged
+  label that did nothing, also for videos it had only tried in the background.
+  ZapZap now plays the video in its own player over the page, at its real
+  size, with seek, mute, fullscreen and save. It uses the FFmpeg that Qt
+  Multimedia already brings with PyQt6, keeps the video in memory and follows
+  the global mute. Engines that can decode the video, and PyQt6 packages
+  without Qt Multimedia, behave as before. Sending videos and GIFs that play by themselves are unchanged
   (#861). Translate the new strings for eleven languages, add regression tests
   and document the manual validation.
 

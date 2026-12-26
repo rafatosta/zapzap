@@ -55,17 +55,25 @@ gerais de scripts e seletores frágeis:
 ## Vídeos sem codec no motor
 
 - As wheels do PyQt6 (executável do Windows) trazem o Qt WebEngine sem
-  H.264/AAC, mas o Qt Multimedia traz o próprio FFmpeg. `video_fallback.js` só
-  age quando um `<video>` de `/stream/video` falha com
-  `MEDIA_ERR_SRC_NOT_SUPPORTED`; onde o motor decodifica, nada muda.
-- Só abre o que o usuário pediu: a mensagem do último clique, ou um vídeo sem
-  `loop` fora da lista até 120 s depois. GIFs que tocam sozinhos ficam de fora.
+  H.264/AAC, mas o Qt Multimedia traz o próprio FFmpeg. `video_fallback.js` não
+  faz nada onde `canPlayType` aceita H.264/AAC.
+- O WhatsApp testa em segundo plano os vídeos que baixa; quando o teste falha,
+  ele não tenta mais tocar aquela mensagem até recarregar. Por isso o clique em
+  um vídeo da conversa vai direto para o ZapZap, sem esperar uma falha. GIFs,
+  visualização única, envios pendentes, arquivos que dependem do celular e o
+  modo de seleção continuam com o WhatsApp.
+- Fora da conversa (galeria, visor), o script assume quando o `<video>` de
+  `/stream/video` falha com `MEDIA_ERR_SRC_NOT_SUPPORTED` até 120 s depois do
+  clique, e esconde a falha do WhatsApp para que o vídeo possa ser reaberto.
+- Sem resposta em 45 s (vídeo já apagado dos servidores), o player mostra o erro
+  e o próximo clique fica com o WhatsApp, que pode pedir o arquivo ao celular.
 - A página lê o vídeo da própria origem e envia pedaços em Base64, um por vez;
   `False` na resposta interrompe. `VideoTransfer` exige pedaços contíguos,
   limita a 256 MiB e confere o `ftyp`. O vídeo nunca vai para o disco, exceto
   por **Salvar**.
 - `VideoPlayer` é filho da `WebView` e pinta os quadros num widget comum:
   `QVideoWidget` embute uma janela nativa, que não empilha bem sobre a página.
+  Vídeos pequenos ficam no tamanho real; só a tela cheia os amplia.
   Recarregar, desativar a conta ou encerrar o fecha; trocar de conta pausa.
 - `PyQt6.QtMultimedia` é opcional e só é importado no primeiro vídeo. Sem ele o
   script nem é registrado.

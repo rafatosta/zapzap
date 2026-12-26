@@ -15,7 +15,7 @@ from gettext import gettext as _
 import logging
 import os
 
-from PyQt6.QtCore import QBuffer, QByteArray, QEvent, QIODevice, QRectF, QSize, Qt, QUrl, pyqtSignal
+from PyQt6.QtCore import QBuffer, QByteArray, QEvent, QIODevice, QPointF, QRectF, QSize, QSizeF, Qt, QUrl, pyqtSignal
 from PyQt6.QtGui import QPainter
 from PyQt6.QtMultimedia import QAudioOutput, QMediaPlayer, QVideoFrame, QVideoSink
 from PyQt6.QtWidgets import QFileDialog, QHBoxLayout, QLabel, QSlider, QToolButton, QVBoxLayout, QWidget
@@ -52,6 +52,7 @@ class _VideoSurface(QWidget):
 
     def __init__(self, parent=None):
         super().__init__(parent)
+        self.fill = False
         self._frame = QVideoFrame()
         self._options = QVideoFrame.PaintOptions()
         self._options.aspectRatioMode = Qt.AspectRatioMode.KeepAspectRatio
@@ -66,10 +67,24 @@ class _VideoSurface(QWidget):
             self._frame = QVideoFrame(frame)
             self.update()
 
+    def picture_rect(self) -> QRectF:
+        """Centered and never enlarged, except in full screen."""
+        area = QRectF(self.rect())
+        size = QSizeF(self._frame.size())
+        turns = self._frame.rotation().value + self._frame.surfaceFormat().rotation().value
+        if turns % 180:
+            size.transpose()
+        if self.fill or (size.width() > area.width() or size.height() > area.height()):
+            size.scale(area.size(), Qt.AspectRatioMode.KeepAspectRatio)
+        rect = QRectF(QPointF(), size)
+        rect.moveCenter(area.center())
+        return rect
+
     def paintEvent(self, _event):
         if self._frame.isValid():
             painter = QPainter(self)
-            self._frame.paint(painter, QRectF(self.rect()), self._options)
+            painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
+            self._frame.paint(painter, self.picture_rect(), self._options)
             painter.end()
 
     def mouseReleaseEvent(self, event):
@@ -307,6 +322,7 @@ class VideoPlayer(QWidget):
                 self.showFullScreen()
         finally:
             self._switching_window = False
+        self.surface.fill = self.isWindow()
         self.activateWindow()
         self.setFocus(Qt.FocusReason.OtherFocusReason)
 

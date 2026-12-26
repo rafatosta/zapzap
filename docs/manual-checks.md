@@ -519,7 +519,8 @@ vídeo recebido.
 1. Abra o vídeo: o player do ZapZap cobre a página, com imagem e som.
 2. Teste pausa, arrastar a barra, mudo, tela cheia (`Esc` volta) e fechar; a
    conversa continua aberta.
-3. Clique no tamanho que o WhatsApp mostra no lugar do botão: o vídeo reabre.
+3. Sem recarregar, abra outros vídeos da conversa, também os que mostram o
+   tamanho no lugar do botão, e reabra o primeiro. Repita pela galeria.
 4. **Salvar** grava um MP4 que abre em outro player.
 5. Troque de conta durante o vídeo: ele pausa. Ligue o mudo global: ele silencia.
 6. No Flatpak ou AppImage, o visor do próprio WhatsApp continua sendo usado.
