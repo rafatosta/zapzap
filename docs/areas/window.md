@@ -62,8 +62,9 @@ Onde: `app/main_window_controller.py`, `app/window_lifecycle.py`,
   o zoom e converte para coordenadas globais. O estado é ressincronizado após
   cada recarga.
 - Sem sidebar real ou sem espaço medido, não há botão: nunca sobreponha
-  conversas nem controles nativos. Com a opção desligada o observer não varre
-  o DOM.
+  conversas nem controles nativos. O observer só é conectado enquanto a
+  opção está ligada (`setState`), pois o Blink gera um registro para toda
+  mudança de classe ou estilo da página enquanto ele existe.
 - `system/integrated_account_selector_enabled` e o painel flutuante são
   independentes entre si e da sidebar do ZapZap (`system/sidebar`); ambos
   `False` por padrão.
