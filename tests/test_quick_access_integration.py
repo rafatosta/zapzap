@@ -1,6 +1,6 @@
 """Regression coverage for Quick Access preferences and floating actions."""
 
-from unittest.mock import patch
+from unittest.mock import Mock, call, patch
 
 from PyQt6.QtWidgets import QApplication
 from PyQt6.QtCore import pyqtSignal, QRect, QEventLoop, QTimer, QPoint, Qt
@@ -123,6 +123,31 @@ class QuickAccessAppearanceIntegrationTests(QtTestCase):
         self.assertFalse(panel._account_rows[0].isEnabled())
         window.browser.delete_page(user)
         self.assertEqual(panel._account_rows, [])
+
+    def test_repeated_unread_count_updates_tray_panel_and_selector_once(self):
+        window = self._window()
+        window.set_floating_monitoring_panel_enabled(True, persist=False)
+        browser = window.browser
+        page = browser.webview_for_user_id("first")
+        changed = Mock()
+        browser.accounts_changed.connect(changed)
+        self.counter.reset_mock()
+
+        for _ in range(3):
+            page.update_button_signal.emit(page.page_index, 6)
+        self.assertEqual(self.counter.call_args_list, [call(6)])
+        self.assertEqual(changed.call_count, 1)
+        self.assertEqual(
+            window.floating_monitoring_panel._account_rows[0].badge.text(), "6"
+        )
+
+        page.update_button_signal.emit(page.page_index, 9)
+        page.update_button_signal.emit(page.page_index, 9)
+        self.assertEqual(self.counter.call_args_list, [call(6), call(9)])
+        self.assertEqual(changed.call_count, 2)
+        self.assertEqual(
+            window.floating_monitoring_panel._account_rows[0].badge.text(), "9"
+        )
 
     def test_numeric_account_activation_restores_main_window(self):
         window = self._window()
@@ -934,3 +959,216 @@ class ThemeFallbackRecoveryWebTests(QtTestCase):
         page.apply_theme(None, Qt.ColorScheme.Dark)
         self.javascript(page, "true")
         view.load_page.assert_called_once_with()
+
+
+class ThemeControllerObserverWebTests(QtTestCase):
+    """Real WebEngine checks of the observers that theme_controller.js installs."""
+
+    javascript = IntegratedSelectorWebTests.javascript
+    wait_frames = IntegratedSelectorWebTests.wait_frames
+
+    def _page(self, html):
+        from PyQt6.QtWebEngineWidgets import QWebEngineView
+        view = QWebEngineView()
+        self.addCleanup(lambda: sip.delete(view))
+        view.resize(800, 600)
+        view.show()
+        page = view.page()
+        loop = QEventLoop()
+        loaded = []
+        page.loadFinished.connect(lambda ok: (loaded.append(ok), loop.quit()))
+        page.setHtml(html)
+        QTimer.singleShot(15000, loop.quit)
+        loop.exec()
+        self.assertEqual(loaded, [True])
+        return page
+
+    def _theme_script(self, selector_visible):
+        import json
+        from pathlib import Path
+        script = (Path(__file__).parents[1] /
+                  "zapzap/features/browser/whatsapp/scripts/theme_controller.js").read_text()
+        for key, value in {
+            "{quick_accounts_visible}": "true" if selector_visible else "false",
+            "{quick_accounts_icon}": "<svg></svg>",
+            "{selector_label}": json.dumps("Account selector"),
+            "{selector_activity_label}": json.dumps("Notifications"),
+            "{current_color_scheme}": "light",
+        }.items():
+            script = script.replace(key, value)
+        return script
+
+    def _boot(self, page, selector_visible=False):
+        """Run the controller with a synthetic WhatsApp module registry and theme context."""
+        self.javascript(page, """
+            window.require = (name) => name === 'WAWebSettingsFBT'
+                ? {themeTitle: () => 'Theme'}
+                : {getTheme: () => 'light', setTheme() {},
+                   getSystemThemeMode: () => false, setSystemThemeMode() {}};
+            document.body['__reactFiber$test'] = {memoizedProps: {value: {
+                setTheme() {}, setSystemThemeMode() {}}}};
+            true""")
+        self.javascript(page, self._theme_script(selector_visible) + ";true")
+        self.wait_frames()
+        self.assertEqual(self.javascript(page, """[
+            window._zapZapWAWebThemeController.is_ready(),
+            window._zapZapWAWebThemeController.has_failed()]"""), [True, False])
+
+    def test_theme_option_is_removed_when_whatsapp_inserts_its_settings_panel(self):
+        theme_items = "document.querySelectorAll('[aria-label=\"Theme\"]').length"
+        page = self._page(
+            "<button aria-label='Theme'></button><div id='chats'></div>")
+        self._boot(page)
+        # The option already on the page is removed when the controller installs.
+        self.assertEqual(self.javascript(page, theme_items), 0)
+        self.javascript(page, """
+            window.queries = 0;
+            const query = document.querySelector;
+            document.querySelector = function (...args) {
+                window.queries++;
+                return query.apply(this, args);
+            };
+            true""")
+        # Unrelated insertions never scan the page.
+        self.javascript(page, """
+            document.getElementById('chats').appendChild(document.createElement('div'));
+            true""")
+        self.wait_frames()
+        self.assertEqual(self.javascript(page, "window.queries"), 0)
+        # The item itself is the inserted node.
+        self.javascript(page, """
+            const item = document.createElement('button');
+            item.setAttribute('aria-label', 'Theme');
+            document.body.appendChild(item);
+            true""")
+        self.wait_frames()
+        self.assertEqual(self.javascript(page, theme_items), 0)
+        # The item is nested inside the inserted settings panel.
+        self.javascript(page, """
+            const panel = document.createElement('div');
+            panel.id = 'settings';
+            panel.innerHTML = '<section><button aria-label="Chats"></button>' +
+                '<div><button aria-label="Theme"></button></div></section>';
+            document.body.appendChild(panel);
+            true""")
+        self.wait_frames()
+        self.assertEqual(self.javascript(page, theme_items), 0)
+        self.assertEqual(self.javascript(page,
+            "document.querySelectorAll('#settings [aria-label=\"Chats\"]').length"), 1)
+        # A panel inserted a second time is handled as well.
+        self.javascript(page, """
+            document.getElementById('settings').remove();
+            const again = document.createElement('div');
+            again.innerHTML = '<button aria-label="Theme"></button>';
+            document.body.appendChild(again);
+            true""")
+        self.wait_frames()
+        self.assertEqual(self.javascript(page, theme_items), 0)
+
+    def _track_selector_observers(self, page):
+        """Record the observers of the selector, which are the only ones filtering aria-selected."""
+        self.javascript(page, """(() => {
+            window.selectorObservers = new Set();
+            const observe = MutationObserver.prototype.observe;
+            const disconnect = MutationObserver.prototype.disconnect;
+            MutationObserver.prototype.observe = function (target, options) {
+                if (((options && options.attributeFilter) || []).includes('aria-selected')) {
+                    window.selectorObservers.add(this);
+                }
+                return observe.call(this, target, options);
+            };
+            MutationObserver.prototype.disconnect = function () {
+                window.selectorObservers.delete(this);
+                return disconnect.call(this);
+            };
+            return true;
+        })()""")
+
+    def test_selector_observer_is_connected_only_while_the_selector_is_enabled(self):
+        buttons = ("document.querySelectorAll("
+                   "'[data-zapzap-component=quick-accounts]').length")
+        observers = "window.selectorObservers.size"
+        controller = "window._zapZapQuickAccountsController"
+        page = self._page(
+            "<style>body {margin:0} nav {display:flex;flex-direction:column;"
+            "width:64px;height:100vh}</style><nav><button>Chats</button></nav>")
+        self._track_selector_observers(page)
+        self._boot(page, selector_visible=False)
+        # Disabled by default: nothing observes the page and no button exists.
+        self.assertEqual(self.javascript(page, observers), 0)
+        self.javascript(page, "document.body.className = 'dark'; true")
+        self.wait_frames()
+        self.assertEqual(self.javascript(page, observers), 0)
+        self.assertEqual(self.javascript(page, buttons), 0)
+        # Enabling shows the button and connects one observer, however often it is told.
+        self.javascript(page, f"{controller}.setState(true, false); true")
+        self.javascript(page, f"{controller}.setState(true, true); true")
+        self.wait_frames()
+        self.assertEqual(self.javascript(page, observers), 1)
+        self.assertEqual(self.javascript(page, buttons), 1)
+        # The button returns after WhatsApp rebuilds the rail.
+        self.javascript(page, """
+            const button = document.querySelector('[data-zapzap-component=quick-accounts]');
+            window.slot = button.parentElement;
+            button.remove();
+            true""")
+        self.wait_frames()
+        self.assertEqual(self.javascript(page, buttons), 1)
+        self.assertTrue(self.javascript(page, "document.querySelector("
+            "'[data-zapzap-component=quick-accounts]').parentElement === window.slot"))
+        # Disabling removes the button and disconnects the observer.
+        self.javascript(page, f"{controller}.setState(false, false); true")
+        self.assertEqual(self.javascript(page, observers), 0)
+        self.assertEqual(self.javascript(page, buttons), 0)
+        self.javascript(page, "document.body.className = 'light'; true")
+        self.wait_frames()
+        self.assertEqual(self.javascript(page, buttons), 0)
+        # Enabling again reconnects exactly one observer.
+        self.javascript(page, f"{controller}.setState(true, false); true")
+        self.wait_frames()
+        self.assertEqual(self.javascript(page, observers), 1)
+        self.assertEqual(self.javascript(page, buttons), 1)
+
+    def test_selector_observer_is_connected_at_start_when_the_selector_is_enabled(self):
+        page = self._page(
+            "<style>body {margin:0} nav {display:flex;flex-direction:column;"
+            "width:64px;height:100vh}</style><nav><button>Chats</button></nav>")
+        self._track_selector_observers(page)
+        self._boot(page, selector_visible=True)
+        self.assertEqual(self.javascript(page, "window.selectorObservers.size"), 1)
+        self.assertEqual(self.javascript(page, "document.querySelectorAll("
+            "'[data-zapzap-component=quick-accounts]').length"), 1)
+
+    def test_visible_selector_limits_observation_and_recovers_after_rail_replacement(self):
+        page = self._page(
+            "<style>body {margin:0} nav {display:flex;flex-direction:column;"
+            "width:64px;height:100vh}</style><section></section><main></main>")
+        self.javascript(page, """(() => {
+            window.subtrees = [];
+            const observe = MutationObserver.prototype.observe;
+            MutationObserver.prototype.observe = function (target, options) {
+                if (options.subtree && options.attributeFilter?.includes('aria-selected')) {
+                    window.subtrees.push(target.tagName);
+                }
+                return observe.call(this, target, options);
+            };
+            return true;
+        })()""")
+        self._boot(page, selector_visible=True)
+        self.assertEqual(self.javascript(page, "window.subtrees"), ["HTML"])
+        self.javascript(page, """
+            document.querySelector('section').innerHTML =
+                '<nav><button>Chats</button></nav>'; true""")
+        self.wait_frames()
+        self.assertEqual(self.javascript(page, "window.subtrees"), ["HTML", "NAV"])
+        self.javascript(page, """
+            document.querySelector('section').outerHTML =
+                '<section><nav><button>New</button></nav></section>'; true""")
+        self.wait_frames()
+        self.assertEqual(self.javascript(page, "window.subtrees"), ["HTML", "NAV", "NAV"])
+        self.assertEqual(self.javascript(page, """
+            document.querySelector('main').append('message');
+            window._zapZapQuickAccountsController.observer.takeRecords().length
+        """), 0)
+        self.assertEqual(self.javascript(page, "document.querySelectorAll("
+            "'[data-zapzap-component=quick-accounts]').length"), 1)

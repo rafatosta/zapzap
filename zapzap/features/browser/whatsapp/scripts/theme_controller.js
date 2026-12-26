@@ -106,6 +106,9 @@
     const QuickAccountsController = {
         bridge: null,
         observer: null,
+        observerMode: null,
+        observedTarget: null,
+        observedAncestors: [],
         framePending: false,
         visible: {quick_accounts_visible},
         resizeHandler: null,
@@ -125,37 +128,88 @@
                 window.removeEventListener("resize", previous.resizeHandler);
             }
             window._zapZapQuickAccountsController = this;
-            this.ensureButton();
+            this.disconnectObserver();
             this.resizeHandler = () => this.scheduleEnsure();
             window.addEventListener("resize", this.resizeHandler);
-            if (document.documentElement) {
-                this.observer = new MutationObserver((records) => {
-                    // A hidden selector has nothing to place; setState removes the button.
-                    if (!this.visible) {
-                        return;
-                    }
-                    // Ignore our own styles to avoid a perpetual animation-frame loop.
-                    const own = (node) => node.nodeType === 1 &&
-                        (node.matches('[data-zapzap-component="quick-accounts"]') ||
-                         node.closest('[data-zapzap-component="quick-accounts"]'));
-                    // The composer, messages and chat rows change on every
-                    // keystroke or update but never contain the rail.
-                    const busyAreas = [document.getElementById("main"), document.getElementById("side")]
-                        .filter(Boolean);
-                    const busy = (node) => busyAreas.some((area) => area.contains(node));
-                    if (records.some((record) => !own(record.target) && !busy(record.target) &&
-                        (record.type !== "childList" ||
-                         [...record.removedNodes].some((node) => own(node) && !node.isConnected) ||
-                         [...record.addedNodes, ...record.removedNodes].some((node) => !own(node))))) {
-                        this.scheduleEnsure();
-                    }
-                });
-                this.observer.observe(document.documentElement, {
+            this.ensureButton();
+        },
+
+        createObserver() {
+            return new MutationObserver((records) => {
+                // A hidden selector has nothing to place; setState removes the button.
+                if (!this.visible) {
+                    return;
+                }
+                // Ignore our own styles to avoid a perpetual animation-frame loop.
+                const own = (node) => node.nodeType === 1 &&
+                    (node.matches('[data-zapzap-component="quick-accounts"]') ||
+                     node.closest('[data-zapzap-component="quick-accounts"]'));
+                // While looking for a missing rail, the composer and messages
+                // change on every keystroke or update but never contain it.
+                const busyAreas = this.observerMode === "search"
+                    ? [document.getElementById("main"), document.getElementById("side")]
+                        .filter(Boolean)
+                    : [];
+                const busy = (node) => busyAreas.some((area) => area.contains(node));
+                if (records.some((record) => !own(record.target) && !busy(record.target) &&
+                    (record.type !== "childList" ||
+                     [...record.removedNodes].some((node) => own(node) && !node.isConnected) ||
+                     [...record.addedNodes, ...record.removedNodes].some((node) => !own(node))))) {
+                    this.scheduleEnsure();
+                }
+            });
+        },
+
+        disconnectObserver() {
+            if (this.observer) {
+                this.observer.disconnect();
+                this.observer = null;
+            }
+            this.observerMode = null;
+            this.observedTarget = null;
+            this.observedAncestors = [];
+        },
+
+        observeFor(target) {
+            if (!this.visible) {
+                this.disconnectObserver();
+                return;
+            }
+            const mode = target ? "rail" : "search";
+            const root = target || document.documentElement;
+            if (!root) {
+                this.disconnectObserver();
+                return;
+            }
+            // A replacement can remove any wrapper around the rail. Observe
+            // direct changes there without subscribing to sibling subtrees.
+            const ancestors = [];
+            for (let node = root.parentElement; node; node = node.parentElement) {
+                ancestors.push(node);
+            }
+            if (this.observer && this.observerMode === mode &&
+                this.observedTarget === root &&
+                ancestors.length === this.observedAncestors.length &&
+                ancestors.every((node, index) => node === this.observedAncestors[index])) {
+                return;
+            }
+            this.disconnectObserver();
+            this.observerMode = mode;
+            this.observedTarget = root;
+            this.observedAncestors = ancestors;
+            this.observer = this.createObserver();
+            this.observer.observe(root, {
+                childList: true,
+                subtree: true,
+                attributes: true,
+                attributeFilter: ["class", "style", "fill", "width", "height",
+                    "aria-selected", "aria-pressed", "aria-current", "disabled", "aria-disabled"],
+            });
+            for (const ancestor of ancestors) {
+                this.observer.observe(ancestor, {
                     childList: true,
-                    subtree: true,
                     attributes: true,
-                    attributeFilter: ["class", "style", "fill", "width", "height",
-                        "aria-selected", "aria-pressed", "aria-current", "disabled", "aria-disabled"],
+                    attributeFilter: ["class", "style"],
                 });
             }
         },
@@ -430,11 +484,13 @@
                 let button = document.querySelector('[data-zapzap-component="quick-accounts"]');
                 if (!this.visible) {
                     if (button) button.remove();
+                    this.disconnectObserver();
                     return;
                 }
                 const target = this.findQuickAccountsMountPoint();
                 if (!target) {
                     if (button) button.remove();
+                    this.observeFor(null);
                     return;
                 }
                 if (!button) button = this.createButton();
@@ -446,6 +502,7 @@
                 this.placeButton(button, target);
                 this.syncIconAppearance(button, target);
                 this.ensureButtonVisible(button, target);
+                this.observeFor(target);
             } catch (_) {
                 // Optional navigation must never interfere with WhatsApp Web.
             }
@@ -705,17 +762,19 @@
                 this.settingsObserver.disconnect();
             }
 
-            let scheduled = false;
-            this.settingsObserver = new MutationObserver(() => {
-                if (scheduled) {
-                    return;
+            // The item is inserted with its panel, so only the added nodes need a look.
+            this.settingsObserver = new MutationObserver((records) => {
+                for (const record of records) {
+                    for (const node of record.addedNodes) {
+                        if (node.nodeType !== Node.ELEMENT_NODE) {
+                            continue;
+                        }
+                        const item = node.matches(selector) ? node : node.querySelector(selector);
+                        if (item) {
+                            item.remove();
+                        }
+                    }
                 }
-
-                scheduled = true;
-                requestAnimationFrame(() => {
-                    scheduled = false;
-                    removeItem();
-                });
             });
 
             this.settingsObserver.observe(document.body, {
