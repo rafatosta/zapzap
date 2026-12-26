@@ -43,8 +43,10 @@ O coordenador usa só a biblioteca padrão e cada repetição roda num processo
 novo; `--without-webengine` usa `StubWebView` e não pode carregar
 `PyQt6.QtWebEngine*`. Por isso imports de WebEngine fora do caminho de
 navegação (downloads, permissões, páginas de Configurações) são tardios.
-Compare medianas de PSS/USS na mesma máquina; valores absolutos não são
-contrato de CI.
+`tools/memory/benchmark_webengine.py` cobre o outro lado: mede o processo
+principal e os processos filhos reais do QtWebEngine com páginas sintéticas e
+perfis isolados por conta, sem rede. Compare medianas de PSS/USS na mesma
+máquina; valores absolutos não são contrato de CI.
 
 ## Testes
 
