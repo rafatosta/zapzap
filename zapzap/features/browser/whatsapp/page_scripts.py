@@ -20,6 +20,10 @@ WEB_CHANNEL_SCRIPT_NAME = "zapzap_qwebchannel"
 InjectionPoint = QWebEngineScript.InjectionPoint
 ScriptWorldId = QWebEngineScript.ScriptWorldId
 
+_SCRIPT_SOURCES: dict[Path, str] = {}
+_PLACEHOLDER_PATTERNS: dict[tuple[str, ...], re.Pattern[str]] = {}
+_WEB_CHANNEL_SOURCE: Optional[str] = None
+
 
 def read_script(
     file_name: str,
@@ -29,10 +33,18 @@ def read_script(
 
     Raises ``OSError`` when the file cannot be read.
     """
-    source = (SCRIPTS_DIR / file_name).read_text(encoding="utf-8")
+    script_path = SCRIPTS_DIR / file_name
+    source = _SCRIPT_SOURCES.get(script_path)
+    if source is None:
+        source = script_path.read_text(encoding="utf-8")
+        _SCRIPT_SOURCES[script_path] = source
     if not placeholders:
         return source
-    pattern = re.compile("|".join(re.escape(key) for key in placeholders))
+    keys = tuple(placeholders)
+    pattern = _PLACEHOLDER_PATTERNS.get(keys)
+    if pattern is None:
+        pattern = re.compile("|".join(re.escape(key) for key in keys))
+        _PLACEHOLDER_PATTERNS[keys] = pattern
     return pattern.sub(lambda match: placeholders[match.group(0)], source)
 
 
@@ -66,13 +78,16 @@ def remove_scripts(profile, name: str) -> None:
 
 def web_channel_source() -> str:
     """Return Qt's ``qwebchannel.js``, which defines ``QWebChannel``."""
-    file = QFile(":/qtwebchannel/qwebchannel.js")
-    if not file.open(QFile.OpenModeFlag.ReadOnly):
-        raise RuntimeError(file.errorString())
-    try:
-        return QTextStream(file).readAll()
-    finally:
-        file.close()
+    global _WEB_CHANNEL_SOURCE
+    if _WEB_CHANNEL_SOURCE is None:
+        file = QFile(":/qtwebchannel/qwebchannel.js")
+        if not file.open(QFile.OpenModeFlag.ReadOnly):
+            raise RuntimeError(file.errorString())
+        try:
+            _WEB_CHANNEL_SOURCE = QTextStream(file).readAll()
+        finally:
+            file.close()
+    return _WEB_CHANNEL_SOURCE
 
 
 def install_web_channel(profile) -> QWebEngineScript:

@@ -7,6 +7,7 @@ from unittest.mock import MagicMock, call, patch
 from PyQt6.QtWidgets import QSystemTrayIcon
 
 from qt_test_case import QtTestCase
+from zapzap.assets.icons.tray_icon import TrayIcon
 from zapzap.features.tray.sys_tray_manager import SysTrayManager
 
 
@@ -200,6 +201,37 @@ class TaskbarBadgeTests(QtTestCase):
                    return_value=SimpleNamespace()):
             SysTrayManager.set_number_notifications(4)
         self.manager._tray.setIcon.assert_called_once()
+
+    def test_repeated_icon_state_skips_tray_and_badge_updates(self):
+        SysTrayManager.set_number_notifications(5)
+        SysTrayManager.refresh()
+        SysTrayManager.set_number_notifications(5)
+
+        self.assertEqual(self.application.setBadgeNumber.call_args_list,
+                         [call(5)])
+        self.assertEqual(self.manager._tray.setIcon.call_count, 1)
+
+    def test_theme_change_reapplies_icon_with_current_count(self):
+        SysTrayManager.set_number_notifications(2)
+        SysTrayManager.set_theme(TrayIcon.Type.SDark)
+
+        self.assertEqual(self.manager._tray.setIcon.call_count, 2)
+        self.assertEqual(self.manager.current_icon, TrayIcon.Type.SDark)
+
+
+class TrayIconCacheTests(QtTestCase):
+    def test_get_icon_caches_by_theme_and_count(self):
+        TrayIcon.getIcon.cache_clear()
+        self.addCleanup(TrayIcon.getIcon.cache_clear)
+
+        first = TrayIcon.getIcon(TrayIcon.Type.Default, 3)
+        again = TrayIcon.getIcon(TrayIcon.Type.Default, 3)
+        other_theme = TrayIcon.getIcon(TrayIcon.Type.SLight, 3)
+        other_count = TrayIcon.getIcon(TrayIcon.Type.Default, 4)
+
+        self.assertIs(first, again)
+        self.assertIsNot(first, other_theme)
+        self.assertIsNot(first, other_count)
 
 
 if __name__ == "__main__":

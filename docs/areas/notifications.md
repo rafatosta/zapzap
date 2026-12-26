@@ -29,6 +29,11 @@ Onde: `features/notifications/` (`NotificationService`, backends,
 - `system/notificationCounter` controla contador da bandeja e badge nativo
   (`QApplication.setBadgeNumber()`); zero limpa. A visibilidade da bandeja não
   afeta o badge.
+- `update_account_notifications` ignora uma contagem igual à do botão da conta:
+  o WhatsApp reescreve o título muito mais vezes do que a contagem muda, e só
+  uma mudança atualiza a dica do botão, o ícone da bandeja e `accounts_changed`.
+  O botão novo ou zerado ao desativar a conta vale 0, então a primeira contagem
+  diferente de 0 sempre passa.
 
 ## Invariantes e armadilhas
 

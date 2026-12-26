@@ -1,13 +1,14 @@
 """The WhatsApp Web boundary: page commands, session and bridge, without a page."""
 
 import json
+import re
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from PyQt6.QtWebEngineCore import QWebEngineScript
 
 from qt_test_case import QtTestCase
-from zapzap.features.browser.whatsapp import commands
+from zapzap.features.browser.whatsapp import commands, page_scripts
 from zapzap.features.browser.whatsapp.bridge import ZapZapBridge
 from zapzap.features.browser.whatsapp.session import (
     PDF_CLICK_SCRIPT_NAME,
@@ -165,6 +166,56 @@ class BridgeTests(QtTestCase):
             [c.args for c in received.call_args_list],
             [("ready",), ("failed", "no context"), ("clicked", (1, 2, 3, 4))],
         )
+
+
+class PageScriptCacheTests(unittest.TestCase):
+
+    def test_script_source_and_placeholder_pattern_are_cached(self):
+        with (
+            patch.dict(page_scripts._SCRIPT_SOURCES, clear=True),
+            patch.dict(page_scripts._PLACEHOLDER_PATTERNS, clear=True),
+            patch.object(
+                page_scripts.Path,
+                "read_text",
+                return_value="A={a};B={b}",
+            ) as read_text,
+            patch.object(
+                page_scripts.re, "compile", wraps=re.compile
+            ) as compile_pattern,
+        ):
+            placeholders = {"{a}": "1", "{b}": "2"}
+            self.assertEqual(
+                page_scripts.read_script("cached.js", placeholders),
+                "A=1;B=2",
+            )
+            self.assertEqual(
+                page_scripts.read_script(
+                    "cached.js", {"{a}": "x", "{b}": "y"}
+                ),
+                "A=x;B=y",
+            )
+            self.assertEqual(read_text.call_count, 1)
+            self.assertEqual(compile_pattern.call_count, 1)
+            self.assertEqual(
+                page_scripts.read_script("cached.js"), "A={a};B={b}"
+            )
+            self.assertEqual(read_text.call_count, 1)
+
+    def test_missing_script_still_raises_os_error(self):
+        with self.assertRaises(OSError):
+            page_scripts.read_script("does-not-exist.js")
+
+    def test_web_channel_source_is_read_once(self):
+        with patch.object(page_scripts, "_WEB_CHANNEL_SOURCE", None):
+            first = page_scripts.web_channel_source()
+            with patch.object(
+                page_scripts,
+                "QFile",
+                side_effect=AssertionError("source should be cached"),
+            ):
+                second = page_scripts.web_channel_source()
+        self.assertEqual(first, second)
+        self.assertTrue(first)
 
 
 if __name__ == "__main__":
