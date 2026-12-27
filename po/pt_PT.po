@@ -507,8 +507,8 @@ msgid ""
 "Your donation helps keep the project running, improve resources and "
 "guarantee your privacy and freedom."
 msgstr ""
-"A tua doação ajuda a manter o projeto em funcionamento, a melhorar os "
-"recursos e a garantir a tua privacidade e liberdade."
+"A sua doação ajuda a manter o projeto em funcionamento, a melhorar os "
+"recursos e a garantir a sua privacidade e liberdade."
 
 #: zapzap/features/donation/view.py:220
 #: zapzap/features/tray/sys_tray_manager.py:71
@@ -847,7 +847,7 @@ msgstr "Abrir ZapZap em segundo plano em vez de mostrar a janela principal."
 
 #: zapzap/features/initial_setup/view.py:325
 msgid "Downloads and typing"
-msgstr "Descargas e digitação"
+msgstr "Transferências e escrita"
 
 #: zapzap/features/initial_setup/view.py:326
 msgid ""
@@ -868,7 +868,7 @@ msgstr ""
 #: zapzap/ui/components/floating_monitoring_panel.py:294
 #: zapzap/ui/components/main_window.py:164
 msgid "Downloads"
-msgstr "Descargas"
+msgstr "Transferências"
 
 #: zapzap/features/initial_setup/view.py:331
 #: zapzap/features/settings/pages/language_downloads/view.py:55
@@ -878,7 +878,7 @@ msgstr "Escolha onde os ficheiros descarregados são guardados."
 #: zapzap/features/initial_setup/view.py:336
 #: zapzap/features/settings/pages/language_downloads/view.py:79
 msgid "Download directory"
-msgstr "Diretório de descarga"
+msgstr "Pasta de transferências"
 
 #: zapzap/features/initial_setup/view.py:337
 msgid "Set a custom folder or keep the current download location."
@@ -892,7 +892,7 @@ msgstr "Escolher pasta"
 #: zapzap/features/initial_setup/view.py:348
 #: zapzap/features/settings/pages/language_downloads/view.py:136
 msgid "Spell checker"
-msgstr "Corrector ortográfico"
+msgstr "Corretor ortográfico"
 
 #: zapzap/features/initial_setup/view.py:349
 #: zapzap/features/settings/pages/language_downloads/view.py:137
@@ -1394,7 +1394,7 @@ msgstr "Relatório completo para copiar"
 #: zapzap/features/shortcuts/model.py:12
 #: zapzap/ui/components/browser_sidebar.py:204
 msgid "New conversation"
-msgstr "Nova conversação"
+msgstr "Nova conversa"
 
 #: zapzap/features/shortcuts/model.py:13
 msgid "Mark as unread"
@@ -1402,23 +1402,23 @@ msgstr "Marcar como não lido"
 
 #: zapzap/features/shortcuts/model.py:14
 msgid "Archive conversation"
-msgstr "Arquivar conversação"
+msgstr "Arquivar conversa"
 
 #: zapzap/features/shortcuts/model.py:15
 msgid "Pin conversation"
-msgstr "Fixar conversação"
+msgstr "Fixar conversa"
 
 #: zapzap/features/shortcuts/model.py:16
 msgid "Next conversation"
-msgstr "Próxima conversação"
+msgstr "Próxima conversa"
 
 #: zapzap/features/shortcuts/model.py:17
 msgid "Close conversation"
-msgstr "Fechar conversação"
+msgstr "Fechar conversa"
 
 #: zapzap/features/shortcuts/model.py:18
 msgid "Search in conversation"
-msgstr "Pesquisar na conversação"
+msgstr "Pesquisar na conversa"
 
 #: zapzap/features/shortcuts/model.py:19
 msgid "Previous conversation"
@@ -1426,7 +1426,7 @@ msgstr "Conversação anterior"
 
 #: zapzap/features/shortcuts/model.py:20
 msgid "Delete conversation"
-msgstr "Eliminar conversação"
+msgstr "Eliminar conversa"
 
 #: zapzap/features/shortcuts/model.py:21
 msgid "Profile and status"
@@ -1457,7 +1457,7 @@ msgstr "Painel dos Emojis"
 
 #: zapzap/features/shortcuts/model.py:26
 msgid "Sticker panel"
-msgstr "Painel de etiquetas"
+msgstr "Painel de autocolantes"
 
 #: zapzap/features/shortcuts/model.py:27
 msgid "GIF panel"
@@ -1528,7 +1528,7 @@ msgstr "Recarregar páginas"
 
 #: zapzap/features/shortcuts/model.py:49
 msgid "New conversation by phone number"
-msgstr "Nova conversação por número de telefone"
+msgstr "Nova conversa por número de telefone"
 
 #: zapzap/features/shortcuts/model.py:50
 #: zapzap/features/browser/shell/browser_controller.py:593
@@ -1562,7 +1562,7 @@ msgstr "Contas"
 #: zapzap/features/settings/pages/appearance/view.py:147
 #: zapzap/ui/components/main_window.py:163
 msgid "Show monitoring panel"
-msgstr "Exibir painel de monitoramento"
+msgstr "Mostrar painel de monitorização"
 
 #: zapzap/features/tray/sys_tray_manager.py:72
 #: zapzap/features/settings/shell/settings_view.py:38
@@ -1813,7 +1813,7 @@ msgstr "Conta atual: indisponível"
 
 #: zapzap/features/settings/pages/advanced_customizations/controller.py:203
 msgid "Changes to the previous scope were saved."
-msgstr "As alterações ao escopo anterior foram guardadas."
+msgstr "As alterações ao âmbito anterior foram guardadas."
 
 #: zapzap/features/settings/pages/advanced_customizations/controller.py:290
 #, python-brace-format
@@ -2339,13 +2339,13 @@ msgid ""
 "Control the floating monitoring panel and the account selector integrated "
 "into WhatsApp Web. Both are independent and can be shown at the same time."
 msgstr ""
-"Controle o painel flutuante de monitoramento e o seletor de contas integrado"
-" ao WhatsApp Web. Ambos são independentes e podem ser exibidos ao mesmo "
+"Controle o painel flutuante de monitorização e o seletor de contas integrado "
+"no WhatsApp Web. Ambos são independentes e podem ser mostrados ao mesmo "
 "tempo."
 
 #: zapzap/features/settings/pages/appearance/view.py:97
 msgid "Floating monitoring panel"
-msgstr "Painel flutuante de monitoramento"
+msgstr "Painel flutuante de monitorização"
 
 #: zapzap/features/settings/pages/appearance/view.py:98
 msgid ""
@@ -2360,11 +2360,11 @@ msgstr "Seletor integrado de contas"
 
 #: zapzap/features/settings/pages/appearance/view.py:103
 msgid "Show a compact account selector integrated into WhatsApp Web."
-msgstr "Exiba um seletor compacto de contas integrado ao WhatsApp Web."
+msgstr "Mostre um seletor compacto de contas integrado no WhatsApp Web."
 
 #: zapzap/features/settings/pages/appearance/view.py:119
 msgid "Show panel"
-msgstr "Exibir painel"
+msgstr "Mostrar painel"
 
 #: zapzap/features/settings/pages/appearance/view.py:120
 msgid "Choose when the panel appears automatically."
@@ -2410,7 +2410,7 @@ msgstr ""
 
 #: zapzap/features/settings/pages/appearance/view.py:148
 msgid "Reopen the panel without changing its display mode."
-msgstr "Reabra o painel sem alterar seu modo de exibição."
+msgstr "Reabra o painel sem alterar o seu modo de apresentação."
 
 #: zapzap/features/settings/pages/appearance/view.py:152
 msgid "Reset panel position"
@@ -3371,7 +3371,7 @@ msgstr "Tipo de cache"
 
 #: zapzap/features/settings/pages/performance_experimental/view.py:103
 msgid "Defines where the HTTP cache is stored."
-msgstr "Define onde o cache HTTP é armazenado."
+msgstr "Define onde a cache HTTP é armazenada."
 
 #: zapzap/features/settings/pages/performance_experimental/view.py:107
 msgid "Maximum cache size"
@@ -3604,16 +3604,16 @@ msgstr "Restaurar predefinições"
 
 #: zapzap/features/settings/pages/performance_experimental/view.py:304
 msgid "Return performance settings to safe defaults."
-msgstr "Retornar definições de desempenho para os padrões seguros."
+msgstr "Repor as definições de desempenho para valores predefinidos seguros."
 
 #: zapzap/features/settings/pages/performance_experimental/view.py:308
 msgid "Restore performance defaults"
-msgstr "Restaurar definições padrão de desempenho"
+msgstr "Restaurar predefinições de desempenho"
 
 #: zapzap/features/settings/pages/performance_experimental/view.py:309
 msgid "Restores all performance settings to safe default values."
 msgstr ""
-"Restaura todas as definições de desempenho para valores padrão seguros."
+"Restaura todas as definições de desempenho para valores predefinidos seguros."
 
 #: zapzap/features/settings/pages/performance_experimental/controller.py:218
 msgid ""
@@ -3622,7 +3622,7 @@ msgid ""
 "Memory: faster, but lost on exit.\n"
 "No cache: lower disk usage, slower."
 msgstr ""
-"Define onde o cache do HTTP vai ser armazenado.\n"
+"Define onde a cache HTTP vai ser armazenada.\n"
 "Disco: mais rápido depois de reiniciar a aplicação.\n"
 "Memória: mais rápida mas é perdida ao sair.\n"
 "Sem cache: menor utilização do disco, mais lento."
@@ -3810,7 +3810,7 @@ msgid ""
 "Useful if accidental zooming occurs during scrolling."
 msgstr ""
 "Desativa o gesto de apertar para fazer zoom nos touchpads.\n"
-"É útil para impedir zoom indesejado enquando desliza."
+"É útil para impedir zoom indesejado enquanto desliza."
 
 #: zapzap/features/settings/pages/performance_experimental/controller.py:355
 msgid ""
@@ -3830,7 +3830,7 @@ msgid ""
 "to safe default values."
 msgstr ""
 "Restaura todas as definições de desempenho\n"
-"para os valores padrão seguros."
+"para valores predefinidos seguros."
 
 #: zapzap/features/settings/pages/permissions/view.py:23
 msgid "Define which permissions can be granted automatically to WhatsApp Web."
@@ -4140,35 +4140,35 @@ msgstr ""
 
 #: zapzap/features/browser/web/page_controller.py:314
 msgid "your microphone"
-msgstr "seu microfone"
+msgstr "ao seu microfone"
 
 #: zapzap/features/browser/web/page_controller.py:315
 msgid "your camera"
-msgstr "sua câmara"
+msgstr "à sua câmara"
 
 #: zapzap/features/browser/web/page_controller.py:316
 msgid "your camera and microphone"
-msgstr "sua câmara e microfone"
+msgstr "à sua câmara e ao seu microfone"
 
 #: zapzap/features/browser/web/page_controller.py:317
 msgid "your location"
-msgstr "sua localização"
+msgstr "à sua localização"
 
 #: zapzap/features/browser/web/page_controller.py:318
 msgid "your screen contents"
-msgstr "conteúdos do seu ecrã"
+msgstr "aos conteúdos do seu ecrã"
 
 #: zapzap/features/browser/web/page_controller.py:319
 msgid "your screen contents and audio"
-msgstr "conteúdos do seu ecrã e áudio"
+msgstr "aos conteúdos do seu ecrã e ao áudio"
 
 #: zapzap/features/browser/web/page_controller.py:320
 msgid "mouse lock"
-msgstr "bloqueio do rato"
+msgstr "ao bloqueio do rato"
 
 #: zapzap/features/browser/web/page_controller.py:322
 msgid "a system feature"
-msgstr "uma funcionalidade do sistema"
+msgstr "a uma funcionalidade do sistema"
 
 #: zapzap/features/browser/web/page_controller.py:326
 msgid "Permission request"
@@ -4181,7 +4181,7 @@ msgid ""
 "\n"
 "Allow?"
 msgstr ""
-"WhatsApp Web está a solicitar acesso a {}.\n"
+"WhatsApp Web está a solicitar acesso {}.\n"
 "\n"
 "Permitir?"
 
@@ -4310,7 +4310,7 @@ msgstr "Nenhuma conta ativa para mostrar."
 
 #: zapzap/ui/components/browser_sidebar.py:202
 msgid "New conversation by the phone number"
-msgstr "Nova conversação pelo número de telefone"
+msgstr "Nova conversa pelo número de telefone"
 
 #: zapzap/ui/components/browser_sidebar.py:206
 #: zapzap/ui/components/browser_sidebar.py:210
@@ -4386,7 +4386,7 @@ msgstr "Indisponível enquanto a conta estiver desativada."
 
 #: zapzap/ui/components/card_user.py:284 zapzap/ui/components/card_user.py:659
 msgid "The default account cannot be removed."
-msgstr "A conta padrão não pode ser removida."
+msgstr "A conta predefinida não pode ser removida."
 
 #: zapzap/ui/components/card_user.py:484 zapzap/ui/components/card_user.py:487
 #: zapzap/ui/components/edit_account_dialog.py:358
@@ -4787,12 +4787,12 @@ msgstr "Informações do User-Agent"
 
 #: zapzap/ui/components/edit_account_dialog.py:623
 msgid "New icon colors selected."
-msgstr "Novas cores de ícones seleccionadas."
+msgstr "Novas cores de ícones selecionadas."
 
 #: zapzap/ui/components/edit_account_dialog.py:628
 #: zapzap/ui/components/edit_account_dialog.py:641
 msgid "Standard icon selected."
-msgstr "Ícone padrão seleccionado."
+msgstr "Ícone padrão selecionado."
 
 #: zapzap/ui/components/edit_account_dialog.py:778
 msgid "Account name is required."
