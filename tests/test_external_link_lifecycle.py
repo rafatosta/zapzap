@@ -65,7 +65,6 @@ class ExternalLinkLifecycleTests(unittest.TestCase):
         self.timer = _DeferredTimer()
         self.controller = Mock()
         self.controller._popup_host = None
-        self.controller.normalize_url.side_effect = lambda url: url
         self.controller._dispose_external_page.side_effect = (
             lambda page: PageController._dispose_external_page(
                 self.controller, page
@@ -107,6 +106,19 @@ class ExternalLinkLifecycleTests(unittest.TestCase):
         self.assertTrue(self.page.property("externalUrlOpened"))
         self.assertEqual(self.page.triggered_actions, [])
         self.assertEqual(self.page.delete_later_calls, 1)
+
+    def test_percent_encoded_query_reaches_the_browser_unchanged(self):
+        for link in (
+            "https://www.google.com/search?q=C%23+curso",
+            "https://example.com/?q=bread%26wine&x=1",
+            "https://example.com/?q=1%2B1",
+            "https://example.com/m?continue=https%3A%2F%2Fa.com%2F%3Fx%3D1%26y%3D2",
+        ):
+            with self.subTest(link=link):
+                self.page = _ExternalPage()
+                open_url, _ = self._open(link)
+                handed_over = open_url.call_args.args[0]
+                self.assertEqual(bytes(handed_over.toEncoded()).decode(), link)
 
     def test_redirect_signal_does_not_reopen_or_dispose_twice(self):
         first_open, first_result = self._open("https://example.com/first")
@@ -206,7 +218,6 @@ class _RoutingPage(_ExternalPage):
         super().__init__()
         self._popup_host = popup_host
         self._internal_popup_opened = False
-        self.normalize_url = lambda url: url
         self._routing_timeout = SimpleNamespace(
             isActive=Mock(return_value=False),
             start=Mock(),
