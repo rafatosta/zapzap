@@ -62,8 +62,9 @@ def fake_view(**fields):
         user=SimpleNamespace(enable=True),
         whatsapp_page=object(),
         _render_crash_backoff=RendererCrashBackoff(clock=FakeClock()),
-        _render_crash_reload_timer=Mock(),
+        _render_crash_reload_timer=Mock(**{"isActive.return_value": False}),
         _reload_timer=Mock(),
+        _failed_load_count=0,
         _initial_load_timer=Mock(),
     )
     for name, value in fields.items():
@@ -113,6 +114,59 @@ class WebViewRendererCrashTests(unittest.TestCase):
 
                 starts = [call.args[0] for call in view._reload_timer.start.call_args_list]
                 self.assertEqual(starts, expected)
+
+
+class WebViewLoadRetryTests(unittest.TestCase):
+
+    def failed_loads(self, view, count):
+        for _ in range(count):
+            WebView._on_load_finished(view, False)
+        return [call.args[0] for call in view._reload_timer.start.call_args_list]
+
+    def test_retry_delay_grows_then_stays_at_a_minute(self):
+        view = fake_view()
+
+        starts = self.failed_loads(view, 8)
+
+        self.assertEqual(
+            starts, [5000, 10000, 20000, 40000, 60000, 60000, 60000, 60000]
+        )
+
+    def test_successful_load_starts_the_sequence_over(self):
+        view = fake_view()
+        self.failed_loads(view, 3)
+
+        WebView._on_load_finished(view, True)
+        view._reload_timer.start.reset_mock()
+
+        self.assertEqual(self.failed_loads(view, 2), [5000, 10000])
+
+    def test_pending_crash_reload_does_not_advance_the_retry_delay(self):
+        view = fake_view()
+        view._render_crash_reload_timer.isActive.return_value = True
+        self.assertEqual(self.failed_loads(view, 3), [])
+
+        view._render_crash_reload_timer.isActive.return_value = False
+
+        self.assertEqual(self.failed_loads(view, 1), [5000])
+
+    def test_any_other_reload_cancels_a_pending_retry(self):
+        view = fake_view(_shutting_down=True)
+
+        WebView.load_page(view)
+
+        view._reload_timer.stop.assert_called_once_with()
+
+    def test_no_retry_for_a_closing_view_or_a_disabled_account(self):
+        for closing, enabled in ((True, True), (False, False)):
+            with self.subTest(closing=closing, enabled=enabled):
+                view = fake_view(
+                    _shutting_down=closing,
+                    user=SimpleNamespace(enable=enabled),
+                )
+
+                self.assertEqual(self.failed_loads(view, 2), [])
+                self.assertEqual(view._failed_load_count, 0)
 
 
 class WebViewBackoffSetupTests(QtTestCase):

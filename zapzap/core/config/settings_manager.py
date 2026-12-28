@@ -75,3 +75,11 @@ class SettingsManager:
         :return: Lista de chaves.
         """
         return SettingsManager._get_settings().allKeys()
+
+    @staticmethod
+    def sync():
+        """
+        Garante que as alterações pendentes sejam gravadas em disco.
+        """
+        if SettingsManager._settings is not None:
+            SettingsManager._settings.sync()

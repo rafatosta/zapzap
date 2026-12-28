@@ -15,6 +15,52 @@ releases and the AppStream metadata.
 
 ### Fixed
 
+- Use “Guardar como” consistently in the European Portuguese catalog.
+
+- Flush pending `QSettings` writes through `SettingsManager.sync()` before
+  spawning a restarted ZapZap process and during shutdown so recent preference
+  changes (such as tray icon theme and window state) are written to disk before
+  the next instance reads them. Covered by settings persistence tests.
+
+- Stop the compact chat list from running its layout pass on every animation
+  frame. The script copied the labels of WhatsApp's new chat button onto its
+  own compact button even when they had not changed, its own mutation observer
+  saw those writes and scheduled another pass, and each pass measured the
+  layout and walked every chat row. Attributes are now written only when their
+  value changes, and the unread markers of the rows are no longer removed and
+  set again on every pass. Add a regression test that watches a settled
+  compact list for DOM writes.
+
+- Rebuild the Chromium flags on a restart from the restart bar. The new
+  process inherited the Chromium flags the old one had built and treated them
+  as the user's own, so turning off an option such as in-process GPU, process
+  per site, Disable GPU or the JavaScript memory limit kept its flag until a
+  cold start. ZapZap now keeps the flags it was started with in
+  `ZAPZAP_ORIGINAL_CHROMIUM_FLAGS` and composes from them at every start. The
+  environment variables that some options set (`QT_OPENGL` for software
+  rendering, `QTWEBENGINE_FORCE_USE_GBM`, the accessibility switches) are
+  still inherited until a cold start. Add regression tests and document the
+  composition.
+
+- Keep the JavaScript memory limit when the predictable GC schedule is on.
+  ZapZap passed two `--js-flags` switches to Chromium, which keeps only the
+  last one, so enabling the predictable GC schedule silently dropped
+  `--max-old-space-size` (checked on Qt WebEngine 6.11: the heap limit went
+  back to the default). All V8 flags, including those of a `--js-flags`
+  switch the user already passes, now share one switch, quoted when it holds
+  more than one flag. Flag lists are split on spaces outside double quotes,
+  so `update_chromium_flag()` and the diagnostics keep the quoted switch as
+  one flag. Add regression tests.
+
+- Back off the retry after a failed page load. ZapZap reloaded WhatsApp Web
+  every 5 seconds for as long as the load kept failing, so with the network
+  down or after a suspend every account kept loading and failing in a loop.
+  The delay is now 5, 10, 20, 40 and 60 seconds, then stays at 60 seconds, and
+  starts over after a successful load. Any other reload, such as F5, cancels
+  a pending retry, which would otherwise reload the working page up to a
+  minute later. A pending crash reload, a disabled account and application
+  exit are handled as before. Add regression tests.
+
 - Apply **Force GBM** only in Wayland sessions. The option also set
   `QTWEBENGINE_FORCE_USE_GBM=1` on X11, where it made the WebEngine GPU process
   crash at startup with NVIDIA, so a switch left on from a Wayland session kept
@@ -45,6 +91,9 @@ releases and the AppStream metadata.
   and document the manual validation.
 
 ### Changed
+
+- Limit the enabled selector observer to the navigation rail and its ancestors.
+  Test rail replacement and recovery.
 
 - Test the video fallback with codec support explicitly disabled in the test page.
   Align dictionary fixtures with PDF settings and verify the account menu tab

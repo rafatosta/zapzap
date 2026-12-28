@@ -1138,3 +1138,37 @@ class ThemeControllerObserverWebTests(QtTestCase):
         self.assertEqual(self.javascript(page, "window.selectorObservers.size"), 1)
         self.assertEqual(self.javascript(page, "document.querySelectorAll("
             "'[data-zapzap-component=quick-accounts]').length"), 1)
+
+    def test_visible_selector_limits_observation_and_recovers_after_rail_replacement(self):
+        page = self._page(
+            "<style>body {margin:0} nav {display:flex;flex-direction:column;"
+            "width:64px;height:100vh}</style><section></section><main></main>")
+        self.javascript(page, """(() => {
+            window.subtrees = [];
+            const observe = MutationObserver.prototype.observe;
+            MutationObserver.prototype.observe = function (target, options) {
+                if (options.subtree && options.attributeFilter?.includes('aria-selected')) {
+                    window.subtrees.push(target.tagName);
+                }
+                return observe.call(this, target, options);
+            };
+            return true;
+        })()""")
+        self._boot(page, selector_visible=True)
+        self.assertEqual(self.javascript(page, "window.subtrees"), ["HTML"])
+        self.javascript(page, """
+            document.querySelector('section').innerHTML =
+                '<nav><button>Chats</button></nav>'; true""")
+        self.wait_frames()
+        self.assertEqual(self.javascript(page, "window.subtrees"), ["HTML", "NAV"])
+        self.javascript(page, """
+            document.querySelector('section').outerHTML =
+                '<section><nav><button>New</button></nav></section>'; true""")
+        self.wait_frames()
+        self.assertEqual(self.javascript(page, "window.subtrees"), ["HTML", "NAV", "NAV"])
+        self.assertEqual(self.javascript(page, """
+            document.querySelector('main').append('message');
+            window._zapZapQuickAccountsController.observer.takeRecords().length
+        """), 0)
+        self.assertEqual(self.javascript(page, "document.querySelectorAll("
+            "'[data-zapzap-component=quick-accounts]').length"), 1)

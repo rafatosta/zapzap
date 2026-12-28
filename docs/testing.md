@@ -89,6 +89,7 @@ e na seção de testes de cada área.
 - `test_browser_grid_view_ui.py`
 - `test_browser_page_button_ui.py`
 - `test_check_box.py`
+- `test_chromium_flag_composition.py`
 - `test_clipboard_image_paste.py`
 - `test_custom_js_injection.py`
 - `test_debugging_settings_ui.py`

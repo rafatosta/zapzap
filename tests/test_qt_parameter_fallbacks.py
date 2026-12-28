@@ -10,6 +10,7 @@ from unittest.mock import Mock, patch
 from PyQt6 import QtNetwork
 from PyQt6.QtCore import QByteArray, QSettings
 
+from zapzap.app.single_application import SingleApplication
 from zapzap.app.window_lifecycle import WindowLifecycle
 from zapzap.assets.icons.tray_icon import TrayIcon
 from zapzap.core.config.settings.appearance import AppearanceSettings
@@ -60,6 +61,57 @@ class AppearanceFallbackTests(TemporarySettingsTest):
         self.assertEqual(
             SettingsManager.get("system/tray_theme"),
             TrayIcon.Type.Default.value,
+        )
+
+
+class SettingsPersistenceTests(TemporarySettingsTest):
+
+    def test_sync_flushes_pending_tray_theme_to_disk(self):
+        settings = AppearanceSettings()
+        settings.tray_theme = TrayIcon.Type.SLight.value
+
+        SettingsManager.sync()
+
+        reloaded = QSettings(
+            SettingsManager._get_settings().fileName(),
+            QSettings.Format.IniFormat,
+        )
+        self.assertEqual(
+            reloaded.value("system/tray_theme"),
+            TrayIcon.Type.SLight.value,
+        )
+
+    def test_sync_without_initialized_settings_does_not_create_instance(self):
+        SettingsManager._settings = None
+
+        SettingsManager.sync()
+
+        self.assertIsNone(SettingsManager._settings)
+
+    def test_restart_application_syncs_settings_before_spawning_successor(self):
+        events = []
+        fake_app = SimpleNamespace(
+            RESTART_MESSAGE=SingleApplication.RESTART_MESSAGE,
+            window=SimpleNamespace(
+                save_window_state=lambda: events.append("save_window_state")
+            ),
+            shutdownInterface=lambda: events.append("shutdown"),
+            close=lambda: events.append("close"),
+            _start_detached_process=lambda _cmd: events.append("spawn") or True,
+            exit=lambda code: events.append(("exit", code)),
+            _interface_restarting=True,
+        )
+
+        with patch.object(
+            SettingsManager,
+            "sync",
+            side_effect=lambda: events.append("sync"),
+        ):
+            SingleApplication._restart_application_now(fake_app)
+
+        self.assertEqual(
+            events,
+            ["save_window_state", "shutdown", "close", "sync", "spawn", ("exit", 0)],
         )
 
 

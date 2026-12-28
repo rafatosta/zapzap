@@ -48,7 +48,9 @@ User (SQLite) -> registro desativado (botão, page=None)
   `WebView.eventFilter`; um tipo ausente nunca chega à view (#1111). Não
   instale outro filtro em `QApplication` por conta: cada um custa em todo
   evento do app.
-- Falha de carga tenta de novo em 5 s, exceto `net::ERR_TOO_MANY_RETRIES`
+- Falha de carga tenta de novo depois de 5, 10, 20, 40 e 60 s e então a cada
+  60 s; um carregamento bem-sucedido reinicia a sequência
+  (`LOAD_RETRY_DELAYS_MS`). A exceção é `net::ERR_TOO_MANY_RETRIES`
   (-375), que chega em `loadingChanged` depois de `loadFinished(False)`: o
   timer para e, com proxy configurado, um toast aponta para as configurações.
   Repetir multiplicaria logins falhos no proxy (~30 envios por carga).
