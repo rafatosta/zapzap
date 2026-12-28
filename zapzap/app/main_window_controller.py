@@ -132,6 +132,9 @@ class MainWindowController(MainWindowView):
         self._notification_settings = NotificationSettings()
         self._dnd_monitor = DoNotDisturbMonitor(self)
         self._dnd_monitor.changed.connect(self._sync_notification_sound)
+        notification_settings_events.sound_changed.connect(
+            self._sync_notification_sound
+        )
         notification_settings_events.respect_dnd_changed.connect(
             self._sync_notification_sound
         )
@@ -221,10 +224,13 @@ class MainWindowController(MainWindowView):
         return bool(callable(paste) and paste())
 
     def _sync_notification_sound(self, *_args) -> None:
-        """Silence WhatsApp's message tone only while DND is on and respected."""
+        """Silence WhatsApp's message tone when sound is off, or on DND."""
         self.browser.set_notification_sound_suppressed(
-            self._notification_settings.respect_dnd
-            and self._dnd_monitor.active
+            not self._notification_settings.sound
+            or (
+                self._notification_settings.respect_dnd
+                and self._dnd_monitor.active
+            )
         )
 
     def toggle_audio_muted(self):
