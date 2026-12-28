@@ -22,10 +22,11 @@ Onde: `features/notifications/` (`NotificationService`, backends,
   Backends não chamam `getWindow()` nem o navegador.
 - O som vem do áudio da página do WhatsApp, não do backend.
   `notification_sound_guard.js` silencia só o toque de mensagem (voz, vídeo e
-  chamada passam) quando o Não Perturbe do desktop está ativo (`Inhibited` no
-  KDE, `show-banners` do portal no GNOME) e a opção está ligada; o estado vai
-  embutido no script para recargas já nascerem certas. O mute global é outro
-  mecanismo e vale para todas as contas e pop-ups.
+  chamada passam) quando a opção de som está desligada, ou quando o Não
+  Perturbe do desktop está ativo (`Inhibited` no KDE, `show-banners` do portal
+  no GNOME) e a opção está ligada; o estado vai embutido no script para
+  recargas já nascerem certas. O mute global é outro mecanismo e vale para
+  todas as contas e pop-ups.
 - `system/notificationCounter` controla contador da bandeja e badge nativo
   (`QApplication.setBadgeNumber()`); zero limpa. A visibilidade da bandeja não
   afeta o badge.
