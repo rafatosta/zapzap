@@ -19,8 +19,6 @@ from zapzap.features.browser.whatsapp import commands
 from zapzap.features.browser.web.open_chat import ChatTarget, build_open_chat_url
 from zapzap.ui.typography import Typography
 
-import urllib.parse  # Para normalizar URLs
-
 from gettext import gettext as _
 
 
@@ -111,8 +109,9 @@ class PageController(QWebEnginePage):
                     scheme,
                 )
                 return False
-            normalized_url = self.normalize_url(url.toString())
-            QDesktopServices.openUrl(QUrl(normalized_url))
+            # Repassa a URL intacta: decodificar a query (%23, %26, %2B...)
+            # muda o seu significado.
+            QDesktopServices.openUrl(url)
         finally:
             if isinstance(page, QWebEnginePage):
                 # Este descarte corre dentro de acceptNavigationRequest. Fechar
@@ -139,13 +138,6 @@ class PageController(QWebEnginePage):
             except RuntimeError:
                 # A página ou a janela já foi destruída pelo Qt nesse intervalo.
                 pass
-
-    def normalize_url(self, url: str) -> str:
-        """Normaliza a URL removendo parâmetros redundantes."""
-        parsed_url = urllib.parse.urlparse(url)
-        normalized_query = urllib.parse.unquote(
-            parsed_url.query)  # Decodifica caracteres como %3D
-        return urllib.parse.urlunparse(parsed_url._replace(query=normalized_query))
 
     def acceptNavigationRequest(self, url, type, isMainFrame):
         """Bloqueia a navegação para fora dos hosts usados pelo WhatsApp Web."""
