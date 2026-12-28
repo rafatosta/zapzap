@@ -6,6 +6,7 @@ import HashScroll from "./components/HashScroll";
 import { Header } from "./components/Header";
 import Footer from "./components/Footeer";
 import Screenshots from "./sections/Screenshots";
+import OtherApps from "./sections/OtherApps";
 
 
 function App() {
@@ -21,6 +22,7 @@ function App() {
         <Features />
         <Screenshots />
         <Donate />
+        <OtherApps />
       </main>
       <Footer />
     </div>
