@@ -6,13 +6,7 @@ from PyQt6.QtCore import QLocale
 from PyQt6.QtWidgets import QApplication
 
 from zapzap.core.config.settings.downloads import DownloadBehavior, PDFClickBehavior
-from zapzap.features.dictionaries.dictionary_manager import (
-    open_dictionary_manager,
-)
 from zapzap.features.dictionaries.dictionaries_manager import DictionariesManager
-from zapzap.features.dictionaries.spellcheck_language_picker import (
-    open_spellcheck_language_picker,
-)
 from zapzap.features.settings.pages.language_downloads.model import LanguageDownloadSettingsModel
 from zapzap.features.settings.pages.language_downloads.view import LanguageDownloadSettingsView
 
@@ -214,6 +208,10 @@ class LanguageDownloadSettingsController(LanguageDownloadSettingsView):
         self.btn_select_spell_languages.setAccessibleDescription(summary)
 
     def _open_spellcheck_language_picker(self):
+        from zapzap.features.dictionaries.spellcheck_language_picker import (
+            open_spellcheck_language_picker,
+        )
+
         if open_spellcheck_language_picker(
             self,
             on_applied=self._on_spellcheck_languages_applied,
@@ -230,6 +228,10 @@ class LanguageDownloadSettingsController(LanguageDownloadSettingsView):
         self._open_dictionary_manager()
 
     def _open_dictionary_manager(self):
+        from zapzap.features.dictionaries.dictionary_manager import (
+            open_dictionary_manager,
+        )
+
         open_dictionary_manager(
             self,
             on_changed=self._on_dictionaries_changed,

@@ -159,7 +159,8 @@ sensíveis.
 
 1. Use **Copiar imagem** em Chrome/Chromium, Brave ou Vivaldi e cole com
    **Ctrl+V** em uma conversa de teste; a prévia de anexo do WhatsApp deve
-   abrir com a imagem uma única vez. Repita pelo item **Colar** do menu de
+   abrir com a imagem uma única vez, e a tecla seguinte (uma letra da legenda
+   ou Enter) não deve colá-la de novo. Repita pelo item **Colar** do menu de
    contexto e com uma captura de tela copiada pela ferramenta do compositor.
 2. Copie um arquivo de imagem no gerenciador de arquivos e cole; o
    comportamento nativo deve continuar anexando o arquivo.
@@ -510,3 +511,17 @@ encerrá-lo: a falha que a proteção evita esgota a memória em segundos.
    das flags (a menos que **Desativar GPU** esteja ligado) e o passo 1 vale.
    **Permitir todas** volta a ligar as duas permissões de tela.
 6. Em X11, com a permissão ligada, `EGL_PLATFORM` não aparece e o passo 1 vale.
+
+## Vídeos sem codec no motor
+
+Use o executável do Windows (ou outro PyQt6 das wheels) e uma conversa com um
+vídeo recebido.
+
+1. Abra o vídeo: o player do ZapZap cobre a página, com imagem e som.
+2. Teste pausa, arrastar a barra, mudo, tela cheia (`Esc` volta) e fechar; a
+   conversa continua aberta.
+3. Sem recarregar, abra outros vídeos da conversa, também os que mostram o
+   tamanho no lugar do botão, e reabra o primeiro. Repita pela galeria.
+4. **Salvar** grava um MP4 que abre em outro player.
+5. Troque de conta durante o vídeo: ele pausa. Ligue o mudo global: ele silencia.
+6. No Flatpak ou AppImage, o visor do próprio WhatsApp continua sendo usado.

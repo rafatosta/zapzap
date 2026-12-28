@@ -5288,3 +5288,15 @@ msgstr "Profilo WhatsApp"
 #, python-brace-format
 msgid "{label}: {count} unread"
 msgstr "{label}: {count} non letti"
+
+#: zapzap/features/browser/web/video_player.py:153
+msgid "Play"
+msgstr "Riproduci"
+
+#: zapzap/features/browser/web/video_player.py:105
+msgid "Loading video…"
+msgstr "Caricamento del video…"
+
+#: zapzap/features/browser/web/video_player.py:230
+msgid "The video could not be played."
+msgstr "Impossibile riprodurre il video."

@@ -27,6 +27,9 @@ Onde: `core/theme/` (`ThemeManager`), `ui/primitives/`, `ui/components/`,
   `CLASSIC` em confirmações; pintura vetorial a partir da paleta.
 - Ações marcáveis de `QMenu` continuam `QAction.setCheckable(True)`, com o
   indicador do tema; não embuta `CheckBox` por `QWidgetAction`.
+- `SystemIcon`, `UserIcon` e `TrayIcon` cacheiam QIcons renderizados com
+  limite de entradas; `AccountCard` reutiliza o pixmap do avatar enquanto
+  ícone e tamanho não mudam.
 - Verifique normal, hover, pressed, disabled, foco e alto contraste.
   `offscreen` valida propriedades e sinais, não cursor, foco do compositor ou
   aparência.

@@ -146,11 +146,14 @@ class DoNotDisturbFanOutTests(QtTestCase):
         )
         self.monitor_start = monitor.start()
         self.addCleanup(monitor.stop)
-        self.addCleanup(self._restore_setting, NotificationSettings().respect_dnd)
+        self.addCleanup(self._restore_setting, "respect_dnd",
+                        NotificationSettings().respect_dnd)
+        self.addCleanup(self._restore_setting, "sound",
+                        NotificationSettings().sound)
 
     @staticmethod
-    def _restore_setting(value):
-        NotificationSettings().respect_dnd = value
+    def _restore_setting(attr, value):
+        setattr(NotificationSettings(), attr, value)
 
     def _window(self):
         users = [
@@ -172,6 +175,7 @@ class DoNotDisturbFanOutTests(QtTestCase):
         ]
 
     def test_dnd_silences_every_account_and_ending_it_restores_them(self):
+        NotificationSettings().sound = True
         NotificationSettings().respect_dnd = True
         window = self._window()
         self.monitor_start.assert_called_once_with()
@@ -184,6 +188,7 @@ class DoNotDisturbFanOutTests(QtTestCase):
         self.assertEqual(self._states(window), [False, False])
 
     def test_option_off_ignores_dnd_and_toggling_it_applies_immediately(self):
+        NotificationSettings().sound = True
         NotificationSettings().respect_dnd = False
         window = self._window()
 
@@ -192,3 +197,12 @@ class DoNotDisturbFanOutTests(QtTestCase):
 
         NotificationSettings().respect_dnd = True
         self.assertEqual(self._states(window), [True, True])
+
+    def test_sound_off_silences_the_tone_without_dnd(self):
+        NotificationSettings().respect_dnd = True
+        NotificationSettings().sound = False
+        window = self._window()
+        self.assertEqual(self._states(window), [True, True])
+
+        NotificationSettings().sound = True
+        self.assertEqual(self._states(window), [False, False])

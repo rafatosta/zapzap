@@ -63,6 +63,234 @@ def read_process_memory(path: Path = Path("/proc/self/smaps_rollup")) -> dict:
     }
 
 
+PROCESS_TYPE_ORDER = (
+    "main",
+    "gpu",
+    "zygote",
+    "renderer",
+    "utility",
+    "other",
+)
+
+
+def parse_proc_status(text: str) -> dict:
+    """Parse the procfs status fields used by the process-tree sampler."""
+    values = {
+        "name": None,
+        "pid": None,
+        "ppid": None,
+        "vm_rss_bytes": None,
+        "vm_size_bytes": None,
+    }
+    for raw_line in text.splitlines():
+        if ":" not in raw_line:
+            continue
+        key, raw_value = raw_line.split(":", 1)
+        key = key.strip()
+        raw_value = raw_value.strip()
+        if key == "Name":
+            values["name"] = raw_value
+            continue
+        if key in ("Pid", "PPid"):
+            try:
+                values[key.lower()] = int(raw_value)
+            except ValueError:
+                continue
+            continue
+        if key in ("VmRSS", "VmSize"):
+            fields = raw_value.split()
+            if not fields:
+                continue
+            try:
+                value = int(fields[0])
+            except ValueError:
+                continue
+            unit = fields[1] if len(fields) > 1 else ""
+            target = "vm_rss_bytes" if key == "VmRSS" else "vm_size_bytes"
+            values[target] = value * 1024 if unit == "kB" else value
+    return values
+
+
+def read_proc_status(
+    pid: int, proc_root: Path = Path("/proc")
+) -> Optional[dict]:
+    """Read one procfs status file, returning None when unavailable."""
+    try:
+        text = (Path(proc_root) / str(pid) / "status").read_text(
+            encoding="utf-8"
+        )
+    except (OSError, UnicodeError):
+        return None
+    parsed = parse_proc_status(text)
+    if parsed.get("pid") is None:
+        parsed["pid"] = int(pid)
+    return parsed
+
+
+def parse_proc_cmdline(raw: bytes | str) -> list[str]:
+    """Split a procfs cmdline into arguments.
+
+    Linux uses NUL separators; some Chromium builds rewrite cmdline as one
+    space-separated string, so keep a whitespace fallback for that form.
+    """
+    text = (
+        raw.decode("utf-8", errors="replace")
+        if isinstance(raw, bytes)
+        else raw
+    )
+    if "\0" in text:
+        return [part for part in text.split("\0") if part]
+    return text.split()
+
+
+def read_proc_cmdline(
+    pid: int, proc_root: Path = Path("/proc")
+) -> list[str]:
+    """Read one procfs cmdline, returning an empty list when unavailable."""
+    try:
+        raw = (Path(proc_root) / str(pid) / "cmdline").read_bytes()
+    except OSError:
+        return []
+    return parse_proc_cmdline(raw)
+
+
+def classify_process_type(
+    cmdline: Iterable[str],
+    pid: Optional[int] = None,
+    root_pid: Optional[int] = None,
+) -> str:
+    """Classify an application or Chromium process from --type= arguments."""
+    if root_pid is not None and pid == root_pid:
+        return "main"
+    for argument in cmdline or ():
+        for token in str(argument).split():
+            if not token.startswith("--type="):
+                continue
+            kind = token.split("=", 1)[1].strip().lower()
+            if kind.startswith("gpu"):
+                return "gpu"
+            if kind.startswith("zygote"):
+                return "zygote"
+            if kind.startswith("renderer"):
+                return "renderer"
+            if kind.startswith("utility"):
+                return "utility"
+            return "other"
+    return "other"
+
+
+def _process_totals(items: list[Mapping]) -> dict:
+    """Only report a metric when it covers every process in the group."""
+    totals = {"process_count": len(items)}
+    for metric in ("rss_bytes", "pss_bytes", "uss_bytes"):
+        values = [item.get(metric) for item in items]
+        totals[metric] = None if None in values else sum(values)
+    return totals
+
+
+def aggregate_process_tree(processes: Iterable[Mapping]) -> dict:
+    """Group process metrics by Chromium role and compute tree totals."""
+    items = list(processes)
+    grouped = {kind: [] for kind in PROCESS_TYPE_ORDER}
+    for process in items:
+        kind = process.get("type") or "other"
+        if kind not in grouped:
+            kind = "other"
+        grouped[kind].append(process)
+
+    return {
+        "by_type": {kind: _process_totals(group) for kind, group in grouped.items()},
+        "totals": _process_totals(items),
+    }
+
+
+def collect_process_tree(
+    root_pid: int, proc_root: Path = Path("/proc")
+) -> Optional[dict]:
+    """Snapshot root_pid plus descendants from procfs, or None if unavailable."""
+    proc_root = Path(proc_root)
+    if not proc_root.is_dir():
+        return None
+    try:
+        entries = list(proc_root.iterdir())
+    except OSError:
+        return None
+
+    statuses = {}
+    for entry in entries:
+        if not entry.name.isdigit():
+            continue
+        pid = int(entry.name)
+        status = read_proc_status(pid, proc_root)
+        if status is None or status.get("ppid") is None:
+            continue
+        statuses[pid] = status
+
+    if root_pid not in statuses:
+        return None
+
+    children_by_parent = {}
+    for pid, status in statuses.items():
+        children_by_parent.setdefault(status["ppid"], []).append(pid)
+
+    selected = []
+    queue = [root_pid]
+    visited = set()
+    while queue:
+        pid = queue.pop(0)
+        if pid in visited:
+            continue
+        visited.add(pid)
+        if pid in statuses:
+            selected.append(pid)
+        queue.extend(children_by_parent.get(pid, ()))
+
+    processes = []
+    for pid in selected:
+        status = statuses[pid]
+        smaps = {}
+        try:
+            smaps = parse_smaps_rollup(
+                (proc_root / str(pid) / "smaps_rollup").read_text(
+                    encoding="utf-8"
+                )
+            )
+        except (OSError, UnicodeError):
+            smaps = {}
+        rss_bytes = status.get("vm_rss_bytes")
+        if rss_bytes is None:
+            rss_bytes = smaps.get("Rss")
+        cmdline = read_proc_cmdline(pid, proc_root)
+        processes.append({
+            "pid": pid,
+            "ppid": status.get("ppid"),
+            "name": status.get("name") or "",
+            "type": classify_process_type(
+                cmdline, pid=pid, root_pid=root_pid
+            ),
+            "cmdline": cmdline,
+            "rss_bytes": rss_bytes,
+            "pss_bytes": smaps.get("Pss"),
+            "uss_bytes": calculate_uss(smaps),
+        })
+
+    type_order = {
+        kind: index for index, kind in enumerate(PROCESS_TYPE_ORDER)
+    }
+    processes.sort(
+        key=lambda process: (
+            type_order.get(process["type"], len(type_order)),
+            process["pid"],
+        )
+    )
+    aggregated = aggregate_process_tree(processes)
+    return {
+        "root_pid": root_pid,
+        "processes": processes,
+        **aggregated,
+    }
+
+
 def add_deltas(samples: list[dict]) -> None:
     """Attach deltas from the prior scenario and campaign baseline."""
     if not samples:

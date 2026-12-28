@@ -128,36 +128,47 @@
             this.ensureButton();
             this.resizeHandler = () => this.scheduleEnsure();
             window.addEventListener("resize", this.resizeHandler);
-            if (document.documentElement) {
-                this.observer = new MutationObserver((records) => {
-                    // A hidden selector has nothing to place; setState removes the button.
-                    if (!this.visible) {
-                        return;
-                    }
-                    // Ignore our own styles to avoid a perpetual animation-frame loop.
-                    const own = (node) => node.nodeType === 1 &&
-                        (node.matches('[data-zapzap-component="quick-accounts"]') ||
-                         node.closest('[data-zapzap-component="quick-accounts"]'));
-                    // The composer, messages and chat rows change on every
-                    // keystroke or update but never contain the rail.
-                    const busyAreas = [document.getElementById("main"), document.getElementById("side")]
-                        .filter(Boolean);
-                    const busy = (node) => busyAreas.some((area) => area.contains(node));
-                    if (records.some((record) => !own(record.target) && !busy(record.target) &&
-                        (record.type !== "childList" ||
-                         [...record.removedNodes].some((node) => own(node) && !node.isConnected) ||
-                         [...record.addedNodes, ...record.removedNodes].some((node) => !own(node))))) {
-                        this.scheduleEnsure();
-                    }
-                });
-                this.observer.observe(document.documentElement, {
-                    childList: true,
-                    subtree: true,
-                    attributes: true,
-                    attributeFilter: ["class", "style", "fill", "width", "height",
-                        "aria-selected", "aria-pressed", "aria-current", "disabled", "aria-disabled"],
-                });
+            this.syncObserver();
+        },
+
+        // Blink builds a mutation record for every class or style change in
+        // the page while this observer is connected, so it exists only while
+        // the selector is shown.
+        syncObserver() {
+            if (!this.visible) {
+                if (this.observer) {
+                    this.observer.disconnect();
+                    this.observer = null;
+                }
+                return;
             }
+            if (this.observer || !document.documentElement) {
+                return;
+            }
+            this.observer = new MutationObserver((records) => {
+                // Ignore our own styles to avoid a perpetual animation-frame loop.
+                const own = (node) => node.nodeType === 1 &&
+                    (node.matches('[data-zapzap-component="quick-accounts"]') ||
+                     node.closest('[data-zapzap-component="quick-accounts"]'));
+                // The composer, messages and chat rows change on every
+                // keystroke or update but never contain the rail.
+                const busyAreas = [document.getElementById("main"), document.getElementById("side")]
+                    .filter(Boolean);
+                const busy = (node) => busyAreas.some((area) => area.contains(node));
+                if (records.some((record) => !own(record.target) && !busy(record.target) &&
+                    (record.type !== "childList" ||
+                     [...record.removedNodes].some((node) => own(node) && !node.isConnected) ||
+                     [...record.addedNodes, ...record.removedNodes].some((node) => !own(node))))) {
+                    this.scheduleEnsure();
+                }
+            });
+            this.observer.observe(document.documentElement, {
+                childList: true,
+                subtree: true,
+                attributes: true,
+                attributeFilter: ["class", "style", "fill", "width", "height",
+                    "aria-selected", "aria-pressed", "aria-current", "disabled", "aria-disabled"],
+            });
         },
 
         setBridge(bridge) {
@@ -169,6 +180,7 @@
 
         setVisible(visible) {
             this.visible = Boolean(visible);
+            this.syncObserver();
             const button = document.querySelector('[data-zapzap-component="quick-accounts"]');
             if (button) {
                 button.hidden = !this.visible;
@@ -179,6 +191,7 @@
         setState(visible, hasOtherUnread) {
             this.visible = Boolean(visible);
             this.hasOtherUnread = Boolean(hasOtherUnread);
+            this.syncObserver();
             this.ensureButton();
         },
 
@@ -705,17 +718,19 @@
                 this.settingsObserver.disconnect();
             }
 
-            let scheduled = false;
-            this.settingsObserver = new MutationObserver(() => {
-                if (scheduled) {
-                    return;
+            // The item is inserted with its panel, so only the added nodes need a look.
+            this.settingsObserver = new MutationObserver((records) => {
+                for (const record of records) {
+                    for (const node of record.addedNodes) {
+                        if (node.nodeType !== Node.ELEMENT_NODE) {
+                            continue;
+                        }
+                        const item = node.matches(selector) ? node : node.querySelector(selector);
+                        if (item) {
+                            item.remove();
+                        }
+                    }
                 }
-
-                scheduled = true;
-                requestAnimationFrame(() => {
-                    scheduled = false;
-                    removeItem();
-                });
             });
 
             this.settingsObserver.observe(document.body, {

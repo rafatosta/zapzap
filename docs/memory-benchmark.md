@@ -91,3 +91,46 @@ O teste leve reproduzível é:
 ```bash
 flatpak_python -m unittest discover -s tests -p 'test_memory_benchmark.py' -v
 ```
+
+## Benchmark com QtWebEngine real
+
+`tools/memory/benchmark_webengine.py` mede o consumo real da **árvore de
+processos** (principal + `QtWebEngineProcess`), que é onde está a maior parte
+da memória de uma sessão com contas abertas. Cada cenário e repetição roda num
+processo novo, com diretórios XDG temporários, um `QWebEngineProfile` isolado
+por conta e uma página HTML sintética parecida com o WhatsApp (300 linhas na
+lista e 500 mensagens), carregada por `setHtml` em `http://localhost/`, sem
+rede nem login. A página não executa os scripts do ZapZap. Esse cenário mede
+o custo dos perfis no QtWebEngine e não estima a economia de uma sessão real
+do WhatsApp. Use o mesmo wrapper Flatpak da seção inicial:
+
+```bash
+flatpak_python tools/memory/benchmark_webengine.py \
+  --accounts 1,3,5 \
+  --repeat 3 \
+  --output-dir memory-results \
+  --timeout 90 \
+  --settle-ms 1000
+```
+
+O processo pai só usa a biblioteca padrão; PyQt6 é importado dentro do worker.
+Por padrão o worker define `QT_QPA_PLATFORM=offscreen`,
+`QTWEBENGINE_DISABLE_SANDBOX=1` e
+`QTWEBENGINE_CHROMIUM_FLAGS=--disable-gpu` quando essas variáveis não existem
+no ambiente (o `--disable-gpu` é necessário em hosts sem GPU/VA-API estável em
+`offscreen`; defina a variável para medir outro perfil). A saída
+`benchmark_webengine.json`/`.md` traz PSS/RSS/USS por processo e por tipo
+(`main`, `gpu`, `zygote`, `renderer`, `utility`, `other`), tempos de
+`loadFinished` e o total do cenário. Em sistemas sem `/proc`, os campos nativos
+ficam `null`/`n/a` sem falhar. Se faltar uma métrica de um processo detectado,
+ela fica indisponível no total do grupo e da árvore naquela amostra. As demais
+métricas continuam válidas. A classificação e os parsers ficam em
+`tools/memory/memory_metrics.py`, cobertos por `test_memory_benchmark.py`.
+
+Para repetir com aceleração na sessão Wayland, passe
+`--env=QT_QPA_PLATFORM=wayland` e `--env=QTWEBENGINE_CHROMIUM_FLAGS=`
+ao `flatpak run` do wrapper, antes do ID do app. Use outro diretório de
+saída. Confirme o renderizador no Chromium (por exemplo, com a extensão
+WebGL `WEBGL_debug_renderer_info` numa página local de teste). A ausência
+de `--disable-gpu` sozinha não garante aceleração. O PSS obtido em procfs
+não mede separadamente a memória da GPU.

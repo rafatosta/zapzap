@@ -118,6 +118,52 @@ class SettingsImportIsolationTest(unittest.TestCase):
             ["zapzap.features.settings.pages.about.controller"],
         )
 
+    def test_debugging_controller_import_does_not_load_reporting_dialogs(self):
+        loaded = self._run_isolated(
+            "import importlib, json, sys; "
+            "importlib.import_module("
+            "'zapzap.features.settings.pages.debugging.controller'); "
+            "print(json.dumps(sorted(name for name in sys.modules "
+            "if name == 'zapzap.features.reporting' "
+            "or name.startswith('zapzap.features.reporting.'))))"
+        )
+
+        self.assertEqual(loaded, [])
+
+    def test_application_import_defers_optional_feature_entry_points(self):
+        loaded = self._run_isolated(
+            "import importlib, json, sys; "
+            "importlib.import_module('zapzap.app.application'); "
+            "prefixes = ("
+            "'zapzap.features.reporting', "
+            "'zapzap.features.initial_setup', "
+            "'zapzap.features.donation.controller', "
+            "'zapzap.features.donation.view', "
+            "'zapzap.features.dictionaries.system_dictionary_provisioner'"
+            "); "
+            "print(json.dumps(sorted(name for name in sys.modules "
+            "if any(name == prefix or name.startswith(prefix + '.') "
+            "for prefix in prefixes))))"
+        )
+
+        self.assertEqual(loaded, [])
+
+    def test_language_downloads_controller_defers_dictionary_dialogs(self):
+        loaded = self._run_isolated(
+            "import importlib, json, sys; "
+            "importlib.import_module("
+            "'zapzap.features.settings.pages.language_downloads.controller'); "
+            "prefixes = ("
+            "'zapzap.features.dictionaries.dictionary_manager', "
+            "'zapzap.features.dictionaries.spellcheck_language_picker'"
+            "); "
+            "print(json.dumps(sorted(name for name in sys.modules "
+            "if any(name == prefix or name.startswith(prefix + '.') "
+            "for prefix in prefixes))))"
+        )
+
+        self.assertEqual(loaded, [])
+
 
 class SettingsPageDescriptorTest(unittest.TestCase):
     DESCRIPTOR = SettingsPageDescriptor(

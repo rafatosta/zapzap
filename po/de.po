@@ -5249,3 +5249,15 @@ msgstr ""
 #, python-brace-format
 msgid "{label}: {count} unread"
 msgstr ""
+
+#: zapzap/features/browser/web/video_player.py:153
+msgid "Play"
+msgstr "Abspielen"
+
+#: zapzap/features/browser/web/video_player.py:105
+msgid "Loading video…"
+msgstr "Video wird geladen…"
+
+#: zapzap/features/browser/web/video_player.py:230
+msgid "The video could not be played."
+msgstr "Das Video konnte nicht abgespielt werden."

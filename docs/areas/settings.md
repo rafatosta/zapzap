@@ -35,6 +35,10 @@ dentro de uma página.
    automáticos) e as linhas de `settings_rows`, que derivam nome e descrição
    acessíveis do título e da descrição.
 5. Persista IDs estáveis, nunca o rótulo traduzido.
+6. Imports de diálogos e de serviços pesados ficam dentro dos handlers que os
+   abrem; o detalhe técnico colapsado de `debugging` também não constrói
+   `QTextEdit`/fonte fixa até expandir. O `application.main` segue a mesma
+   regra para relatórios, onboarding, doação e provisionamento de dicionário.
 
 ## Domínios com armadilhas
 

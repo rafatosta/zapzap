@@ -26,6 +26,11 @@ bootstrap: [arquitetura](../architecture.md#ciclo-de-vida-do-processo).
   de até 10 s (`INSTANCE_LOCK_TIMEOUT_MS`) cobre o reinício completo, cujo
   sucessor inicia antes de o processo antigo sair. Diretório de dados sem
   escrita não impede a inicialização.
+- **Arranque leve:** `application.main` adia imports e objetos de relatórios,
+  onboarding, doação, provisionamento de dicionário e diálogos de
+  Configurações. O `__getattr__` de
+  `application` mantém os pontos de entrada acessíveis para testes, mas não
+  deve voltar a criá-los no caminho normal de inicialização.
 - **TMPDIR no Flatpak:** `SetupManager.apply_flatpak_temp_dir()` define
   `TMPDIR=$XDG_RUNTIME_DIR/app/$FLATPAK_ID` antes de `SingleApplication`. O
   `/tmp` do sandbox é privado e o QtWebEngine grava ali a imagem arrastada

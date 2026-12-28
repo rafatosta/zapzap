@@ -9,7 +9,6 @@ from PyQt6.QtWidgets import QApplication
 from zapzap.features.alerts.alert_manager import AlertManager
 from zapzap.features.settings.pages.debugging.model import DebuggingSettingsModel
 from zapzap.features.settings.pages.debugging.view import DebuggingSettingsView
-from zapzap.features.reporting import ProblemReportDialog, RecentReportsDialog
 
 
 class DebuggingSettingsController(DebuggingSettingsView):
@@ -47,6 +46,8 @@ class DebuggingSettingsController(DebuggingSettingsView):
         self.btn_copy_runtime.clicked.connect(self._copy_runtime_environment)
 
     def _open_problem_report(self):
+        from zapzap.features.reporting import ProblemReportDialog
+
         ProblemReportDialog(
             self,
             store=self.model.local_report_store(),
@@ -54,6 +55,8 @@ class DebuggingSettingsController(DebuggingSettingsView):
         ).exec()
 
     def _show_local_reports(self):
+        from zapzap.features.reporting import RecentReportsDialog
+
         RecentReportsDialog(self, store=self.model.local_report_store()).exec()
 
     def _show_report_contents(self):

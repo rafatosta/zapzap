@@ -88,9 +88,13 @@ class ExpandableDiagnosticDetails(QWidget):
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        layout = QVBoxLayout(self)
-        layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(0)
+        self._content = None
+        self._content_layout = None
+        self._text_edit = None
+        self._text = ""
+        self._layout = QVBoxLayout(self)
+        self._layout.setContentsMargins(0, 0, 0, 0)
+        self._layout.setSpacing(0)
 
         self.toggle = QToolButton(self)
         self.toggle.setObjectName("DiagnosticDetailsToggle")
@@ -123,33 +127,57 @@ class ExpandableDiagnosticDetails(QWidget):
             }
             """
         )
-        layout.addWidget(self.toggle)
-
-        self.content = QWidget(self)
-        content_layout = QVBoxLayout(self.content)
-        content_layout.setContentsMargins(0, 2, 0, 10)
-        self.text_edit = QTextEdit(self.content)
-        self.text_edit.setReadOnly(True)
-        self.text_edit.setMinimumHeight(200)
-        self.text_edit.setMaximumHeight(300)
-        self.text_edit.setLineWrapMode(QTextEdit.LineWrapMode.NoWrap)
-        self.text_edit.setFont(
-            QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont)
-        )
-        content_layout.addWidget(self.text_edit)
-        self.content.setVisible(False)
-        layout.addWidget(self.content)
-
+        self._layout.addWidget(self.toggle)
         self.toggle.toggled.connect(self._set_expanded)
 
+    def _ensure_content(self):
+        if self._content is None:
+            self._content = QWidget(self)
+            self._content_layout = QVBoxLayout(self._content)
+            self._content_layout.setContentsMargins(0, 2, 0, 10)
+            self._content.setVisible(False)
+            self._layout.addWidget(self._content)
+        return self._content
+
+    def _ensure_text_edit(self):
+        if self._text_edit is None:
+            content = self._ensure_content()
+            text_edit = QTextEdit(content)
+            text_edit.setReadOnly(True)
+            text_edit.setMinimumHeight(200)
+            text_edit.setMaximumHeight(300)
+            text_edit.setLineWrapMode(QTextEdit.LineWrapMode.NoWrap)
+            text_edit.setFont(
+                QFontDatabase.systemFont(QFontDatabase.SystemFont.FixedFont)
+            )
+            text_edit.setPlainText(self._text)
+            self._content_layout.addWidget(text_edit)
+            self._text_edit = text_edit
+        return self._text_edit
+
+    @property
+    def content(self):
+        return self._ensure_content()
+
+    @property
+    def text_edit(self):
+        return self._ensure_text_edit()
+
     def _set_expanded(self, expanded: bool):
-        self.content.setVisible(expanded)
+        if expanded:
+            content = self._ensure_content()
+            self._ensure_text_edit()
+            content.setVisible(True)
+        elif self._content is not None:
+            self._content.setVisible(False)
         self.toggle.setArrowType(
             Qt.ArrowType.DownArrow if expanded else Qt.ArrowType.RightArrow
         )
 
     def set_text(self, value: str):
-        self.text_edit.setPlainText(value)
+        self._text = value
+        if self._text_edit is not None:
+            self._text_edit.setPlainText(value)
 
 
 class DebuggingSettingsView(SettingsPage):
@@ -321,7 +349,6 @@ class DebuggingSettingsView(SettingsPage):
         self.runtime_summary_layout.setContentsMargins(0, 0, 0, 0)
         self.runtime_summary_layout.setSpacing(0)
         self.runtime_details = ExpandableDiagnosticDetails(card)
-        self.runtime_environment = self.runtime_details.text_edit
 
         actions = QWidget(card)
         actions_layout = QHBoxLayout(actions)
@@ -458,6 +485,10 @@ class DebuggingSettingsView(SettingsPage):
             session = (graphics.get("xdg_session_type") or "").lower()
             return "X11/XWayland" if session == "wayland" else "X11"
         return cls._display_name(backend)
+
+    @property
+    def runtime_environment(self):
+        return self.runtime_details.text_edit
 
     def runtime_json(self) -> str:
         return self._runtime_json

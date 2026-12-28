@@ -11,6 +11,85 @@ This mandatory record starts after version 7.4.1. The 7.4.1 entry below is the
 historical baseline; older release summaries remain available in the GitHub
 releases and the AppStream metadata.
 
+## [7.5.4] - In development
+
+### Fixed
+
+- Apply **Force GBM** only in Wayland sessions. The option also set
+  `QTWEBENGINE_FORCE_USE_GBM=1` on X11, where it made the WebEngine GPU process
+  crash at startup with NVIDIA, so a switch left on from a Wayland session kept
+  ZapZap from opening. The saved switch is unchanged and a
+  `QTWEBENGINE_FORCE_USE_GBM` set outside ZapZap is still respected. Covered by
+  startup tests (#1061).
+
+- Paste a clipboard image only once, as the 7.5.2 fix intended: the next key
+  after Ctrl+V, such as a caption letter or Enter, no longer pastes it again
+  (#1111). The shared input filter added in the same release never forwarded
+  the paste key's `ShortcutOverride` to the view, so that fix never ran. The
+  paste shortcut tests now go through the shared filter.
+
+- Make the notification sound setting actually silence the message tone: it
+  was only saved and applied to the desktop notification hint, which GNOME
+  ignores; it now also drives the in-page tone guard, live from the settings
+  dialog.
+
+- Play chat videos where Qt WebEngine has no H.264/AAC decoder, as in the
+  Windows executable: opening one failed and WhatsApp then offered only a size
+  label that did nothing, also for videos it had only tried in the background.
+  ZapZap now plays the video in its own player over the page, at its real
+  size, with seek, mute, fullscreen and save. It uses the FFmpeg that Qt
+  Multimedia already brings with PyQt6, keeps the video in memory and follows
+  the global mute. Engines that can decode the video, and PyQt6 packages
+  without Qt Multimedia, behave as before. Sending videos and GIFs that play by themselves are unchanged
+  (#861). Translate the new strings for eleven languages, add regression tests
+  and document the manual validation.
+
+### Changed
+
+- Test the video fallback with codec support explicitly disabled in the test page.
+  Align dictionary fixtures with PDF settings and verify the account menu tab
+  order from photo synchronization to editing.
+
+- Correct 67 fuzzy translations and revise 41 European Portuguese strings. Rebuild the message catalogs.
+
+- Cache rendered icons, avatar pixmaps and script sources. Test cache keys and per-account substitutions.
+
+- Add a synthetic QtWebEngine benchmark with process tree metrics, report tests and usage instructions.
+
+- Load optional startup and Settings services on demand. Build diagnostic details on expansion and test import isolation.
+
+- Defer the floating panel and integrated selector. Test activation, shutdown and unread indicators.
+
+- Stop searching the whole WhatsApp Web page for its own theme option on every
+  DOM change. The observer that removes that option from WhatsApp's settings
+  ran `document.querySelector` over the page on each frame with mutations,
+  although the option is almost never there. It now looks only inside the
+  nodes added in each mutation record and removes the option as soon as it is
+  inserted. Cover an option inserted alone, inside a settings panel and while
+  unrelated nodes are added with a regression test.
+
+- Connect the integrated account selector's page observer only while the
+  selector is enabled. The observer watches `document.documentElement` and
+  every class, style and `aria-*` change in the page, and it was created in
+  every account even though the selector is off by default and the callback
+  returned at once; Blink still built a mutation record for each change. The
+  state sent with `setState` now connects or disconnects it, and what it
+  observes while the selector is enabled is unchanged. Cover the disabled,
+  enabled and disabled-again states and the button's placement after DOM
+  changes with regression tests.
+
+- Skip the unread-count update when an account's count did not change.
+  WhatsApp Web rewrites the page title much more often than the count moves,
+  and every `titleChanged` ran the whole chain: the sidebar button tooltip,
+  a new tray SVG, `accounts_changed`, which rebuilds the integrated selector,
+  sends `setState` to every page and refreshes the floating panel, even with
+  both features off. `update_account_notifications` now returns when the
+  count equals the one on the account's button, so a button that is new or was
+  reset by disabling the account, and a title reset by a reload, still
+  propagate their count. Cover repeated counts, the tray total across
+  accounts, reload, disable and enable, and a new account with regression
+  tests.
+
 ## [7.5.3] - 2026-12-21
 
 ### Changed
@@ -1198,6 +1277,7 @@ releases and the AppStream metadata.
 - Improved reliability when ZapZap is closed by the operating system.
 - Included performance improvements.
 
+[7.5.4]: https://github.com/rafatosta/zapzap/compare/7.5.3...HEAD
 [7.5.3]: https://github.com/rafatosta/zapzap/compare/7.5.2...7.5.3
 [7.5.2]: https://github.com/rafatosta/zapzap/compare/7.5.1...7.5.2
 [7.5.1]: https://github.com/rafatosta/zapzap/compare/7.5...7.5.1

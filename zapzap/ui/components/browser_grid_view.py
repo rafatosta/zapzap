@@ -23,6 +23,9 @@ class AccountCard(QFrame):
         super().__init__(parent)
         self.user = user
         self.page_button = page_button
+        self._avatar_cache_key = None
+        self._avatar_pixmap = None
+        self._avatar_size = None
         self.setObjectName("AccountCard")
         self.setCursor(Qt.CursorShape.PointingHandCursor)
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
@@ -53,10 +56,15 @@ class AccountCard(QFrame):
 
     def update_from_button(self):
         icon_size = max(72, min(112, int(self.width() * 0.34)))
-        self.avatar.setFixedSize(icon_size, icon_size)
-        self.avatar.setPixmap(
-            self.page_button.icon().pixmap(icon_size, icon_size)
-        )
+        if self._avatar_size != icon_size:
+            self.avatar.setFixedSize(icon_size, icon_size)
+            self._avatar_size = icon_size
+        icon = self.page_button.icon()
+        cache_key = (icon.cacheKey(), icon_size)
+        if cache_key != self._avatar_cache_key:
+            self._avatar_pixmap = icon.pixmap(icon_size, icon_size)
+            self._avatar_cache_key = cache_key
+            self.avatar.setPixmap(self._avatar_pixmap)
         self.name_label.setText(self.user.name or self.tr("Unnamed account"))
         count = self.page_button.number_notifications
         self.unread_label.setText(str(count) if count > 0 else "")

@@ -12,6 +12,7 @@ Detalhes de cada recurso ficam na área correspondente; o plano completo está e
 | `session.py` | `WhatsAppSession`: por conta, registra os scripts no perfil, liga a ponte e executa comandos no documento carregado. Sem estado além da ponte; a `WebView` a recria (`WebView._whatsapp()`) quando o perfil ou a página mudam |
 | `commands.py` | JavaScript executado no documento já carregado, como funções puras sem Qt (toast, tema, som, PDF, seletor, lista, colar texto, Esc, novo chat) e a leitura do contador no título |
 | `bridge.py` | `ZapZapBridge`, o objeto `zapZapBridge` do `QWebChannel`. Os nomes dos slots são contrato com `theme_controller.js` e `native_navigation.js`; cada chamada vira um sinal Qt que a `WebView` trata |
+| `video_transfer.py` | junta e valida, em memória, os pedaços de um vídeo enviados pela página |
 | `page_scripts.py` | leitura de `scripts/*.js` com placeholders e registro de `QWebEngineScript` |
 | `scripts/` | os scripts injetados |
 
@@ -34,6 +35,7 @@ que o `BrowserController` usa. Ainda fora do pacote: `clipboard_image.py`,
 | Lista de conversas redimensionável | app → página | `resizable_chat_list.js` | script + `runJavaScript` |
 | Navegação nativa (sidebar de coluna única) | ambos | `native_navigation.js`, `commands.native_navigation_state`, `WebView`, `UnifiedSidebarController` | script + `QWebChannel` + `runJavaScript` |
 | Clique em PDF | app → página | `pdf_click_controller.js` | script |
+| Vídeo que o motor não decodifica | página → app | `video_fallback.js`, `bridge.py`, `video_transfer.py`, `video_player.py` | script + `QWebChannel` |
 | Downloads e permissões | página → app | `DownloadManager`, `PageController` | sinais do QtWebEngine |
 | Pop-ups e links externos | página → app | `PageController.createWindow`, `popup_window.py` | `acceptNavigationRequest` |
 | Colar texto puro / imagem | app → página | `web_view.py`, `clipboard_image.py`, `clipboard_table.py` | `runJavaScript` |
@@ -56,6 +58,10 @@ o problema é do ZapZap:
   `msg-container`, `expressions-panel`, `message-yourself-row`, e prefixos de
   documento/mídia/download em `pdf_click_controller.js`), `data-icon` e
   `data-lexical-editor`;
+- `/stream/video?key=<id da mensagem>` com respostas `Range`, `[data-id]`,
+  `[data-testid="video-content"]` e a propriedade `msg` (`id`, `type`, `ack`,
+  `isGif`, `isViewOnce`, `mediaData.mediaStage`) dos componentes React de um
+  vídeo (`video_fallback.js`);
 - URLs de `static.whatsapp.net` (avatar) e o formato do título (contador);
 - coluna de navegação à esquerda: `[data-navbar-item]` (ou geometria da
   coluna) e nomes de `data-icon` dos destinos em `native_navigation.js`

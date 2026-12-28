@@ -3,7 +3,7 @@
 import json
 import unittest
 
-from PyQt6.QtWidgets import QApplication
+from PyQt6.QtWidgets import QApplication, QTextEdit
 
 from qt_test_case import QtTestCase
 from zapzap.features.settings.pages.debugging.controller import (
@@ -104,6 +104,27 @@ class DebuggingSettingsUiTests(QtTestCase):
         self.assertEqual(page.runtime_environment.toPlainText(), payload)
         self.assertFalse(page.runtime_details.toggle.isChecked())
         self.assertFalse(page.runtime_details.content.isVisible())
+
+    def test_collapsed_details_do_not_create_text_edit_until_expanded(self):
+        page = DebuggingSettingsView()
+        payload = json.dumps({"app": {"version": "7.0.3"}})
+
+        page.set_runtime_environment(payload)
+
+        self.assertIsNone(page.runtime_details._text_edit)
+        self.assertEqual(page.findChildren(QTextEdit), [])
+
+        page.runtime_details.toggle.click()
+
+        self.assertTrue(page.runtime_details.toggle.isChecked())
+        self.assertFalse(page.runtime_details.content.isHidden())
+        text_edit = page.runtime_details.text_edit
+        self.assertIsInstance(text_edit, QTextEdit)
+        self.assertEqual(text_edit.toPlainText(), payload)
+
+        page.runtime_details.toggle.click()
+
+        self.assertTrue(page.runtime_details.content.isHidden())
 
     def test_runtime_report_records_the_effective_qt_graphics_backend(self):
         graphics = (

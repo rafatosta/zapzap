@@ -1,4 +1,5 @@
-// Silences WhatsApp Web's message tone while the desktop is in Do Not Disturb.
+// Silences WhatsApp Web's message tone when notification sound is off
+// (or while the desktop is in Do Not Disturb and the setting is respected).
 // Python prefixes the source with the initial value of
 // window.__zapzapNotificationSoundInitial (so a reload never starts unmuted)
 // and toggles window.__zapzapNotificationSound.setSuppressed(true|false) live.

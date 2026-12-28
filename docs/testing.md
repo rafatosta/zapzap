@@ -114,6 +114,7 @@ e na seção de testes de cada área.
 - `test_main_window_shortcuts.py`
 - `test_memory_benchmark.py`
 - `test_native_titlebar_theme.py`
+- `test_native_video_player.py`
 - `test_network_privacy_settings_ui.py`
 - `test_notification_sound_guard.py`
 - `test_notification_sound_setting.py`

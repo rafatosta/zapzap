@@ -39,6 +39,7 @@ class SysTrayManager:
         self.number_notifications = 0
         self._tray = QSystemTrayIcon()
         self.current_icon = TrayIcon.Type(self._settings.tray_theme)
+        self._last_icon_state = None
         self._set_icon(self.current_icon)
 
         self._actions = self._create_actions()
@@ -201,6 +202,10 @@ class SysTrayManager:
         if not self._settings.notification_counter_enabled:
             number_notifications = 0
 
+        icon_state = (icon_type, number_notifications)
+        if icon_state == getattr(self, "_last_icon_state", None):
+            return
+
         self._tray.setIcon(TrayIcon.getIcon(icon_type, number_notifications))
 
         # Qt forwards this to the native taskbar/dock on supported platforms.
@@ -208,6 +213,7 @@ class SysTrayManager:
         set_badge = getattr(QApplication.instance(), "setBadgeNumber", None)
         if set_badge is not None:
             set_badge(number_notifications)
+        self._last_icon_state = icon_state
 
     def _open_settings(self, main_window):
         main_window.open_settings()

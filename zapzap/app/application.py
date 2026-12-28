@@ -27,18 +27,71 @@ from zapzap.core.environment.setup_manager import SetupManager
 from zapzap.core.theme.theme_manager import ThemeManager
 from zapzap.core.update_checker import UpdateChecker, UpdateState
 from zapzap.core.i18n.translation_manager import TranslationManager
-from zapzap.features.initial_setup.controller import InitialSetupController
-from zapzap.features.donation.controller import DonationController
-from zapzap.features.dictionaries.system_dictionary_provisioner import (
-    SystemDictionaryProvisioner,
-)
 from zapzap.features.notifications.notification_service import (
     NotificationService,
     is_flatpak,
 )
-from zapzap.features.reporting.coordinator import ReportingCoordinator
 from zapzap.core.reporting.capture import CrashSessionMonitor
 from zapzap.core.diagnostics.webengine_probe import probe
+
+
+def __getattr__(name):
+    """Resolve feature entry points lazily for compatibility and patching."""
+    if name == "DonationController":
+        from zapzap.features.donation.controller import DonationController
+        return DonationController
+    if name == "InitialSetupController":
+        from zapzap.features.initial_setup.controller import (
+            InitialSetupController,
+        )
+        return InitialSetupController
+    if name == "ReportingCoordinator":
+        from zapzap.features.reporting.coordinator import ReportingCoordinator
+        return ReportingCoordinator
+    if name == "SystemDictionaryProvisioner":
+        from zapzap.features.dictionaries.system_dictionary_provisioner import (
+            SystemDictionaryProvisioner,
+        )
+        return SystemDictionaryProvisioner
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
+def _dictionary_provisioning_may_be_needed():
+    """Cheap pre-check matching the provisioner's persistent early exits."""
+    from zapzap.core.config.settings_manager import SettingsManager
+    from zapzap.features.dictionaries.dictionaries_manager import (
+        DictionariesManager,
+    )
+
+    if not DictionariesManager.is_management_available():
+        return False
+    locale = DictionariesManager.get_system_language()
+    if not locale:
+        return False
+    return (
+        SettingsManager.get("system/spellCheckProvisionedLocale", "")
+        != locale
+    )
+
+
+def _start_system_dictionary_provisioner(app):
+    """Create the provisioner only when it has work to start."""
+    if not _dictionary_provisioning_may_be_needed():
+        return None
+
+    from zapzap.features.dictionaries.system_dictionary_provisioner import (
+        SystemDictionaryProvisioner,
+    )
+
+    provisioner = SystemDictionaryProvisioner(app)
+    provisioner.dictionary_installed.connect(
+        lambda _code: app.getWindow().browser.update_spellcheck()
+    )
+    if not provisioner.start():
+        provisioner.setParent(None)
+        provisioner.deleteLater()
+        return None
+    return provisioner
 
 
 def create_main_window(
@@ -58,8 +111,13 @@ def create_main_window(
         if appearance.csr_enabled
         else content
     )
-    if DonationController.should_show():
-        DonationController.showMessage(parent=window)
+    from zapzap.features.donation.model import DonationModel
+
+    if DonationModel.should_show_reminder():
+        from zapzap.features.donation.controller import DonationController
+
+        if DonationController.should_show():
+            DonationController.showMessage(parent=window)
     return window
 
 
@@ -151,11 +209,7 @@ def main():
         )
     )
 
-    system_dictionary_provisioner = SystemDictionaryProvisioner(app)
-    system_dictionary_provisioner.dictionary_installed.connect(
-        lambda _code: app.getWindow().browser.update_spellcheck()
-    )
-    system_dictionary_provisioner.start()
+    system_dictionary_provisioner = _start_system_dictionary_provisioner(app)
     desktop_application_dbus = None
     if is_flatpak():
         desktop_application_dbus = DesktopApplicationDBus(app)
@@ -166,7 +220,9 @@ def main():
         QDesktopServices.openUrl(QUrl(zapzap.__website__))
         SettingsManager.set("website/open_page", False)
 
-    should_show_initial_setup = InitialSetupController.should_show()
+    from zapzap.features.initial_setup.model import InitialSetupModel
+
+    should_show_initial_setup = not InitialSetupModel.is_completed()
 
     if (
         SystemSettings().start_in_background or '--hideStart' in sys.argv
@@ -177,24 +233,48 @@ def main():
 
     if should_show_initial_setup:
         def show_initial_setup():
+            from zapzap.features.initial_setup.controller import (
+                InitialSetupController,
+            )
+
             initial_setup = InitialSetupController(app.getWindow())
-            system_dictionary_provisioner.dictionary_installed.connect(
-                initial_setup.reload_dictionaries
-            )
+            if system_dictionary_provisioner is not None:
+                system_dictionary_provisioner.dictionary_installed.connect(
+                    initial_setup.reload_dictionaries
+                )
             initial_setup.exec()
-            system_dictionary_provisioner.dictionary_installed.disconnect(
-                initial_setup.reload_dictionaries
-            )
+            if system_dictionary_provisioner is not None:
+                system_dictionary_provisioner.dictionary_installed.disconnect(
+                    initial_setup.reload_dictionaries
+                )
 
         QTimer.singleShot(0, show_initial_setup)
     else:
-        reporting_coordinator = ReportingCoordinator(app.getWindow())
-        app._reporting_coordinator = reporting_coordinator
-        QTimer.singleShot(0, reporting_coordinator.show_prepared_crash)
+        from zapzap.core.config.settings.reporting import ReportingSettings
+        from zapzap.core.reporting.store import LocalReportStore
+
+        if ReportingSettings().crash_prompts_enabled:
+            report_store = LocalReportStore()
+            if report_store.records(
+                report_type="automatic_crash",
+                status="pending_review",
+            ):
+                from zapzap.features.reporting.coordinator import (
+                    ReportingCoordinator,
+                )
+
+                reporting_coordinator = ReportingCoordinator(
+                    app.getWindow(), store=report_store
+                )
+                app._reporting_coordinator = reporting_coordinator
+                QTimer.singleShot(
+                    0, reporting_coordinator.show_prepared_crash
+                )
 
     app.aboutToQuit.connect(crash_session_monitor.mark_shutdown)
     app.aboutToQuit.connect(NotificationService.shutdown)
-    app.aboutToQuit.connect(system_dictionary_provisioner.close)
+    if system_dictionary_provisioner is not None:
+        app.aboutToQuit.connect(system_dictionary_provisioner.close)
     if desktop_application_dbus is not None:
         app.aboutToQuit.connect(desktop_application_dbus.stop)
     app.aboutToQuit.connect(ThemeManager.stop)

@@ -1,7 +1,6 @@
 """Clipboard image paste: selection rules and the injected page script."""
 
 import unittest
-from types import SimpleNamespace
 from unittest.mock import patch
 
 from PyQt6.QtCore import (
@@ -9,6 +8,7 @@ from PyQt6.QtCore import (
 )
 from PyQt6.QtGui import QColor, QImage, QKeyEvent
 from PyQt6.QtWebEngineCore import QWebEnginePage
+from PyQt6.QtWidgets import QWidget
 
 from qt_test_case import QtTestCase
 from zapzap.features.browser.web import clipboard_image as module
@@ -17,7 +17,7 @@ from zapzap.features.browser.web.clipboard_image import (
     clipboard_image,
     image_paste_script,
 )
-from zapzap.features.browser.web.web_view import WebView
+from zapzap.features.browser.web.web_view import WebView, _WebInputFilter
 
 
 WEBENGINE_TIMEOUT_MS = 15000
@@ -127,18 +127,40 @@ class ClipboardImageSelectionTests(QtTestCase):
             self.assertIsNone(clipboard_image(ReadOnlyClipboard(mime)))
 
 
+class PasteTarget(QWidget):
+    """A view with WebView's event filter and stubbed paste actions."""
+
+    eventFilter = WebView.eventFilter
+
+    def __init__(self, handled):
+        super().__init__()
+        self.handled = handled
+        self.calls = []
+
+    def paste_clipboard_image(self):
+        self.calls.append(True)
+        return self.handled
+
+    def takes_clipboard_image_paste(self):
+        return self.handled
+
+    def clear_download_directory(self):
+        pass
+
+
 class PasteShortcutFilterTests(QtTestCase):
 
     def _filter(self, key, modifiers, handled,
                 event_type=QEvent.Type.KeyPress):
-        calls = []
-        owner = SimpleNamespace(
-            paste_clipboard_image=lambda: (calls.append(True), handled)[1],
-            takes_clipboard_image_paste=lambda: handled,
-            clear_download_directory=lambda: None,
-        )
+        # Go through the shared application filter, which decides the event
+        # types the view sees, aimed at a child as the render widget is.
+        view = PasteTarget(handled)
+        render_widget = QWidget(view)
+        input_filter = _WebInputFilter()
+        input_filter.register(view)
+        self.addCleanup(input_filter.unregister, view)
         event = QKeyEvent(event_type, key, modifiers)
-        return WebView.eventFilter(owner, owner, event), calls
+        return input_filter.eventFilter(render_widget, event), view.calls
 
     def test_ctrl_v_in_web_content_goes_through_the_image_path(self):
         ctrl = Qt.KeyboardModifier.ControlModifier

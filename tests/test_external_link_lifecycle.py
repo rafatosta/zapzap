@@ -490,6 +490,7 @@ class InternalPopupLifecycleTests(unittest.TestCase):
             _stop_timers=Mock(),
             _save_zoom_factor=Mock(),
             stop=Mock(),
+            _close_video_player=Mock(),
             _close_internal_popups=lambda: WebView._close_internal_popups(webview),
             _gesture_filter_installed=False,
             whatsapp_page=None,

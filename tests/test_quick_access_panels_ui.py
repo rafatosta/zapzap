@@ -6,11 +6,16 @@ These tests cover presentation and independent/coexisting visibility.
 Controller action routing is exercised by the integration tests.
 """
 
+from unittest.mock import patch
+
 from PyQt6.QtCore import Qt, QRect
 
 from PyQt6.QtWidgets import QPushButton, QWidget
 
 from qt_test_case import QtTestCase
+from tools.memory.stub_webview import StubWebView
+from zapzap.app.main_window_controller import MainWindowController
+from zapzap.core.config.settings.appearance import AppearanceSettings
 from zapzap.ui.components import (
     FloatingMonitoringPanel,
     IntegratedAccountSelector,
@@ -176,6 +181,78 @@ class FloatingMonitoringPanelUiTests(QtTestCase):
         panel.hide_panel()
 
         self.assertEqual(observed, [True, False])
+
+
+class FloatingMonitoringPanelLazyCreationTests(QtTestCase):
+
+    def setUp(self):
+        settings = AppearanceSettings()
+        self.original_enabled = settings.floating_monitoring_panel_enabled
+        self.original_mode = settings.floating_panel_mode
+        settings.floating_monitoring_panel_enabled = False
+        settings.floating_panel_mode = "always"
+        self.addCleanup(self._restore_settings)
+
+        counter_patch = patch(
+            "zapzap.features.browser.shell.browser_controller."
+            "SysTrayManager.set_number_notifications"
+        )
+        counter_patch.start()
+        self.addCleanup(counter_patch.stop)
+        sync_patch = patch(
+            "zapzap.features.tray.sys_tray_manager."
+            "SysTrayManager.sync_audio_muted"
+        )
+        sync_patch.start()
+        self.addCleanup(sync_patch.stop)
+
+    def _restore_settings(self):
+        settings = AppearanceSettings()
+        settings.floating_monitoring_panel_enabled = self.original_enabled
+        settings.floating_panel_mode = self.original_mode
+
+    def _window(self):
+        window = MainWindowController(
+            webview_factory=StubWebView,
+            user_provider=lambda: [],
+        )
+        self.addCleanup(window.deleteLater)
+        self.addCleanup(window.browser.shutdown)
+        self.addCleanup(window.shutdown_floating_panel)
+        return window
+
+    def test_disabled_preference_does_not_create_panel_until_first_use(self):
+        window = self._window()
+
+        self.assertIsNone(window._floating_panel)
+        window.apply_floating_panel_options()
+        window._refresh_floating_accounts()
+        self.assertIsNone(window._floating_panel)
+
+        panel = window.floating_monitoring_panel
+        self.assertIsInstance(panel, FloatingMonitoringPanel)
+        self.assertIs(window.floating_monitoring_panel, panel)
+        self.assertFalse(panel.is_panel_visible())
+        panel.dismissed.emit()
+        self.assertTrue(window._floating_dismissed)
+
+    def test_enabling_preference_creates_and_shows_panel(self):
+        window = self._window()
+
+        self.assertIsNone(window._floating_panel)
+        window.set_floating_monitoring_panel_enabled(True, persist=False)
+
+        panel = window._floating_panel
+        self.assertIsInstance(panel, FloatingMonitoringPanel)
+        self.assertIs(window.floating_monitoring_panel, panel)
+        self.assertTrue(panel.is_panel_visible())
+
+    def test_shutdown_without_panel_does_not_create_it(self):
+        window = self._window()
+
+        window.shutdown_floating_panel()
+
+        self.assertIsNone(window._floating_panel)
 
 
 class IntegratedAccountSelectorUiTests(QtTestCase):

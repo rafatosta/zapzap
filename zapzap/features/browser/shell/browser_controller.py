@@ -102,6 +102,8 @@ class BrowserController(BrowserView):
         self._account_context_menu = None
         self._shutting_down = False
         self._update_info = None
+        self._account_selector = None
+        self._integrated_account_selector_enabled = False
         # Created only once an update is available: most sessions never
         # need it.
         self._update_popover = None
@@ -111,8 +113,6 @@ class BrowserController(BrowserView):
         self._update_popover_close_timer.timeout.connect(
             self._close_update_popover
         )
-        self.account_selector = IntegratedAccountSelector(self)
-        self.account_selector.account_activation_requested.connect(self.activate_account)
         self.accounts_changed.connect(self._refresh_integrated_selector)
         self.pages.currentChanged.connect(self._integrated_selection_changed)
         # Outside clicks close the update popover. The application filter that
@@ -125,6 +125,17 @@ class BrowserController(BrowserView):
             )
 
         self._initialize()
+
+    @property
+    def account_selector(self):
+        """Integrated account selector, created on first use."""
+        if self._account_selector is None:
+            selector = IntegratedAccountSelector(self)
+            selector.account_activation_requested.connect(
+                self.activate_account
+            )
+            self._account_selector = selector
+        return self._account_selector
 
     def _configure_sidebar_appearance(self):
         self.browser_sidebar.setMinimumWidth(72)
@@ -156,7 +167,8 @@ class BrowserController(BrowserView):
         self._shutting_down = True
         self._stop_watching_popover_clicks()
         self._close_update_popover()
-        self.account_selector.hide_selector()
+        if self._account_selector is not None:
+            self._account_selector.hide_selector()
         self.close_pages()
 
     # === Inicialização ===
@@ -952,9 +964,15 @@ class BrowserController(BrowserView):
     def update_account_notifications(self, user_id, number_notifications):
         """Update unread state through the stable account identifier."""
         runtime = self._accounts.get(user_id)
-        if runtime is not None:
-            runtime.button.update_notifications(number_notifications)
-            self._update_total_notifications()
+        if runtime is None:
+            return
+        # WhatsApp rewrites the title far more often than the count changes.
+        # The button holds the count last sent to the tray and the selector;
+        # a new button, or one reset when its account is disabled, holds 0.
+        if runtime.button.number_notifications == number_notifications:
+            return
+        runtime.button.update_notifications(number_notifications)
+        self._update_total_notifications()
 
     def _update_total_notifications(self):
         """Atualiza o total de notificações no SysTrayManager."""
@@ -1017,53 +1035,82 @@ class BrowserController(BrowserView):
 
     def set_integrated_account_selector_enabled(self, enabled: bool):
         """Apply the preference independently of native sidebar visibility."""
+        enabled = bool(enabled)
+        self._integrated_account_selector_enabled = enabled
         if enabled:
             self.account_selector.show_selector()
-        else:
-            self.account_selector.hide_selector()
-            self.account_selector.set_accounts([])
-        self._refresh_integrated_selector()
+            self._refresh_integrated_selector()
+            return
+        if self._account_selector is not None:
+            self._account_selector.hide_selector()
+            self._account_selector.set_accounts([])
+        self._push_integrated_selector_disabled()
 
-    def _integrated_selection_changed(self, *_args):
-        self.account_selector.hide()
-        self._refresh_integrated_selector()
-
-    def _refresh_integrated_selector(self):
+    def _push_integrated_selector_disabled(self):
         if self._shutting_down:
             return
-        current = self.pages.currentWidget()
-        entries = [
-            FloatingAccountEntry(
-                runtime.user.id,
-                runtime.user.name or _("Account {}").format(runtime.position),
-                runtime.button.number_notifications if runtime.user.enable else 0,
-                runtime.page is not None and runtime.page is current,
-                runtime.user.icon,
-                runtime.user.enable,
-            )
-            for runtime in self.account_runtimes()
-        ]
-        enabled = self.account_selector.is_selector_visible()
-        if enabled:
-            # Rows decode every avatar; build them only while the selector
-            # can be opened.
-            self.account_selector.set_accounts(entries)
         for runtime in self._active_runtimes():
             setter = getattr(runtime.page, "set_integrated_selector_state", None)
             if callable(setter):
-                has_other_unread = any(
-                    entry.enabled and entry.account_id != runtime.user.id
-                    and entry.unread_count > 0 for entry in entries
+                setter(False, False)
+
+    def _integrated_selection_changed(self, *_args):
+        if self._account_selector is not None:
+            self._account_selector.hide()
+        self._refresh_integrated_selector()
+
+    def _refresh_integrated_selector(self):
+        if self._shutting_down or not getattr(
+            self, "_integrated_account_selector_enabled", False
+        ):
+            return
+        current = self.pages.currentWidget()
+        runtimes = self.account_runtimes()
+        entries = []
+        unread_account_ids = set()
+        for runtime in runtimes:
+            enabled = bool(runtime.user.enable)
+            unread_count = (
+                runtime.button.number_notifications if enabled else 0
+            )
+            if enabled and unread_count > 0:
+                unread_account_ids.add(runtime.user.id)
+            entries.append(
+                FloatingAccountEntry(
+                    runtime.user.id,
+                    runtime.user.name or _("Account {}").format(
+                        runtime.position
+                    ),
+                    unread_count,
+                    runtime.page is not None and runtime.page is current,
+                    runtime.user.icon,
+                    enabled,
                 )
-                setter(enabled, has_other_unread)
+            )
+        self.account_selector.set_accounts(entries)
+        unread_account_count = len(unread_account_ids)
+        for runtime in self._active_runtimes():
+            setter = getattr(runtime.page, "set_integrated_selector_state", None)
+            if not callable(setter):
+                continue
+            has_other_unread = unread_account_count > (
+                1 if runtime.user.id in unread_account_ids else 0
+            )
+            setter(True, has_other_unread)
 
     def _open_integrated_selector(self, runtime, rect):
-        if (self._shutting_down or self._accounts.get(runtime.user.id) is not runtime
-                or runtime.page is None or runtime.page is not self.pages.currentWidget()
-                or not self.account_selector.is_selector_visible()):
+        if (
+            self._shutting_down
+            or self._accounts.get(runtime.user.id) is not runtime
+            or runtime.page is None
+            or runtime.page is not self.pages.currentWidget()
+            or not getattr(self, "_integrated_account_selector_enabled", False)
+            or getattr(self, "_account_selector", None) is None
+            or not self._account_selector.is_selector_visible()
+        ):
             return
         self._refresh_integrated_selector()
-        self.account_selector.popup_for(rect)
+        self._account_selector.popup_for(rect)
 
     def set_sidebar_visible(self, visible: bool, animated: bool = True):
         visible = bool(visible)

@@ -6,23 +6,10 @@ from gettext import gettext as _
 
 from PyQt6 import QtGui
 from PyQt6.QtCore import QEvent, Qt, QTimer, QUrl
-from PyQt6.QtGui import QDesktopServices, QFontDatabase, QPixmap
-from PyQt6.QtWidgets import (
-    QApplication,
-    QDialog,
-    QDialogButtonBox,
-    QFileDialog,
-    QFormLayout,
-    QHBoxLayout,
-    QLineEdit,
-    QTableWidgetItem,
-    QTextEdit,
-    QVBoxLayout,
-    QWidget,
-)
+from PyQt6.QtGui import QDesktopServices
+from PyQt6.QtWidgets import QApplication
 
 from zapzap.features.alerts.alert_manager import AlertManager
-from zapzap.features.customizations.css_preview_service import CssPreviewService
 from zapzap.features.customizations.customizations_manager import CustomizationsManager
 from zapzap.features.settings.pages.advanced_customizations.view import AdvancedCustomizationsSettingsView
 from zapzap.features.settings.pages.advanced_customizations.model import AdvancedCustomizationsSettingsModel
@@ -268,6 +255,8 @@ class AdvancedCustomizationsSettingsController(AdvancedCustomizationsSettingsVie
         self._update_category_availability()
 
     def _dialog_options(self):
+        from PyQt6.QtWidgets import QFileDialog
+
         if self.model.dont_use_native_dialog:
             return QFileDialog.Option.DontUseNativeDialog
         return QFileDialog.Option(0)
@@ -406,6 +395,11 @@ class AdvancedCustomizationsSettingsController(AdvancedCustomizationsSettingsVie
                 _("Select a CSS file to preview."))
             return
 
+        from PyQt6.QtGui import QPixmap
+        from zapzap.features.customizations.css_preview_service import (
+            CssPreviewService,
+        )
+
         preview_path = CssPreviewService.get_css_preview_path(
             file_name,
             self.current_scope,
@@ -475,6 +469,10 @@ class AdvancedCustomizationsSettingsController(AdvancedCustomizationsSettingsVie
             self._show_feedback(_("File imported: {}").format(imported_file))
             return
 
+        from zapzap.features.customizations.css_preview_service import (
+            CssPreviewService,
+        )
+
         has_preview = CssPreviewService.try_auto_attach_userstyle_preview(
             source_url,
             imported_file,
@@ -494,6 +492,11 @@ class AdvancedCustomizationsSettingsController(AdvancedCustomizationsSettingsVie
         file_name = self._selected_file_name(CustomizationsManager.TYPE_CSS)
         if not file_name:
             return
+
+        from PyQt6.QtWidgets import QFileDialog
+        from zapzap.features.customizations.css_preview_service import (
+            CssPreviewService,
+        )
 
         image_path, _selected_filter = QFileDialog.getOpenFileName(
             self,
@@ -520,6 +523,14 @@ class AdvancedCustomizationsSettingsController(AdvancedCustomizationsSettingsVie
         self._show_feedback(_("Preview image updated."))
 
     def _ask_import_from_url(self, asset_type: str):
+        from PyQt6.QtWidgets import (
+            QDialog,
+            QDialogButtonBox,
+            QFormLayout,
+            QLineEdit,
+            QVBoxLayout,
+        )
+
         extension = "css" if asset_type == CustomizationsManager.TYPE_CSS else "js"
 
         dialog = QDialog(self)
@@ -560,6 +571,15 @@ class AdvancedCustomizationsSettingsController(AdvancedCustomizationsSettingsVie
         return url_input.text().strip(), file_name_input.text().strip()
 
     def _open_asset_editor(self, asset_type: str, title: str, initial_name: str, initial_content: str):
+        from PyQt6.QtGui import QFontDatabase
+        from PyQt6.QtWidgets import (
+            QDialog,
+            QHBoxLayout,
+            QTextEdit,
+            QVBoxLayout,
+            QWidget,
+        )
+
         extension = "css" if asset_type == CustomizationsManager.TYPE_CSS else "js"
 
         dialog = QDialog(self)
@@ -663,6 +683,8 @@ class AdvancedCustomizationsSettingsController(AdvancedCustomizationsSettingsVie
     def _import_asset(self, asset_type: str):
         if self._is_account_scope_locked():
             return
+
+        from PyQt6.QtWidgets import QFileDialog
 
         extension = "*.css" if asset_type == CustomizationsManager.TYPE_CSS else "*.js"
         file_path, _selected_filter = QFileDialog.getOpenFileName(
@@ -818,6 +840,8 @@ class AdvancedCustomizationsSettingsController(AdvancedCustomizationsSettingsVie
         QDesktopServices.openUrl(QUrl.fromLocalFile(path))
 
     def _refresh_asset_lists(self):
+        from PyQt6.QtWidgets import QTableWidgetItem
+
         self._updating_asset_lists = True
         try:
             for asset_type, table_widget in (

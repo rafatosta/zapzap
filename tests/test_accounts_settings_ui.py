@@ -580,6 +580,8 @@ class AccountsSettingsUiTests(QtTestCase):
         )
 
         QTest.keyClick(menu, Qt.Key.Key_Tab)
+        self.assertTrue(menu.sync_photo_action.hasFocus())
+        QTest.keyClick(menu.sync_photo_action, Qt.Key.Key_Tab)
         self.assertTrue(menu.edit_action.hasFocus())
 
         menu.setFocus()

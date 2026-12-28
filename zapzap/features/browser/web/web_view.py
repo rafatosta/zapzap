@@ -1,3 +1,4 @@
+from importlib.util import find_spec
 import shutil
 import weakref
 import logging
@@ -124,6 +125,7 @@ class WebView(QWebEngineView):
         self._unreadable_drop_notice_shown_at = None
 
         self._web_channel_bridge = None
+        self._video_player = None
         self._integrated_selector_enabled = AppearanceSettings().integrated_account_selector_enabled
         self._integrated_other_unread = False
         self._unified_sidebar_enabled = AppearanceSettings().unified_sidebar_enabled
@@ -175,9 +177,10 @@ class WebView(QWebEngineView):
 
         self._setup_page()
 
-        # Native gestures, Escape and Paste are delivered directly to the
-        # internal WebEngine render widget. One application-level filter,
-        # shared by every account, routes them to the owning view.
+        # Native gestures, Escape and Paste (with its ShortcutOverride) are
+        # delivered directly to the internal WebEngine render widget. One
+        # application-level filter, shared by every account, routes them to
+        # the owning view.
         if not self._gesture_filter_installed:
             _WEB_INPUT_FILTER.register(self)
             self._gesture_filter_installed = True
@@ -189,6 +192,7 @@ class WebView(QWebEngineView):
         self.titleChanged.connect(self._on_title_changed)
         self.loadFinished.connect(self._on_load_finished)
         self.loadStarted.connect(self._reset_native_navigation)
+        self.loadStarted.connect(self._close_video_player)
         ThemeManager.instance().theme_changed.connect(self.apply_theme)
         self._signals_configured = True
 
@@ -382,6 +386,68 @@ class WebView(QWebEngineView):
         on_navigation = getattr(self, "_on_native_navigation_state", None)
         if on_navigation is not None:
             bridge.native_navigation_changed.connect(on_navigation)
+        if getattr(self, "_open_video_player", None) is not None:
+            bridge.video_started.connect(self._open_video_player)
+            bridge.video_progress.connect(self._on_video_progress)
+            bridge.video_ready.connect(self._on_video_ready)
+            bridge.video_failed.connect(self._on_video_failed)
+
+    # ------------------------------------------------------------------
+    # Videos the engine cannot decode
+    # ------------------------------------------------------------------
+    def _install_video_fallback(self):
+        # Some Linux packages ship PyQt6 without Qt Multimedia; WhatsApp then
+        # keeps its own behavior.
+        if find_spec("PyQt6.QtMultimedia") is not None:
+            self._whatsapp().install_video_fallback()
+
+    def _open_video_player(self):
+        self._close_video_player(cancel_transfer=False)
+        if self._shutting_down or not self.isVisible():
+            self._web_channel_bridge.cancel_video()
+            return
+        try:
+            from zapzap.features.browser.web.video_player import VideoPlayer
+
+            player = VideoPlayer(
+                self,
+                muted=SystemSettings().audio_muted,
+                save_directory=DownloadManager.get_path(),
+            )
+        except Exception:
+            logger.exception("Could not open the native video player")
+            self._web_channel_bridge.cancel_video()
+            return
+        player.closed.connect(self._on_video_player_closed)
+        self._video_player = player
+
+    def _on_video_progress(self, received, total):
+        if self._video_player is not None:
+            self._video_player.set_progress(received, total)
+
+    def _on_video_ready(self, data):
+        if self._video_player is not None:
+            self._video_player.play_data(data)
+
+    def _on_video_failed(self):
+        if self._video_player is not None:
+            self._video_player.show_error()
+
+    def _on_video_player_closed(self):
+        self._video_player = None
+        self._web_channel_bridge.cancel_video()
+        if not self._shutting_down:
+            self.setFocus()
+
+    def _close_video_player(self, *, cancel_transfer=True):
+        player = getattr(self, "_video_player", None)
+        if player is None:
+            return
+        if not cancel_transfer:
+            # A new video already replaced the transfer of this player.
+            player.closed.disconnect(self._on_video_player_closed)
+            self._video_player = None
+        player.close_player()
 
     def _reapply_app_theme(self):
         """WhatsApp Web always follows ZapZap's theme, never its own setting."""
@@ -522,6 +588,7 @@ class WebView(QWebEngineView):
         self.whatsapp_page.loadingChanged.connect(self._on_loading_changed)
         self._inject_web_theme_controller()
         self._install_pdf_click_controller()
+        self._install_video_fallback()
         self._install_resizable_chat_list(
             AppearanceSettings().resizable_chat_list_enabled
         )
@@ -961,6 +1028,8 @@ class WebView(QWebEngineView):
     def set_audio_muted(self, muted: bool) -> None:
         """Apply the global audio state to this account and its popups."""
         muted = bool(muted)
+        if self._video_player is not None:
+            self._video_player.set_app_muted(muted)
         if self.whatsapp_page is not None:
             try:
                 self.whatsapp_page.setAudioMuted(muted)
@@ -1092,6 +1161,7 @@ class WebView(QWebEngineView):
             self._stop_timers()
             self._save_zoom_factor()
             self.stop()
+            self._close_video_player()
             self._close_internal_popups()
 
             if self._gesture_filter_installed:
@@ -1202,7 +1272,12 @@ class _WebInputFilter(QObject):
     owns the target widget.
     """
 
-    _ROUTED_TYPES = frozenset((QEvent.Type.KeyPress, QEvent.Type.NativeGesture))
+    # Every event type WebView.eventFilter acts on: any other never reaches it.
+    _ROUTED_TYPES = frozenset((
+        QEvent.Type.KeyPress,
+        QEvent.Type.ShortcutOverride,
+        QEvent.Type.NativeGesture,
+    ))
 
     def __init__(self):
         super().__init__()

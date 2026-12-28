@@ -10,6 +10,7 @@ from zapzap.core.config.settings.base import BaseSettings
 class NotificationSettingsEvents(QObject):
     """Notify live components when a notification preference changes."""
 
+    sound_changed = pyqtSignal()
     respect_dnd_changed = pyqtSignal()
 
 
@@ -67,6 +68,7 @@ class NotificationSettings(BaseSettings):
     @sound.setter
     def sound(self, value: bool) -> None:
         self._set_bool(self._SOUND, value)
+        notification_settings_events.sound_changed.emit()
 
     @property
     def respect_dnd(self) -> bool:
