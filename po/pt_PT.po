@@ -2914,7 +2914,7 @@ msgstr "Restaurar"
 #: zapzap/features/settings/pages/language_downloads/view.py:92
 #: zapzap/features/settings/pages/language_downloads/view.py:96
 msgid "Remember last folder when using \"Save as\""
-msgstr "Lembrar última pasta ao usar \"Salvar como\""
+msgstr "Lembrar última pasta ao usar \"Guardar como\""
 
 #: zapzap/features/settings/pages/language_downloads/view.py:93
 msgid "Only for the current account session."
