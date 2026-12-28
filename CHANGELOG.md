@@ -17,6 +17,12 @@ releases and the AppStream metadata.
 
 - Use “Guardar como” consistently in the European Portuguese catalog.
 
+- Open external links unchanged (#1128). ZapZap decoded the whole query string
+  before handing a link to the browser, so `%23`, `%26` and `%2B` turned into
+  `#`, `&` and `+`: a search for "C# curso" opened as "C", and URLs nested in a
+  parameter lost their encoding. The `QUrl` now goes to the desktop as it is.
+  Add a regression test.
+
 - Flush pending `QSettings` writes through `SettingsManager.sync()` before
   spawning a restarted ZapZap process and during shutdown so recent preference
   changes (such as tray icon theme and window state) are written to disk before
